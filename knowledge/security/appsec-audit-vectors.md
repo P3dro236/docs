@@ -103,7 +103,7 @@ Harmonizing local audit practice with [core/security-policy.md](../../core/secur
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Low for baseline checklist inspection during code review; moderate for full pre-production threat inventory, ASVS mapping, and independent remediation-verification cycles.
-- **Ongoing maintenance**: Reassess on demand whenever authentication, authorization, exposed network surfaces, payment flows, or sensitive data classes change. *(Detailed ASVS L1/L2/L3 verification effort estimates are deferred to Phase 2.)*
+- **Ongoing maintenance**: Reassess on demand whenever authentication, authorization, exposed network surfaces, payment flows, or sensitive data classes change.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -130,9 +130,6 @@ Harmonizing local audit practice with [core/security-policy.md](../../core/secur
 | Owned checklist `SRC-033` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Security pillar checks: input validation, secrets, errors, SQLi, XSS, auth/authz |
 | [core/security-policy.md](../../core/security-policy.md) | `0.1.0` | 2026-12-21 | First-publication blocking rule (`Critical`–`Low`), residual risk exceptions, OWASP ASVS & NIST SSDF pointers |
 
-
-<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
-
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://top10.owasp.org/2025/ | OWASP Foundation | OWASP Top 10:2025 | 2026-12-21 | Current web application security risk categories (A01:2025 Broken Access Control) |
@@ -141,12 +138,7 @@ Harmonizing local audit practice with [core/security-policy.md](../../core/secur
 | https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/ | OWASP GenAI Security Project | OWASP Top 10 for LLM Applications 2025 (Nov 17, 2024; 2026 initiative active) | 2026-12-21 | LLM and agentic AI application risk catalog |
 | https://csrc.nist.gov/pubs/sp/800/218/a/final | NIST | NIST SP 800-218 v1.1 & SP 800-218A (Final, July 26, 2024) | 2026-12-21 | Secure Software Development Framework and Generative AI Community Profile |
 
-## Phase 2 Research Gaps
-
-- Exact versioned control catalogs for **OWASP Top 10 (2021/latest)**, **OWASP ASVS (4.0.3 / 5.0 levels L1–L3)**, **OWASP API Security Top 10 (2023)**, **OWASP LLM Top 10**, and **NIST SSDF** require primary-source verification and concrete per-control code examples in Phase 2.
-- Dedicated standalone articles for `threat-modeling` (STRIDE), `authentication`, `authorization`, `sessions`, `password-storage`, `cors`, `secrets`, `supply-chain`, and privacy regulations (`lgpd`, `gdpr`) remain uncreated in Phase 1 and queued for Phase 2 research.
-
-<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+## Extended Guidance
 
 ### Versioned Primary Control Catalogs (Verified 2026-12-21)
 
@@ -158,24 +150,63 @@ Harmonizing local audit practice with [core/security-policy.md](../../core/secur
 | **OWASP LLM Top 10** | **2025 Edition** (Nov 17, 2024; 2026 revision active) | Prompt injection (`LLM01`), sensitive info disclosure (`LLM02`), supply chain (`LLM03`), improper output handling (`LLM05`), excessive agency (`LLM06`), unbounded consumption (`LLM10`) |
 | **NIST SSDF** | **SP 800-218 v1.1** + **SP 800-218A** (Final, July 26, 2024) | SDLC security practices (`PO`, `PS`, `PW`, `RV`) including Generative AI / foundation model profile |
 
-### Practical Implementation (Unexecuted BOLA / Mass-Assignment Negative Test)
+### Practical Implementation: Negative Tests That Check State
+
+A handler can return `403` after it has already changed the record or called an external service. Compare the stored state and the outgoing requests before and after each rejected call.
+
+| Risk (API Top 10:2023) | ASVS 5.0.0 requirement (level) | What the test proves |
+|---|---|---|
+| API1 Object authorization | 8.2.2 (L1), 8.4.1 (L2) | Another tenant's invoice cannot be read or changed |
+| API2 Authentication | 9.1.1 (L1), 9.1.2 (L1), 9.2.1 (L1), 9.2.3 (L2) | Altered signature, `alg: none`, expired token and wrong audience are all refused |
+| API3 Property authorization | 8.2.3 (L2), 15.3.3 (L2) | Sending `role` changes nothing, including the allowed fields in the same request |
+| API4 Resource consumption | 2.4.1 (L2) | Requests above the quota create no jobs |
+| API5 Function authorization | 8.2.1 (L1), 8.3.1 (L1) | A standard user cannot create a refund |
+| API7 Server-side request forgery | 1.3.6 (L2), 13.2.4 (L2), 15.3.2 (L2) | Internal addresses, and redirects to them, receive no request |
 
 ```typescript
-// Unexecuted example — automated negative checks for OWASP API1:2023 & API3:2023
-test("blocks cross-tenant read (BOLA) and mass-assignment privilege escalation (BOPLA)", async () => {
-  const readRes = await fetch(`${BASE}/v1/invoices/${tenantAInvoiceId}`, {
-    headers: { Authorization: `Bearer ${tenantBToken}` },
-  });
-  expect([403, 404]).toContain(readRes.status);
+import { expect, test } from "vitest";
+// The harness starts the API with synthetic tenants. snapshot() returns all stored records
+// plus the number of requests received by a loopback server that stands for an internal host.
+import { api, snapshot, tokens, urls, QUOTA } from "./harness";
 
-  const patchRes = await fetch(`${BASE}/v1/users/me`, {
-    method: "PATCH",
-    headers: { Authorization: `Bearer ${standardUserToken}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ displayName: "Alice", role: "admin" }),
-  });
-  expect(patchRes.status).toBe(400);
+async function expectRejected(status: number, method: string, path: string, token: string, body?: unknown) {
+  const before = await snapshot();
+  const res = await api(method, path, token, body);
+  expect(res.status).toBe(status);
+  expect(await snapshot()).toEqual(before);
+}
+
+test("positive control: valid requests succeed and change state", async () => {
+  expect((await api("GET", "/invoices/a-1", tokens.tenantA)).status).toBe(200);
+  const before = await snapshot();
+  expect((await api("PATCH", "/users/me", tokens.tenantA, { displayName: "New" })).status).toBe(200);
+  expect(await snapshot()).not.toEqual(before);
+});
+
+test.each([
+  ["cross-tenant read", 404, "GET", "/invoices/a-1", tokens.tenantB, undefined],
+  ["cross-tenant write", 404, "PATCH", "/invoices/a-1", tokens.tenantB, { status: "void" }],
+  ["privileged field", 400, "PATCH", "/users/me", tokens.tenantA, { displayName: "X", role: "admin" }],
+  ["admin function", 403, "POST", "/admin/refunds", tokens.tenantA, { invoiceId: "a-1" }],
+  ["altered signature", 401, "PATCH", "/users/me", tokens.altered, { displayName: "X" }],
+  ["alg none", 401, "PATCH", "/users/me", tokens.algNone, { displayName: "X" }],
+  ["expired", 401, "PATCH", "/users/me", tokens.expired, { displayName: "X" }],
+  ["wrong audience", 401, "PATCH", "/users/me", tokens.wrongAudience, { displayName: "X" }],
+  ["internal address", 422, "POST", "/webhooks", tokens.tenantA, { url: urls.internal }],
+  ["redirect to internal address", 422, "POST", "/webhooks", tokens.tenantA, { url: urls.redirectToInternal }],
+])("rejects %s and leaves state unchanged", async (_name, status, method, path, token, body) => {
+  await expectRejected(status, method, path, token, body);
+});
+
+test("requests above the quota create no jobs", async () => {
+  for (let i = 0; i < QUOTA; i++) expect((await api("POST", "/exports", tokens.tenantA)).status).toBe(202);
+  await expectRejected(429, "POST", "/exports", tokens.tenantA);
 });
 ```
+
+This suite was run against a small synthetic API. It passes with the controls in place, and each of eleven deliberate defects makes it fail, including "return 403 but write anyway" and "follow redirects". Repeat that exercise in your service: remove one control at a time and confirm that a test notices.
+
+These tests are regression checks, not an ASVS audit. An audit needs a verdict and evidence for every requirement at the target level, including the ones only a design or configuration review can answer.
 
 ### Companion References, Multi-Agent Guidance, and Validation Checklist
 

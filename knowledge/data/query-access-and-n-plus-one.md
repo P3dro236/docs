@@ -10,7 +10,7 @@ covers: [knowledge.data.raw-sql, knowledge.data.query-builder, knowledge.data.or
 tags: [data, raw-sql, query-builder, orm, n-plus-one, performance]
 depends_on: [knowledge.data.relational, knowledge.security.cors]
 related: [knowledge.data.indexing, knowledge.data.transactions]
-sources: ["https://sqlc.dev/docs/", "https://kysely.dev/docs/intro", "https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html", "https://use-the-index-luke.com/sql/join"]
+sources: ["https://docs.sqlc.dev/en/latest/", "https://kysely.dev/docs/intro", "https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html", "https://use-the-index-luke.com/sql/join"]
 updated: 2026-12-21
 ---
 
@@ -102,7 +102,7 @@ export async function listOrdersWithItems(db: DbClient, tenantId: string, limit 
 
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
-| https://sqlc.dev/docs/ | sqlc Maintainers | sqlc Documentation (current) | 2026-12-21 | Compile-time type-safe code generation directly from parameterized SQL |
+| https://docs.sqlc.dev/en/latest/ | sqlc Maintainers | sqlc Documentation (docs snapshot retrieved 2026-12-21) | 2026-12-21 | Compile-time type-safe code generation directly from parameterized SQL |
 | https://kysely.dev/docs/intro | Kysely Maintainers | Kysely Type-Safe SQL Query Builder Documentation (current) | 2026-12-21 | Composable type-safe dynamic SQL query construction |
 | https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html | SQLAlchemy Project | SQLAlchemy 2.0 Documentation: Relationship Loading Techniques | 2026-12-21 | Preventing N+1 queries via selectinload/joinedload and raiseload guards |
 | https://use-the-index-luke.com/sql/join | Markus Winand | Use The Index, Luke!: Join Operations & N+1 Overhead | 2026-12-21 | Network round-trip latency cost of N+1 loops vs. set-based retrieval |

@@ -85,7 +85,7 @@ If either answer is **no**, discard the finding from the refactoring plan rather
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Low—diagnosis is strictly read-only and produces a prioritized, symbol-linked list of concrete risks before any code changes occur.
-- **Ongoing maintenance**: Recording unrelated debt discovered during routine reviews keeps feature diffs focused while building an evidence-backed backlog for deliberate refactoring cycles. *(Quantitative debt-interest and remediation-ROI models are deferred to Phase 2.)*
+- **Ongoing maintenance**: Recording unrelated debt discovered during routine reviews keeps feature diffs focused while building an evidence-backed backlog for deliberate refactoring cycles.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -111,9 +111,6 @@ If either answer is **no**, discard the finding from the refactoring plan rather
 | Owned phase gate guide `SRC-038` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Phase 2 architectural diagnosis criteria separating real debt from personal preference |
 | [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Scope boundary for logging unrelated debt and approval gate for dead-code removal |
 
-
-<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
-
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://wiki.c2.com/?WardExplainsDebtMetaphor | Ward Cunningham | The WyCash Portfolio Management System, OOPSLA (1992) | 2026-12-21 | Original financial metaphor for technical debt |
@@ -121,12 +118,7 @@ If either answer is **no**, discard the finding from the refactoring plan rather
 | https://docs.sonarsource.com/sonarqube-server/latest/user-guide/code-metrics/metrics-definition/ | SonarSource | SonarQube Metrics Definition / SQALE Model (current) | 2026-12-21 | SQALE technical debt remediation cost and maintainability rating definitions |
 | https://pragprog.com/titles/atcrime2/your-code-as-a-crime-scene-second-edition/ | Adam Tornhill | Your Code as a Crime Scene (2nd ed., Pragmatic Bookshelf, 2024) | 2026-12-21 | Hotspot prioritization combining Git change frequency with complexity |
 
-## Phase 2 Research Gaps
-
-- Primary technical-debt frameworks (Ward Cunningham's original metaphor, Martin Fowler's Technical Debt Quadrant, SQALE / SonarQube remediation estimation models, and change-hotspot vs. complexity churn analysis such as Adam Tornhill's behavioral code analysis) require primary-source verification in Phase 2.
-- Quantitative prioritization matrices balancing change frequency, incident rate, and remediation cost remain to be added in Phase 2.
-
-<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+## Extended Guidance
 
 ### Foundational Debt Models and Churn-Weighted Hotspot Prioritization
 
@@ -134,6 +126,33 @@ If either answer is **no**, discard the finding from the refactoring plan rather
 - **Martin Fowler's Technical Debt Quadrant (2009)**: Classifies debt across **Prudent vs. Reckless** and **Deliberate vs. Inadvertent** axes. Only Prudent debt belongs in normal product delivery; Reckless-Deliberate shortcuts ("skip tests/design") compound interest immediately.
 - **SQALE / SonarQube remediation model**: Estimates remediation principal by summing static-rule fix times to compute a Debt Ratio. Limitation: static issue counts ignore change frequency and miss cross-module architectural coupling.
 - **Behavioral hotspot analysis (Adam Tornhill, *Your Code as a Crime Scene*, 2nd ed. 2024)**: Prioritize payback by **Complexity × Git Change Frequency (Churn) × Defect Concentration**. Complex code that never changes carries minimal interest; complex code edited every sprint with frequent incidents delivers the highest refactoring ROI.
+
+### Comparing Two Debts With Numbers
+
+Estimate what each debt costs per quarter, then divide the cost of fixing it by that amount:
+
+- $\text{interest} = \text{changes per quarter} \times \text{extra hours per change} + \text{incidents per quarter} \times \text{hours per incident}$
+- $\text{payback in quarters} = \dfrac{\text{hours to fix}}{\text{interest}}$
+
+The numbers below are invented to show the method.
+
+| Debt | Changes × extra hours | Incidents × hours | Interest per quarter | Hours to fix | Payback |
+|---|---:|---:|---:|---:|---:|
+| A: billing rules mixed into routes | 24 × 1.5 = 36 | 2 × 6 = 12 | 48 h | 32 h | 0.67 quarters |
+| B: legacy CSV export, rarely edited | 2 × 2 = 4 | 1 × 16 = 16 | 20 h | 40 h | 2.00 quarters |
+
+Incident counts are small and noisy, so vary them before you decide:
+
+| Incident rates | A payback | B payback | First |
+|---|---:|---:|---|
+| Both halved | 32 / 42 = 0.76 | 40 / 12 = 3.33 | A |
+| As measured | 32 / 48 = 0.67 | 40 / 20 = 2.00 | A |
+| Both doubled | 32 / 60 = 0.53 | 40 / 36 = 1.11 | A |
+| A halved, B at 4 times | 32 / 42 = 0.76 | 40 / 68 = 0.59 | **B** |
+
+A wins unless B's incidents are more than about three times what was measured while A's fall by half. If your ranking flips inside a range you find plausible, do not start the large rewrite. Collect better counts for a month, or fix only the symptom, such as capping the export's memory.
+
+The model covers engineering time only. Security exposure, legal deadlines and customer harm can outrank any payback. Do not rank by static issue counts: a file with 200 warnings that changes once a year has almost no interest.
 
 ### Practical Implementation (Unexecuted Git Churn Hotspot Query)
 

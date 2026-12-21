@@ -97,7 +97,7 @@ git worktree remove ../repo-wt-billing
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Minimal—standard Git features built into every modern Git installation; optional commit/lint hooks require modest repository setup.
-- **Ongoing maintenance**: Atomic commits and isolated worktrees slightly increase upfront staging discipline while drastically reducing merge conflicts, accidental reverts, and debugging time. *(Quantitative hook-latency and large-monorepo worktree storage costs are deferred to Phase 2.)*
+- **Ongoing maintenance**: Atomic commits and isolated worktrees slightly increase upfront staging discipline while drastically reducing merge conflicts, accidental reverts, and debugging time.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -125,21 +125,14 @@ git worktree remove ../repo-wt-billing
 | [core/git-policy.md](../../core/git-policy.md) | `0.1.0` | 2026-12-21 | Canonical `docs` branching prefixes, `staging` integration, deploy-guarded push, and `main`/PR approval gates |
 | [core/memory-policy.md](../../core/memory-policy.md) | `0.1.0` | 2026-12-21 | Precedence order allowing explicit local or session overrides (e.g., no-push constraints) |
 
-
-<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
-
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://www.conventionalcommits.org/en/v1.0.0/ | Conventional Commits Community | Conventional Commits Specification v1.0.0 | 2026-12-21 | Normative commit message grammar and SemVer correlation |
 | https://git-scm.com/docs/git-worktree | Git Project | Git Official Documentation: git-worktree (2.x) | 2026-12-21 | Linked worktree lifecycle, branch exclusivity, submodule caveats, and pruning |
 | https://semver.org/spec/v2.0.0.html | Tom Preston-Werner | Semantic Versioning 2.0.0 | 2026-12-21 | MAJOR.MINOR.PATCH compatibility contract paired with Conventional Commits |
+| https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgsshallowedSignersFile | Git Project | git-config, `gpg.ssh.allowedSignersFile` (rolling page) | 2026-12-21 | Trust levels, and validity checked against the signature date |
 
-## Phase 2 Research Gaps
-
-- Official primary specification references—**Conventional Commits 1.0.0** (`conventionalcommits.org`), official **Git `git-worktree` documentation** (including submodule caveats, bare-repo layouts, and lock/prune edge cases), and rebase-vs.-merge history trade-offs—require primary-source verification in Phase 2.
-- Automated semantic-release/changelog generation tooling and signed commit (`GPG`/`SSH`) verification workflows remain to be expanded in Phase 2.
-
-<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+## Extended Guidance
 
 ### Conventional Commits 1.0.0 Normative Grammar & SemVer Correlation
 
@@ -167,6 +160,57 @@ git worktree list --porcelain
 git worktree remove ../wt-api-rate-limit
 git worktree prune
 ```
+
+### Verifying Signed Commits
+
+A valid signature proves that someone holding a key signed the commit. It does not prove that you trust the key. With SSH signing, trust comes from an `allowed_signers` file.
+
+SSH signing (Git 2.34 or later) is the simplest option because it reuses SSH keys. Choose OpenPGP when policy requires revocation certificates or existing smartcards, and Sigstore `gitsign` when you need keyless signing with a transparency log.
+
+```bash
+git config gpg.format ssh
+git config user.signingkey ~/.ssh/id_ed25519_signing.pub
+git config commit.gpgsign true
+git config gpg.ssh.allowedSignersFile .github/allowed_signers
+git log -5 --format='%h %G? %GS'   # G = good and trusted, U = valid but unknown signer, N = unsigned
+```
+
+Each line of `allowed_signers` holds the signer's email, options and public key:
+
+```text
+alice@example.com namespaces="git",valid-before="20270101" ssh-ed25519 AAAAC3...
+```
+
+In CI, check every commit of the pull request against the list **from the base commit**. Reading it from the pull request would let authors approve their own key. Check out the head commit with full history, because the default checkout is a shallow, unsigned merge commit:
+
+```yaml
+- uses: actions/checkout@v7 # pin to a full commit SHA in production
+  with:
+    ref: ${{ github.event.pull_request.head.sha }}
+    fetch-depth: 0
+- name: Verify commit signatures
+  env:
+    BASE_SHA: ${{ github.event.pull_request.base.sha }}
+    HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+  run: |
+    set -euo pipefail
+    signers="$RUNNER_TEMP/allowed_signers"
+    git show "$BASE_SHA:.github/allowed_signers" > "$signers"
+    commits=$(git rev-list "$BASE_SHA..$HEAD_SHA")
+    [ -n "$commits" ] || { echo "No commits to verify" >&2; exit 1; }
+    failed=0
+    for sha in $commits; do
+      status=$(git -c gpg.ssh.allowedSignersFile="$signers" log -1 --format='%G?' "$sha")
+      if [ "$status" != G ]; then echo "$sha: signature status $status" >&2; failed=1; fi
+    done
+    exit "$failed"
+```
+
+The script was tested on local synthetic repositories: it accepts trusted commits and rejects unsigned commits, unknown signers, revoked keys, an unsigned commit below a signed tip, and a key added in the same pull request. The workflow itself was checked with actionlint but not run on GitHub. Run the job on `pull_request`, and make it a required check.
+
+**`valid-before` does not stop a stolen key.** Git compares it with the committer date, which the signer chooses. A commit signed with an expired key and backdated is accepted, and the test confirms it. After a leak, remove the key from the list, re-sign the tags you still rely on, and use the server's push records to decide which old commits to trust.
+
+Commits that GitHub creates, such as merges and squashes, are signed with GitHub's own key and will not match this list. Verify pull request commits before the merge.
 
 ### Multi-Agent Guidance, Approvals, and Validation Checklist
 

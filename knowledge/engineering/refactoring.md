@@ -105,7 +105,7 @@ Agents may autonomously inspect, inventory, diagnose, plan, and add non-destruct
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Moderate upfront investment in Phases 1–4 (functional inventory and characterization tests), proportional to the size and risk of the legacy surface.
-- **Ongoing maintenance**: Dramatically lowers post-refactoring incident rates and rework by catching subtle serialization, UI copy, or legacy-data regressions at the exact batch that introduced them. *(Comparative cost analysis for Strangler Fig and Branch by Abstraction patterns is deferred to Phase 2.)*
+- **Ongoing maintenance**: Dramatically lowers post-refactoring incident rates and rework by catching subtle serialization, UI copy, or legacy-data regressions at the exact batch that introduced them.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -134,9 +134,6 @@ Agents may autonomously inspect, inventory, diagnose, plan, and add non-destruct
 | Owned local standards `SRC-018`, `SRC-023`, `SRC-037`, `SRC-038` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Consolidated on-demand triggers, negative exclusions, incremental tactics, and phase gates |
 | [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Bounded review loop, dead-code approval rule, and evidence standards |
 
-
-<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
-
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://refactoring.com/catalog/ | Martin Fowler | Refactoring: Improving the Design of Existing Code (2nd ed., Addison-Wesley, 2018) | 2026-12-21 | Canonical catalog of behavior-preserving refactoring mechanics |
@@ -145,12 +142,7 @@ Agents may autonomously inspect, inventory, diagnose, plan, and add non-destruct
 | https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055 | Michael C. Feathers | Working Effectively with Legacy Code (Prentice Hall, 2004) | 2026-12-21 | Seams, Sprout/Wrap patterns, and characterization testing |
 | https://ast-grep.github.io/ | ast-grep Maintainers | ast-grep Documentation (current) | 2026-12-21 | Tree-sitter AST structural search and rewrite rules for codemods |
 
-## Phase 2 Research Gaps
-
-- Formal references to primary refactoring catalogs (Martin Fowler's *Refactoring*, Michael Feathers' *Working Effectively with Legacy Code* seam and characterization patterns) and large-scale migration patterns (Branch by Abstraction, Strangler Fig, Parallel Run) need primary-source verification in Phase 2.
-- Automated refactoring tooling comparisons (codemods, AST transforms, IDE structural refactors) remain to be documented in Phase 2.
-
-<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+## Extended Guidance
 
 ### Primary Catalogs, Large-Scale Migration Patterns, and Automated Tooling
 

@@ -10,7 +10,7 @@ covers: [knowledge.styles.saas, knowledge.styles.corporate]
 tags: [styles, saas, corporate, b2b, enterprise, dashboards]
 depends_on: [core.design-policy, knowledge.design.tokens, knowledge.ux.information-architecture]
 related: [knowledge.styles.developer-tools, knowledge.styles.minimalism, knowledge.ux.cognitive-load]
-sources: ["https://fluent2.microsoft.design/", "https://carbondesignsystem.com/", "https://www.nngroup.com/articles/enterprise-ux/"]
+sources: ["https://fluent2.microsoft.design/", "https://carbondesignsystem.com/", "https://www.nngroup.com/articles/complex-application-design-framework/"]
 updated: 2026-12-21
 ---
 
@@ -87,4 +87,4 @@ Enterprise/corporate software serves heterogeneous audiences across decades-old 
 |---|---|---|---|---|
 | https://fluent2.microsoft.design/ | Microsoft Design | Fluent 2 Enterprise & Productivity Guidance (current) | 2026-12-21 | High-clarity enterprise workbenches, neutral surface hierarchy, and accessibility discipline |
 | https://carbondesignsystem.com/ | IBM Design | Carbon Design System (Enterprise UI Patterns, current) | 2026-12-21 | Structured B2B data tables, institutional clarity, productive motion, and dense enterprise shells |
-| https://www.nngroup.com/articles/enterprise-ux/ | Nielsen Norman Group (NN/g) | Enterprise UX & Complex Application Design (current) | 2026-12-21 | Designing complex multi-role B2B software around task efficiency rather than marketing aesthetics |
+| https://www.nngroup.com/articles/complex-application-design-framework/ | Kate Kaplan / Nielsen Norman Group (NN/g) | Complex Application Design: A 5-Layer Framework (published Aug 9, 2020) | 2026-12-21 | Designing complex multi-role B2B/enterprise software around task efficiency across five layers of complexity |

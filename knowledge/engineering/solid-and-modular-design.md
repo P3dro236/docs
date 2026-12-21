@@ -119,7 +119,7 @@ export async function isInvoiceOverdue(
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Low to moderate—introducing narrow function-parameter dependencies or constructor injection requires minimal boilerplate when restricted to real volatility seams.
-- **Ongoing maintenance**: High cohesion and selective DIP substantially lower regression risk and speed up unit testing because domain rules execute deterministically without live infrastructure. Over-abstraction, conversely, increases indirection and onboarding cost. *(Formal coupling/cohesion metrics are deferred to Phase 2.)*
+- **Ongoing maintenance**: High cohesion and selective DIP substantially lower regression risk and speed up unit testing because domain rules execute deterministically without live infrastructure. Over-abstraction, conversely, increases indirection and onboarding cost.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -151,9 +151,6 @@ export async function isInvoiceOverdue(
 | Owned local standard `SRC-006` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Global engineering rules: cohesion, coupling, composition |
 | Owned diagnostic guide `SRC-021` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Architectural diagnosis dimensions for coupling, SRP, and testability |
 
-
-<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
-
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://dl.acm.org/doi/10.1145/361598.361623 | David L. Parnas | On the Criteria To Be Used in Decomposing Systems into Modules, CACM (1972) | 2026-12-21 | Information hiding around volatile design decisions |
@@ -161,12 +158,7 @@ export async function isInvoiceOverdue(
 | https://dl.acm.org/doi/10.1145/197320.197383 | Barbara H. Liskov & Jeannette M. Wing | A Behavioral Notion of Subtyping, ACM TOPLAS (1994) | 2026-12-21 | Formal specification of Liskov Substitution Principle invariants |
 | https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494166 | Robert C. Martin | Clean Architecture (Prentice Hall, 2017) | 2026-12-21 | SOLID principles and quantitative package coupling/instability metrics (Ca, Ce, I) |
 
-## Phase 2 Research Gaps
-
-- Primary foundational citations (Robert C. Martin's SOLID papers, Barbara Liskov's behavioral subtyping definition, Parnas on modular decomposition, and Stevens/Myers/Constantine on cohesion and coupling) require formal verification in Phase 2.
-- Quantitative static metrics (afferent/efferent coupling, instability, LCOM) and language-specific DI container edge cases remain to be added in Phase 2.
-
-<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+## Extended Guidance
 
 ### Foundational Literature and Quantitative Modularity Metrics
 

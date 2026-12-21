@@ -10,7 +10,7 @@ covers: [knowledge.data.caching, knowledge.data.in-memory, knowledge.data.key-va
 tags: [data, caching, in-memory, key-value, performance]
 depends_on: [knowledge.data.relational]
 related: [knowledge.data.postgres, knowledge.data.indexing, knowledge.security.secrets]
-sources: ["https://valkey.io/download/", "https://redis.io/docs/latest/operate/oss_and_stack/reference/eviction/", "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/"]
+sources: ["https://valkey.io/download/", "https://redis.io/docs/latest/develop/reference/eviction/", "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/"]
 updated: 2026-12-21
 ---
 
@@ -101,5 +101,5 @@ export async function cachedFetch<T>(
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://valkey.io/download/ | Valkey / Linux Foundation | Valkey 9.2.2 Release (Dec 9, 2026) | 2026-12-21 | Open-source BSD in-memory key-value datastore, ACL roles, B+ tree sorted sets, and forkless snapshots |
-| https://redis.io/docs/latest/operate/oss_and_stack/reference/eviction/ | Redis | Redis Key Eviction Policies Documentation (current) | 2026-12-21 | maxmemory eviction modes (allkeys-lru/lfu vs. noeviction) and memory management |
+| https://redis.io/docs/latest/develop/reference/eviction/ | Redis | Redis Key Eviction Documentation (Redis 8.x docs snapshot retrieved 2026-12-21) | 2026-12-21 | maxmemory eviction modes (allkeys-lru/lfu/lrm vs. noeviction) and memory management |
 | https://aws.amazon.com/builders-library/caching-challenges-and-strategies/ | AWS Builders' Library | Caching Challenges and Strategies (current) | 2026-12-21 | Cache-aside, TTL jitter, stampede mitigation, cold-cache recovery, and invalidation pitfalls |

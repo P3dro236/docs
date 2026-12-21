@@ -3032,7 +3032,7 @@
         "knowledge.ai.harnesses",
         "sandboxing"
       ],
-      "content_sha256": "ab7ce3dc420bdd526c991efd6b08db2805724ce9070f568af0f26f5fffd27df3",
+      "content_sha256": "6e7723b1d5c787e0cbc1a1b42619b07894160753783ef37670e379ccb2a23f3d",
       "covers": [
         "knowledge.ai.agents",
         "knowledge.ai.harnesses"
@@ -3356,7 +3356,7 @@
         "prompt-engineering",
         "prompting"
       ],
-      "content_sha256": "b80c530c34a0647420e0b16e843a86c6414ebb88f7f251da23739a0ad8a73209",
+      "content_sha256": "4b303c8b94bcdbb8843e4f64d01567a45a5250e540a0065bdd58ed7cf88198e0",
       "covers": [
         "knowledge.ai.prompting"
       ],
@@ -3759,7 +3759,7 @@
         "monolith",
         "pragmatic-architecture"
       ],
-      "content_sha256": "b7a796f6a76cf62c590c0fc711fe0f9214fbbb80fab3d061d830cc155e05f1d1",
+      "content_sha256": "63b8931f145751df533af5a5c99fbe8b71b0f3fad4cbb996d1463aa87b6a6705",
       "covers": [
         "knowledge.architecture.clean",
         "knowledge.architecture.feature-based",
@@ -4470,7 +4470,7 @@
         "knowledge.collaboration.isolation",
         "workspace-isolation"
       ],
-      "content_sha256": "3a49dd39ec7a2c73a3bde2fb095b8c68454ce275a51b99776ec9392730a7bcb8",
+      "content_sha256": "62c2ccdf487243dbd6249deb70ed545aff0f36658663dc99e961c48689341003",
       "covers": [
         "knowledge.collaboration.delegation",
         "knowledge.collaboration.handoff",
@@ -4650,7 +4650,7 @@
         "stampede",
         "valkey"
       ],
-      "content_sha256": "178928dba1acf853d0e05a32d805e32ef7c9917b3149d0537777169394d54c24",
+      "content_sha256": "e3063baf554d6e666eb199eec6e724615f3254ce3a8189c3f6b54c15d5c563a0",
       "covers": [
         "knowledge.data.caching",
         "knowledge.data.in-memory",
@@ -5108,7 +5108,7 @@
         "raw-sql",
         "sqlc"
       ],
-      "content_sha256": "7df94b0b0510cddee1a1c9a22b7cdf2222d30a9785dff596165b6bb20362239c",
+      "content_sha256": "3d0f874790a81160c7579da0e50f706206fa05155be9d92a09e406a167470dab",
       "covers": [
         "knowledge.data.n-plus-one",
         "knowledge.data.orm",
@@ -5931,7 +5931,7 @@
         "paradigms",
         "procedural"
       ],
-      "content_sha256": "d9aebf6345718b325468e4868dc414bef9e855f847fb5f22e020f713b17331d5",
+      "content_sha256": "a00b0dc58663da11224671fd9ed90b701e67fffb5423d4d95e59b88dbf875f13",
       "covers": [
         "knowledge.engineering.declarative",
         "knowledge.engineering.functional",
@@ -5982,7 +5982,7 @@
         "knowledge.engineering.yagni",
         "yagni"
       ],
-      "content_sha256": "f4e41c14da6917331d05d2e9196d62f8a923164d9cc8fec446b274f51e9dbbf6",
+      "content_sha256": "17904a3c552f1751c692e626b6679ac6e983d012e1587e3a3636021908ad662a",
       "covers": [
         "knowledge.engineering.anti-patterns",
         "knowledge.engineering.complexity",
@@ -6032,7 +6032,7 @@
         "refactoring",
         "safe-refactoring"
       ],
-      "content_sha256": "7858cdccb9c11285465b46b59ea565b215619b99e7e7d5906535c72d48fd2e72",
+      "content_sha256": "513a36825bd1f8dcac0bce7b74c94f3e87af01d2a4ae1d9e3414a66b880eb39a",
       "covers": [
         "knowledge.engineering.refactoring"
       ],
@@ -6086,7 +6086,7 @@
         "soc",
         "solid"
       ],
-      "content_sha256": "3bdcbfeadd28f896c2d34794ba548e16749dbe7c9268889d55349ebcff05da0e",
+      "content_sha256": "b5ebcfd3f9d3c2bfdaceef4ea75f7a229c62c0304319fc9833a8212b4c1d3d84",
       "covers": [
         "knowledge.engineering.cohesion",
         "knowledge.engineering.composition",
@@ -7423,7 +7423,7 @@
         "knowledge.operations.worktrees",
         "worktrees"
       ],
-      "content_sha256": "f94e868145e086610db783d61faaf660485094c9f6d47937603d8e08d51107ba",
+      "content_sha256": "daeef48c1f74e7114d946aeb0381888a415a12d51ddad6b2a5cba7428d42d914",
       "covers": [
         "knowledge.operations.conventional-commits",
         "knowledge.operations.git",
@@ -7849,7 +7849,7 @@
         "knowledge.platforms.cli--playwright",
         "stdout-stderr"
       ],
-      "content_sha256": "d35e9b88c82d2ef0574be9fcad3c18d97bdf7fd8125ec3f031c849eb5ef2c6a6",
+      "content_sha256": "2bc2859289a3d33255e385d18eeb0a325af688968c98335bb054eaaa3e901d64",
       "covers": [
         "knowledge.platforms.automation",
         "knowledge.platforms.cli"
@@ -8373,7 +8373,7 @@
         "progressive-rollout",
         "roadmap"
       ],
-      "content_sha256": "6abc3ca24edcdff2cd3a020ac8b38258b56729eb5de847d8af6c0421583c87f7",
+      "content_sha256": "eb99da8060cdfbc983c9f6311aed46400ce9b32755fca50093ce7ee91410812f",
       "covers": [
         "knowledge.product.launch",
         "knowledge.product.roadmap"
@@ -8648,7 +8648,7 @@
         "quick-capture",
         "undo-redo"
       ],
-      "content_sha256": "872ea3baf72f3d4f92588a9207a0d59669c6c55f9f33424304e378838ab0bd55",
+      "content_sha256": "cb5503aa4a31645a00c82590f0a8785fcff46715000a48669d96b9af54f9d23e",
       "covers": [
         "knowledge.products.developer-tools",
         "knowledge.products.productivity"
@@ -8918,7 +8918,7 @@
         "four-pillar-review",
         "independent-code-review"
       ],
-      "content_sha256": "a9918985933f7074805a1791eb957821cb37f1ec05efd4fc4584b0e392bd8afe",
+      "content_sha256": "6b1bc201c7706d8432db6215c6405230edaf640428d0900cecc24e9abcec681c",
       "covers": [
         "knowledge.quality.code-review"
       ],
@@ -8939,6 +8939,7 @@
         "knowledge.engineering.solid",
         "knowledge.quality.regression",
         "knowledge.security.owasp-top-10",
+        "knowledge.security.supply-chain",
         "template.finding"
       ],
       "path": "knowledge/quality/code-review.md",
@@ -9056,7 +9057,7 @@
         "debt-diagnosis",
         "technical-debt"
       ],
-      "content_sha256": "b2e385363e69045726421861d10a580d503bd312d28edf80ff80d9f02dc528f4",
+      "content_sha256": "83b9ceec3e8dee0886c4c8b31bc4c860884cadf7017c98c1093667c2e50dc8b4",
       "covers": [
         "knowledge.quality.debt"
       ],
@@ -9238,7 +9239,7 @@
         "regression-testing",
         "unit-testing"
       ],
-      "content_sha256": "9cdae8e9a8c92d2bbcb7343f497782f86921b455f56aae9123902b218576eff1",
+      "content_sha256": "b3573cb82d0968b8980f6cd0b1388df315da970c9d4198186f16e3efb5e77cf8",
       "covers": [
         "knowledge.quality.integration",
         "knowledge.quality.regression",
@@ -9609,7 +9610,7 @@
         "knowledge.security.asvs",
         "owasp-top-10"
       ],
-      "content_sha256": "088893ecb4fd02d218606491d774e707bc7bda02b66d8383293ce84acc8d0da0",
+      "content_sha256": "3afc9d8ebd343bdef5120026fa93fcad5a9d8ddcec168eb79f7f67a5f92d4931",
       "covers": [
         "knowledge.security.api-security",
         "knowledge.security.asvs",
@@ -9990,7 +9991,7 @@
         "neubrutalism",
         "web-brutalism"
       ],
-      "content_sha256": "7f66250705a69284471e5bf1224e8f888eaa72b33c1337904c9702372ef157d6",
+      "content_sha256": "1d1e2b49d6e1d81c0c946036fd5aa58f882315c08da49e9f65ead1c70761a8f9",
       "covers": [
         "knowledge.styles.brutalism",
         "knowledge.styles.neo-brutalism"
@@ -10174,7 +10175,7 @@
         "saas",
         "saas-ui"
       ],
-      "content_sha256": "0316fdf4a2055edfb3b1a6a9e72f113b413669fba4fed7d0bf98149803af9d73",
+      "content_sha256": "b3e760f93e0de2fc2cbf442ee07e9f25dbfb59b12d5843049a94ed29401161e6",
       "covers": [
         "knowledge.styles.corporate",
         "knowledge.styles.saas"

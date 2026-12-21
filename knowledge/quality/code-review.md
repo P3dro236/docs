@@ -123,7 +123,7 @@ Every real finding must specify:
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Low—requires a prepared diff summary, observed test/lint output, and an independent read-only review pass.
-- **Ongoing maintenance**: Scales proportionally with change risk; keeping diffs atomic and scoped to a single purpose minimizes review turnaround time and reviewer fatigue. *(Empirical review-size limits and turnaround benchmarks are deferred to Phase 2.)*
+- **Ongoing maintenance**: Scales proportionally with change risk; keeping diffs atomic and scoped to a single purpose minimizes review turnaround time and reviewer fatigue.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -150,21 +150,15 @@ Every real finding must specify:
 | [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Reviewer/remediation/verifier triad, 3-attempt escalation, separate functional vs. visual verdicts |
 | [templates/FINDING.md](../../templates/FINDING.md) | `0.1.0` | 2026-12-21 | Canonical audit finding and risk-exception record format |
 
-
-<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
-
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://google.github.io/eng-practices/review/ | Google | Engineering Practices: Code Review Developer Guide (current) | 2026-12-21 | Codebase health improvement criterion, Nit labeling, and turnaround norms |
 | https://dl.acm.org/doi/10.1145/2491411.2491444 | Peter C. Rigby & Christian Bird | Convergent Contemporary Software Peer Review Practices, ESEC/FSE (2013) | 2026-12-21 | Empirical findings favoring small, frequent peer reviews across OSS and Microsoft |
 | https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/ | Jason Cohen / SmartBear (Cisco Study) | Best Kept Secrets of Peer Code Review (2006 / updated) | 2026-12-21 | Empirical 200-400 LOC and 60-minute inspection ceilings for defect density |
+| https://github.blog/changelog/2025-10-28-upcoming-deprecation-of-codeql-action-v3/ | GitHub | Upcoming deprecation of CodeQL Action v3 (Oct 28, 2025) | 2026-12-21 | v3 deprecation in December 2026 and move to v4 |
+| https://github.com/Bachmann1234/diff_cover | diff-cover Maintainers | diff-cover 12.0.0 | 2026-12-21 | Coverage gate on changed lines |
 
-## Phase 2 Research Gaps
-
-- Primary industry guides (Google Engineering Practices Code Review Developer Guide, empirical studies on optimal reviewable diff size and defect-detection rates) require primary-source verification in Phase 2.
-- Automated pre-review gate integrations (linting, SAST, dependency scanning, coverage diff tooling) remain to be expanded in Phase 2.
-
-<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+## Extended Guidance
 
 ### Primary Industry Guides and Empirical Diff-Size Evidence
 
@@ -182,6 +176,64 @@ Every real finding must specify:
 - **[MAJOR][Reliability]** `src/api/export.ts:72` — Missing abort listener on client disconnect leaves DB cursor open until timeout.
 - **[NIT][Maintainability]** `src/api/export.ts:19` — Extract magic literal `5000` into `MAX_EXPORT_ROWS`.
 ```
+
+### Automated Checks Before Review
+
+Block a merge only on checks that are almost always right. Show the rest as comments. If noisy rules block, people learn to suppress them without reading.
+
+| Check | Blocks | Why |
+|---|---|---|
+| Format, types, tests | Yes | Deterministic |
+| New dependencies with high or critical advisories | Yes | Few false positives, and cheap to fix before merging |
+| Coverage of changed lines | Yes, at an agreed threshold | A repository at 88% can merge 200 untested lines and still pass an 85% global gate |
+| High-confidence static security rules | Yes | Known injection patterns |
+| Broad or experimental security rules | No, comment only | Need judgment |
+
+```yaml
+name: pre-review
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high
+  codeql:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/analyze@v4
+  changed-line-coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: npm ci && npm run test:coverage # must write coverage/cobertura-coverage.xml
+      - run: pip install diff-cover==12.0.0
+      - run: diff-cover coverage/cobertura-coverage.xml --compare-branch="origin/$GITHUB_BASE_REF" --fail-under=80
+```
+
+This workflow passes actionlint. It has not run on GitHub. Replace each version tag with the full commit SHA of that release before you use it ([Supply Chain and SBOM](../security/supply-chain-sbom-and-ssdf.md)). Dependency review and CodeQL need GitHub Advanced Security on private repositories. CodeQL Action v3 reaches end of support in December 2026, so use v4. GitHub Enterprise Server may need an older major version; check its release notes.
+
+**When a security rule is wrong**, keep the rule on. Add a test that proves the unsafe input is rejected, suppress that single line with the rule ID and the reason, and have someone other than the author approve the suppression.
 
 ### Automation Boundary, Multi-Agent Guidance, and Validation Checklist
 

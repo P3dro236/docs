@@ -95,7 +95,7 @@ Because separate sessions and AI harnesses do not share private conversation mem
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Low—maintaining concise `.agents/` checkpoints and assigning explicit file ownership takes only a few lines per handoff.
-- **Ongoing maintenance**: Eliminates expensive context re-discovery tokens, merge conflicts, and silent regressions across long-lived or multi-tool projects. *(Quantitative multi-agent token overhead and DAG throughput benchmarks are deferred to Phase 2.)*
+- **Ongoing maintenance**: Eliminates expensive context re-discovery tokens, merge conflicts, and silent regressions across long-lived or multi-tool projects.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -122,20 +122,15 @@ Because separate sessions and AI harnesses do not share private conversation mem
 | [core/orchestration-policy.md](../../core/orchestration-policy.md) | `0.1.0` | 2026-12-21 | DAG ownership, no duplicate contests, 3-attempt escalation, and single-worker honest fallback |
 | [core/memory-policy.md](../../core/memory-policy.md) | `0.1.0` | 2026-12-21 | Three-store separation, portable `.agents/` checkpoints, and Git reconciliation before editing |
 
-
-<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
-
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://www.anthropic.com/engineering/building-effective-agents | Anthropic Engineering | Building Effective Agents (Dec 2024) | 2026-12-21 | Orchestrator-worker, sectioning, and evaluator-optimizer delegation patterns |
 | https://git-scm.com/docs/git-worktree | Git Project | Git Official Documentation: git-worktree (2.x) | 2026-12-21 | Filesystem and branch isolation primitives for concurrent workers |
 | https://en.wikipedia.org/wiki/Amdahl%27s_law | Gene Amdahl (AFIPS, 1967) | Amdahl's Law | 2026-12-21 | Upper bound on parallel speedup given serial integration overhead |
+| https://www.anthropic.com/engineering/multi-agent-research-system | Anthropic Engineering | How we built our multi-agent research system (Jun 13, 2025) | 2026-12-21 | Token use relative to chat, research evaluation gain, and poor fit for most coding tasks |
+| https://arxiv.org/abs/2503.13657v3 | Mert Cemri et al. | Why Do Multi-Agent LLM Systems Fail?, v3 (Oct 26, 2025) | 2026-12-21 | Failure taxonomy from 1,600+ annotated traces across 7 frameworks |
 
-## Phase 2 Research Gaps
-
-- Deep standalone references for `task-graph` scheduling, `ownership`, `integration`, `model-selection`, `parallelism`, `checkpoints`, `conflict-resolution`, and `escalation` remain queued for Phase 2 research and empirical multi-agent coordination analysis.
-
-<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+## Extended Guidance
 
 ### Companion Standalone References
 
@@ -163,6 +158,25 @@ read_only_contracts: ["openapi/v1.yaml"]
 verification_commands: ["npm test -- tests/api/pagination.test.ts", "npm run typecheck"]
 open_risks: ["Composite index required on (created_at DESC, id DESC)"]
 ```
+
+#### What the evidence says about cost
+
+- Anthropic measured agents at about **4 times the tokens of a chat**, and multi-agent systems at about **15 times the tokens of a chat**. Both figures compare with chat. The often-quoted "4 times a single agent" is a misreading. Dividing the two suggests roughly 3.75 times a single agent, but nobody measured that directly.
+- The same article reports a 90.2% gain over a single agent on Anthropic's internal **research** evaluation. It also says that most coding tasks have fewer parts that can truly run in parallel, and that work needing shared context or many dependencies is a poor fit today ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)).
+- The MAST study annotated more than 1,600 traces from 7 frameworks and grouped 14 failure modes into system design, misalignment between agents, and task verification ([arXiv:2503.13657v3](https://arxiv.org/abs/2503.13657v3)). Adding agents adds the second group.
+
+For coding, start with one agent plus one independent reviewer. Fan out for independent searches, or for modules whose contracts are already frozen.
+
+#### Measure before you scale
+
+| Metric | How to compute it | Stop and reconsider when |
+|---|---|---|
+| Token ratio | Multi-agent tokens / single-agent tokens on the same task | Quality or elapsed time does not improve enough to pay for it |
+| Handoff overhead | Tokens spent on instructions, tool schemas and handoffs / total tokens | It exceeds the tokens spent on the work |
+| Rework rate | Handoffs rejected at integration / all handoffs | It rises: contracts or ownership are unclear |
+| Net speedup | Single-agent time / (planning + slowest worker + integration and fixes) | It is 1 or less |
+
+Run at least five of your own tasks both ways, including three tightly coupled ones, with the same model and tools. Count merge fixes as part of the time. Published ratios do not transfer to your repository.
 
 ### Validation Checklist & Evidence Note
 

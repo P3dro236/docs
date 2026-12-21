@@ -1,0 +1,16 @@
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+PASS trusted commits accepted (exit 0)
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+PASS unsigned commit rejected (exit 1)
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+PASS unknown signer rejected (exit 1)
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+PASS unsigned commit below a signed tip rejected (exit 1)
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+PASS self-added key rejected (exit 1)
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+PASS revoked key rejected (exit 1)
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+PASS LIMIT: revoked key with a backdated commit is accepted (exit 0)
+warning: remote HEAD refers to nonexistent ref, unable to checkout
+PASS empty range rejected (exit 1)

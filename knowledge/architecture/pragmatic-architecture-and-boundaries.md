@@ -110,7 +110,7 @@ src/
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Low for simple feature-grouped monoliths; increases with formal modular-monolith boundary enforcement and explicit contract versioning.
-- **Ongoing maintenance**: Clear transport/domain/persistence boundaries keep business logic testable without spinning up HTTP servers or browsers, while proportionality prevents wasting engineering time maintaining pass-through boilerplate. *(Detailed operational cost comparisons across monolith, modular monolith, and distributed topologies are deferred to Phase 2.)*
+- **Ongoing maintenance**: Clear transport/domain/persistence boundaries keep business logic testable without spinning up HTTP servers or browsers, while proportionality prevents wasting engineering time maintaining pass-through boilerplate.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -140,9 +140,6 @@ src/
 | Owned diagnostic guide `SRC-021` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Coupling, layer-violation, and pragmatism-filter criteria |
 | [core/approvals.md](../../core/approvals.md) | `0.1.0` | 2026-12-21 | Explicit user approval required for architecture or public-contract changes |
 
-
-<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
-
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://martinfowler.com/bliki/MonolithFirst.html | Martin Fowler | MonolithFirst (2015, enduring guidance) | 2026-12-21 | Empirical rationale for starting with a modular monolith before distributed extraction |
@@ -151,12 +148,7 @@ src/
 | https://github.com/sverweij/dependency-cruiser | Sander Verweij / dependency-cruiser | dependency-cruiser Documentation (current) | 2026-12-21 | Static dependency graph validation for JS/TS module and layer isolation |
 | https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/ | Mark Richards & Neal Ford | Fundamentals of Software Architecture (O'Reilly, 2020; 2nd ed. 2025) | 2026-12-21 | Architectural characteristics, modularity trade-offs, and fitness functions |
 
-## Phase 2 Research Gaps
-
-- Dedicated deep-dive comparisons with failure modes, operational cost, and enforcement tooling (such as ArchUnit, NetArchTest, dependency-cruiser, ESLint boundary rules) for `modular-monolith`, `clean`, `hexagonal`, `vertical-slice`, and `microservices` remain to be authored in Phase 2.
-- Primary architectural literature references (Robert C. Martin's *Clean Architecture*, Richards & Ford's *Fundamentals of Software Architecture*, Fowler's *Patterns of Enterprise Application Architecture*) require versioned citation verification in Phase 2.
-
-<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+## Extended Guidance
 
 ### Objective Decision Matrix, Failure Modes, and Automated Enforcement
 
@@ -167,6 +159,30 @@ src/
 | **Feature-Based** | Product teams owning end-to-end vertical user journeys | Duplicated domain invariants or unguarded sibling-feature imports | Low ops cost; strong locality of change | ESLint `boundaries` / `import/no-restricted-paths` |
 | **Modular Monolith** | Growing multi-domain system needing strong isolation without network-split overhead | Direct cross-module SQL joins/writes bypassing module public facades | Low–Medium ops; preserves single-DB ACID transactions and sub-ms calls | Spring Modulith, ArchUnit, `dependency-cruiser`, separate DB schemas |
 | **Clean / Hexagonal** | High-complexity core domain needing framework/storage independence | Premature interface/DTO explosion for trivial CRUD endpoints | Medium authoring cost; fast pure unit tests and durable domain core | ArchUnit, NetArchTest, Go `internal/` packages |
+
+#### The same product at two scales
+
+Take one order and billing product. Team boundaries and operational needs decide its structure, not the domain.
+
+| | 3 engineers, one deployable | 28 engineers in 4 squads, payment isolation, traffic peaks |
+|---|---|---|
+| Start with | Monolith grouped by feature, one database, a lint rule against import cycles | Modular monolith with boundaries enforced in CI and one schema per module |
+| Too much | Layers of mirrored DTOs, or four services: every change crosses boilerplate before the domain is stable | Splitting everything: network calls, sagas and several databases for modules that never needed them |
+| Signal to move on | A migration in one module breaks another because it joined its tables directly | Squads cannot release without coordinating, a fault in the catalog takes payments down, or the audit scope must shrink |
+| Next step | Module facades and enforced import rules. Days to weeks | Extract only the module with that problem, along its existing facade |
+| Cost of being wrong | Low. Code is still in one place | High. Merging services back means undoing protocols, pipelines and split data |
+
+The Dependency Rule in Robert C. Martin's *Clean Architecture* (Prentice Hall, 2017, ISBN 978-0-13-449416-6) says that source dependencies point inward, toward higher-level policy. This library applies it only where the outer detail is likely to change. Elsewhere the extra layers cost more than they protect.
+
+#### Enforcement tools
+
+| Tool | Ecosystem | Useful rules | Limits |
+|---|---|---|---|
+| ArchUnit 1.5.1 | JVM, reads bytecode inside JUnit | Layers, onion, cycle checks, `FreezingArchRule` for legacy code | Must support your class file version. Check it before a JDK upgrade |
+| NetArchTest.eNhancedEdition 1.4.5 | .NET, reads IL inside the test runner | Namespace dependencies, slices, explanations of failures | A fork, not fully compatible with the original NetArchTest 1.3.2, which is largely inactive |
+| dependency-cruiser 18.9.1 | JavaScript and TypeScript imports | Forbidden paths, cycles, unresolvable imports | Sees imports only, not shared tables or runtime lookups |
+
+Prove the check works before you rely on it: add one forbidden import on a throwaway branch and confirm that CI fails and names the file and the rule.
 
 ### Practical Implementation (Unexecuted Automated Architecture Fitness Rule)
 

@@ -10,7 +10,7 @@ covers: [knowledge.product.roadmap, knowledge.product.launch]
 tags: [product, roadmap, launch, release, operations]
 depends_on: [core.approvals, knowledge.product.prd, knowledge.operations.rollback]
 related: [knowledge.operations.monitoring, knowledge.security.backups, knowledge.product.seo]
-sources: ["https://sre.google/sre-book/evolving-sre-engagement-model/", "https://www.svpg.com/product-roadmaps-the-real-problem/", "https://www.prodpad.com/resources/guides/now-next-later-roadmap/"]
+sources: ["https://sre.google/sre-book/evolving-sre-engagement-model/", "https://www.svpg.com/the-alternative-to-roadmaps/", "https://www.prodpad.com/blog/invented-now-next-later-roadmap/"]
 updated: 2026-12-21
 ---
 
@@ -95,5 +95,5 @@ rollback_trigger: "5xx > 1% for 2m OR p99 > 800ms OR any BOLA/auth anomaly"
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://sre.google/sre-book/evolving-sre-engagement-model/ | Google SRE | Site Reliability Engineering: Production Readiness Reviews (PRR / LRR) | 2026-12-21 | Structured pre-launch operational, monitoring, capacity, and rollback readiness gates |
-| https://www.svpg.com/product-roadmaps-the-real-problem/ | Marty Cagan / SVPG | Outcome-Based Product Roadmaps vs. Feature-Date Commitments | 2026-12-21 | Framing roadmaps around validated business/user problems instead of rigid speculative feature dates |
-| https://www.prodpad.com/resources/guides/now-next-later-roadmap/ | Janna Bastow / ProdPad | The Now-Next-Later Roadmap Framework (current) | 2026-12-21 | Communicating certainty horizons honestly across Now, Next, and Later buckets |
+| https://www.svpg.com/the-alternative-to-roadmaps/ | Marty Cagan / Silicon Valley Product Group (SVPG) | The Alternative to Roadmaps (published Sept 7, 2015) | 2026-12-21 | Framing product plans around prioritized business objectives and high-integrity commitments rather than speculative feature-date roadmaps |
+| https://www.prodpad.com/blog/invented-now-next-later-roadmap/ | Janna Bastow / ProdPad | Why I Invented the Now-Next-Later Roadmap (published Oct 18, 2022) | 2026-12-21 | Communicating certainty horizons honestly across Now, Next, and Later buckets tied to business objectives |

@@ -1,0 +1,12 @@
+      Tests  12 passed (12)
+defect tenant -> rejects cross-tenant read and leaves state unchanged;rejects cross-tenant write and leaves state unchanged;
+defect mass-assignment -> rejects admin function and leaves state unchanged;rejects privileged field and leaves state unchanged;
+defect write-then-404 -> rejects cross-tenant write and leaves state unchanged;
+defect role -> rejects admin function and leaves state unchanged;
+defect signature -> rejects altered signature and leaves state unchanged;
+defect alg-none -> rejects alg none and leaves state unchanged;
+defect audience -> rejects wrong audience and leaves state unchanged;
+defect expiry -> rejects expired and leaves state unchanged;
+defect quota -> requests above the quota create no jobs;
+defect ssrf -> rejects internal address and leaves state unchanged;
+defect redirect -> rejects redirect to internal address and leaves state unchanged;

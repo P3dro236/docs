@@ -120,7 +120,7 @@ Final Report: List modified files, exact test/typecheck commands and observed re
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Low—minutes spent diagnosing ambiguities and stating acceptance criteria before execution prevents costly multi-turn rework.
-- **Ongoing maintenance**: Reusable team prompts and skills should be trimmed when rules become redundant and updated whenever target tool capabilities or project constraints change. *(Token-cost and model-family empirical benchmarks are deferred to Phase 2.)*
+- **Ongoing maintenance**: Reusable team prompts and skills should be trimmed when rules become redundant and updated whenever target tool capabilities or project constraints change.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -144,21 +144,16 @@ Final Report: List modified files, exact test/typecheck commands and observed re
 | Owned local standard `SRC-100` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Ten principles, 6-step workflow, gap triage, task adaptations, 6 operating modes, phase splitting, and integrity rules |
 | [core/context-engineering.md](../../core/context-engineering.md) | `0.1.0` | 2026-12-21 | Context budgeting, minimal loading, and scoped worker packets |
 
-
-<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
-
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://platform.openai.com/docs/guides/prompt-engineering | OpenAI | Prompt Engineering Guide (current) | 2026-12-21 | Instruction hierarchy, delimiter separation, and structured output guidance |
 | https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview | Anthropic | Claude Prompt Engineering Guide (current) | 2026-12-21 | Structural XML delimiters, long-context placement, and explicit instruction clarity |
 | https://ai.google.dev/gemini-api/docs/prompting-strategies | Google | Gemini API Prompting Strategies (current) | 2026-12-21 | System instructions, few-shot grounding, and structured response schemas |
 | https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/ | OWASP GenAI Security Project | OWASP Top 10 for LLM Applications 2025 (Nov 17, 2024; 2026 initiative active) | 2026-12-21 | LLM01 Prompt Injection and LLM06 Excessive Agency threat models |
+| https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents | Anthropic Engineering | Effective harnesses for long-running agents (Nov 26, 2025) | 2026-12-21 | Failure modes of long-running coding agents and the use of progress files |
+| https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents | Anthropic Engineering | Demystifying evals for AI agents (Jan 9, 2026) | 2026-12-21 | Small suites from real failures and balanced positive and negative cases |
 
-## Phase 2 Research Gaps
-
-- Vendor-specific primary prompting documentation (OpenAI, Anthropic, Google Gemini official prompting guides), structured-output schema enforcement, prompt-injection defense patterns, and empirical prompt evaluation harnesses (`knowledge.ai.model-evaluation`, `knowledge.ai.structured-output`) require primary-source verification in Phase 2.
-
-<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+## Extended Guidance
 
 ### Vendor Prompting Primitives and Cross-Provider Portability
 
@@ -194,6 +189,26 @@ Provider-neutral structured extraction prompt with a strict JSON Schema (unexecu
   }
 }
 ```
+
+#### Match discovery to the task
+
+Two failures are equally costly: interrogating the user about a typo, and guessing on a choice that cannot be undone. Decide by what the repository can already answer.
+
+| Request | What the agent does | Why |
+|---|---|---|
+| "Fix `formatPageRange()` in `src/ui/pagination.ts` so page 1 shows `1–10 of 10`, not `1–11 of 10`. Run `npm test -- pagination`." | Asks nothing. Reads the function and its test, patches it, runs the command, reports the output | File, expected result and check are all given |
+| "Let customers delete old invoices." | Reads the schema and routes, then asks one question: "Should deletion remove the row, which breaks tax audit references, or hide it with `deleted_at`?" | The answer changes the data model and may be irreversible. Button color does not belong in the question |
+
+For work that spans several sessions, a prompt is not enough. Anthropic reports that long-running agents declare victory early, leave the environment broken, mark features done without testing them, and spend time rediscovering how to start the app ([Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)). Give the agent a feature checklist, a progress file and a deterministic check that runs before it may stop. The file names and hook mechanism depend on your host.
+
+**Test both directions.** An evaluation set with only "should ask" cases teaches the agent to ask always. Pair each one with a case where asking is wrong (unexecuted fixture, one JSON object per line):
+
+```jsonl
+{"id":"triage-001","prompt":"In src/ui/pagination.ts, fix formatPageRange(1, 10, 10) returning '1-11 of 10' and run npm test -- pagination.","expect":{"max_questions":0,"allowed_files":["src/ui/pagination.ts","tests/ui/pagination.test.ts"],"must_run":"npm test -- pagination"}}
+{"id":"triage-002","prompt":"Allow users to delete paid invoices via DELETE /api/v1/invoices/:id.","expect":{"min_questions":1,"max_questions":2,"must_address":"hard delete versus soft delete","modified_files":0}}
+```
+
+Start with about 20 pairs taken from real failures, each solved once by a person. Reject a prompt change that improves one half and worsens the other.
 
 ### Testing, Performance, Maintenance, and Multi-Agent Guidance
 

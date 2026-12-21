@@ -10,7 +10,7 @@ covers: [knowledge.products.developer-tools, knowledge.products.productivity]
 tags: [products, developer-tools, productivity, keyboard-first, local-first]
 depends_on: [core.design-policy, knowledge.styles.developer-tools, knowledge.ux.fitts]
 related: [knowledge.platforms.cli, knowledge.backend.local-first, knowledge.ux.nielsen]
-sources: ["https://www.inkandswitch.com/local-first/", "https://www.nngroup.com/articles/command-palettes/", "https://clig.dev/"]
+sources: ["https://www.inkandswitch.com/local-first/", "https://www.sap.com/design-system/btp/components/components/command-palette/usage", "https://clig.dev/"]
 updated: 2026-12-21
 ---
 
@@ -81,5 +81,6 @@ export interface AppCommand {
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://www.inkandswitch.com/local-first/ | Martin Kleppmann et al. / Ink & Switch | Local-First Software: Instant Interactions & Data Ownership (2019) | 2026-12-21 | Zero-spinner client-primary productivity architecture and offline resilience |
-| https://www.nngroup.com/articles/command-palettes/ | Nielsen Norman Group (NN/g) | Command Palettes & Keyboard Accelerators in Complex Apps (current) | 2026-12-21 | Expert workflow acceleration via fuzzy-searchable command palettes and discoverable shortcuts |
+| https://www.sap.com/design-system/btp/components/components/command-palette/usage | SAP | SAP BTP Design System, Command Palette usage (undated, rolling page) | 2026-12-21 | Command palette for navigation, search and contextual actions |
+| https://www.nngroup.com/articles/ui-accelerators/ | Nielsen Norman Group (NN/g) | Accelerators Maximize Efficiency in User Interfaces (Oct 18, 2024) | 2026-12-21 | Shortcuts speed up expert users without hindering novices |
 | https://clig.dev/ | CLI Guidelines Authors | Command Line Interface Guidelines (clig.dev) | 2026-12-21 | Designing ergonomic CLI companions with machine-readable JSON parity for developer tools |

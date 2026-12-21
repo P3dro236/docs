@@ -10,7 +10,7 @@ covers: [knowledge.platforms.cli, knowledge.platforms.automation]
 tags: [platforms, cli, automation, developer-tools, operations]
 depends_on: [core.quality-policy, core.security-policy]
 related: [knowledge.languages.go, knowledge.languages.rust, knowledge.languages.shell, knowledge.operations.ci-cd]
-sources: ["https://clig.dev/", "https://no-color.org/", "https://playwright.dev/docs/best-practices", "https://standards.freedesktop.org/basedir-spec/latest/"]
+sources: ["https://clig.dev/", "https://no-color.org/", "https://playwright.dev/docs/best-practices", "https://specifications.freedesktop.org/basedir/latest/"]
 updated: 2026-12-21
 ---
 
@@ -100,4 +100,4 @@ func main() {
 | https://clig.dev/ | Aanand Prasad, Ben Firshman, Carl Tashian & Eva Parish | Command Line Interface Guidelines (clig.dev, current) | 2026-12-21 | Ergonomic CLI design: stdout/stderr separation, exit codes, TTY detection, flags, and error clarity |
 | https://no-color.org/ | NO_COLOR Informal Standard | NO_COLOR Environment Variable Convention (current) | 2026-12-21 | Standard mechanism to disable ANSI color output cleanly in scripts and CI |
 | https://playwright.dev/docs/best-practices | Microsoft / Playwright | Playwright Best Practices Documentation (current) | 2026-12-21 | Accessible role locators, auto-waiting assertions, isolated contexts, and trace artifacts |
-| https://standards.freedesktop.org/basedir-spec/latest/ | freedesktop.org | XDG Base Directory Specification (current) | 2026-12-21 | Portable config, data, state, and cache directory conventions on Unix/Linux |
+| https://specifications.freedesktop.org/basedir/latest/ | freedesktop.org | XDG Base Directory Specification 0.8 (May 8, 2021) | 2026-12-21 | Portable config, data, state, and cache directory conventions on Unix/Linux |

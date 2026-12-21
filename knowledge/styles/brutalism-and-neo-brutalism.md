@@ -10,7 +10,7 @@ covers: [knowledge.styles.brutalism, knowledge.styles.neo-brutalism]
 tags: [styles, brutalism, neo-brutalism, editorial, branding]
 depends_on: [core.design-policy, knowledge.design.accessibility, knowledge.design.color]
 related: [knowledge.styles.minimalism, knowledge.styles.retro, knowledge.ux.cognitive-load]
-sources: ["https://www.nngroup.com/articles/neubrutalism/", "https://www.w3.org/TR/WCAG22/#contrast-minimum", "https://brutalistwebsites.com/"]
+sources: ["https://www.nngroup.com/articles/neobrutalism/", "https://www.w3.org/TR/WCAG22/#contrast-minimum", "https://brutalistwebsites.com/"]
 updated: 2026-12-21
 ---
 
@@ -94,6 +94,6 @@ Synthesizes raw graphic boldness with modern product UX discipline (tokens, resp
 
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
-| https://www.nngroup.com/articles/neubrutalism/ | Nielsen Norman Group (NN/g) | Neubrutalism / Neo-Brutalism in UI Design: Definition & Usability Trade-offs (current) | 2026-12-21 | Balancing high-contrast neo-brutalist distinctiveness against visual clutter and readability |
+| https://www.nngroup.com/articles/neobrutalism/ | Hayat Sheikh / Nielsen Norman Group (NN/g) | Neobrutalism: Definition and Best Practices (published April 11, 2025) | 2026-12-21 | Balancing high-contrast neobrutalist distinctiveness against usability and visual clutter |
 | https://www.w3.org/TR/WCAG22/#contrast-minimum | W3C WAI | WCAG 2.2 — 1.4.3 Contrast (Minimum) & 1.4.11 Non-text Contrast | 2026-12-21 | Mandatory foreground contrast verification over saturated colored fills |
 | https://brutalistwebsites.com/ | Pascal Deville | Brutalist Websites Archive & Architectural Context | 2026-12-21 | Origins of Web Brutalism in raw structural honesty vs. polished template orthodoxy |

@@ -23,7 +23,7 @@ Enables language models to inspect environment state, invoke tools iteratively, 
 **When to use**: Open-ended software engineering, incident triage, research synthesis, multi-document investigation, and adaptive multi-tool workflows where step count and branching depend on intermediate tool outputs.
 
 **When to avoid / Counterexamples**:
-- **Never wrap a fixed deterministic pipeline inside an autonomous agent loop** (ETL, invoice extraction, webhook dispatch, single-step classification)—deterministic code or a fixed 2-step LLM workflow is 5x–20x cheaper, faster, predictable, and far easier to audit.
+- **Never wrap a fixed deterministic pipeline inside an autonomous agent loop** (ETL, invoice extraction, webhook dispatch, single-step classification)—deterministic code or a fixed one- or two-step LLM workflow does not resend a growing history on every turn, does not choose the wrong tool, and is easier to audit. Use the cost model below instead of a generic multiplier.
 - Do not grant autonomous write/deploy/payment loops without deterministic verification hooks and human approval gates (`core/approvals.md`, OWASP `LLM06:2025` Excessive Agency).
 
 **Prerequisites**: Strict tool contracts ([Tools and MCP](./tools-and-mcp.md)), structured output validation ([Structured Output and Streaming](./structured-output-and-streaming.md)), and evaluation/tracing ([Model Evaluation and Tracing](./model-evaluation-and-tracing.md)).
@@ -48,6 +48,22 @@ The **execution harness**—not the model prompt—is the authoritative security
 - **Policy & approval interceptor**: Intercept every tool call *before* execution. Classify tools as `read_only`, `workspace_write`, or `external_mutating` (Git push, deploy, email, payment, DB write); require server-side RBAC/ABAC checks and explicit human confirmation for `external_mutating` actions.
 - **Context hygiene & truncation**: Cap individual tool-result payloads (e.g., 4–16 KiB + pointer to artifact file) so a single verbose `cat` or `npm test` dump never blows out the context window; persist durable run state (`step_id`, `messages`, `tool_results`, `cost_usd`) to SQLite/PostgreSQL so interrupted runs can resume or audit cleanly.
 - **Verification-driven convergence**: Pair coding/ops agents with deterministic ground-truth checks (compiler, unit tests, schema validator, linter) so the harness feeds objective pass/fail feedback back into the loop rather than letting the model self-certify.
+
+### Estimating What a Loop Costs
+
+Every turn resends the conversation so far. With a first prompt of $P$ tokens and $D$ tokens added per turn, $N$ turns send
+
+$$\text{input tokens} = N P + \frac{N (N - 1)}{2} D$$
+
+For $P = 4000$ and $D = 1500$, two turns send 9,500 input tokens and ten turns send 107,500, about 11 times as many. Prefix caching lowers the price of the repeated part, not the count, and depends on the provider's cache rules ([Caching, Quotas, and Token Cost](./caching-quotas-and-token-cost.md)).
+
+Compare options by the cost of a **correct** result, including failed attempts and escalations:
+
+$$\text{cost per success} = \frac{\text{total cost of all attempts}}{\text{tasks that passed the check}}$$
+
+For a router that tries a small model first and escalates a share $e$ of tasks, the average cost is $c_{\text{small}} + c_{\text{check}} + e \, c_{\text{large}}$. With costs of 1, 0.2 and 10, routing beats always using the large model only while $e < 0.88$. That ignores tasks the check wrongly accepts, so measure those too.
+
+To choose, run the same 30 or more tasks through each option, repeat each at least three times, and record pass rate, tokens, price, elapsed time and wrong acceptances. Do not carry a multiplier from another team or model into your plan.
 
 ### Objective Decision Criteria & File Structure
 | Task Shape | Recommended Topology | Rationale |

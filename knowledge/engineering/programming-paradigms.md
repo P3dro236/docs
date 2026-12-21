@@ -10,7 +10,7 @@ covers: [knowledge.engineering.procedural, knowledge.engineering.oop, knowledge.
 tags: [engineering, procedural, oop, functional, declarative, paradigms]
 depends_on: [core.quality-policy, knowledge.engineering.solid, knowledge.engineering.kiss]
 related: [knowledge.engineering.design-patterns, knowledge.architecture.hexagonal, knowledge.languages.sql]
-sources: ["https://www.destroyallsoftware.com/talks/boundaries", "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html", "https://martinfowler.com/bliki/CollectionPipeline.html"]
+sources: ["https://www.destroyallsoftware.com/talks/boundaries", "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html", "https://martinfowler.com/articles/collection-pipeline/"]
 updated: 2026-12-21
 ---
 
@@ -104,4 +104,4 @@ export async function applyDiscountShell(repo: InvoiceRepo, invoiceId: string): 
 |---|---|---|---|---|
 | https://www.destroyallsoftware.com/talks/boundaries | Gary Bernhardt | Boundaries — Functional Core, Imperative Shell (SCNA 2012, enduring classic) | 2026-12-21 | Isolating pure deterministic logic from thin imperative I/O shells for fast, mock-free testing |
 | https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html | Harold Abelson & Gerald Jay Sussman | Structure and Interpretation of Computer Programs (SICP, 2nd ed., MIT Press) | 2026-12-21 | Foundational treatment of procedural, functional, state-encapsulated, and declarative abstraction |
-| https://martinfowler.com/bliki/CollectionPipeline.html | Martin Fowler | Collection Pipeline (2015) | 2026-12-21 | Composable functional data transformations vs. imperative loops and readability trade-offs |
+| https://martinfowler.com/articles/collection-pipeline/ | Martin Fowler | Collection Pipeline (first published 2014) | 2026-12-21 | Composable functional data transformations vs. imperative loops and readability trade-offs |

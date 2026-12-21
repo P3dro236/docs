@@ -127,7 +127,7 @@ Before declaring a change validated:
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Low for unit tests on pure functions; moderate for characterization tests on tightly coupled legacy modules that require boundary fixtures or test databases.
-- **Ongoing maintenance**: Behavior-focused characterization and contract tests survive internal refactoring with minimal churn, whereas mock-coupled tests create ongoing maintenance drag. *(Formal test-pyramid ratios and CI runtime cost analysis are deferred to Phase 2.)*
+- **Ongoing maintenance**: Behavior-focused characterization and contract tests survive internal refactoring with minimal churn, whereas mock-coupled tests create ongoing maintenance drag.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -152,9 +152,6 @@ Before declaring a change validated:
 | Owned local standards `SRC-016`, `SRC-022`, `SRC-024`, `SRC-038` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Characterization testing, 5 regression surfaces, regression checklist, and prohibited test anti-patterns |
 | [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Critical TDD, risk-based testing layers, coverage rationale, and evidence honesty |
 
-
-<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
-
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | http://xunitpatterns.com/Test%20Double.html | Gerard Meszaros | xUnit Test Patterns: Refactoring Test Code (Addison-Wesley, 2007) | 2026-12-21 | Canonical definitions of Dummy, Stub, Spy, Mock, and Fake test doubles |
@@ -162,12 +159,7 @@ Before declaring a change validated:
 | https://docs.pact.io/ | Pact Foundation | Pact Documentation (current) | 2026-12-21 | Consumer-driven contract testing between API consumers and providers |
 | https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html | Google Testing Blog | Flaky Tests at Google and How We Mitigate Them (2016) | 2026-12-21 | Root causes and isolation/quarantine mitigation for flaky tests |
 
-## Phase 2 Research Gaps
-
-- Primary testing references (Michael Feathers on characterization testing, Meszaros's *xUnit Test Patterns* test double taxonomy, contract testing tools like Pact, and flaky-test isolation strategies) require primary-source verification in Phase 2.
-- Dedicated standalone articles for `tdd`, `bdd`, `contracts`, `end-to-end`, `coverage`, and `performance` testing remain queued for Phase 2 research.
-
-<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+## Extended Guidance
 
 ### Test Double Taxonomy, Characterization Workflow, and Flaky-Test Discipline
 
@@ -184,13 +176,84 @@ Before declaring a change validated:
 ### Practical Implementation (Unexecuted Behavioral Fake vs. Brittle Mock)
 
 ```typescript
-// Unexecuted example — behavioral Fake preserves contract across refactors
+// Copies on write and on read, so a caller cannot change stored state by mutating an object.
 class FakeOrderRepo implements OrderRepo {
   private readonly store = new Map<string, Order>();
   async save(order: Order): Promise<void> { this.store.set(order.id, structuredClone(order)); }
-  async findById(id: string): Promise<Order | null> { return this.store.get(id) ?? null; }
+  async findById(id: string): Promise<Order | null> { return structuredClone(this.store.get(id) ?? null); }
 }
 ```
+
+#### What an in-memory fake cannot prove
+
+Use a fake for domain logic, and the real database engine for anything that depends on SQL. A `Map` accepts writes that PostgreSQL would reject or undo:
+
+| Behavior | In-memory fake | SQLite or H2 instead of PostgreSQL |
+|---|---|---|
+| Rollback after a partial failure | Keeps the first write unless you code snapshots | Works for simple cases. Error handling inside a transaction differs |
+| Unique, foreign key and check constraints | Absent | Mostly present. `EXCLUDE` constraints are not |
+| Row locks, `SKIP LOCKED`, serialization failures (`40001`) | Absent | Different locking model |
+| `jsonb` operators, collation, type coercion | Absent | Different |
+
+Wrapping each test in a transaction that rolls back is fast, but hides commit hooks, deferred constraints and anything a second connection should see. Test those with real commits and clean up the tables.
+
+This test was run against `postgres:17-alpine` with Testcontainers. It checks **which** constraint failed. A bare `rejects.toThrow()` would also pass on a typo or a missing table.
+
+```typescript
+import { PostgreSqlContainer, type StartedPostgreSqlContainer } from "@testcontainers/postgresql";
+import { Pool } from "pg";
+import { afterAll, beforeAll, expect, it } from "vitest";
+
+let container: StartedPostgreSqlContainer;
+let pool: Pool;
+
+beforeAll(async () => {
+  container = await new PostgreSqlContainer("postgres:17-alpine").start();
+  pool = new Pool({ connectionString: container.getConnectionUri() });
+  await pool.query(`
+    CREATE TABLE orders (id text PRIMARY KEY);
+    CREATE TABLE outbox (order_id text NOT NULL, topic text CONSTRAINT outbox_topic_known CHECK (topic = 'order.created'));
+  `);
+}, 60_000);
+
+afterAll(async () => {
+  await pool?.end();
+  await container?.stop();
+});
+
+async function createOrder(id: string, topic: string) {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query("INSERT INTO orders VALUES ($1)", [id]);
+    await client.query("INSERT INTO outbox VALUES ($1, $2)", [id, topic]);
+    await client.query("COMMIT");
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+const count = async (id: string) =>
+  (await pool.query("SELECT 1 FROM orders WHERE id = $1", [id])).rowCount;
+
+it("commits a valid order", async () => {
+  await createOrder("ok", "order.created");
+  expect(await count("ok")).toBe(1);
+});
+
+it("removes the order when the outbox insert violates its constraint", async () => {
+  await expect(createOrder("bad", "wrong.topic")).rejects.toMatchObject({
+    code: "23514",
+    constraint: "outbox_topic_known",
+  });
+  expect(await count("bad")).toBe(0);
+});
+```
+
+The first test is the positive control: without it, a function that always fails would pass.
 
 ### Multi-Agent Guidance and Validation Checklist
 

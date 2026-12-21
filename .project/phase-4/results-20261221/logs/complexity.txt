@@ -1,0 +1,23 @@
+ruff 0.16.9
+-- over
+over.py:1:5: C901 `over` is too complex (11 > 10)
+Found 1 error.
+-- nested4
+All checks passed!
+-- flat
+All checks passed!
+ruff nested4 at threshold 4:
+nested4.py:1:5: C901 `nested4` is too complex (5 > 4)
+eslint 10.17.0 sonarjs 4.2.3
+-- over exit 1
+  1:8   error  Function 'over' has a complexity of 12. Maximum allowed is 10                        complexity
+  1:17  error  Refactor this function to reduce its Cognitive Complexity from 27 to the 15 allowed  sonarjs/cognitive-complexity
+✖ 2 problems (2 errors, 0 warnings)
+-- nested4 exit 0
+-- flat exit 0
+gocognit
+27 fixtures Over go/over.go:3:1
+10 fixtures Nested4 go/nested4.go:3:1
+gocyclo
+12 fixtures Over go/over.go:3:1
+5 fixtures Nested4 go/nested4.go:3:1

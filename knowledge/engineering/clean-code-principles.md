@@ -136,7 +136,7 @@ Avoid recurring implementation anti-patterns that degrade reliability or securit
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Low for disciplined naming, guard clauses, and data-driven tables; requires checking existing repository linters, formatters, and conventions before editing.
-- **Ongoing maintenance**: Reduces long-term change cost by keeping business rules single-sourced and boundary validation explicit. Reviewing complexity indicators periodically prevents gradual drift into monolith functions. *(Quantitative team-level maintenance cost models are deferred to Phase 2.)*
+- **Ongoing maintenance**: Reduces long-term change cost by keeping business rules single-sourced and boundary validation explicit. Reviewing complexity indicators periodically prevents gradual drift into monolith functions.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -166,9 +166,6 @@ Avoid recurring implementation anti-patterns that degrade reliability or securit
 | Owned local standard `SRC-006` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Global engineering rules consolidated across harnesses |
 | [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Complexity indicators as review signals; explicit approval required for dead-code removal |
 
-
-<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
-
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://www.sonarsource.com/docs/CognitiveComplexity.pdf | G. Ann Campbell / SonarSource | Cognitive Complexity: A New Way of Measuring Understandability (v1.7) | 2026-12-21 | Cognitive complexity scoring rules, nesting penalties, and contrast with cyclomatic complexity |
@@ -176,12 +173,7 @@ Avoid recurring implementation anti-patterns that degrade reliability or securit
 | https://kentcdodds.com/blog/aha-programming | Kent C. Dodds | AHA Programming (2020) | 2026-12-21 | Avoid Hasty Abstractions heuristic balancing DRY against premature coupling |
 | https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction | Sandi Metz | The Wrong Abstraction (2016) | 2026-12-21 | Cost analysis showing duplication is cheaper than an ill-fitting shared abstraction |
 
-## Phase 2 Research Gaps
-
-- External primary literature and empirical studies on cyclomatic vs. cognitive complexity thresholds (for example, Sonar cognitive complexity specification, McCabe cyclomatic complexity, and AHA/WET/Rule-of-Three comparisons) are not yet verified against primary sources.
-- Language-specific static analysis rule mappings and operational cost benchmarks remain to be expanded in Phase 2.
-
-<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+## Extended Guidance
 
 ### Cyclomatic vs. Cognitive Complexity: Verified Thresholds
 
@@ -190,12 +182,40 @@ Avoid recurring implementation anti-patterns that degrade reliability or securit
 | **Cyclomatic Complexity ($M$)** | McCabe (IEEE TSE, 1976): $M = E - N + 2P$ | Linearly independent control-flow paths (bounds minimum branch test count) | Warn > `10`; require split/justification > `15` (exempt generated parsers/dispatch tables) |
 | **Cognitive Complexity** | SonarSource (G. Ann Campbell, v1.7) | Human comprehension load: +1 per flow break, +1 per nesting level, +1 per boolean operator switch; 0 for flat guard clauses and flat `switch` | Target <= `10` in core domain logic; CI error ceiling `15` (Sonar default) |
 
+#### Rules by language
+
+The two metrics are not interchangeable. Pick one per gate, and check which one your tool computes.
+
+| Language | Tool and rule | Metric | Default | Suggested gate |
+|---|---|---|---:|---|
+| Python | Ruff `C901` | Cyclomatic | 10 | 10 |
+| JavaScript, TypeScript | ESLint `complexity` | Cyclomatic | 20 | Warn at 10 |
+| JavaScript, TypeScript | `sonarjs/cognitive-complexity` | Cognitive | 15 | 15 |
+| Go | `gocognit` in golangci-lint | Cognitive | 30 | 15 |
+| Go | `cyclop` in golangci-lint | Cyclomatic | 10 | 10 to 12 |
+| Java | Checkstyle `CyclomaticComplexity`, PMD `CognitiveComplexity` | As named | 10, 15 | Defaults |
+| C# | Roslyn `CA1502` (off by default), Sonar `S3776` | Cyclomatic, cognitive | 25, 15 | Lower `CA1502` to 15, or use `S3776` |
+
+**Test the gate with code on both sides of the threshold.** Nesting alone does not raise cyclomatic complexity much. The same functions, measured with Ruff 0.16.9, ESLint 10.17.0, eslint-plugin-sonarjs 4.2.3, gocyclo and gocognit:
+
+| Fixture | Cyclomatic | Cognitive | Gate at 10 cyclomatic, 15 cognitive |
+|---|---:|---:|---|
+| Four nested `for`/`if` levels | 5 | 10 | Passes both |
+| Seven levels with an `else if` chain | 11 in Ruff, 12 in ESLint and gocyclo | 27 | Fails both |
+| Dispatch table | 1 | 0 | Passes both |
+
+Ruff reports one less because it does not count boolean operators. A threshold copied from one tool to another can therefore change the result.
+
+Introduce a gate on changed code first, and freeze existing violations. Exempt generated files. Measure linter time in your own CI, since installing dependencies and type checking usually take longer than the complexity rule.
+
 ### DRY vs. WET / AHA / Rule of Three Synthesis
 
 - **Authoritative knowledge vs. accidental similarity**: Deduplicate *authoritative domain rules* (tax calculations, authorization policies, canonical validation schemas) immediately. Keep *coincidentally similar* code in separate features independent until three genuine call sites reveal a stable seam (`knowledge.engineering.aha`, `knowledge.engineering.wet`, `knowledge.engineering.rule-of-three`).
 - **Wrong-abstraction recovery**: When a shared helper accumulates caller-specific boolean flags (`render(x, isAdmin, isCompact, skipHeader)`), inline the abstraction back into callers and re-extract only the genuinely invariant core (Sandi Metz, *The Wrong Abstraction*).
 
-### Practical Implementation (Unexecuted Static Analysis Gate)
+### Practical Implementation: Static Analysis Gate
+
+The two complexity rules were tested with ESLint 10.17.0 and eslint-plugin-sonarjs 4.2.3. The `max-*` rules were not.
 
 ```json
 {

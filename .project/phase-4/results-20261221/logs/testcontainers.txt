@@ -1,0 +1,5 @@
+ RUN  v5.1.2 /tmp/w/vt
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:01:17
+   Duration  8.66s (tests 96%, import 3%, transform 1%)
