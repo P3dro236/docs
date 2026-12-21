@@ -1,0 +1,10 @@
+17.8 (Debian 17.8-1.pgdg12+1) pgvector 0.8.1 no vector index: exact search
+final IDs with 30 stale grants ranked first: [31, 32, 33, 34, 35, 36, 37, 38]
+published query: PASS
+mutant [lexical grant check removed]: caught by ['lexical_top: no revoked candidate', 'lexical_top: all eight active candidates', 'lexical_top: group grant alone', 'lexical_top: nothing for []', "lexical_top: nothing for ['mallory']"]
+mutant [semantic grant check removed]: caught by ['semantic_top: no revoked candidate', 'semantic_top: all eight active candidates', 'semantic_top: group grant alone', 'semantic_top: nothing for []', "semantic_top: nothing for ['mallory']"]
+mutant [all three grant checks removed]: caught by ['lexical_top: no revoked candidate', 'lexical_top: all eight active candidates', 'lexical_top: group grant alone', 'lexical_top: nothing for []', "lexical_top: nothing for ['mallory']", 'semantic_top: no revoked candidate', 'semantic_top: all eight active candidates', 'semantic_top: group grant alone', 'semantic_top: nothing for []', "semantic_top: nothing for ['mallory']", 'final: exactly 31 to 38', 'final: ranked order', 'final: snippets are active and from tenant 1', 'final: no foreign tenant', 'final: nothing without a grant']
+mutant [tenant missing from the lexical grant check]: caught by ['lexical_top: no revoked candidate', 'lexical_top: group grant alone']
+mutant [tenant missing from the semantic grant check]: caught by ['semantic_top: no revoked candidate', 'semantic_top: group grant alone']
+final check removed alone: no visible change (same snapshot, second barrier)
+candidate checks removed, final check kept: [] (empty: nothing disclosed, but authorized rows are lost)

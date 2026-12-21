@@ -1,0 +1,10 @@
+17.11 (Debian 17.11-1.pgdg13+2) pg_search 0.26.1 1311 chunks, 162 articles
+queries              method                    hit@10  MRR@10  no rows  p50 ms
+article titles (162) ts_rank_cd, all words      0.049   0.049      153     0.2
+article titles (162) ts_rank_cd, any word       1.000   0.876        0    15.8
+article titles (162) BM25, all words            0.080   0.080      148     1.2
+article titles (162) BM25, any word             1.000   0.916        0     1.4
+topic names (382)    ts_rank_cd, all words      0.945   0.770        4     0.5
+topic names (382)    ts_rank_cd, any word       0.937   0.722        2     0.8
+topic names (382)    BM25, all words            0.948   0.733        2     1.1
+topic names (382)    BM25, any word             0.950   0.734        1     1.0

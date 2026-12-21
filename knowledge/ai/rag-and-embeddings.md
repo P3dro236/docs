@@ -30,9 +30,9 @@ Grounds language model answers in private, rapidly changing, or verifiable domai
 
 ### Production RAG Pipeline, Grounding, and ACL Isolation
 Split RAG into two decoupled, independently measurable pipelines:
-1. **Ingestion Pipeline**: Parse source cleanly (preserve Markdown headings, tables, and code blocks) -> attach rich metadata (`doc_id`, `tenant_id`, `acl_principals`, `source_url`, `updated_at`, `section_breadcrumb`) -> structure-aware chunking + contextual header -> compute lexical (`tsvector`, or BM25 where an engine provides it) + dense embedding indexes -> handle **incremental updates and hard deletions** deterministically so stale or erased documents vanish immediately.
+1. **Ingestion Pipeline**: Parse source cleanly (preserve Markdown headings, tables, and code blocks) -> attach rich metadata (`doc_id`, `tenant_id`, `source_url`, `updated_at`, `section_breadcrumb`) -> structure-aware chunking + contextual header -> compute lexical (`tsvector`, or BM25 where an engine provides it) + dense embedding indexes -> handle **incremental updates and hard deletions** deterministically so stale or erased documents vanish immediately.
 2. **Query Pipeline**:
-   - **Mandatory pre-filter ACL security invariant**: Enforce `tenant_id` and user/group **ACL filters inside the database/search query *before* chunks ever enter the LLM prompt**—never retrieve globally and ask the prompt to "ignore unauthorized docs" (OWASP `LLM02` Sensitive Information Disclosure)!
+   - **Mandatory pre-filter ACL security invariant**: Enforce `tenant_id` and **current** user/group grants **inside every candidate query, before its `LIMIT`**—never retrieve globally and ask the prompt to "ignore unauthorized docs" (OWASP `LLM02` Sensitive Information Disclosure)!
    - **Hybrid Retrieval + Reranking**: Combine **lexical search** (`ts_rank_cd` or BM25) + **dense vector search** via **Reciprocal Rank Fusion (RRF)** (`score = sum(1 / (60 + rank_i))`), fetch top 20–50 candidates, then optionally score with a **cross-encoder reranker** to pass only the crisp top 5–8 chunks into generation.
    - **Grounded Generation**: Require inline citation tags referencing supplied `doc_id`s and explicit **"insufficient evidence in provided sources"** abstention when retrieval returns no supporting passages.
 
@@ -41,7 +41,7 @@ Split RAG into two decoupled, independently measurable pipelines:
 - **Embedding lifecycle invariant**: Embedding vector spaces are **incompatible across models and dimensions**. Always store `(embedding_model_id, dimensions, chunker_version)` alongside vectors; upgrading an embedding model requires a background shadow re-index before switching queries (expand-contract!).
 - **Storage default**: Up to ~1M–5M chunks, run hybrid `tsvector` + `pgvector 0.8+` (`halfvec` + `HNSW` + `hnsw.iterative_scan = relaxed_order`) directly inside **PostgreSQL** ([Specialist Storage Engines](../data/analytical-time-series-graph-and-vector.md)) so ACL filtering, transactions, and GDPR/LGPD deletions stay 100% atomic!
 
-**Worked example: native PostgreSQL full-text search + `pgvector` with RRF.** Tested on PostgreSQL 17.8 with pgvector 0.8.1 on synthetic data. Assumed schema: `doc_chunks` has primary key `(tenant_id, id)`, a denormalized `acl_principals text[]`, and an HNSW expression index on `(embedding::halfvec(1536)) halfvec_cosine_ops`. `doc_acl(tenant_id, doc_id, principal_id)` is the authoritative grant table.
+**Worked example: native PostgreSQL full-text search + `pgvector` with RRF.** Tested on PostgreSQL 17.8 with pgvector 0.8.1 on synthetic data. Assumed schema: `doc_chunks` has primary key `(tenant_id, id)` and an HNSW expression index on `(embedding::halfvec(1536)) halfvec_cosine_ops`. `doc_acl(tenant_id, doc_id, principal_id)` is the only grant table; its primary key covers all three columns.
 
 Parameters: `$1` query text, `$2` tenant, `$3` query vector, `$4` the caller's user and group IDs. Resolve `$2` and `$4` from the authenticated session on the server. Never accept them from the client or from model output.
 
@@ -50,13 +50,18 @@ BEGIN;
 SET LOCAL hnsw.iterative_scan = relaxed_order;
 
 WITH lexical_top AS (
-  SELECT tenant_id, id,
-         ts_rank_cd(fts, websearch_to_tsquery('english', $1)) AS fts_score
-  FROM doc_chunks
-  WHERE tenant_id = $2
-    AND acl_principals && $4::text[]
-    AND fts @@ websearch_to_tsquery('english', $1)
-  ORDER BY fts_score DESC, id
+  SELECT k.tenant_id, k.id,
+         ts_rank_cd(k.fts, websearch_to_tsquery('english', $1)) AS fts_score
+  FROM doc_chunks k
+  WHERE k.tenant_id = $2
+    AND EXISTS (
+      SELECT 1 FROM doc_acl a
+      WHERE a.tenant_id = k.tenant_id
+        AND a.doc_id = k.doc_id
+        AND a.principal_id = ANY ($4::text[])
+    )
+    AND k.fts @@ websearch_to_tsquery('english', $1)
+  ORDER BY fts_score DESC, k.id
   LIMIT 30
 ),
 lexical AS (
@@ -65,12 +70,17 @@ lexical AS (
   FROM lexical_top
 ),
 semantic_top AS MATERIALIZED (
-  SELECT tenant_id, id,
-         embedding::halfvec(1536) <=> $3::halfvec(1536) AS vec_dist
-  FROM doc_chunks
-  WHERE tenant_id = $2
-    AND acl_principals && $4::text[]
-  ORDER BY embedding::halfvec(1536) <=> $3::halfvec(1536)
+  SELECT k.tenant_id, k.id,
+         k.embedding::halfvec(1536) <=> $3::halfvec(1536) AS vec_dist
+  FROM doc_chunks k
+  WHERE k.tenant_id = $2
+    AND EXISTS (
+      SELECT 1 FROM doc_acl a
+      WHERE a.tenant_id = k.tenant_id
+        AND a.doc_id = k.doc_id
+        AND a.principal_id = ANY ($4::text[])
+    )
+  ORDER BY k.embedding::halfvec(1536) <=> $3::halfvec(1536)
   LIMIT 30
 ),
 semantic AS (
@@ -101,17 +111,31 @@ COMMIT;
 
 Why each part is there:
 
-- **Authorization runs three times.** Both candidate queries filter on tenant and principal before their `LIMIT`, so unauthorized rows cannot crowd out authorized ones. The final read checks the authoritative `doc_acl`, so a revoked grant takes effect even when the denormalized array is stale. The opposite lag, a new grant missing from the array, only hides a row until the array is updated.
+- **Current grants are checked before each `LIMIT`.** If a candidate query trusted a copied permission list, revoked chunks could fill all 30 places. The final check would hide them, but the chunks that the caller may read would already be lost. `EXISTS` also returns a chunk once when a user grant and a group grant both match.
+- **The final read checks again.** All parts of one statement see the same snapshot, so today this repeats the candidate checks. It is a second barrier if someone later edits a candidate query or fetches the content in a separate statement.
 - **Composite keys go through fusion.** Joining on `id` alone returns another tenant's row whenever IDs repeat across tenants.
 - **The vector query orders by distance only.** With `id` added to that `ORDER BY`, PostgreSQL either sorts every matching row or places an incremental sort above the index scan that trusts an order `relaxed_order` does not guarantee. The tie-break belongs in the outer `ROW_NUMBER`. It makes ranks repeatable within the 30 candidates, but does not decide which tied rows enter them.
 - **`vec_dist + 0` forces a real sort.** `relaxed_order` can return rows slightly out of order, and PostgreSQL 17 would otherwise trust the CTE's declared order ([pgvector, iterative index scans](https://github.com/pgvector/pgvector#iterative-index-scans)).
-- **HNSW is approximate.** An iterative scan stops at `hnsw.max_scan_tuples` (default 20,000), so a small tenant in a large shared index can get fewer rows than it is entitled to. In a 40,000-row synthetic test, a forced HNSW scan for a 21-row tenant missed more than half of its rows and was slower than the exact scan. Compare against an exact scan per tenant size. For small tenants, prefer an exact scan over the tenant's rows. Use partitions or partial indexes when large tenants need separate indexes.
+- **HNSW is approximate.** An iterative scan stops at `hnsw.max_scan_tuples` (default 20,000), so a small tenant in a large shared index can get fewer rows than it is entitled to. In a 40,000-row synthetic test with grants read from `doc_acl`, HNSW found 84% of the true top 30 for the largest tenant (median 2.5 ms instead of 20 ms). For a tenant with 21 visible rows, a forced HNSW scan found 44% and took 58 ms; the exact scan took 1 ms, and the planner chose it. Measure recall per tenant size, and check with `EXPLAIN` which path small tenants get. Use partitions or partial indexes when large tenants need separate indexes.
 
 Add row-level security on both tables as a second barrier when the application role is not the table owner. It does not replace the explicit predicates, which keep the intent visible and testable.
 
-**Access tests to keep in CI**: repeated chunk IDs in two tenants; two principals in one tenant with different grants; a caller with no grants; a grant revoked in `doc_acl` while `acl_principals` is stale; and authorized rows compared with an exact scan. Check both candidate sets and the returned `content`, not only the final IDs. Remove one predicate at a time and confirm that a test fails.
+**Copying grants into the chunk row.** A `principals text[]` column on `doc_chunks` can be an extra filter if measurements show that `EXISTS` is too slow. Add it next to the `EXISTS`, never instead of it. The copy then has one failure mode left: a new grant stays invisible until the array is updated. Update the array in the transaction that changes `doc_acl`, or publish the maximum delay and monitor it.
+
+**Access tests to keep in CI**: more than 30 higher-ranked chunks whose grant was revoked; repeated chunk IDs in two tenants; two principals in one tenant; user and group grants on one document; a new grant; and a caller without grants. Check both candidate sets and the returned `content`, not only the final IDs. Remove one check at a time and confirm that a test fails. Use exact search for these tests, so that a missing row is an authorization defect and not an approximation.
 
 #### When native ranking is not enough
+
+**First check which words must match.** `websearch_to_tsquery` requires every word. Exact identifiers want that, but a long question then often matches no chunk, and the hybrid query silently becomes vector-only. On the sections of this library (1,311 chunks, PostgreSQL 17.11, `pg_search` 0.26.1), with labels derived from article titles and topic names:
+
+| Lexical query | 162 long titles: hit@10 / MRR@10 | 382 short topic names: hit@10 / MRR@10 |
+|---|---:|---:|
+| `ts_rank_cd`, all words | 0.05 / 0.05 | 0.95 / 0.77 |
+| `ts_rank_cd`, any word | 1.00 / 0.88 | 0.94 / 0.72 |
+| BM25, all words | 0.08 / 0.08 | 0.95 / 0.73 |
+| BM25, any word | 1.00 / 0.92 | 0.95 / 0.73 |
+
+Here the matching rule mattered far more than the engine. Log how often the lexical branch returns nothing. If that is common, run a second query with the words joined by `|` when the first returns too few rows. These labels were not judged by people, so repeat the comparison on your own questions.
 
 `ts_rank_cd` is cover-density ranking. It has no corpus-wide term rarity (IDF) and no BM25 term-frequency saturation, so long documents that repeat a common term can outrank a short authoritative one. Start with it anyway: it needs no extra extension and works on managed PostgreSQL. Move to a BM25 engine only when `Recall@k` or `MRR` on your golden queries misses its target because of ranking.
 

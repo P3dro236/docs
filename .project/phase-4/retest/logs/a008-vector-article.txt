@@ -1,0 +1,3 @@
+PASS reader sees only granted chunks
+PASS no grant, no rows
+PASS control: with the tenant filter alone, mallory sees other users' chunks

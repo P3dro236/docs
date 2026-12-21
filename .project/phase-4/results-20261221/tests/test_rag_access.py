@@ -1,7 +1,9 @@
 """Run the SQL published in knowledge/ai/rag-and-embeddings.md against PostgreSQL + pgvector.
 
 Usage: DSN=... python3 test_rag_access.py REPO_ROOT
-Needs a disposable database: tables are dropped and recreated.
+Needs an empty disposable database. The script stops if the database already has tables.
+Updated for the retest: candidate queries now check doc_acl, and ../../retest/tests/rag_permissions.py
+covers stale and new grants. The log of the first run is unchanged in ../logs/rag-access.txt.
 """
 import os, re, sys
 import psycopg
@@ -15,9 +17,10 @@ db = psycopg.connect(os.environ["DSN"], autocommit=True)
 def vec(*head):
     return "[" + ",".join(map(str, list(head) + [0.001] * (1536 - len(head)))) + "]"
 
+if db.execute("SELECT count(*) FROM pg_stat_user_tables").fetchone()[0]:
+    sys.exit("refusing to run: the database is not empty")
 db.execute("""
 CREATE EXTENSION IF NOT EXISTS vector;
-DROP TABLE IF EXISTS doc_chunks, doc_acl;
 CREATE TABLE doc_chunks (tenant_id int, id int, doc_id int, section_breadcrumb text, content text,
   fts tsvector GENERATED ALWAYS AS (to_tsvector('english', content)) STORED,
   embedding vector(1536), acl_principals text[] NOT NULL, PRIMARY KEY (tenant_id, id));
@@ -75,13 +78,12 @@ def suite(q=SQL):
 fails = suite()
 print("published query:", "PASS" if not fails else f"FAIL {fails}")
 
-ACL = "\n    AND acl_principals && %(p4)s::text[]"
-first = SQL.index(ACL); second = SQL.index(ACL, first + 1)
-exists = SQL[SQL.index("  AND EXISTS ("): SQL.index("ORDER BY f.rrf_score")]
+spans = [m.span() for m in re.finditer(r"\n  +AND EXISTS \(\n.*?\n  +\)(?=\n)", SQL, re.S)]
+assert len(spans) == 3, spans
+cut = lambda i: SQL[:spans[i][0]] + SQL[spans[i][1]:]
 mutants = {
-    "lexical without principal filter": SQL[:first] + SQL[first + len(ACL):],
-    "semantic without principal filter": SQL[:second] + SQL[second + len(ACL):],
-    "final read without authoritative ACL": SQL.replace(exists, ""),
+    "lexical without grant check": cut(0),
+    "semantic without grant check": cut(1),
     "joins by id only": SQL.replace("USING (tenant_id, id)", "ON l.id = s.id")
         .replace("SELECT tenant_id, id,\n         COALESCE", "SELECT COALESCE(l.tenant_id, s.tenant_id) AS tenant_id, COALESCE(l.id, s.id) AS id,\n         COALESCE")
         .replace("c.tenant_id = f.tenant_id AND ", "").replace("WHERE c.tenant_id = %(p2)s\n  AND EXISTS", "WHERE EXISTS")

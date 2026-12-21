@@ -3401,7 +3401,7 @@
         "retrieval-augmented-generation",
         "rrf"
       ],
-      "content_sha256": "69b1d31d7e2e91fbce89e88efb723222a7faa240edaecf2ecc077418938b0abf",
+      "content_sha256": "4c3e7b0eb4cd99cc4bc89343bc838bb81c902ef7f737c1bcc4e0a0a423fea5df",
       "covers": [
         "knowledge.ai.embeddings",
         "knowledge.ai.rag"
@@ -4750,7 +4750,7 @@
         "timescaledb",
         "vector-db"
       ],
-      "content_sha256": "95b1a05311fba944cc31e4eee4b2b444451dcadc03d210acdcf061f7a94950b4",
+      "content_sha256": "ba2daec41d365fc8b88a4627c70a3afde54ec51d38bc4c39e96f6e23ea80e74d",
       "covers": [
         "knowledge.data.columnar",
         "knowledge.data.graph",

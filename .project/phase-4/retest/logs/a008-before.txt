@@ -1,0 +1,3 @@
+17.8 (Debian 17.8-1.pgdg12+1) pgvector 0.8.1 no vector index: exact search
+final IDs with 30 stale grants ranked first: []
+published query: FAIL ['lexical_top: no revoked candidate', 'lexical_top: all eight active candidates', 'lexical_top: new user and group grants are visible', 'lexical_top: group grant alone', 'semantic_top: no revoked candidate', 'semantic_top: all eight active candidates', 'semantic_top: new user and group grants are visible', 'semantic_top: group grant alone', 'final: exactly 31 to 38', 'final: ranked order', 'final: other principal']

@@ -46,10 +46,10 @@ Evaluate hop depth and traversal shape objectively before adding a graph databas
 
 ### Vector Similarity Search (pgvector vs. Dedicated Vector Engines)
 Approximate Nearest Neighbor (ANN) indexes (**HNSW** = fast high-recall in-memory graph, slower build; **IVFFlat / DiskANN** = lower RAM, fast build) trade exact $O(N)$ brute-force recall for millisecond sub-linear search over embeddings (`knowledge.ai.embeddings`, `knowledge.ai.rag`).
-- **Default up to ~1M–5M vectors**: **PostgreSQL + `pgvector` (0.8.x)** using `halfvec` (float16 halves index RAM!) + `HNSW` + `hnsw.iterative_scan = relaxed_order` (introduced in `pgvector 0.8.0` to solve selective `WHERE tenant_id = $1` pre/post-filter recall drops!). Keeps tenant ACL filtering, BM25 `tsvector` hybrid search, and document deletions **100% transactionally consistent** with zero sync lag.
-- **Dedicated vector engine (Qdrant, Milvus, Weaviate, Elasticsearch)**: Justified only at tens of millions+ vectors, ultra-low latency high-QPS multi-shard vector workloads, or when decoupled ML teams manage independent retrieval clusters. Always enforce `tenant_id` ACL filters *inside* the vector query—never post-filter after top-k retrieval!
+- **Default up to ~1M–5M vectors**: **PostgreSQL + `pgvector` (0.8.x)** using `halfvec` (float16 halves index RAM!) + `HNSW` + `hnsw.iterative_scan = relaxed_order` (introduced in `pgvector 0.8.0` to solve selective `WHERE tenant_id = $1` pre/post-filter recall drops!). Keeps tenant and grant filtering, `tsvector` hybrid search, and document deletions **100% transactionally consistent** with zero sync lag.
+- **Dedicated vector engine (Qdrant, Milvus, Weaviate, Elasticsearch)**: Justified only at tens of millions+ vectors, ultra-low latency high-QPS multi-shard vector workloads, or when decoupled ML teams manage independent retrieval clusters. Always enforce the tenant **and the current user or group grants** *inside* the vector query—never post-filter after top-k retrieval! A tenant filter alone still shows one user the documents of another.
 
-**Worked Example (unexecuted DuckDB Parquet analytics + `pgvector 0.8` filtered HNSW search):**
+**Worked Example (DuckDB Parquet analytics, unexecuted, and `pgvector 0.8` filtered HNSW search):**
 
 ```sql
 -- Unexecuted example 1 — DuckDB 2.0 LTS querying partitioned Parquet directly from object storage
@@ -57,15 +57,22 @@ SELECT date_trunc('month', issued_at) AS month, currency, SUM(total_cents) AS re
 FROM read_parquet('s3://analytics-bucket/invoices/year=2026/*.parquet')
 GROUP BY 1, 2 ORDER BY 1 DESC;
 
--- Unexecuted example 2 — PostgreSQL + pgvector 0.8.x iterative scan with strict tenant ACL filter
+-- Example 2 (tested on PostgreSQL 17 + pgvector 0.8.1) — iterative scan with tenant and current grants
+-- doc_acl(tenant_id, doc_id, principal_id) is the grant table; $3 holds the caller's user and group IDs.
 CREATE INDEX CONCURRENTLY idx_chunks_hnsw ON doc_chunks
   USING hnsw ((embedding::halfvec(1536)) halfvec_cosine_ops);
 
 -- At query time inside transaction:
 -- SET LOCAL hnsw.iterative_scan = relaxed_order;
--- SELECT id, content FROM doc_chunks
--- WHERE tenant_id = $1
--- ORDER BY embedding::halfvec(1536) <=> $2::halfvec(1536) LIMIT 8;
+SELECT k.id, k.content FROM doc_chunks k
+WHERE k.tenant_id = $1
+  AND EXISTS (
+    SELECT 1 FROM doc_acl a
+    WHERE a.tenant_id = k.tenant_id
+      AND a.doc_id = k.doc_id
+      AND a.principal_id = ANY ($3::text[])
+  )
+ORDER BY k.embedding::halfvec(1536) <=> $2::halfvec(1536) LIMIT 8;
 ```
 
 ## Implementation Cost and Maintenance
@@ -86,7 +93,7 @@ CREATE INDEX CONCURRENTLY idx_chunks_hnsw ON doc_chunks
 - **Migration path**: Postgres single engine -> export daily Parquet snapshots for DuckDB analytics -> add TimescaleDB / ClickHouse / Qdrant / Neo4j *only* when a specific measured workload saturates the simpler stack.
 - **Validation checklist**:
   - [ ] Specialist engine adoption is backed by concrete measured workload/scale criteria (not speculation).
-  - [ ] Vector queries enforce tenant ACL filters inside the index scan (`iterative_scan` enabled in `pgvector 0.8+`).
+  - [ ] Vector queries enforce the tenant and the current grants before the `LIMIT` (`iterative_scan` enabled in `pgvector 0.8+`).
   - [ ] Time-series metric labels have strictly bounded cardinality.
   - [ ] Analytical/vector/graph replicas participate in privacy deletion and retention workflows.
 
