@@ -28,6 +28,8 @@ For resuming work in a fresh session or handing off across agents, see [prompts/
 
 ## Key Entry Points
 
+- [Phase 4 review](.project/phase-4/README.md) — Work queue, audit evidence, offline dashboard, and staging snapshot.
+
 - [AGENTS.md](AGENTS.md) — Thin always-loaded bootstrap instructions for harnesses.
 - [core/README.md](core/README.md) — Operating constitution, routing, approvals, language, memory, Git, quality, security, design, Grill Me, and multi-agent policies.
 - [commands/README.md](commands/README.md) — User-facing commands, aliases, and plain-English fallbacks.

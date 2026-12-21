@@ -1,0 +1,122 @@
+gap_id,owner,batch,priority,category,target,audit_note
+GAP-001,human_decision,LOCAL,P1,local_triple_diff,EXTEND-11,0 overwritten user-approved lines.
+GAP-002,human_decision,LOCAL,P1,licensing,BATCH,0 unauthorized verbatim redistributions.
+GAP-003,human_decision,LOCAL,P1,provenance,BATCH,Exact digest match.
+GAP-004,human_decision,LOCAL,P1,legal_review,A157,Approved legal scope note.
+GAP-005,human_decision,LOCAL,P1,release_promotion,RELEASE,All gates/KPIs/rubric green.
+GAP-006,tooling_limitation,LOCAL,P2,validator_blind_spot,SCRIPTS,Negative control exits 1 in strict release mode.
+GAP-007,tooling_limitation,LOCAL,P3,parser_limit,A013|A016|A146,0 real TS syntax errors.
+GAP-008,tooling_limitation,LOCAL,P2,offline_env_limit,A069,go build exits 0.
+GAP-009,desirable_improvement,LOCAL,P2,native_resolver,SCRIPTS,All 382 IDs resolve natively; double-index byte-identical.
+GAP-010,desirable_improvement,LOCAL,P3,onboarding,CORE,New user locates right article by ID/alias cleanly.
+GAP-011,external_research,E,P1,citation_schema,BATCH,Map all 539 source rows individually.
+GAP-012,external_research,E,P1,version_pinning,BATCH,Distinguish retrieval date from release date.
+GAP-013,external_research,B,P1,extend_substantive_gap,A137,Independent reviewer confirms sub-requirement closed.
+GAP-014,external_research,B,P1,extend_substantive_gap,A138,Independent reviewer confirms sub-requirement closed.
+GAP-015,external_research,B,P1,extend_substantive_gap,A142,Independent reviewer confirms sub-requirement closed.
+GAP-016,external_research,B,P1,extend_substantive_gap,A144,Independent reviewer confirms sub-requirement closed.
+GAP-017,external_research,B,P1,extend_substantive_gap,A147,Independent reviewer confirms sub-requirement closed.
+GAP-018,external_research,B,P1,extend_substantive_gap,A148,Independent reviewer confirms sub-requirement closed.
+GAP-019,external_research,B,P1,extend_substantive_gap,A149,Independent reviewer confirms sub-requirement closed.
+GAP-020,external_research,B,P1,extend_substantive_gap,A150,Independent reviewer confirms sub-requirement closed.
+GAP-021,external_research,A,P1,extend_substantive_gap,A151,Independent reviewer confirms sub-requirement closed.
+GAP-022,external_research,B,P2,article_defect_média,A001,Re-audit confirms defect closed.
+GAP-023,local_fix,LOCAL,P2,article_defect_média,A013,Re-audit confirms defect closed.
+GAP-024,local_fix,LOCAL,P2,article_defect_média,A031,Re-audit confirms defect closed.
+GAP-025,local_fix,LOCAL,P2,article_defect_média,A042,Re-audit confirms defect closed.
+GAP-026,local_fix,LOCAL,P2,article_defect_média,A044,Re-audit confirms defect closed.
+GAP-027,local_fix,LOCAL,P2,article_defect_média,A052,Re-audit confirms defect closed.
+GAP-028,external_research,B,P2,article_defect_média,A061,Re-audit confirms defect closed.
+GAP-029,local_fix,LOCAL,P2,article_defect_média,A072,Re-audit confirms defect closed.
+GAP-030,local_fix,LOCAL,P2,article_defect_média,A084,Re-audit confirms defect closed.
+GAP-031,local_fix,LOCAL,P2,article_defect_média,A089,Re-audit confirms defect closed.
+GAP-032,external_research,B,P1,article_defect_inconclusivo,A096,Re-audit confirms defect closed.
+GAP-033,local_fix,LOCAL,P2,article_defect_média,A105,Re-audit confirms defect closed.
+GAP-034,local_fix,LOCAL,P2,article_defect_média,A119,Re-audit confirms defect closed.
+GAP-035,local_fix,LOCAL,P2,article_defect_média,A153,Re-audit confirms defect closed.
+GAP-036,local_fix,LOCAL,P2,article_defect_média,A156,Re-audit confirms defect closed.
+GAP-037,local_fix,LOCAL,P2,article_defect_média,A158,Re-audit confirms defect closed.
+GAP-038,external_research,A,P1,residual_high_alert,A008,Escalate before release. Require negative test.
+GAP-039,local_fix,LOCAL,P1,residual_high_alert,A109,Escalate before release. Require negative test.
+GAP-040,local_fix,LOCAL,P1,residual_high_alert,A120,Escalate before release. Require negative test.
+GAP-041,external_research,D,P3,url_verification,A149,Check evidence for claim even when URL resolves.
+GAP-042,external_research,D,P3,url_verification,A101,Check evidence for claim even when URL resolves.
+GAP-043,external_research,D,P3,url_verification,A146,Check evidence for claim even when URL resolves.
+GAP-044,external_research,D,P3,url_verification,A044,Check evidence for claim even when URL resolves.
+GAP-045,external_research,D,P3,url_verification,A148,Check evidence for claim even when URL resolves.
+GAP-046,external_research,D,P3,url_verification,A033;A036,Check evidence for claim even when URL resolves.
+GAP-047,external_research,D,P3,url_verification,A056;A146,Check evidence for claim even when URL resolves.
+GAP-048,external_research,D,P3,url_verification,A041,Check evidence for claim even when URL resolves.
+GAP-049,external_research,D,P3,url_verification,A067,Check evidence for claim even when URL resolves.
+GAP-050,external_research,D,P3,url_verification,A134,Check evidence for claim even when URL resolves.
+GAP-051,external_research,D,P3,url_verification,A113,Check evidence for claim even when URL resolves.
+GAP-052,external_research,D,P3,url_verification,A057,Check evidence for claim even when URL resolves.
+GAP-053,external_research,D,P3,url_verification,A070,Check evidence for claim even when URL resolves.
+GAP-054,external_research,D,P3,url_verification,A134,Check evidence for claim even when URL resolves.
+GAP-055,external_research,D,P3,url_verification,A077,Check evidence for claim even when URL resolves.
+GAP-056,external_research,D,P3,url_verification,A030,Check evidence for claim even when URL resolves.
+GAP-057,external_research,D,P3,url_verification,A040,Check evidence for claim even when URL resolves.
+GAP-058,external_research,D,P3,url_verification,A094,Check evidence for claim even when URL resolves.
+GAP-059,external_research,D,P3,url_verification,A149,Check evidence for claim even when URL resolves.
+GAP-060,external_research,D,P3,url_verification,A118,Check evidence for claim even when URL resolves.
+GAP-061,external_research,D,P3,url_verification,A125,Check evidence for claim even when URL resolves.
+GAP-062,external_research,D,P3,url_verification,A104,Check evidence for claim even when URL resolves.
+GAP-063,external_research,D,P3,url_verification,A076,Check evidence for claim even when URL resolves.
+GAP-064,external_research,D,P3,url_verification,A161,Check evidence for claim even when URL resolves.
+GAP-065,external_research,D,P3,url_verification,A012,Check evidence for claim even when URL resolves.
+GAP-066,external_research,D,P3,url_verification,A111,Check evidence for claim even when URL resolves.
+GAP-067,external_research,D,P3,url_verification,A129,Check evidence for claim even when URL resolves.
+GAP-068,external_research,D,P3,url_verification,A124,Check evidence for claim even when URL resolves.
+GAP-069,external_research,D,P3,url_verification,A105,Check evidence for claim even when URL resolves.
+GAP-070,external_research,D,P3,url_verification,A092;A114,Check evidence for claim even when URL resolves.
+GAP-071,external_research,D,P3,url_verification,A105,Check evidence for claim even when URL resolves.
+GAP-072,external_research,C,P2,expiration_trigger,A001,"Assess each topic, not just article."
+GAP-073,external_research,C,P2,expiration_trigger,A002,"Assess each topic, not just article."
+GAP-074,external_research,C,P2,expiration_trigger,A003,"Assess each topic, not just article."
+GAP-075,external_research,C,P2,expiration_trigger,A004,"Assess each topic, not just article."
+GAP-076,external_research,C,P2,expiration_trigger,A005,"Assess each topic, not just article."
+GAP-077,external_research,C,P2,expiration_trigger,A006,"Assess each topic, not just article."
+GAP-078,external_research,C,P2,expiration_trigger,A007,"Assess each topic, not just article."
+GAP-079,external_research,C,P2,expiration_trigger,A008,"Assess each topic, not just article."
+GAP-080,external_research,C,P2,expiration_trigger,A009,"Assess each topic, not just article."
+GAP-081,external_research,C,P2,expiration_trigger,A010,"Assess each topic, not just article."
+GAP-082,external_research,C,P2,expiration_trigger,A058,"Assess each topic, not just article."
+GAP-083,external_research,C,P2,expiration_trigger,A059,"Assess each topic, not just article."
+GAP-084,external_research,C,P2,expiration_trigger,A060,"Assess each topic, not just article."
+GAP-085,external_research,C,P2,expiration_trigger,A061,"Assess each topic, not just article."
+GAP-086,external_research,C,P2,expiration_trigger,A062,"Assess each topic, not just article."
+GAP-087,external_research,C,P2,expiration_trigger,A063,"Assess each topic, not just article."
+GAP-088,external_research,C,P2,expiration_trigger,A064,"Assess each topic, not just article."
+GAP-089,external_research,C,P2,expiration_trigger,A065,"Assess each topic, not just article."
+GAP-090,external_research,C,P2,expiration_trigger,A066,"Assess each topic, not just article."
+GAP-091,external_research,C,P2,expiration_trigger,A081,"Assess each topic, not just article."
+GAP-092,external_research,C,P2,expiration_trigger,A082,"Assess each topic, not just article."
+GAP-093,external_research,C,P2,expiration_trigger,A083,"Assess each topic, not just article."
+GAP-094,external_research,C,P2,expiration_trigger,A084,"Assess each topic, not just article."
+GAP-095,external_research,C,P2,expiration_trigger,A085,"Assess each topic, not just article."
+GAP-096,external_research,C,P2,expiration_trigger,A086,"Assess each topic, not just article."
+GAP-097,external_research,C,P2,expiration_trigger,A087,"Assess each topic, not just article."
+GAP-098,external_research,C,P2,expiration_trigger,A088,"Assess each topic, not just article."
+GAP-099,external_research,C,P2,expiration_trigger,A089,"Assess each topic, not just article."
+GAP-100,external_research,C,P2,expiration_trigger,A090,"Assess each topic, not just article."
+GAP-101,external_research,C,P2,expiration_trigger,A091,"Assess each topic, not just article."
+GAP-102,external_research,C,P2,expiration_trigger,A092,"Assess each topic, not just article."
+GAP-103,external_research,C,P2,expiration_trigger,A093,"Assess each topic, not just article."
+GAP-104,external_research,C,P2,expiration_trigger,A094,"Assess each topic, not just article."
+GAP-105,external_research,C,P2,expiration_trigger,A095,"Assess each topic, not just article."
+GAP-106,external_research,C,P2,expiration_trigger,A096,"Assess each topic, not just article."
+GAP-107,external_research,C,P2,expiration_trigger,A097,"Assess each topic, not just article."
+GAP-108,external_research,C,P2,expiration_trigger,A098,"Assess each topic, not just article."
+GAP-109,external_research,C,P2,expiration_trigger,A099,"Assess each topic, not just article."
+GAP-110,external_research,C,P2,expiration_trigger,A100,"Assess each topic, not just article."
+GAP-111,external_research,C,P2,expiration_trigger,A101,"Assess each topic, not just article."
+GAP-112,external_research,C,P2,expiration_trigger,A147,"Assess each topic, not just article."
+GAP-113,external_research,C,P2,expiration_trigger,A152,"Assess each topic, not just article."
+GAP-114,external_research,C,P2,expiration_trigger,A153,"Assess each topic, not just article."
+GAP-115,external_research,C,P2,expiration_trigger,A154,"Assess each topic, not just article."
+GAP-116,external_research,C,P2,expiration_trigger,A156,"Assess each topic, not just article."
+GAP-117,external_research,C,P2,expiration_trigger,A157,"Assess each topic, not just article."
+GAP-118,external_research,C,P2,expiration_trigger,A158,"Assess each topic, not just article."
+GAP-119,external_research,C,P2,expiration_trigger,A159,"Assess each topic, not just article."
+GAP-120,external_research,C,P2,expiration_trigger,A160,"Assess each topic, not just article."
+GAP-121,external_research,C,P2,expiration_trigger,A162,"Assess each topic, not just article."

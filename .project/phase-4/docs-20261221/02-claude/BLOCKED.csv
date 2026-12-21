@@ -1,0 +1,16 @@
+item,type,target_file,blocking_findings,unblock_condition
+GAP-038 proposed edit,propose_edit,knowledge/ai/rag-and-embeddings.md,F-02 F-12,ANN CTE ordered by distance only; residual BM25 wording fixed; EXPLAIN shows HNSW Index Scan
+GAP-038 fragment,add_fragment,knowledge/ai/rag-and-embeddings.md,F-02 F-13,same as above plus USING paradedb and single version pin
+GAP-032 fragment,add_fragment,knowledge/platforms/desktop-electron-and-tauri.md,F-01,Electron 45 preload API change stated correctly; bundler snippet included
+GAP-022 proposed edit,propose_edit,knowledge/ai/agents-and-harnesses.md,F-03 (dependency),replacement text points to "the benchmark model below" which only exists in the blocked fragment
+GAP-022 fragment,add_fragment,knowledge/ai/agents-and-harnesses.md,F-03,control characters removed; source interpretation corrected
+GAP-020 fragment,add_fragment,knowledge/quality/technical-debt-diagnosis.md,F-03,control characters removed
+GAP-017 fragment,add_fragment,knowledge/operations/git-workflow-and-worktrees.md,F-04,CI YAML fixed; timestamp caveat added
+GAP-021 fragment,add_fragment,knowledge/security/appsec-audit-vectors.md,F-08,table/code aligned; old example replaced not duplicated
+GAP-015 fragment,add_fragment,knowledge/collaboration/multi-agent-handoff-and-isolation.md,F-07,quotes corrected; coding caveat added
+GAP-016 fragment,add_fragment,knowledge/engineering/clean-code-principles.md,F-06,acceptance fixtures exceed thresholds; Checkstyle version pinned
+GAP-018 fragment,add_fragment,knowledge/quality/code-review.md,F-05,codeql-action v4 and refreshed pins (could be accepted with an inline fix by AGY if preferred)
+GAP-058 proposed edit,propose_edit,knowledge/platforms/cli-and-automation.md,F-11,use https://specifications.freedesktop.org/basedir/latest/ (observed redirect target) with version 0.8 (2021-05-08)
+GAP-070 replacement (http downgrade),url-verification row,knowledge/platforms/audio-dsp-and-midi.md + knowledge/products/games-and-professional-audio.md,F-11,keep https; drop the claim nuance
+pins.csv relabelled rows (177),data,many,F-09,pin by commit/versioned path/archive or mark rolling explicitly
+expiration-triggers rows knowledge.platforms.electron and knowledge.ai.rag,data,2 files,F-01 F-02,update after the content fixes

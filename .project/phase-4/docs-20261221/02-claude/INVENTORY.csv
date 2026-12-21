@@ -1,0 +1,552 @@
+package,path,bytes,sha256,function,readable_utf8,counted_as_article
+766d299c-docs-claude-auditoria-fase-4.zip,00-CLAUDE.md,8546,002e9ca5a599d1fd7b4036825e80893c780147cc8cf1ca30a76cf69904961c1c,audit instructions,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,01-CONTEXTO.md,3945,91405013199ff40bea6178f297d53dc324514e9fccbbe2e0c4fade96f0bc0020,context map,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,forms/decisions.csv,5155,a6e5673bb92fd27fa370554520627c466dbc8f8c7c892153031446d7a859930b,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,forms/scores.csv,35548,9c40d6989d4328d40b81b949001ead1a3705deb369dd5d987be1e0b13e361f49,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,forms/tickets.csv,12673,c00ea1c807e804b4d11ea38578955d76e21a18ed2768d26466b57b16d61c38ed,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/COVERAGE.csv,72875,454371a958309bfc63bffb139bea3395effb29ca5a61721275b69075ab85ccd7,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/NEON-READY.md,13740,57fd8cb486c4286e5d1eb1fea37e55020ad58607fb7ddaba8bfd013fe22e163d,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/AGENTS-INVENTORY.md,1668,c9c60700fb2af2b3ccc84ab7f5408c9c8e25a9315ea3a5a547608312dcecec8c,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/COMMANDS-SPECIFICATION.md,3110,77e23cc6208c516a4e7b007da13baa40d83a759a3b6866ef297f876b7571f27c,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/CONTEXT-ENGINEERING.md,1459,b83689843cbec91ce7d68876523073c25bc909faa22eb9a9d133b4e63343fced,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/COVERAGE.csv,72875,454371a958309bfc63bffb139bea3395effb29ca5a61721275b69075ab85ccd7,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/DESIGN-POLICY.md,2185,a9d86e3ac59cdf0c716e157375bce8ebbaa636e5bf8d898b2d0ba3e15f40a212,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/DIRECTORY-SPECIFICATIONS.md,2452,0b3e9b5bf291f2944e2d8578a3c0a03cf2de9e717e82a45d6b76b7cc8395665f,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/DIRECTORY-TREE.md,2044,f76b5c6c23a0c5e9fdd32c0fa0981dc02cabd2a0374457bd1bd58c0b92c10834,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/GIT-POLICY.md,1505,08d0c3c95d7a4fac029e0aab7f64b7fd7844f03e02eac6411bbdeec3ed2a85ea,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/GRILL-ME-SPECIFICATION.md,5025,432a4f9b226b47ed70b1a4be33d012b8b051845dcdc54f09fcd59a6e126d9b59,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/INTEGRATIONS.md,1795,3a202c99737d2e3e4ee75b8cbffbfcf35bbf9b5ec9e65780bc490a77a0a7bcce,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/INTERVIEW-DECISIONS.md,3411,9f9dac9ab34b54a9e45a566ab9e2c619aea7a50c57f7297040d79288b8afc7db,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/KNOWLEDGE-INVENTORY.md,5387,e5fd190c837f9447191e3e27d394088a7ff6afcebe929460e80486a1ac2613e4,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/MAINTENANCE.md,2006,9bd6e50cbdbfc8d298f296e6a15a10f4c1afd40857cbb3bd97950890370e8fce,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/MASTER-SPECIFICATION.md,2568,7b59304af1cb4ea5758a8911a38cff6e71c90a4dd5c7de1a36ff34d12d0ec0b9,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/MEMORY-POLICY.md,2005,914593da929e43706451f77e5c7d1a42c9bdb7586835fa943558e93b84a344b5,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/MULTI-AGENT-ORCHESTRATION.md,2402,ffa9079d7489eef83b92738fe176d81733db31e0fc542d7a1478203d3e6b0a06,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/PROJECT-CONSTITUTION.md,1799,05cca42a9e36185a1f0748b2e1cb666810bd6b98b30d9c9ce5ea4d2ca4e54f22,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/QUALITY-POLICY.md,1894,523bd4f5f69c440c79ee8fc250edadc6aec28f890a8b78c26a80715a74e9700a,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/README.md,2807,abeb5d2794112259c4097ac73811fddb53430053eb2ba86ce0e62b207df5d842,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/SCRIPTS-SPECIFICATION.md,1931,17fc6f38a67f04e03e7e589b6aea7a95752bb931fa558934f2a7c42d2f02bc72,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/SECURITY-POLICY.md,2163,e27a0e404436e13dd4abf499168bb0b6d664fad4ebf814c3b19a8d1234acb8b2,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/SHA256SUMS,5201,00d505460d2e0d64fca1ea8e99a5455ad5691f0b0931375e3152fc19f6baad6d,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/SKILLS-INVENTORY.md,4152,76f5c9a71a8b1517c16d8036889491aae15496848fc2425ba217e2afec8c34f4,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/WORKFLOWS-INVENTORY.md,1813,f1f275560a2900aba668b13c155a0f9c04cfa3664c54e1c49782e5f67460ca35,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/prompts/INSTALL-HARNESS.md,2254,7d8e182b6ebb8670e4d06fcd47a5192722091d025cb3f803156cf419a5072510,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/prompts/PHASE-1-AGY.md,4158,60660656d0338c285a258f09996c74b7f0bc4e986377338cf1bee338798d2053,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/prompts/PHASE-2-NEON-TEMPLATE.md,2886,adddd0ef733bf59070cf8343ffd72ad62095024c7efa79aa8d4a5b1c12a12799,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/prompts/PHASE-3-IMPORT-TEMPLATE.md,2131,db2b8189bb89341f5d1248c9e6f1f2aa704d2945740eec47e9128bf570ff73ba,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/adapters/SCOPE.md,120,9f0ed244b43182a3eafb4859d29eb945d0b92c16cea33e621733eda54a42136d,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/agents/SCOPE.md,115,f646f3f30283c94100ffa57e66bc8ddc662024de9b2cba15b9161f20cd4e8f7c,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/commands/SCOPE.md,106,4ed09f10d14ee0e61050052a7e0c636e3f2a612fdf34fb0781d690d2a1a46f39,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/core/SCOPE.md,123,7a3bfe44ce57a1b471ff8785c3ac7c2bd9fc1c9112cc579603d05c0cb8e4963e,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/integrations/SCOPE.md,114,28a9bd5be40430b442f04ca92de5ae9d0035d1bc0bd42804ba010e8b99e2988f,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/knowledge/SCOPE.md,112,b9937a3f8c5068d790f615d90331816a2145c0deaac1750ddbb2acfaa34b6bfd,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/maintenance/SCOPE.md,125,945b3df3fb611df8bcb9e569aa46ca296c800895a2ee2ccc6761ae3772ec7df5,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/prompts/SCOPE.md,111,90928e3acf9ea6a36fe794340cab14edc70877ca336498e9f095e3dd6c0f2711,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/registry/SCOPE.md,120,09b09a893555ba769c81703f77a5c482c701898abcdf6fec6e939b3e1a07a9ce,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/scripts/SCOPE.md,124,901d553c2886018e85e4f33ba5c5e95f4656ed3258d45db9f7ce9ff2f57d8333,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/skills/SCOPE.md,133,d3bc3093260302220c826bc9590c315f440a18111dc4ae3c8e81801076a45101,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/templates/SCOPE.md,114,6ae9eadee543df1e15c27ec583d6779f3830ccf1933126ad3bba3daf58a00120,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/vendor/SCOPE.md,127,fee6f1f11bd1ea8785a479280d05ec362d2b6e22306b1ddd47c237f71a49d57b,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/proposed-structure/docs/workflows/SCOPE.md,125,ba114ae09b545b3b79450fe9403df64562752b98966caf5da8638548f459ba11,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/ADR.md,257,c28537dc8e26c1c3ced49bbb1259228b3d2c03e09b691db089c17439c5ca82f9,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/CHECKPOINT.md,344,0ab45899e85759e134ac0c566eef9297718e7e3606b43a5329e8a75defb2b3e0,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/FINDING.md,350,63ff377c5e48629f00f1d640361c66b05eae4aecb8338aebcab8f3f495ce328d,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/INTERVIEW.md,399,872c24a74b41194fc4d023a8a87abe34767c5e8ffd457648ab1e46a4033c57f7,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/KNOWLEDGE.md,426,92987f4f62fb04c0262788a999fdfd01d22fedd03189a67b749a93932b869eea,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/ORCHESTRATION.md,533,96887820144571fbda7df7ac33da46eee664de7e3cd933c0ed6b90c67856f49c,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/OVERRIDE.md,166,44c6687d16a84bd1a886ca2ba5f2cccf78df878e851c6693e477ef0359fb23ae,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/PLAN.md,429,d2d9aee05d7f59d6e61390be112a8aaff74343847c164eeef5f595300ff18433,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/PROJECT-CONSTITUTION.md,267,f75a44ffc7c57f660889612636de402c1a5da4b04b11aa6295dfb81285b92a20,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/ROLE.md,357,e78c2d67230b115cf32f11e58f1c6df2726a3426611082069f4e1e1567b5656b,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/SKILL.md,420,2b4d890b6145f56654019881146a48a554111a71982e0ff899d25795636d9a83,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/SOURCE.md,212,dddc321e4a26cc418aea618dee370daf0369cc90aeab5edc05eb14e29173ed18,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/START-HERE.md,358,51455c2a0b4688a2b678dffcbabd97ff60034d3c7397814c6044fa27ad63abaf,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/TASK.md,341,f7b34237d74bdb6257a4faa75c118868b9791e0af740247d82f0f47bc713a801,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/PHASE-0/templates/WORKFLOW.md,351,089d63f456204c19d02752183b1f5816eee785f6519c91c14480ebced74739c1,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/context-pack.md,19489,1cd5dffe24fc0af408a171717eec586fb590ae87a6498d382b48582cd662af3b,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,history/gaps.csv,275614,5cf91f80293c7b808133830e7ba5308e62ef92f26f9e364f9ca60c58d1186ddf,historical context (data),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/00-NEON-REFINEMENT-PROMPT.md,6547,e572df52e24e602e3f035c5387a9800d029565fba347893b7cb4573741aca6b0,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/BASELINE.csv,34206,1c5034f115a7a34338df401181c30223a7126bf1f0be5ae16970c639aefbffb4,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/DECISIONS.csv,4945,f033f8f5ac625b5ff27e29485bd5ebfd8e040be4c739979f48e8552bd611d32a,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/SHA256SUMS.txt,27636,39a9f472324d90a46877d0a099b8494cbe0ef47ff4f403ec34740fcb73b6b7c5,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/SOURCE-INDEX.csv,145119,7e73316c8284e9d24ef28c56a5ec22519fb2657bdb3d93f340a5a4df25eec5ba,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/WORK.csv,11901,eeaf7c124811308f3daed077007e7c91955642bc7edff70ce3b7e04fcdf74940,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ai/agents-and-harnesses.md,11096,ab7ce3dc420bdd526c991efd6b08db2805724ce9070f568af0f26f5fffd27df3,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ai/caching-quotas-and-token-cost.md,9911,249d3f9935b46c2dbbfbfd904d3f382cf8c20ba289ee7c8a6b488f88d9c64e72,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ai/context-and-memory.md,9050,86b05d67b3b226518459f50785ff9640b9c92446511bec0013dd159616756daa,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ai/fine-tuning.md,9587,ce2e05cd3e5e91c30b4689fcfc0242f1b0c81d4a5acc3417856946dfa5cd64ac,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ai/local-models-and-hardware-acceleration.md,11080,3796dbf36b4cc5d63a3422d288d57cc7905e1e0a11b9f0e889f8b5d9bd7aad8b,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ai/model-evaluation-and-tracing.md,9557,565da8b552a46638d0bb7dbba282c9eb8ccceb541383447bac6e1d22e4f3db72,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ai/prompting.md,17198,fa6e519f82146811e3ff47faf8f6e5376f8c851184f67c48015188ea2a13f840,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ai/provider-adapters-routing-and-fallback.md,8811,4348024bbc4f77414051bc128aef0b9197661036d379bccd99e0ca24d8046d92,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ai/rag-and-embeddings.md,9823,6ace8f0e1ec5e9f0326b4c808ddc8086ed27e3c0cb89684994ac94cfe318fb8b,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ai/structured-output-and-streaming.md,9686,87da559feb8b855aa0624e9d7bd94e02eea2137bff3143040be919b4425fe91a,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ai/tools-and-mcp.md,9936,549e5a8588e42cb6c91fb8861bf54e92e8fad43cc94c3ab4a35aea2e5b8694eb,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/architecture/cqrs-event-sourcing-and-outbox.md,10527,5d16c51e01c546137fe5533dcb2a33b90d457e439c3b7aefacb8def716acb748,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/architecture/ddd-and-bounded-contexts.md,9560,f5f4043cbd96be397eeae715a8d6fba306fbbb147c5b262b744c7bfcb13ff4cc,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/architecture/domain-model-and-transaction-script.md,9655,5ac89d7e596c8037ee7a6ce458c62598aa964ef6959ab1616539053e8ccd3158,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/architecture/event-driven-and-sagas.md,11020,8bd7d4b4603c951cbb267fe8edac7a14a69d898a41d439d3296de2d18a55e992,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/architecture/hexagonal-and-onion.md,10597,390e2a77da264985c072060d0f3788dd7d101c9b4e8a3a246c954816399f75f4,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/architecture/microservices-serverless-and-plugins.md,11582,bdb1cd3a85fbbdd98b059f14f7ee0f69af69dae4f28186646b27f02514b5627d,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/architecture/pragmatic-architecture-and-boundaries.md,15866,b7a796f6a76cf62c590c0fc711fe0f9214fbbb80fab3d061d830cc155e05f1d1,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/architecture/state-machines-and-data-oriented.md,10814,a5110c3bec065adf40674525fe70bcf3072369f2363798fdb167e78b19f492d2,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/architecture/ui-presentation-architectures.md,10583,7569b997ce6407242624ee032c92bb23deadf0a5d5f9c1b8a74958e5442cd88d,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/architecture/vertical-slice-and-packaging.md,9547,37db85dfcd5e989286280eb3f8e767abc47fbac517ee140b5403eaf3cf9d9d4b,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/backend/error-contracts-validation-and-pagination.md,9841,bc9c368aa733bdff36fe3355f7291319dfda6d54c3b716b334e7ef079a6e82e9,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/backend/graphql.md,9427,8d382f8f7b485414052ba224653905480f34309d84f89752dbd8dee10698bfe9,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/backend/local-first-and-offline-first.md,10195,20312faeb14837e895f1fd423b013aa7a16c92e4806400499cdda86f47370be4,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/backend/queues-and-webhooks.md,10955,dc91cd62c1b9cf73bf7c53ef90e1d7645f6db8c9635e8a62627eb0f103c478de,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/backend/realtime-websockets-sse-and-mqtt.md,12295,a0e231fd3ee65bda690d2ae7ae89caea602c80013d530893ffa5df81f0d4adc7,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/backend/resilience-retries-and-rate-limits.md,12205,9fce086ccd471f15d9c8e8ff40d2d5fb82be304d773b8111527d49a5a8f45e11,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/backend/rest-and-openapi.md,10226,046e18c67ed39d277a4f887f6709858f63ec6a0439bf42059afe2d7c6369a615,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/backend/rpc-grpc-and-ipc.md,9362,8ae7059a7ee85dce18f29d9b5fe57fc85c8b4405cd587ac1f557f9716b5b2af9,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/backend/service-topologies-and-baas.md,10387,177d3b6d28f5170677dcd89f5841cbda77f70b359f58e53f28e582ec7c7fd30c,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/collaboration/conflict-resolution-and-escalation.md,6765,8a80873b946ca33deb570b18b553acf3dc49e6676488365b7bc06d6f7877c678,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/collaboration/integration-and-checkpoints.md,6438,548bde91128d13384f7bbadbfa54fdbe0ac86813c6a814e86cb442e5e618ca88,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/collaboration/model-selection.md,7373,04b2c9ef89d07e7ec8ae3babb7cbf32c59b1266b0733a4401cc0e41791a4413c,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/collaboration/multi-agent-handoff-and-isolation.md,14075,3a49dd39ec7a2c73a3bde2fb095b8c68454ce275a51b99776ec9392730a7bcb8,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/collaboration/task-graph-and-parallelism.md,6955,6ba64c4ae736b7abddf002e3fa65585dce48dfb581654ab460ef18841c6fa6f1,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/analytical-time-series-graph-and-vector.md,10160,95b1a05311fba944cc31e4eee4b2b444451dcadc03d210acdcf061f7a94950b4,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/caching-in-memory-and-key-value.md,9199,178928dba1acf853d0e05a32d805e32ef7c9917b3149d0537777169394d54c24,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/concurrency-locks-and-idempotency.md,9157,e8d79ca81eec5268cea33d1a785aaff571b9642e8f3eb5d460f60db5b053f697,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/document-mongodb-and-firebase.md,9479,776c2f881bad9505af6843e4c20eaf5b88e6dc078e5bad4e7919fb5f03edadfd,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/er-notations-and-schema-diagrams.md,8331,f45bfa50403d4c7c16224f3887c0a5b7cc1236f66b6424659264b9bed091a79d,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/indexing.md,8702,2405b74c06ea5f61a39f1426f91ae119d0a92c49a715f9508be0630190b32767,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/migrations-and-seeds.md,8902,5ac611db2999e9008b5af181203eb131291041dc8584e5684bf5f8378522f587,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/modeling-levels-and-dictionary.md,8885,dda8cb1ac9efa987e7cbaa98af1a819345407a8aafb9b52ba0cea2b325fe98a4,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/mysql-and-sql-server.md,9088,4f70d8cb65010d9579ec91f7864020224bbf44597215da7eb2c72738e86c0397,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/object-storage-and-flat-files.md,9121,493397d886fdd2957aa052320be0f8eb0b68122348ca2b2b06c3daa7a563f2a6,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/postgres.md,8700,c573d9d8678106e94eb3acec6c5a25d0b4e6e9dd7411a6462e863b86a4cc1155,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/query-access-and-n-plus-one.md,9257,7df94b0b0510cddee1a1c9a22b7cdf2222d30a9785dff596165b6bb20362239c,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/relational-normalization-and-constraints.md,9113,d2e380a807eab4c9b04a76ee375452f019d618d4f96981cbeee614cb89c723e2,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/retention-and-sync.md,8357,199f4f86820feccb4223c628d64eec5afdfe853f3b2764b99fdfd6ff296217f6,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/sqlite-and-embedded.md,7772,b77d4c91a3a6fc57fa76a753f4171094c0d6505354d6b63db758ceffe0e2216a,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/data/transactions-and-isolation.md,8582,1d7de999968b45fb0526ce6b876dacc24675a0768a7b803f2f02a3d16847b680,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/design/accessibility.md,8731,80745633f74eb8c801722d4d261b376343a666e2f53d5f02d9d11c1ae5ae5422,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/design/color-and-branding.md,8343,4e8b747d5046916259beb06282e6abe606de701819110d379b20872783880955,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/design/motion-easing-and-transitions.md,10251,a711acf61e33c03fe831fa7c7faaa7f978cd93b7f27049b908b1eabb066e4e46,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/design/reduced-motion-scroll-and-gestures.md,10167,1241d49acd25eb21104f62b6a1fe7f52f5a5a82d327905265d09b654b7b59f55,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/design/responsive-and-components.md,9107,169e7a9504c9af757c0bd94b19a9cdbb76a3f39796a2a6349982dad95335dd8f,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/design/spacing-density-and-grids.md,8570,a91b02d11c2c04d3ebec081efaf076777a425a559c8f24afc27334c06373512c,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/design/svg-and-canvas.md,9126,a4d539f0cad223e5800fe34ecc743f91404bc231246844e9982d4a330a25168a,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/design/tokens-and-themes.md,10146,43a0febce9547850488985efbc04499a04f2aaaac014a0a166da64184cfaf84f,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/design/typography-and-hierarchy.md,8979,517df28ba00bfea89d2c713448536d882c06457492764605eab742827e1804ae,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/design/webgl-3d-and-gallery.md,10893,c01bf8686a117fc11cdc6161ad875f445aad74933b256c74b653ca49b6978394,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/engineering/abstraction-heuristics-wet-aha-rule-of-three.md,8938,e0518e24ec8d9f72c00128b9ed7e644fd4c39b3043317fda030c9a2627b4e2b6,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/engineering/clean-code-principles.md,14057,635f8ac58d0d1bc0c05f1c254ca498ac8d37cbbc6d1885c067ba2c3ed0f1d8be,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/engineering/encapsulation-and-design-patterns.md,10840,da5dc0bbd6af70cdf4c5e8bbdcbbc5eee6bce2d4e9168dd233aeff88a07a320e,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/engineering/programming-paradigms.md,10589,d9aebf6345718b325468e4868dc414bef9e855f847fb5f22e020f713b17331d5,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/engineering/refactoring.md,15040,7858cdccb9c11285465b46b59ea565b215619b99e7e7d5906535c72d48fd2e72,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/engineering/solid-and-modular-design.md,14681,338fd3f7f57604462a4512d4c35d1e63b01f67df443626986d554be3ed3b3a23,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/frontend/angular.md,9075,dd04d673e2d536122502fc0e65b7eea1c0a23a96570fb80c37acfcbc03dc0cde,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/frontend/html-css-and-browser-platform.md,10537,07c5e02cc1b4afcaec176d25477a69dd89d3f3b7fcdaf4d3fde934185b01f61c,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/frontend/localization.md,10776,6f2d04a5519cccd6575db02d6c22e31dbff434e51e9868040791e26c33245170,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/frontend/nextjs.md,10278,40b820d659e7bc530da725c29305c8d293d62df24babb2c972a595d3c6618ed3,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/frontend/performance-and-bundling.md,10661,9b4f992450adc6d7184ed911836b1c284ea1968448aba191b705a2f656632de9,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/frontend/react.md,9788,61647d2441c65a4ad3deea6929a34bee864b35a0ba212f2bf85894ddda4422c4,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/frontend/rendering-and-routing.md,10780,2a77255c021c9dfc5fe7977582421fd3191760e11c2ab6e27f897a4d080a03cd,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/frontend/state-and-forms.md,10757,6c2b72b3f932b42e5170811b6f1958deff388194f338984b90c1dec99616b81b,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/frontend/vue-and-svelte.md,9804,a518e73794c15246eea581acae0f2c1869e77769fb2872c3ae40267fb705b1f5,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/c-and-cpp.md,9027,347da35f721748104e9c11b8af23ebe77a0527cf857ed42768cfcc5234efb04f,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/csharp.md,7864,c1fa7f9700311648d147d7c09a456193a9de16cfdde5539d107b824d4f36d410,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/go.md,8277,b87b6339979150734d416869d435ca77de14ec67974025c141c4bb06ec4a5392,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/java-kotlin-and-scala.md,9476,29338065d054a2daa13914c1f415d31f2f0f384cea832f96a3448f8070259167,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/javascript.md,8117,faba66857f3c3382e35465c63e87f15f7d4312f42e2594cc1baf98e5b5795cf5,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/lua.md,8683,c0608ac67bfa761001c21c87ba604c7a188397c8400c9aa9a73236620ffeb4a5,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/php-and-ruby.md,8677,d65bd2a261fb18c1f403830443467987a7f7360f40c1607405d1d24038a73561,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/python.md,7909,542489b95f3503bd441445eb513edb8ea9bcdc241874b83d513ed5613510f404,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/r.md,8487,308fa877b1614c79beacb3f2a12f8135282d4cdbf3ec2196585ab8723c01ab13,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/rust.md,8436,08a4495d48da6a332781f2f02155f3f29e6153b2228753203795e4dc3cce18c7,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/shell-and-powershell.md,9771,0e66bc85dd07816aa661c69ec8d6629cac0463b184801fd426779083bd6b387a,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/sql.md,8044,bc5c6c0b11a5b68d398bf71096a98cfdc24a37fdb110383946dbbf3fb6ee1a94,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/swift-and-dart.md,8817,14bf6318f46e14976c73b0dec5bca0e11d8955b3a8eb76e06f489483e270db8f,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/languages/typescript.md,7776,cd12b632db58982ffcfbd41b34923b0210ad4e632639338b1ad0632813c3a147,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/ci-cd-and-github-actions.md,9637,30c3bc830eb105703ed73c029b3570fca493d9916077149054e2f6b72406aed5,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/cloud-and-cost-optimization.md,8700,25af7c4817e40c334b23b38d317a6a20f31941777a53a5ce91373286bb4746e8,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/cloud-providers-aws-gcp-azure-vercel.md,10666,ca81c9235c854f0428a64e366d26c6c3b07d4f6e78e57c787a5939386b5914a8,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/docker-and-compose.md,10114,93118e616a7e74ff8c8071a6cdf46ba1df9a3ea3987fa3f8bf72efd1893aa687,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/environments-and-promotion.md,10064,122ab020abd7b3d8e68fd07973d0ae6a3609fcc5ac1a1eb2900eb112ec7a4a8e,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/git-workflow-and-worktrees.md,12829,f94e868145e086610db783d61faaf660485094c9f6d47937603d8e08d51107ba,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/iac-terraform-and-ansible.md,9293,cfc8e40c002a527d1ae9216fbb68e9e821b28dc8e84ac5c9343f2c12a7b12903,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/kubernetes.md,9735,2e0224c7d874fdb4603ad66e4f2c11047883eef2b12452cfcda4c1c19821a53b,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/linux-vps-and-home-server.md,9535,ac1e5e43601cee381c31a5004e411d51328cc78b6ec526b72b323d3b0a39287b,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/monitoring-and-health-checks.md,9382,4ad77e8f993ca237aad9a35c82104d09bd99e43427ad72264e51c6eb01f3827b,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/reverse-proxies-caddy-nginx-traefik.md,8885,10cf37be44f8faef3a87936145c82c2fda9a19c6520b795d5de70c22755e3c2b,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/operations/rollback-and-deployment-safety.md,8963,98e830c0a9de326624cbfba06d2215227e5e17aae0909896deaf98d0e9c35ba3,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/platforms/audio-dsp-and-midi.md,12077,38e91fabfdca2f479d44a62314db2a6106f6807df6144950e2dd0a0158723e22,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/platforms/browser-extensions.md,10213,c79a615a01edfc42bba6690b31348b5874f54765178a23aa6674bbd6aba6e676,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/platforms/cli-and-automation.md,9352,d35e9b88c82d2ef0574be9fcad3c18d97bdf7fd8125ec3f031c849eb5ef2c6a6,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/platforms/cross-platform-mobile-flutter-and-rn.md,9837,9051f8eb92937f06e83adc11b11cfff71d2627c4a1eb19940a7d60d52544830a,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/platforms/desktop-electron-and-tauri.md,11688,f072f959f2d12b0f4cc4cac90127f11cdbd6987b1337c71ba69e1afa9adfe5f6,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/platforms/distributed-systems.md,10544,395fc039c4198dac20fcaaa31beaab6389b6f7cc809d51866256e39fed4e734f,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/platforms/embedded-hardware-serial-and-usb.md,11366,87688c868181f93e8b338d2d63bfb2da6bc7972f27d2f6b62a5b9612d024ca4e,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/platforms/games-godot-and-unity.md,12162,6fa7ca1dd6686fab1e2fc33a479fc00072de0fb7645e1bfffcc1492433deff91,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/platforms/libraries-and-sdks.md,9383,b836ab6bb6d8e26fdf5ca54870ee47fbfa9b4f038001e3cd933b9dd0fc5df67d,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/platforms/mobile-android-and-ios.md,11600,435739113bcaa96de2cdd6010636a234497974a4e824c821f2bc796684862f9b,audit forms,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/product/adr-and-rfc.md,9597,3ae6da55249d3ad953240610f60092320f395e61394f224d2445e93fabd46b8a,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/product/discovery-feasibility-and-cost-risk.md,8863,a72201cd94d178959f4af14ca79686ede944336cc82e727ce61abadc57cda4e2,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/product/prd-and-scope.md,8219,9fac7cadfd58c9a1e4e110f1668467509eec99ae560375d67eb96087fb1d5c27,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/product/roadmap-and-launch.md,9006,6abc3ca24edcdff2cd3a020ac8b38258b56729eb5de847d8af6c0421583c87f7,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/product/seo.md,9929,2fabcf2b21a9e916ac8dc2522979755e589e4e77280ffca70c3ec9ebc13ade03,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/product/user-stories-and-acceptance.md,8925,683987ad5fb7d7bdbde794d4cdd1dcaf663f035f6530ffae0295b0ba9fd1fbed,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/products/ai-interface.md,9697,311098ef852efd6bd3a2baf769ad7f94f2ef38e54fa3943895e062b561484040,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/products/consumer-and-social.md,10495,17afee6fdf643d852cc7671f2f2cd9e3aaaa7b4c626359e7dd100dd29d3ba220,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/products/dashboards-and-management.md,9279,57e4e1a7ae2b69ab8d007a768986fd30a009f0a3a6e80857090ed9c0ee357dea,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/products/developer-tools-and-productivity.md,8520,872ea3baf72f3d4f92588a9207a0d59669c6c55f9f33424304e378838ab0bd55,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/products/ecommerce-and-finance.md,10436,b41772ec318fb72bd8fa09cc8196df9e3e0ccf45714cabe759819149ac6d49f8,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/products/education.md,9031,e1df05b8525288a04e2a463dd9b95e809d4a62a400cdfb50518fd0bde75cefd0,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/products/games-and-professional-audio.md,11294,71484e351a0ff36b807e1304245ebfdd15af1fd7c88a7d82705cf3aba1ed905d,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/products/landing-pages-and-portfolios.md,9407,da4e241a9ee87c9164e7bd28738935c9434a0a8d72256e6b9fb74488058a9d69,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/quality/accessibility-testing.md,9805,22dbb18a0d958ba9c2520799b3cda2cc1b758f4001b3f3eb7f7b661cc4987bf0,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/quality/code-review.md,14460,a9918985933f7074805a1791eb957821cb37f1ec05efd4fc4584b0e392bd8afe,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/quality/contracts-and-end-to-end.md,11164,4b215e0434601a46e431d63aaceb57249995c9880a9cf76bf2224cae9eea2d00,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/quality/coverage-and-mutation.md,8589,e4cc3a9a7bf1c78791bcf3ef299147406924fc923024c0114af0b949cde904c3,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/quality/debugging-and-profiling.md,10628,6db7fca41217fda2e08e4458118b55c1844d35949f69a870343b69c1703d8b52,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/quality/observability-and-logging.md,11508,a33a41088db94d913f3f20ff21be9094a2051cf133139be98f009618d39d6407,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/quality/performance-testing.md,9469,dd9dd190411c0e6cd196b6e6d385e535bbfdddd9eaca97ed3674b427aaa476c2,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/quality/regression-and-characterization-testing.md,13799,9cdae8e9a8c92d2bbcb7343f497782f86921b455f56aae9123902b218576eff1,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/quality/tdd-bdd-atdd-and-spec-driven.md,11084,d4fb4c2e2f955719085452364005d62cb6fc168a31134e48bc1a3365c7d62f88,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/quality/technical-debt-diagnosis.md,11243,b2e385363e69045726421861d10a580d503bd312d28edf80ff80d9f02dc528f4,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/appsec-audit-vectors.md,15049,088893ecb4fd02d218606491d774e707bc7bda02b66d8383293ce84acc8d0da0,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/authentication-and-password-storage.md,10049,4b351b6c213a52d305525e1f4a1e5f601ffbfd46fa6fb1d1d13db7cfaaefdb7d,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/authorization-and-access-control.md,8383,8e91065cd3ae866aaa6784ba8d4ff7c2b37e3cd06c8664be1764a04fb17c86ec,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/backups-dr-and-incident-response.md,7122,25bb4afe235afac8a69c564b01b0d7a8bdbd73326198b93e95d39582c9092259,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/cis-and-masvs-baselines.md,7148,2bc400a47dcc865410d0d03f1e337256e939f2a85f6e450608de0552d058ac44,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/container-and-network-hardening.md,7450,62d4a5bf4bfa51dcd1812d9cc9ae1e2591979b42cf96aece39d124f274fe8c8a,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/privacy-lgpd-and-gdpr.md,8869,82bdd113fbcc23250ee3edee72a181529e8a0f97f0f73dbbae3527afcfdb39b6,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/secrets-keys-and-tls.md,7992,53844776a2853078d79d0b3b4c0300948a5272a6eb25e116228c90e3d7b9ef9c,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/sessions-and-oauth.md,8470,dbc631f0ebf5d480b0a8472e72b7e5308ac0dae556b90ae1692dd5f5d8806a17,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/supply-chain-sbom-and-ssdf.md,7471,002b9fd00a27bcdec1548238f6ee360914981bb5d12c8b6b9d9f66ead36cbcd0,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/threat-modeling-and-secure-design.md,7300,99015a7835e4ab568869fce281496bc1710806c3cd2bf2eb532e8ee8b51c4084,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/security/web-input-output-and-cors.md,8248,4eeb40616a41378ca3664fab06f0e362a72d2da56e9268e6aad2b1d32168c563,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/styles/bento-and-glassmorphism.md,10555,5bf63b96b16cf172504986193e5813040a933c92029a5e14cc09cbeb2825e6be,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/styles/brutalism-and-neo-brutalism.md,9290,7f66250705a69284471e5bf1224e8f888eaa72b33c1337904c9702372ef157d6,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/styles/developer-tools-and-industrial.md,9449,4f18c1279f2c8dc1faa0837c4b2ceeda39b88a978ca906ed633825cb1e225c46,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/styles/minimalism-and-editorial.md,8547,0328ef87a1b15042fa94a7c7d57e143b04fe667c2a280e361568133b02ea7147,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/styles/platform-design-languages.md,10699,9e2f3ef72965cb44c8557ee976db16a1dae71ae769425d993b26c828b285d9cc,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/styles/retro-futuristic-and-experimental.md,10994,73090472be118339bd6d77d6bb1dac4146f33d3de5051a9f14c8df0225728271,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/styles/saas-and-corporate.md,8701,0316fdf4a2055edfb3b1a6a9e72f113b413669fba4fed7d0bf98149803af9d73,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ux/cognitive-load-and-progressive-disclosure.md,9742,5edb45da21aa00fa4ffa68c48a6ac149e7ff4d43969aaa35ad101c4b623c6fc3,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ux/gestalt.md,9067,79aee228c175cca83fc0d4a68aba330e2c13c140f2539f2e4c9d86875aa284a1,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ux/heuristics-usability-and-error-prevention.md,11903,06fc6608ad827b7c58889c794adc3e4991bd1289424d8cac869a59acfc946d0e,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ux/information-architecture.md,9180,a2039a63f33f48b8ad8f5819ab1ad92873d5e1801a5253521c837c4f5b112b7a,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ux/interaction-laws-fitts-hick-jakob.md,10766,d32923e83c6b4f93ce63d214744a9d86b020da9851e36d8d3dd6bbac2d0c67dd,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ux/mental-models-personas-and-journeys.md,9278,5c06b9bbb0fc111f25193cd17ecd1c4e5dbebe0712b59d7c80de2d411206e541,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/articles-needing-work/knowledge/ux/microcopy-and-deceptive-patterns.md,11183,c269767e8ccee8dd9ab9a69d679e6815dce1e8c214894afa7bb820419e87dc65,baseline article (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/contract/DELIVERY-CONTRACT.md,3147,c6581342c301793fc645898213f82a6afc7912221fbaac286116396d93ac6def,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/contract/QUALITY-STANDARDS-AND-METRICS.md,23812,5f800c5079f13da2819680f9b0f295db11267c9002ad81e4e948591e743a8856,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/gaps/INCONCLUSIVE-URLS-31.csv,8530,334c2b4cb9d2512fc14b2fd5d1665f9974d3c79fc516a286b942097e9f0bfe42,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/gaps/NEON-EXTERNAL-GAPS-ONLY.csv,40726,1ce7024bc0d4719812aa0543ebda93335f85c8af5a3ba99a23ecd0929f3ee4c4,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/gaps/REMAINING-GAPS.csv,49520,a085c6334f44939d00ea8d4a7c029a5c8981937a3f2e01aa59cc1ca086ec39bc,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/gaps/UNPINNED-REFS.csv,63663,9f6abe71291e285a26a72b45a71293d197c6824fa9548df670fa6507ef0c50b5,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/gaps/VOLATILE-TOPICS-135.csv,17703,1d3279307007f489734c868865d8a75f89a9f041e2bd23f9a6a2b6bf688db93a,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/README.md,3255,f3ff3ffafc3cc4b29be88353ace7dfb9bc850708442518f91a3133454df75abc,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/approvals.md,4164,b342635c670d5a5b2c1b9819cbc0eb9bb235ccb46c8de67cdc81e6fb4e4b37d2,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/constitution.md,4110,2d242f64159d8aa7a6dcbc0699a9f459da3f8d0f1af873d0bb933792b43e6632,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/context-engineering.md,4201,06f3247ab032dd1d9118daff326e4e41d004f5734df628b71d30d19902a34bea,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/design-policy.md,4463,263e924816768c6512faf81dadc180260dac7dcedef4883277435492f3de75e6,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/git-policy.md,3542,d10df01b8e3a71b6642c42e1d4085e559d3245d3b92b84719ca950a8163ab8ad,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/grill-me-policy.md,7045,792c3be10c4cacef152b2e79808a580f5ba296397fa99fc3b271747e572970f0,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/language.md,3007,c850392c24a90601b1a62ce229f004fb91c9d29c315e8979e1ef71e71f671b1f,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/memory-policy.md,4739,6ee63c67ef1ce5c1ab6f117035a4a97e70227ffa3eb54ac1de507d4b5a263005,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/orchestration-policy.md,4888,30eb3b7d5a079d482f06f5a4c3331c18b0715081316b494ff7212aa8a017429f,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/quality-policy.md,4148,3e8379bc261111bd780acfd117207bdc4729f7bd972b7cea60609b5b1586ce57,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/routing.md,3954,7155a37ba00ee3f4ce5bacf4cfbafd9ec19bf040fec17c22c36e9d81fd7c5a68,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/policies/core/security-policy.md,4737,57137909ca8ddf6ad2d5328586e9bf29306968706f3bea82a0558ce110a3d77b,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/rubric/GAP-RECONCILIATION-194-VS-8.csv,87382,1e295214a88c1d545c69eb388c8ade232a959dc8c69bf40dbad59e0dacf92421,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/rubric/HIGH-ALERTS-15-STATUS.csv,7086,d4685ec569f2547bb72ecb9945c984bb59846e71b3140cb86db22a27901bbf25,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/rubric/REVALIDATED-MATRIX.csv,74710,0dadbb2971f27a1fec4ed8158433bd6a4aac2d7cbf032d4e54467ed73520c025,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/rubric/REVALIDATED-RUBRIC.csv,44615,49c15b8f131d3a171d4f9e6117470c7e09a446124a809ba44fd63466ed36b9f2,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/17-Fontes.csv,221109,1c0d20dac63245387b7def0d8b697bfbd0c7d9dd895896c0392b39b2b9ead53e,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-01a-download-sources.md,22858,09a61b33045b09b6dca6dba0093e449dfe3dd266671805c4b019f65f8902ef32,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-01b-ai-sources.md,7086,e9b1c85bb3d5b4afc2c96b73500aed042b7d91ddae8f6851313da668a042c06a,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-01b-architecture-sources.md,8093,0b35d476456779d96643a8ce252cefff79714b7befc93582ed4a64dab4b639bc,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-01b-backend-sources.md,8383,7c0c701d193a3f5160abfba3bf60af1dd15abc83279a6f41865c92818b0c6a49,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-02a-sources.md,13186,6005ac125a38d4d20280dd167a9b02e952e115fc11a32038b036161132beed05,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-02b-sources.md,9189,49f7fbd5ef5cfb799a5ceb80559b3bd530c0391c31568f543567da5b45e9595d,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-03a-sources.md,9313,dee070e66d51664f9e1f96c8a0a5b376b691808f80257bd2b81893bec62d38ff,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-03b-sources.md,9324,8b0a8436c4e3c0013479843a279ca9e626bb58f8fb4db337f226cd015877d2b2,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-04a-sources.md,7235,e151034c0833fe7f960475b8e0700c1ae4195fba931f8a53cdcf302efbdd9386,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-04b-sources.md,6471,44fb26b713ebef964e15575afd60b21e55d4ae4bcff280e729a10eac4e837f4c,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-04c-sources.md,5021,714e7c1cd699d9f44b478647640074911490fb6e4cd134a5a14814b456144fed,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-05a-sources.md,6904,ce90d859a7c3a49cf0a426fb2c9066d2aecd4d5e6be24fabb371ab03fe0f489d,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-05b-sources.md,6047,652f7925808916286b26622bb226297075d3bf0674c6a373cca679c78841dff6,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-06a-sources.md,5857,8635e71e082f21de98b9588a0fe8a9e3a7ed5828fb65b41b8271ac3b26b2c06a,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/sources/batches/docs-neon-batch-06b-sources.md,7503,f0da2b44cb28c719a4a6ec1cecefd44d33024d1f4bb2b70f40ef1c779b1b982d,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/ADR.md,2017,0846dcf85175b7f6af884879af53321fed9f46873723c13217bea34d54054255,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/CHECKPOINT.md,2077,e5eee4bbc86e1116e48f0831089d3107124669bbc1a32a03d56d84f43c48a7c0,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/FINDING.md,2801,2db106577c0ee636524e06661c643f015037daf4b9c6e669ad9b1dabdb7a3277,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/INTERVIEW.md,1903,3be653c0c745ff8b23b47f88260109db1fb180ee4df11d2f00510ada6b3963a9,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/KNOWLEDGE-INDEX.md,33177,4780d0fff9f97b135bf8e08ac926d11b790427b1b62326eba74208be44daabe0,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/KNOWLEDGE.md,2116,2a1cded3931d9d9342ab625b3f8c378590d80ec444ade9321fc17298a14ce172,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/OVERRIDE.md,1470,86f4ccf7ce090a93f13f62a3e7cb5d248740a8c78e6102f12e59d2195301f9cc,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/PLAN.md,3624,79f40d626f9710cea091199014386aaf6a819743b59bfecc24d7b3e4901b25a5,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/PROJECT-CONSTITUTION.md,2470,c479492f72c70ee83b531099ad5063723ab003ac18dea49b0022429c2b9e9ef2,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/README.md,3678,5c079bac6343fff59970b4bdb5d8e7322cf4b9f922ddbd1b548f66b7dd7a03a4,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/ROLE.md,1906,c8298f61ce8557ae9d9e4e50d9248605ac5fcb12bbfed8b10cb65fcfb64049ed,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/SKILL.md,2216,6573e330840cf5122a46aa0f2ffc04c9cda092a07d72da8cd046e80b6a8dfab9,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/SOURCE.md,2004,d5b5eb5ea4e115623625969d8d1aac795907bb06ea309620fdd88be08bad30fd,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/START-HERE.md,1930,cde055da852a5959f52a9555b2a119b4195716ba59583f8a719fcf01c379b23b,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/TASK.md,2138,4838a5e1476dbf5813dbfa8b925156b98462f55640958b08c7c95a3734401dd7,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/WORKFLOW.md,1991,b0152151942cf081689bb7c9a791559ed4a9a7a2c94dbcee7b7a81b8bc349171,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,neon-input/templates/knowledge-README.md,33177,4780d0fff9f97b135bf8e08ac926d11b790427b1b62326eba74208be44daabe0,Neon round input (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/deliverables/CORRECTIONS-REPORT.md,7490,407317fc8f35a77af65e35c4ab60f7834c67005b8a63afd564db2753d5379d7f,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/deliverables/INTEGRATION-REPORT.md,9898,b36f495f8d180f4735a0087ab59585a6e06ee307a7c5e72b89cc99eb7ff29cf1,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/deliverables/NEON-REFINEMENT-PROMPT.md,5464,074ea6d56e6a43871b5e788cc67a23004c54a52c8a7eefd6f3c6ed023f9f57b6,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/deliverables/NEXT-AUDIT-HANDOFF.md,4496,6c7d767703728ffba9fda258bde7d1f3c9154df97e9000394f1e0d93e43c8041,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/deliverables/QUALITY-REEVALUATION.md,10163,9750058f4adbc68b62e91d7ebadcade83e005e2e0a57d60f3c4be80bd6f765fe,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/deliverables/REMAINING-GAPS.csv,49520,a085c6334f44939d00ea8d4a7c029a5c8981937a3f2e01aa59cc1ca086ec39bc,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/deliverables/TEST-INTEGRITY-REPORT.md,4401,9aae433652f4521ac3699d649e8e7355f61ffb0c85eb399804cd48dfcb7c1084,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/deliverables/UPDATED-COVERAGE.csv,178344,48c26f2088623832741c9648e8da40682f1b13c0826835398c1e128494fc51b0,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/deliverables/VALIDATION-RESULTS.md,5381,5f9a867664d8315e118ec896393bf5b98f46c8c1cadee4285a55658c52a1e057,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/staging-integrated-summary.json,3253,a53385a8d99640130b5303b57fa8bbcd50ee03b1845e03ebaa519071c22cd9a8,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/tables/GAP-RECONCILIATION-194-VS-8.csv,87382,1e295214a88c1d545c69eb388c8ade232a959dc8c69bf40dbad59e0dacf92421,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/tables/HIGH-ALERTS-15-STATUS.csv,7086,d4685ec569f2547bb72ecb9945c984bb59846e71b3140cb86db22a27901bbf25,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/tables/INCONCLUSIVE-URLS-31.csv,8530,334c2b4cb9d2512fc14b2fd5d1665f9974d3c79fc516a286b942097e9f0bfe42,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/tables/NEON-EXTERNAL-GAPS-ONLY.csv,40726,1ce7024bc0d4719812aa0543ebda93335f85c8af5a3ba99a23ecd0929f3ee4c4,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/tables/REVALIDATED-MATRIX.csv,74710,0dadbb2971f27a1fec4ed8158433bd6a4aac2d7cbf032d4e54467ed73520c025,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/tables/REVALIDATED-RUBRIC.csv,44615,49c15b8f131d3a171d4f9e6117470c7e09a446124a809ba44fd63466ed36b9f2,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/tables/TOPIC-NAVIGATION-MAP.csv,73900,b317d15dc93aad13664d61daa74bc617fb7b9b45ba170b482aadeea372dfb9a3,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/tables/UNPINNED-REFS.csv,63663,9f6abe71291e285a26a72b45a71293d197c6824fa9548df670fa6507ef0c50b5,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/tables/VOLATILE-TOPICS-135.csv,17703,1d3279307007f489734c868865d8a75f89a9f041e2bd23f9a6a2b6bf688db93a,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/tables/combined-manifest.csv,169481,e3b1cf9d6b8e77af175b45410e23c1f9288e20279585167768dc298f45b08fff,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/test-a011-postgres16.json,629,7160bb4c20addd54cf9e663f26165f9353cf389be604800ef4c6d25950bd0867,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,phase3/test-a069-go124.json,597,e3c7b818dc1366704174fbb531e4c2af86f5f1ab0085792c9ae963f394bb90c2,phase-3 evidence (reference),True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/.gitignore,399,1fb37ba5c32cc4dc403395a3e2600a02dd2498c6f70c6c838542ffdd5533b883,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/AGENTS.md,4351,871e7de370d1d811797d7673f457b9a455d9db5ba14b199985991561f1a73bca,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/CHANGELOG.md,3341,4120eccfe42f5aa203b59958d2a3da330f1eab478b83ae0a536f9a52d0ba7c95,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/README.md,5393,4bf115d0e447061555dcb2b9052779b848142f10f3da8c28d3a51386b727aa8e,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/VERSION,6,e9dd8507f4bf0c6f42458e41aea833ad0bd3f6127272335eee9bf4d58541ed67,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/README.md,6210,ec0e44330e9f68e0f3a3e9ea34d2240d1bd927742f7a2d3ccc818741a4b17b24,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/antigravity/README.md,3726,0cf465b8b2f1b78160c5df4b8ce214f4817eef6a0a32e714f7da292963eb18be,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/antigravity/entry.md.tmpl,1002,55ded5accfdd3c1b45f261da6ec27184441d9362ac18ef367f539ff6c9550454,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/claude-code/CLAUDE.md.tmpl,952,78613b1d755d00d553691aea0e4d355e208a6b6917e75a7edca788554714a479,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/claude-code/README.md,2949,79a52ef4ca42e7fc02a51516658ce6cee5c82f39bc52b3e9a9d9b15e16dee424,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/codex/AGENTS.md.tmpl,938,81ec37c8f1c8937e616b0c4925a93ed492cd6176e1caf50e9623e4e0d5293274,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/codex/README.md,3150,ef74827d5981d13dea6ac2709b3499e116959c3664459394f30d83670108b522,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/copilot/README.md,3206,9dc8e306ee517aa9751877a294d492c2ef955279be1cbe6ae5d5c4dec899367e,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/copilot/copilot-instructions.md.tmpl,907,fcb0e0b62b0cb18c5b2a98b229b08f0342b3d38dd88662f8e4322b9184e1b51c,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/cursor/README.md,3225,a77f0d5cc42f0829901442939545dde757449fc9e89e8a1c7edaaa07d94a5975,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/cursor/docs.mdc.tmpl,979,0705fe85dddbbca05731bc7c9f59c544af264489d57d32c7b41946a0b1a7f28e,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/gemini-cli/GEMINI.md.tmpl,920,ce7a91af6bc3f52ebb2bb5c9c861c2e8fd008ea737dc645cd310ad95215c0861,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/gemini-cli/README.md,2671,8ba579b8068f803f8309ab6e0013c8c674efecd11c9924e50c35190559cc6497,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/generic/AGENTS.md.tmpl,993,12220a816f4c53f238573890ac5f4745eba52a70971f7808ab133c6f3c640c05,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/generic/README.md,3241,fbed868cad7641e6aa166efed7c589874932f6cb85ff494365260d8c5c56d4f2,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/opencode/AGENTS.md.tmpl,948,f5353330f722b8806aa5b2fed00b9b9af14b8e83eae7544c91a9e0a4fb0f067a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/adapters/opencode/README.md,2913,1e4222ad4e9c94b25f3a7db374d1f213dfba4e8ece8625c5b844008af3ef83d8,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/README.md,5770,eca6ed2384b0cde96b68fdc85a1b8fed8d0f442843f909ecedc9fda3f44ef36f,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/ai-engineer.md,5065,0930298435716c74d30de45a26137cc61f60b5961fca824fb8b436a07720122d,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/arbiter.md,4138,2f70c0c9f3c59501f55ab796d56ac24f8635b777999fe8dc693a74e9586627bc,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/architect.md,5523,08badf0c271e731fc68199de4f1e06dfcd7a1438f93e3c2a0e24cb77f736d00c,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/backend.md,5049,834e871036abee1494871a0b7f3bb9deb0cab875285afaf1bbe950decc49104f,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/code-reviewer.md,4836,e458e22bd673462132770d14c1e180f3325e783a6e063b3f70b519b5ccf1466f,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/critic.md,4147,7b90363af018f57d389ba11cda92c5efd77b80a5b379b795b0a214835d445784,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/data.md,4822,6502b2eab1e5bc6763b39b394f01953b45e85d87483af36702833c7005079dd9,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/frontend.md,5204,336728f5de8d95bdde01f175c29e32a3c72ab3b8421297496e60ddd8e1b3cae5,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/maintainer.md,5946,00411909f7a5c4059ca42249635d93c728372c00f49db1d8b627ed634375dd00,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/operations.md,5387,36937596a2f9e8ec03976b71828f9d70d15a9f590b78c191136fa58a0a4795f3,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/platform.md,5031,64816108b6c3b6508fcf1acc9741501dde3b3c04fb50f055383a80dfcc2dd35f,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/product-manager.md,5250,72d3bfa20bc5cd061b49fa5e8819a09f9c4656cabdcb3300ca994375cbfa20ca,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/qa.md,5524,d66baf2bee5be1e9c493ca3147af85a93b202ec87909ca7b9f587fb0b2fba429,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/remediation.md,4913,19c2682616ba421a9c7dd5b10817df80090f8b8814df21863f3eadab60633fe0,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/security-architect.md,5300,48e13cf575e41911f060871cbc03b69664d1ad41d5530765be31b6b78f107c11,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/security-auditor.md,5379,44434be55743bfeb421005e4a0d38140c2994029a03f932fc02ec4ff5fe5a9fe,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/tech-lead.md,6844,161f75c01e6d6a33643b629cb7555c59cc09d7fcf4b5f5c733701faac2150cb4,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/ux-designer.md,5070,4e6f8d69344b1e815bf39e10fa1155f0a9051148c2af4a71866a6e2fdfc4a56a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/verifier.md,4585,19cb4bcdd458248e62a696cfea916589ac1c3e47150b762f9d7ecf9fd04db651,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/agents/visual-reviewer.md,5172,7ec9bce589aad4cd894f0fb501e87dd893fb89595039a3ef62adb5da2ebf17d3,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/README.md,5362,9c5771c4ce953418281cae57a29c6aae0e0d9b584487f18100523b6f9a2adb7a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/architect.md,3265,e581c21a1b235bc5050ffe5e376004a807e7a370b3caedcefe2f1c78bc99bccd,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/audit.md,3660,37c467caa98297e54cc017c466e0ccce96825a71e625f536faf51f9a8ee46728,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/checkpoint.md,2829,dc69f5a1598a9f6a5c130cb3cbd34ee8da82779bf12dc35c558c51891126d96d,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/debug.md,2829,5be346277904cad880fdc73a50d3e4b10cfe05db03e6095d42d42ae1b3937f7a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/design.md,3247,f0e86d724ddba329ebd53e9bc5c52ec9964c290baa282e6c9218399fbbce8d5b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/docs.md,3110,526717f6d7e220777a6ea96831e519723d04fd36e7b1ce96428532a040b7d739,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/doctor.md,2960,0db76be854105c312d514c5dc89219ed2a6873dba5c0369d844bb6d5cb103ac5,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/feature.md,3124,a192d150de602ff1da99d189a46a3a5167817f10fa0658d5b983001964c52ae7,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/fix.md,3080,3e7bb260547bfccbbc3e2e72c7a77b3615182432bd641310ba1476f9c0129467,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/grill-me.md,3539,c02cda0bf9ea652c2005c0ddd59a8e7cd04a414ab5e7170a36e8867db824f885,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/handoff.md,3042,7605bf4edcc5026781b26747449aae4cc6531b4ff52fc79787dcc6b970f92661,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/help.md,2799,97c608c8ea67420954bb5826e181b420e951594587dd42ee350abbad528d8e1a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/implement.md,3956,0a07555f246ddd71a8e294585c25593dbc6118158126291f3815972b40aa1644,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/improve.md,3687,a400f69a63e8c9d451bfc88411cb026b774e8f6774c5518a81d95380d2f7a113,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/init.md,3500,ca5761bb2cc5139f7a29d4a4218287de57b06396dd4a3bed9e3152b530803392,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/learn.md,3036,5509614f7d5132d91364bfa4747fe4cf946a74b078d3d964a6d193dda190dcd6,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/plan.md,3432,d65b77738a280f0cea861ca2633b69334c4b793632e5b3cc29c25b80203640b1,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/polish.md,3063,c33ce02db2428cef0984c567d6c69abace689746424ede74f781759f61ddbfa9,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/prototype.md,3210,fb71615d356bd974ccfe3162c7f3c35c65536db7af104058bf6e30484f2f7d2b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/refactor.md,3316,90c3de1f3c71fb249be424dab981d5c55d2b41f106eb32c41c461e58ef4ac345,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/release.md,3851,feab8b46c24863221a86800d4de06fe107cfce54707bc6108ca0626db182fc5a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/resume.md,2948,3d09d19a85e0827256ca6b6a92d9223c045890d48a67ff7b3f9ca6aa54bcdc39,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/review.md,3181,4688e5d0a2a8062bb0ea9a14dd0e83526ae4afa529d849516ac785b3b1821574,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/security.md,4197,661342720ca3d393ca48f7c76f7288242086509ce3022e2397521491f2584867,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/status.md,2310,799b372f5c31e54901c07b2a14ab8b2088d0151d4ba5efdf08580795c5550f47,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/test.md,2997,bd8987212ca8d2d8b4b9f6cbd69df0508552feda410fd020c7c62f8f9ed542eb,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/unslop.md,3231,4370cbea71cc15774968813b54086f146893b034fcb35c4b029b94fb5efb8b71,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/commands/update.md,3310,e789c3d3c6a97f2b7cac5735bd6ef0de8f6672219258f7c65699cc50e98e10d5,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/README.md,3255,f3ff3ffafc3cc4b29be88353ace7dfb9bc850708442518f91a3133454df75abc,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/approvals.md,4164,b342635c670d5a5b2c1b9819cbc0eb9bb235ccb46c8de67cdc81e6fb4e4b37d2,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/constitution.md,4110,2d242f64159d8aa7a6dcbc0699a9f459da3f8d0f1af873d0bb933792b43e6632,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/context-engineering.md,4201,06f3247ab032dd1d9118daff326e4e41d004f5734df628b71d30d19902a34bea,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/design-policy.md,4463,263e924816768c6512faf81dadc180260dac7dcedef4883277435492f3de75e6,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/git-policy.md,3542,d10df01b8e3a71b6642c42e1d4085e559d3245d3b92b84719ca950a8163ab8ad,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/grill-me-policy.md,7045,792c3be10c4cacef152b2e79808a580f5ba296397fa99fc3b271747e572970f0,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/language.md,3007,c850392c24a90601b1a62ce229f004fb91c9d29c315e8979e1ef71e71f671b1f,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/memory-policy.md,4739,6ee63c67ef1ce5c1ab6f117035a4a97e70227ffa3eb54ac1de507d4b5a263005,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/orchestration-policy.md,4888,30eb3b7d5a079d482f06f5a4c3331c18b0715081316b494ff7212aa8a017429f,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/quality-policy.md,4148,3e8379bc261111bd780acfd117207bdc4729f7bd972b7cea60609b5b1586ce57,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/routing.md,3954,7155a37ba00ee3f4ce5bacf4cfbafd9ec19bf040fec17c22c36e9d81fd7c5a68,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/core/security-policy.md,4737,57137909ca8ddf6ad2d5328586e9bf29306968706f3bea82a0558ce110a3d77b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/integrations/README.md,2274,2986aac4e2a175e7f646ad0159aaa33bd4d52af79a31b27bf880b0d940afa3e6,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/integrations/ci-cd.md,2799,b416fb12f9f8d8f69e890c156c7a55d63f5c6b93351b61c90f6f8541bc8b8274,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/integrations/github.md,2398,429d504b29224b4d2f5e12842f06a828a24d3d0e96437cd30c1b69b9261b654c,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/integrations/mcp.md,3321,02e4089046ed852d440b9cb973f72e6ae2dacbd710189ddf4b08539e49d3fc4f,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/integrations/obsidian.md,2395,546886074afd1cb8b7e49160984814577e4821b49d900c9e95d7463bd68ac730,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/maintenance/README.md,1469,532cc097e1df350a653ba94242765697bf1954880584d771feb072dffe074622,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/maintenance/migration-and-deprecation.md,3697,8df41079ef7af89e8fbd289b40be34380a191ef86b372e6fd3d731ed39d5bea4,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/maintenance/update-procedure.md,3597,16e5ad2aff44e771f6ff23671127fe415572f8a3fe50b70a1e6a00987a361ede,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/maintenance/validation-checklist.md,4604,0c046ca542d2af8c9d154926e58f374ef18563b611e893249d379b78ba436aa6,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/maintenance/versioning.md,3048,25cb1218a1fe561980b967c9be68500b7be6290355f251a3deaf12bd4ac86fe3,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/prompts/INSTALL-HARNESS.md,6195,54b23dcdab18a9e8e84743d72445f2d2b1af09943ea1b60438163eba914a60b0,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/prompts/README.md,1325,8b65bf62f77af3225aebbcaa49c97a38477c39b965a8d0c533d3d216f577ac48,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/prompts/RECOVERY.md,3509,2b4c2b09d819e4078387380b31cd6de6cbbff656a9bbfe25d37407f931b7c1a5,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/README.md,4052,8eb2f3fed67fcb713172b72e0b7b2c762f8ced103a0b60690aa65770426859e6,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/aliases.json,214918,80a400ef3a776747418efbe7dca93db760f80c255da82c6c6aa7d426024dcb4a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/approvals.md,2918,8b8af5e530468ebc324aef923f9c1773e15105cae95ffada7581793b238cdc88,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/backlinks.json,686839,894355d445d917f3d468002d1a44b722e5e51c11ab41a352cd213befe3b9291a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/catalog.json,361366,c52d3fa4a798021cca65a2fe60185c3bd200d862f08924a71f45b5e060cc49ac,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/catalog.md,64947,a0f19a0e2dd96dabc4f84c94d64b9cb1b3b727f794d371712d853e727f23f999,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/changelog.md,2259,6bfc25d576d5810460e5949461e37575865cd80a4901f7e20aaca59989858ea8,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/core-routing.md,2673,21c2621d15b983931578fd2cc2609f4a83bb8e2a074ddee85a796277bf2454a8,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/installer-prompt.md,2908,d34f8eceb47924eab037ad1476deb56abd54f7acce42b5aaecbb37a410a64b13,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/language.md,2370,510c623e2b7b67c09da0c6bcbe12cec8f22acbc4da7fd14d72163726dbd19a3c,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/provenance.md,2823,2d56c2bb183126f5cf2420a4987e68bfc7e6cbf0c22ae7b7b6440c8d217bb00b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/unslop-wrapper.md,3585,282693929fe46f8d93c105448c3a9f972a4a6cc8800615a444c8568b0ff41d6f,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/registry/versioning.md,2503,1547b0d820dc235ea4a6b308c31b88d828556ffd1e739bcc52371b8ff455375a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/scripts/README.md,3284,0e2a45d79517a63c126f28142d9b33b80bb433ffd0685d440ced34aaef9ce7c8,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/scripts/_common.py,26501,06586561a4a58d22118a6aa928edf4653b21ef5231745720a68648373afddd0a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/scripts/audit.py,11379,e0f18131d92061d1e068c89b4546d7ae3cb742ee975907ff99b9cc57bd030f64,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/scripts/budget.py,7832,5c453facd673656f76c673260f397e4ce20f9f566ba9d6de291e24c7c6d094bf,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/scripts/doctor.py,10826,bdef086e6446bb86531cf02b8ce70c91959a8e1e5e53a61ef37ba1ca34b2af1b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/scripts/duplicates.py,7331,a4bf779b6341eacdc804ea8aa341a622ab810bcefa94deda3df5d647a942dc71,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/scripts/graph.py,8388,4e4d85dd8c5940618c42e4462197a982cbff54115c8844b32fdba1c7f875e9c1,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/scripts/index.py,14673,b63b8a72ddb71c29d4bfd2969132e971da893e3a59873c175acc993682e36ab9,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/scripts/install.py,11959,72f0c6d8f023a28e902dad06900de7fc412b79bd36cbdd6ab85b5b251ebc2bf3,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/scripts/update.py,10936,74f0c766ba8b333908a0205cba5d1b59da27ac989b228fee3f385b26b0ff04a5,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/scripts/validate.py,18586,11e5cd320471900aa395e1650606b1b3c9578415367fd5e32dbb5d4f0031009e,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/README.md,11052,f5ba28c390992492da20ba64592546bb08e26b03c20baf16c85dc080e5a467df,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/architect/SKILL.md,5809,8a63b2ead9c728714b4cb33d0983a993b50b7116b95c5aa94258b21875a82e6a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/audit/SKILL.md,5550,5dfa822bf9648647f92df95eb4a012b4bfc66794e502cf2771dd7706928ff760,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/backup-check/SKILL.md,4991,ed67aca49adeeb520dbbe203e4a6a767d9fdaa0372a0663779bb0594950ee6c0,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/checkpoint/SKILL.md,4243,845fb90eeb80c4df735a5a83b89e115da9e56d137c89e2a548d12e89b5386abc,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/context-recovery/SKILL.md,4548,c885607eaee184dc2d8835f9ad1a51e770b4d7ff70c61383c82f431151f94f94,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/contract-design/SKILL.md,4615,ac5e0053e48b70878bbffdefb1484c7ae375bbb98d4512ad0dfc4e87a9478c0f,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/cost-estimate/SKILL.md,4280,bc2f8422bacb3e33629a35759085ecafeac12be6abaea3ac52d6f7eacdf9767f,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/data-model/SKILL.md,4458,761d43a15b6470c555bb69cb34283ed3e8eeb7e3a3b9aa162c55777588fe7f6e,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/debug/SKILL.md,4399,45007fe9477986e1e946bd7d1b25cefc6cf981f74fc70eaf506f7a791d3ab942,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/design/SKILL.md,5304,98da9c10aeaf7f1050fb46d5882ba23b47916cdf6b952d8304a1176b490a3444,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/design-system/SKILL.md,5176,81ced23e33fe722daa13d99881cd129478c123e6c7561c802b6e9dd1a8f46b40,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/dispute-resolution/SKILL.md,5033,48a6e600005785d82a4d35a00d26bf6f2b9485abe2d42dc5093bb60a7bdc8b7c,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/docs/SKILL.md,4785,c2eacd5839a9862091c25fb128bc4fe27f908f57e2eb42a164c3ec8a17f7878b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/doctor/SKILL.md,4825,bfa560b639cbd59308d996aaeb90d94d9fef56eb152dd728c45b443fab794470,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/feature/SKILL.md,4541,bd924dbdc0a6a964b4deb188155ca78e393dcc2a9aca56f3dd954de762198f75,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/file-ownership/SKILL.md,4508,467fc07c40308bf0528df314a6a71dd93975a2f83f0cd635d3e68dc2c3e35a66,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/finding-triage/SKILL.md,4838,0239b67ce198e5a4cb854aa00cefccd4e34e485f30da85accd3d8cfdc6091277,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/fix/SKILL.md,4223,19ef12200e1ee2dff367ac03b8624c3593465dc9dde405b900c651afa3a98c2e,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/gap-analysis/SKILL.md,4510,adb4e30f9ace4c748b6c5b01f54646b85b5dbcc4d75cb74ab8f651a50a3773d4,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/grill-me/SKILL.md,5691,5abd5984eaa6bb523dcb7bb587c3f560709a47434fd3da6ddb3421da8e2cd786,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/handoff/SKILL.md,5761,15b1330a870d3b57c311320a553ca5ab3634df66b60263dc73650a9b8bda086f,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/help/SKILL.md,3443,9fb476544cc38db3b8166680706bb255c64938e9207ac2da678724a3a08c4a32,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/impact-analysis/SKILL.md,4594,c8dcc57ea006de3bd74dc9bf459a4334ea46eb03c4d7b3e8993a35287bf37c0b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/implement/SKILL.md,5717,12d4dc0e888a8bdfc8e658bdf21c306a39693a97eeadcdedbc37a1f26fc1e2ac,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/import-validation/SKILL.md,5294,96cff014e69696a482b8be01d18bd64df6493dfd965b1a479f87ce9f9f15c2da,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/improve/SKILL.md,5883,a3cd27c2920930865730c489d2831457cdd264e6ca8a3957800c6135c0386b71,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/independent-recheck/SKILL.md,5097,328ab106db65d66cb17e2ae8b9a7e1f7d663f8b935b086d9038a079773c5fbe8,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/init/SKILL.md,5378,d64fd3c6c66cb6b450b9665c1a25dc124ee44b07dd8e24fb1dc694e352d6ff73,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/install-discovery/SKILL.md,4380,47f352e5dcd63f936ccc70a785a38f86f3b3e20558631d00b705f77d72f3cc97,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/integration/SKILL.md,4830,9f464cf67344ed624126dcf75bce142f9a77ad4ed636fe60f9602441fd1f199a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/learn/SKILL.md,4329,4b81e607118c83789717ad17568bfa371df6bde9a71e3a236eb901c239cb82f9,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/migration-plan/SKILL.md,4796,c569e8c50a164c104837f4d77b746a4eeeebd472f3f332d6d313bd783bced859,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/model-routing/SKILL.md,4735,2af430e0faac6c0ff71cd869a175ada649b6fcae9770cb6b0f9c507003c2dacc,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/plan/SKILL.md,5553,ee234ca193a97cde3cba18b1d8b6b3bc792f600b9503ec41770007237d4252ba,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/plan-critique/SKILL.md,4652,a6a7b7d821d8900f8235bc9d9bc525412cb998f2c569073036209995f286f86b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/polish/SKILL.md,4977,65a36a8a7d85673ba5fea69a76179fb2f5f3696b7e9492e94650ed9e93b03b73,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/prompt-engineering/SKILL.md,9371,4cb6bb4121fdf9ea0f31b59e1dfe12a649e83bf56dfcef466483fb726b637f03,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/prototype/SKILL.md,4726,0d9cfd530a01a5ad779492155ff7364f49ba17ce82447dbf2f370e103961c2d8,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/provider-selection/SKILL.md,4866,76bb511b271a23b1f7d476cd17697242f695a44072920ccc6d5d406b81c406a8,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/question-filter/SKILL.md,4360,d4a8ebf2171853768151441dc2b2b83db5e661b1ca74fc707986596e18a2a96b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/refactor/SKILL.md,10426,0df42c078b04ccee8debb4dddcfe58f6d15ed429b85415482724b3d056cc5824,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/release/SKILL.md,5474,1c1e5b1e8eea6f3399af33adb1efb953bae16e342782a5d69e6e4f042dd435a2,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/remediation/SKILL.md,4536,1d26dffd13d03cae4a343fcb2353d9d19ccbeed71a92df529922908405cdf9d1,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/resume/SKILL.md,4252,faed8da2e297d74e11005ece92de05fa41504f29ad7015d18cd123103cbb6f60,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/reuse-review/SKILL.md,4100,487a26a573c8d6bb2158df9a8209cf3e10103e7418e2efdc3eefff87dbf5c967,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/review/SKILL.md,8988,b6d1860a49bd6d45fb7701a248fae42a14e15c5ecdac03554d63607cfb1cd693,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/rollback-plan/SKILL.md,4512,a80b3cdc129a7a4893df7278e6116b5f8b6d5ccdeed200e57d725f0d5ed7852b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/scope-filter/SKILL.md,4388,e7030bb3f079756c3cf7fac52637478fb657ae7bdbf63e53577637b186e61773,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/security/SKILL.md,7621,e87183205d5086c92d6f55bacc8c4d7e4776fcd37dd7a0650a8559508b226a21,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/source-review/SKILL.md,5219,1248c82924a645e2dc12485892f62bce217e89420ca46a67e10a506c77c3fe7b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/status/SKILL.md,3735,82fd40836280472b4ce18bfbf62d9fc1843e00d2cc094ffe6520c9c05e676e13,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/task-split/SKILL.md,4318,ea273c3d50110a68515a8559e91e08f0f2b69c3af00d38cc36bcd0acf94183e4,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/test/SKILL.md,5345,d2bed8c4a5b7424c0159a3706650441a7dcd06ced636e531b81c322596103753,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/unslop/SKILL.md,9127,36af1ea88363f6c3b3544033c2c2223767856a23c788745c1f101730d8c6f127,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/unslop-code/SKILL.md,4603,8bb1785c6b66bb82e4996486cd092168f66609c9e4f46fd6ab9d4039dacd5268,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/update/SKILL.md,5117,f5414f6dd5bd729846b142d37f81246f30aa4d6153e72840d6dd28bb22c72ecd,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/skills/ux-audit/SKILL.md,5412,a931ae35a6a0e71c63ab036d5bd8a5a0ee7c0874d3acc53de220f9fd1345763e,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/ADR.md,2017,0846dcf85175b7f6af884879af53321fed9f46873723c13217bea34d54054255,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/CHECKPOINT.md,2077,e5eee4bbc86e1116e48f0831089d3107124669bbc1a32a03d56d84f43c48a7c0,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/FINDING.md,2801,2db106577c0ee636524e06661c643f015037daf4b9c6e669ad9b1dabdb7a3277,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/INTERVIEW.md,1903,3be653c0c745ff8b23b47f88260109db1fb180ee4df11d2f00510ada6b3963a9,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/KNOWLEDGE.md,2116,2a1cded3931d9d9342ab625b3f8c378590d80ec444ade9321fc17298a14ce172,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/OVERRIDE.md,1470,86f4ccf7ce090a93f13f62a3e7cb5d248740a8c78e6102f12e59d2195301f9cc,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/PLAN.md,3624,79f40d626f9710cea091199014386aaf6a819743b59bfecc24d7b3e4901b25a5,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/PROJECT-CONSTITUTION.md,2470,c479492f72c70ee83b531099ad5063723ab003ac18dea49b0022429c2b9e9ef2,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/README.md,3678,5c079bac6343fff59970b4bdb5d8e7322cf4b9f922ddbd1b548f66b7dd7a03a4,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/ROLE.md,1906,c8298f61ce8557ae9d9e4e50d9248605ac5fcb12bbfed8b10cb65fcfb64049ed,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/SKILL.md,2216,6573e330840cf5122a46aa0f2ffc04c9cda092a07d72da8cd046e80b6a8dfab9,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/SOURCE.md,2004,d5b5eb5ea4e115623625969d8d1aac795907bb06ea309620fdd88be08bad30fd,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/START-HERE.md,1930,cde055da852a5959f52a9555b2a119b4195716ba59583f8a719fcf01c379b23b,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/TASK.md,2138,4838a5e1476dbf5813dbfa8b925156b98462f55640958b08c7c95a3734401dd7,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/templates/WORKFLOW.md,1991,b0152151942cf081689bb7c9a791559ed4a9a7a2c94dbcee7b7a81b8bc349171,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/vendor/README.md,2963,d48921dd1c8b09a06223c9cd8b05d9ee1e4010c727758ae95a1e26d6797ae9cc,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/vendor/unslop/ATTRIBUTION.md,1019,e685fb8e9416800b065c7aba6036a12234191b8765270ecb42684cd9611be2a2,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/vendor/unslop/SOURCE.md,3465,fd8e38ecc4c149614cfdac9db031163635b5a6e67863461dc16e6f4cdc83a773,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/README.md,4760,cb6b8017b5f561be8516f2dee66b0c5422ccea711081fd70ac59e03de937fdfe,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/audit-cycle.md,6356,885c9546d1f90758b0c428ab7ebf39f9f7313145ce0db2c213c764a5a3e44cdf,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/bug-fix.md,4843,94bc1860bb313781b396c0c94004f76cb4a331b1e730c92fd24a6f45b99dc96a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/continuation.md,5101,5323fadfb4dad8c43c306c73a5cb23da8272ccf7c0957ffa5e03c53f118566aa,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/existing-project.md,5293,676c9039559f937b3909814709774fd08b839f5035d1e11324f1b64e55546ecc,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/first-release.md,6597,bfaf813a5957b4768f1c617aaafbb173bbb89e9d3796e78789f77d5b4b71a4e0,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/installation.md,4580,722d69a156ffa8cd2dcd9741353e40f3eb6907398e2682b7dfa111f3392a7e3c,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/maintenance.md,5846,15b938cfd0e5d32ceb57f6faf65774e3e83a780d1d5160adebaeaff59ea733ee,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/migration.md,5195,4a24d004d025c1bba5aa7b97c0623483ed40b34adcffee4e88c10becea1b86a1,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/new-feature.md,5637,ffb13baad28d885a1bd304fba7cbd8fb2eebfdeff95d60d8916c24375b1e316d,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/new-project.md,7084,21347410b74af7f3a195a196e496a1b20c47147ce3e3cea9fc72997bd3ba030a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/parallel-delivery.md,6413,ed62903c28d0d7f6959fd37b439e58089eaece9608866a913148d5cd50b30c9a,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/refactoring.md,5155,7867fa6dd6947c1f88569b0109a2d4ec87657d3c17f76575a453675814818194,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/research-import.md,6112,c176bd8a4dd6f63d86b29df90ea94486349ad7d7284b02e746e9d0a336402c96,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,replay/workflows/visual-design.md,6409,cc1d9a417f0491934af88883577eaeb90524b3a4b78dd6ca63948efa9d510be5,replay tree for simulation,True,no
+766d299c-docs-claude-auditoria-fase-4.zip,CHECKSUMS.sha256,60030,5ff407848c68d4248ce7464023691b06e741c9a4ea94efef6bfcd18ac6ca0faf,kit checksums,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,AGY-RETURN.md,5276,83dfd94a1dbebc138ba0305b6bf7f4acba59875cc6947d494b58997e058730b3,deliverable: control document,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,decision-review.csv,29486,e2bca4b1cdb9a7ae5fcaeaa27613b980ccadd44c4dfcd02b8cdec139762fd869,deliverable: data/control table,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,expiration-triggers.csv,93175,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,deliverable: data/control table,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,manifest.csv,19339,ca9af2b509ab27b164346e119d3c499c6fa5462efcbb893e9e9c8d3e2432b44b,deliverable: data/control table,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,pins.csv,115348,cadf9bab991f3164621dc9f43c294164eea1ee06849ec4f7e4a807dd82e5dff0,deliverable: data/control table,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,proposed-edits.csv,15705,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,deliverable: data/control table,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,source-map.csv,132243,ee0beb0a29ecf780687b3c92ba7d1e44b842d0873c8f64ea60e972d9544dd010,deliverable: data/control table,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,sources-supplement.csv,177488,eea12a75d2f2fa1af79d6b1b39931f64af94e310e1090f6ded1ac45f7ee36208,deliverable: data/control table,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,unresolved.md,6882,b6a02ad3fca5a8c96f657cdc17deaa6fd63b3a15ba8e4a56f5f6442ee18f1b48,deliverable: control document,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,url-verification.csv,14119,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,deliverable: data/control table,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,validation.md,5519,1a326295e39569c60b6e2ad016b91f8ac987d674d74b9ec464623755ecc069c0,deliverable: control document,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-013/harness-prompting-and-eval-case.md,6739,e0f38ec1aa2deea35b379ee3ce85be051afb6ec6525e3b01b764d84e689aea77,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-014/clean-architecture-and-boundary-enforcement.md,6583,1f44c3e68649d6ef85446fc273e540562971917b44c0c414a06314cd1c53e165,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-015/multi-agent-empirical-coordination.md,5766,053a38e24e8e0dcaf69053d6c9daf209f128882881183d38be52dc9bfeb77494,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-016/multilang-complexity-and-ci-benchmarks.md,6915,4b35156b65b6ca3a2f183febc4faa014e636dd528c1db55ba9be57bc089e181a,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-017/signed-commit-verification-workflow.md,5156,aa86daa87ffb171c59df1ef317eb508192d9702c7d685bfd021b99c7d1f00080,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-018/pre-review-ci-and-false-positives.md,5805,5a497b7e711814744a2711041e8dea24fe5aae9942b5294725ef9a588cec7ea4,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-019/transactional-equivalence-fakes-vs-real-db.md,5035,d0488271e8bea7f78f20461699c7a95705a730a93902af64d36c88aa9dd4b506,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-020/quantitative-debt-matrix-and-sensitivity.md,5673,b181ed4a3e6a2032d655e4f9080b4fce92c9117322f18c4b1e45ca9dd1ab4842,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-021/asvs-5-and-api-top10-controls.md,8731,f17fae753dddef6bb371a97030d9ce84e64869a8f484a1228c4f7575ba633a37,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-022/agent-harness-cost-and-routing-benchmark.md,5280,489c57ffcd8fe5d537fc3e879c08c509654f918f9b25e4ab88ba52fc6627eb4f,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-028/nextjs-invalidation-semantics.md,5132,5592749ab0a379ef092870204d397568597c5465987af232c6fdb4ec60aab0ac,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-032/electron-sandboxed-preload-esm-constraint.md,4305,7ba8809e3fd98da70b21fee534b49bcbc5e478143ceabab90031857dadae1eaf,deliverable: additive fragment,True,no
+92de5189-docs-neon-phase3-refinement-v2.zip,content/GAP-038/rag-bm25-and-decision-tradeoffs.md,5659,9c83885a1ec17aad154e9b6326fa6bec921da7fa28ff5654066094bffe6f8df7,deliverable: additive fragment,True,no

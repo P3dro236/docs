@@ -1,0 +1,20 @@
+item,type,target_file,condition,depends_on,reason
+GAP-028 proposed edit,propose_edit,knowledge/frontend/nextjs.md,apply together with GAP-028 fragment,GAP-028 fragment,Matches Next.js revalidateTag docs (lastUpdated 2026-11-16); next 16.5.x released
+GAP-028 fragment,add_fragment,knowledge/frontend/nextjs.md,strip the two HTML comment header lines,GAP-028 edit,Verified against primary docs
+GAP-032 proposed edit (preload.mjs -> preload.cjs),propose_edit,knowledge/platforms/desktop-electron-and-tauri.md,edit only; fragment is BLOCKED,none,Correct on its own; Electron docs: sandboxed preloads cannot use ESM
+GAP-013 fragment,add_fragment,knowledge/ai/prompting.md,optional editorial note on host neutrality,none,Sources verified (Anthropic harness/evals posts; Claude Code best practices)
+GAP-014 fragment,add_fragment,knowledge/architecture/pragmatic-architecture-and-boundaries.md,reword the Martin paraphrase (F-18) in the same commit,none,Versions verified on Maven Central/NuGet/npm
+GAP-019 fragment,add_fragment,knowledge/quality/regression-and-characterization-testing.md,none,none,Correct and scoped
+GAP-052 proposed edit,propose_edit,knowledge/engineering/programming-paradigms.md,also update frontmatter sources (F-15); title date: first published 2014,none,Replacement URL opened
+GAP-056 proposed edit,propose_edit,knowledge/data/caching-in-memory-and-key-value.md,also update frontmatter sources,none,Replacement URL opened; lists LRM policies
+GAP-057 proposed edit,propose_edit,knowledge/data/query-access-and-n-plus-one.md,also update frontmatter sources,none,Replacement URL opened
+GAP-066 proposed edit,propose_edit,knowledge/products/developer-tools-and-productivity.md,also update frontmatter sources; body palette claim needs a source (F-20),none,Replacement opened; scope narrowed honestly
+GAP-067 proposed edit,propose_edit,knowledge/styles/saas-and-corporate.md,also update frontmatter sources,none,Replacement opened
+GAP-068 proposed edit,propose_edit,knowledge/styles/brutalism-and-neo-brutalism.md,also update frontmatter sources,none,Replacement opened
+GAP-069 proposed edit,propose_edit,knowledge/product/roadmap-and-launch.md,also update frontmatter sources,GAP-071 (same file; disjoint lines),Replacement opened
+GAP-071 proposed edit,propose_edit,knowledge/product/roadmap-and-launch.md,also update frontmatter sources,GAP-069,Replacement opened (high-integrity commitments only briefly mentioned)
+expiration-triggers.csv (122 of 124 rows),data,50 files (as review metadata),exclude knowledge.platforms.electron and knowledge.ai.rag rows until corrected; store compactly,none,Sets reconciled 124/124; 4 fields present
+decision-review.csv,review overlay,none (not article content),reclassify A094 and A097 to missing_decision,none,Headings verified 32/32
+url-verification.csv,advisory data,none,use Claude sources/url-reverification.csv verdicts,none,Advisory only
+sources-supplement.csv + source-map.csv,scaffold,none,do not treat Claim Supported or Retrieved as verification evidence,none,Keys reconciled 539/539
+pins.csv (53 rows classed pinned or pinned_edition_or_wording),data,see sources/pins-review.csv,apply after sampling; rolling rows only as explicit "rolling" labels,none,Structure sound; 4 pins verified by Claude

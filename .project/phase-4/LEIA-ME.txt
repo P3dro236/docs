@@ -1,0 +1,8 @@
+Extraia o ZIP fora do repositório. Abra docs-20261221/index.html para consultar sem instalar.
+Para instalar, execute ORGANIZAR.cmd no Windows com Git for Windows instalado.
+Se o Git estiver em outro caminho, abra o Git Bash nesta pasta e rode bash instalar.sh "C:/caminho/para/Desktop".
+O destino é Desktop/docs/.agents/docs-20261221. Se faltar o clone, ele será criado em staging.
+Em clone existente, o instalador exige origin P3dro236/docs, staging e árvore limpa.
+Faz pull --ff-only antes de copiar. Se a revisão mudar, o pull permanece, mas a cópia é interrompida.
+Para desfazer a organização, mova apenas docs-20261221 para fora de .agents.
+O instalador não publica nada. O painel é uma fotografia de 21/12/2026, sem sincronização automática.

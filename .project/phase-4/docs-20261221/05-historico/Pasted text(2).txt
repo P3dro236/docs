@@ -1,0 +1,435 @@
+Ran command: Check Postgres, Docker, and remote refs (`echo "=== POSTGRES / DOCKER CHECK ===" && which psql postgres initdb docker pg_ctl 2>&1 || true && (docker info 2>&1 | head -n 10 || true) && echo "=== REMOTE REFS ===" && git -C /home/antigravity/P3dro236/docs ls-remote origin`)
+Ran command: Analyze 194 IDs, links, expiration (`python3 - <<'PY'
+import csv
+from collections import Counter
+from pathlib import Path
+
+ev = Path("/home/antigravity/fase3-revalidation/extracted/evidencias-v2")
+mat = list(csv.DictReader((ev / "05-Matriz.csv").open(encoding="utf-8-sig")))
+rub = list(csv.DictReader((ev / "06-Rubrica.csv").open(encoding="utf-8-sig")))
+links = list(csv.DictReader((ev / "15-Links.csv").open(encoding="utf-8-sig")))
+exp = list(csv.DictReader((ev / "16-Expiração.csv").open(encoding="utf-8-sig")))
+
+print("05-Matriz headers:", list(mat[0].keys()))
+for col in list(mat[0].keys()):
+    vals = Counter(r[col] for r in mat)
+    if len(vals) <= 15:
+        print(f"  Matriz[{col}]:", dict(vals))
+
+print("\n05-Matriz partial breakdown by (Destino, Operação, Nível técnico):")
+rub_by_file = {r["Arquivo"]: r for r in rub}
+c = Counter()
+for r in mat:
+    st = r.get("Status documental") or r.get("Cobertura") or r.get("Estado") or ""
+    # find the column with ~194 / ~187
+    for k, v in r.items():
+        if v.lower() in ("parcial", "partial", "completo", "inconclusivo"):
+            st = f"{k}={v}"
+            break
+    fpath = r.get("Caminho") or r.get("Arquivo") or ""
+    rr = rub_by_file.get(fpath, {})
+    c[(st, rr.get("Destino", "?"), rr.get("Nível técnico", "?"))] += 1
+for k, v in sorted(c.items()):
+    print(f"  {v:3d} | {k}")
+
+print("\n15-Links headers:", list(links[0].keys()), "rows:", len(links))
+for col in list(links[0].keys()):
+    vals = Counter(r[col] for r in links)
+    if len(vals) <= 10:
+        print(f"  Links[{col}]:", dict(vals))
+
+print("\n16-Expiração headers:", list(exp[0].keys()), "rows:", len(exp))
+for col in list(exp[0].keys()):
+    vals = Counter(r[col] for r in exp)
+    if len(vals) <= 10:
+        print(f"  Exp[{col}]:", dict(vals))
+PY`)
+Ran command: Inspect Fontes and Medium articles (`python3 - <<'PY'
+import csv
+from collections import Counter
+from pathlib import Path
+
+ev = Path("/home/antigravity/fase3-revalidation/extracted/evidencias-v2")
+fontes = list(csv.DictReader((ev / "17-Fontes.csv").open(encoding="utf-8-sig")))
+print("17-Fontes headers:", list(fontes[0].keys()), "rows:", len(fontes))
+for col in list(fontes[0].keys()):
+    vals = Counter(r[col] for r in fontes)
+    if len(vals) <= 12:
+        print(f"  Fontes[{col}]:", dict(vals))
+
+mat = list(csv.DictReader((ev / "05-Matriz.csv").open(encoding="utf-8-sig")))
+rub = list(csv.DictReader((ev / "06-Rubrica.csv").open(encoding="utf-8-sig")))
+rub_by_file = {r["Arquivo"]: r for r in rub}
+
+print("\n=== 194 PARCIAL IDs BY (Operação, Destino, Nível técnico, Has_Schema_Issue) ===")
+c = Counter()
+for r in mat:
+    if r["Cobertura"] == "Parcial":
+        rr = rub_by_file[r["Caminho"]]
+        has_schema = bool(rr["Pendências de schema"].strip() and rr["Pendências de schema"].strip() != "Nenhuma")
+        c[(r["Operação"], rr["Destino"], rr["Nível técnico"], has_schema)] += 1
+for k, v in sorted(c.items()):
+    print(f"  {v:3d} | {k}")
+
+print("\n=== 1 INCONCLUSIVA ID ===")
+for r in mat:
+    if r["Cobertura"] == "Inconclusiva":
+        print(r["ID"], r["Artigo"], r["Caminho"], r["Impacto ou ressalva"])
+
+print("\n=== 33 MÉDIA ARTICLES IN 06-Rubrica ===")
+for r in rub:
+    if r["Nível técnico"] == "Média":
+        print(f"  {r['Chave']} | pts={r['Pontos']:5s} | {r['Destino']:10s} | {r['Arquivo']} | {r['Risco ou limite'][:110]}")
+PY`)
+Ran command: Check Postgres apt and Docker daemon (`apt-cache policy postgresql-16 postgresql 2>&1 | head -n 15 && docker ps 2>&1 || true`)
+Hand off Phase 3 completion plan
+Ran command: Install PostgreSQL 16 (`sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-16 && /usr/lib/postgresql/16/bin/psql --version`)
+Ran command: Test A069 with Go 1.24.3 (`python3 - <<'PY'
+import json, re, subprocess, tempfile
+from pathlib import Path
+
+p = Path("/home/antigravity/P3dro236/docs/knowledge/languages/go.md")
+text = p.read_text(encoding="utf-8")
+blocks = re.findall(r"```go\r?\n(.*?)\r?\n```", text, flags=re.DOTALL)
+print(f"Found {len(blocks)} go block(s) in A069")
+results = []
+for i, code in enumerate(blocks, 1):
+    with tempfile.TemporaryDirectory() as td:
+        tdir = Path(td)
+        (tdir / "go.mod").write_text("module example.com/a069test\n\ngo 1.24\n", encoding="utf-8")
+        # Check if snippet has package decl
+        src = code if re.search(r"^\s*package\s+", code, flags=re.MULTILINE) else "package main\n\n" + code
+        (tdir / "main.go").write_text(src + "\n", encoding="utf-8")
+        fmt_p = subprocess.run(["gofmt", "-e", str(tdir / "main.go")], capture_output=True, text=True)
+        build_p = subprocess.run(["go", "build", "."], cwd=tdir, capture_output=True, text=True)
+        res = {
+            "block": i,
+            "has_package_decl": bool(re.search(r"^\s*package\s+", code, flags=re.MULTILINE)),
+            "lines": len(code.splitlines()),
+            "gofmt_exit": fmt_p.returncode,
+            "gofmt_stderr": fmt_p.stderr.strip(),
+            "go_build_exit": build_p.returncode,
+            "go_build_stderr": build_p.stderr.strip()[:600],
+            "code_preview": "\n".join(code.splitlines()[:8]),
+        }
+        results.append(res)
+        print(json.dumps(res, indent=2))
+Path("/home/antigravity/fase3-revalidation/logs/test-a069-go124.json").write_text(
+    json.dumps({"go_version": subprocess.check_output(["go", "version"], text=True).strip(), "blocks": results}, indent=2),
+    encoding="utf-8",
+)
+PY`)
+Created 07_full_quality_and_gaps.py
+Ran command: Run A011 on PostgreSQL 16.16 (`python3 - <<'PY'
+import json, shutil, subprocess
+from pathlib import Path
+
+pg_bin = Path("/usr/lib/postgresql/16/bin")
+data_dir = Path("/tmp/pg16-a011-test")
+sock_dir = Path("/tmp/pg16-a011-sock")
+log_file = Path("/tmp/pg16-a011.log")
+
+for p in (data_dir, sock_dir):
+    if p.exists():
+        shutil.rmtree(p)
+sock_dir.mkdir(parents=True)
+
+started = False
+try:
+    subprocess.run([str(pg_bin / "initdb"), "-D", str(data_dir), "-U", "postgres", "--auth=trust", "--no-instructions"], check=True, capture_output=True, text=True)
+    subprocess.run([str(pg_bin / "pg_ctl"), "-D", str(data_dir), "-l", str(log_file), "-o", f"-k {sock_dir} -h ''", "start"], check=True, capture_output=True, text=True)
+    started = True
+
+    def run_sql(sql: str, db: str = "postgres") -> str:
+        p = subprocess.run([str(pg_bin / "psql"), "-h", str(sock_dir), "-U", "postgres", "-d", db, "-v", "ON_ERROR_STOP=1", "-At"], input=sql, check=True, capture_output=True, text=True)
+        return p.stdout.strip()
+
+    ver = run_sql("SELECT version();")
+    run_sql("CREATE DATABASE a011_test;")
+    run_sql("""
+    CREATE TABLE orders (id TEXT PRIMARY KEY, status TEXT NOT NULL, version INT NOT NULL);
+    CREATE TABLE outbox_events (id TEXT PRIMARY KEY, aggregate_id TEXT NOT NULL, event_type TEXT NOT NULL, payload JSONB NOT NULL);
+    """, db="a011_test")
+
+    # Case 1: Original Neon 2-statement SQL (version mismatch: actual=2, expected=1)
+    run_sql("INSERT INTO orders VALUES ('o1', 'open', 2);", db="a011_test")
+    case1_raw = run_sql("""
+    BEGIN;
+    UPDATE orders SET status = 'paid', version = version + 1 WHERE id = 'o1' AND status = 'open' AND version = 1;
+    INSERT INTO outbox_events (id, aggregate_id, event_type, payload) VALUES ('e1', 'o1', 'billing.order.paid.v1', '{"amount":100}'::jsonb);
+    COMMIT;
+    SELECT 'order_ver=' || version || '|status=' || status FROM orders WHERE id = 'o1';
+    SELECT 'outbox_count=' || COUNT(*) FROM outbox_events;
+    """, db="a011_test")
+
+    # Reset for Case 2
+    run_sql("TRUNCATE orders, outbox_events; INSERT INTO orders VALUES ('o1', 'open', 2);", db="a011_test")
+
+    # Case 2: Patched Branch 3 writable CTE (version mismatch: actual=2, expected=1)
+    case2_raw = run_sql("""
+    BEGIN;
+    WITH updated AS (
+      UPDATE orders SET status = 'paid', version = version + 1
+      WHERE id = 'o1' AND status = 'open' AND version = 1
+      RETURNING id
+    )
+    INSERT INTO outbox_events (id, aggregate_id, event_type, payload)
+    SELECT 'e2', id, 'billing.order.paid.v1', '{"amount":100}'::jsonb
+    FROM updated;
+    COMMIT;
+    SELECT 'order_ver=' || version || '|status=' || status FROM orders WHERE id = 'o1';
+    SELECT 'outbox_count=' || COUNT(*) FROM outbox_events;
+    """, db="a011_test")
+
+    # Case 3: Patched Branch 3 writable CTE (matching version: actual=2, expected=2)
+    case3_raw = run_sql("""
+    BEGIN;
+    WITH updated AS (
+      UPDATE orders SET status = 'paid', version = version + 1
+      WHERE id = 'o1' AND status = 'open' AND version = 2
+      RETURNING id
+    )
+    INSERT INTO outbox_events (id, aggregate_id, event_type, payload)
+    SELECT 'e3', id, 'billing.order.paid.v1', '{"amount":100}'::jsonb
+    FROM updated;
+    COMMIT;
+    SELECT 'order_ver=' || version || '|status=' || status FROM orders WHERE id = 'o1';
+    SELECT 'outbox_count=' || COUNT(*) FROM outbox_events;
+    """, db="a011_test")
+
+    def parse_cnt(raw: str) -> int:
+        for line in raw.splitlines():
+            if line.startswith("outbox_count="):
+                return int(line.split("=")[1])
+        return -1
+
+    report = {
+        "executed_in_postgres16": True,
+        "pg_version": ver,
+        "case1_original_mismatch_transcript": case1_raw,
+        "case1_original_mismatch_outbox_count": parse_cnt(case1_raw),
+        "case2_cte_mismatch_transcript": case2_raw,
+        "cte_mismatch_outbox_count": parse_cnt(case2_raw),
+        "case3_cte_match_transcript": case3_raw,
+        "cte_match_outbox_count": parse_cnt(case3_raw),
+    }
+    Path("/home/antigravity/fase3-revalidation/logs/test-a011-postgres16.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
+finally:
+    if started:
+        subprocess.run([str(pg_bin / "pg_ctl"), "-D", str(data_dir), "-m", "immediate", "stop"], capture_output=True)
+    for p in (data_dir, sock_dir):
+        if p.exists():
+            shutil.rmtree(p)
+    if log_file.exists():
+        log_file.unlink()
+PY`)
+Ran command: Run quality and gap script (`python3 /home/antigravity/fase3-revalidation/scripts_sim/07_full_quality_and_gaps.py`)
+Ran command: Merge branches into staging (`git fetch origin && echo "=== PRE-MERGE REMOTE ===" && git ls-remote origin && echo "=== LOCAL STATUS ===" && git status && echo "=== MERGING INTO STAGING ===" && git checkout staging && git merge --no-ff docs/phase-3-import-content -m "merge(staging): integrate docs/phase-3-import-content" && git merge --no-ff fix/phase-3-structural-metadata -m "merge(staging): integrate fix/phase-3-structural-metadata" && git merge --no-ff fix/phase-3-local-technical-corrections -m "merge(staging): integrate fix/phase-3-local-technical-corrections" && echo "main=$(git rev-parse main)" && echo "staging=$(git rev-parse staging)" && echo "scripts_diff=$(git diff 0b041e00882253f23a861bb32b64cae3a58a7331..staging -- scripts/ | wc -l)"`)
+Ran command: Run 6 validators on staging (`python3 - <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+
+repo = Path("/home/antigravity/P3dro236/docs")
+logs = Path("/home/antigravity/fase3-revalidation/logs")
+orig_cov = "/home/antigravity/fase3-revalidation/extracted/COVERAGE.csv"
+upd_cov = "/home/antigravity/fase3-revalidation/deliverables/UPDATED-COVERAGE.csv"
+
+cmds = [
+    ("index-1", ["scripts/index.py", "--root", ".", "--strict", "--json"]),
+    ("index-2", ["scripts/index.py", "--root", ".", "--strict", "--json"]),
+    ("validate", ["scripts/validate.py", "--root", ".", "--json"]),
+    ("duplicates", ["scripts/duplicates.py", "--root", ".", "--json"]),
+    ("graph", ["scripts/graph.py", "--root", ".", "--json"]),
+    ("doctor", ["scripts/doctor.py", "--root", ".", "--json"]),
+    ("audit-orig-coverage", ["scripts/audit.py", "--root", ".", "--coverage", orig_cov, "--json"]),
+    ("audit-updated-coverage", ["scripts/audit.py", "--root", ".", "--coverage", upd_cov, "--json"]),
+]
+
+reg_files = ["catalog.json", "catalog.md", "aliases.json", "backlinks.json"]
+snap1 = None
+summary = []
+for name, args in cmds:
+    cmd = [sys.executable, *args]
+    p = subprocess.run(cmd, cwd=repo, capture_output=True, text=True)
+    (logs / f"staging-integrated-{name}.json").write_text(p.stdout, encoding="utf-8")
+    if p.stderr:
+        (logs / f"staging-integrated-{name}.stderr.txt").write_text(p.stderr, encoding="utf-8")
+    if name == "index-1":
+        snap1 = {f: (repo / "registry" / f).read_text(encoding="utf-8") for f in reg_files}
+    if name == "index-2":
+        snap2 = {f: (repo / "registry" / f).read_text(encoding="utf-8") for f in reg_files}
+        assert all(snap1[f] == snap2[f] for f in reg_files), "Registry NOT idempotent!"
+    parsed = json.loads(p.stdout) if p.stdout.strip().startswith("{") else {}
+    rec = {
+        "name": name,
+        "command": " ".join(cmd),
+        "exit_code": p.returncode,
+        "status": parsed.get("status"),
+        "entries_count": parsed.get("entries_count"),
+        "aliases_count": parsed.get("aliases_count"),
+        "warnings_count": len(parsed.get("warnings", [])) if isinstance(parsed.get("warnings"), list) else None,
+        "findings_count": len(parsed.get("findings", [])) if isinstance(parsed.get("findings"), list) else None,
+        "unreachable_count": parsed.get("unreachable_count"),
+        "coverage": parsed.get("coverage"),
+        "doctor_summary": parsed.get("summary"),
+    }
+    if name.startswith("audit-"):
+        from collections import Counter
+        rec["audit_rules"] = dict(Counter(f["rule"] for f in parsed.get("findings", [])))
+    summary.append(rec)
+    print(json.dumps(rec))
+
+(logs / "staging-integrated-summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+PY
+git diff e42b323..17cad7e > /home/antigravity/fase3-revalidation/diffs/04-technical-doc-fixes-actual-branch3.patch && git status && echo "=== CLEAN CHECK OK ==="`)
+Ran command: Push staging and verify refs (`git push origin staging && echo "=== POST-PUSH REMOTE REFS ===" && git ls-remote origin && mkdir -p /home/antigravity/fase3-revalidation/git && git log --graph --oneline --decorate 0b041e00882253f23a861bb32b64cae3a58a7331..staging > /home/antigravity/fase3-revalidation/git/staging-log-graph.txt && cat /home/antigravity/fase3-revalidation/git/staging-log-graph.txt && printf "main=%s\nstaging_base=0b041e00882253f23a861bb32b64cae3a58a7331\nstaging_integrated=%s\ndocs_import=%s\nstruct_meta=%s\ntech_fixes=%s\n" "$(git rev-parse main)" "$(git rev-parse staging)" "$(git rev-parse docs/phase-3-import-content)" "$(git rev-parse fix/phase-3-structural-metadata)" "$(git rev-parse fix/phase-3-local-technical-corrections)" > /home/antigravity/fase3-revalidation/git/commit-shas.txt && cat /home/antigravity/fase3-revalidation/git/commit-shas.txt`)
+Created TEST-INTEGRITY-REPORT.md
+Created QUALITY-REEVALUATION.md
+Ran command: Append domain and alert tables (`python3 - <<'PY'
+import csv, json
+from pathlib import Path
+
+root = Path("/home/antigravity/fase3-revalidation")
+qsum = json.loads((root / "logs/07-full-quality-summary.json").read_text(encoding="utf-8"))
+high = list(csv.DictReader((root / "tables/HIGH-ALERTS-15-STATUS.csv").open(encoding="utf-8")))
+
+# Append exact per-domain table & 15 High Alerts table to QUALITY-REEVALUATION.md
+qpath = root / "deliverables/QUALITY-REEVALUATION.md"
+qtxt = qpath.read_text(encoding="utf-8")
+
+dom_lines = [
+    "\n### Exact Mean by Domain (All 162 Articles)\n",
+    "\n| Domain | Files | Before Mean (v2) | After Mean (`staging`) | Delta |",
+    "|---|---:|---:|---:|---:|",
+]
+b_doms = qsum["before_stats"]["domain_means"]
+a_doms = qsum["after_stats"]["domain_means"]
+for dom in sorted(a_doms):
+    bm = b_doms[dom]["mean"]
+    am = a_doms[dom]["mean"]
+    cnt = a_doms[dom]["count"]
+    dom_lines.append(f"| `{dom}` | {cnt} | {bm:.2f} | **{am:.2f}** | {am-bm:+.2f} |")
+
+ha_lines = [
+    "\n## 7. Individual Status of All 15 High-Severity Findings\n",
+    "\n| Key | File | v2 | After | Δ | Test Category | Status | Residual Risk |",
+    "|---|---|---:|---:|---:|---|---|---|",
+]
+for h in high:
+    ha_lines.append(
+        f"| `{h['article_key']}` | `{h['file_path']}` | {h['v2_score']} | **{h['after_score']}** | {h['delta']} | {h['test_category']} | {h['current_status']} | {h['residual_risk']} |"
+    )
+
+qpath.write_text(qtxt + "\n" + "\n".join(dom_lines) + "\n" + "\n".join(ha_lines) + "\n", encoding="utf-8")
+print("Appended domain & 15 high alerts tables to QUALITY-REEVALUATION.md")
+PY`)
+Created VALIDATION-RESULTS.md
+Created NEON-REFINEMENT-PROMPT.md
+Created 08_build_handoff_zips.py
+Ran command: Build and verify handoff ZIPs (`python3 /home/antigravity/fase3-revalidation/scripts_sim/08_build_handoff_zips.py && ls -lh /home/antigravity/fase3-revalidation/packages/*.zip`)
+Attached project resource: phase-3-audit-handoff.zip
+Attached project resource: neon-refinement-handoff.zip
+
+Todas as 7 atividades solicitadas foram concluídas, **as três branches foram integradas e enviadas para `staging`**, **`main` permaneceu 100% intacta**, a **Fase 4 não foi iniciada**, e os **dois pacotes ZIP obrigatórios foram gerados, validados e anexados ao projeto para download**.
+
+---
+
+### 1. Integração e Estado do Repositório (`staging` atualizada)
+
+- **Endereço da `staging` atualizada:** https://github.com/P3dro236/docs/tree/staging
+- **Commit final da `staging`:** `3eb431d3199454387b9a604ec034cf8c6b703794` *(push sem `--force`, preservando histórico com merges `--no-ff`)*
+  - `f26e42e` ← `docs/phase-3-import-content` (`fa082a1`)
+  - `57e7623` ← `fix/phase-3-structural-metadata` (`2e1ffba`, `e42b323`)
+  - `3eb431d` ← `fix/phase-3-local-technical-corrections` (`17cad7e`)
+- **`main` (intacta):** `82528c9de10477ff61af53c3af18615d9556f002`
+- **`scripts/` diff vs `0b041e00`:** `0` linhas (nenhum validador alterado ou enfraquecido)
+
+---
+
+### 2. Os 6 Validadores na `staging` Integrada (`3eb431d`)
+
+| Script | Exit | Resultado |
+|---|---:|---|
+| `scripts/index.py --root . --strict --json` (2x seguidas) | **`0`** | `351` entradas, `1.659` aliases, `0` avisos, **idêntico byte a byte** |
+| `scripts/validate.py --root . --json` | **`0`** | `0` erros, `0` avisos |
+| `scripts/duplicates.py --root . --json` | **`0`** | `0` duplicatas exatas |
+| `scripts/graph.py --root . --json` | **`0`** | `0` nós inalcançáveis |
+| `scripts/doctor.py --root . --json` | **`0`** | `7 ok`, `7 unavailable` (CLIs opcionais), `0 failed` |
+| `scripts/audit.py --coverage COVERAGE.csv` | **`1`** | `773` achados (`553` `unassessed` + `220` `coverage_gap`) |
+| `scripts/audit.py --coverage UPDATED-COVERAGE.csv` | **`1`** | **`171` achados** (`171` `unassessed` — exatamente os 171 itens fora do escopo Neon; `0` `coverage_gap`) |
+
+> Nenhum ledger ou validador foi alterado artificialmente. `audit.py` **não** detecta os `382` itens `partial` (limitação comprovada pelo controle negativo).
+
+---
+
+### 3. Integridade dos Testes (5 categorias estritamente separadas)
+
+Relatório completo em [TEST-INTEGRITY-REPORT.md](file:///home/antigravity/fase3-revalidation/deliverables/TEST-INTEGRITY-REPORT.md):
+- **Execução no ambiente tecnológico original — `A011` em PostgreSQL 16.16 real descartável** (`logs/test-a011-postgres16.json`, cluster removido após o teste):
+  - SQL original (2 instruções, versão `2 != 1`): `UPDATE 0` → `INSERT 0 1` → **`outbox_count=1`** *(evento fantasma reproduzido no PostgreSQL real)*.
+  - CTE gravável corrigida (versão `2 != 1`): `INSERT 0 0` → **`outbox_count=0`**.
+  - CTE gravável corrigida (versão `2 == 2`): `INSERT 0 1` → **`outbox_count=1`**, `order_ver=3|status=paid`.
+- **Verificação sintática — `A069` (`knowledge/languages/go.md`) com Go 1.24.3**:
+  - `gofmt -e`: **`exit 0`**.
+  - `go build` offline: **`exit 1`** (`golang.org/x/sync/errgroup` ausente offline; snippet mira Go `1.27` vs VM `1.24.3`). Mantido como **Inconclusivo offline**.
+- **Testes unitários (funções extraídas)**: `A004` (`validate_sft_split` sob `python3 -O`), `A006` (`score_rag_case`), `A025` (`computeBackoffMs`), `A060` (`formatCurrency`).
+- **Simulações lógicas**: `A091` (mock `docker`/`curl` com `set -euo pipefail`), `A097` (SQLite), `A146` (`Ca+Ce==0`).
+- **Verificação sintática**: `A024` (`node.stripTypeScriptTypes` exit `0`), `A094` (`gofmt -e` exit `0`), `A091` (`bash -n` exit `0`).
+
+---
+
+### 4. Reavaliação Estrita da Qualidade (Antes vs Depois)
+
+Sem inflação automática por metadados ([QUALITY-REEVALUATION.md](file:///home/antigravity/fase3-revalidation/deliverables/QUALITY-REEVALUATION.md)):
+
+| Métrica | Antes (v2) | Depois (`staging 3eb431d`) | Meta |
+|---|---:|---:|---:|
+| **Média geral (162 docs)** | `80.06` | **`84.09`** (`+4.03`) | `>= 85.00` |
+| **Abaixo de 75 (Regra A)** | `34` (`20.99%`) | **`17` (`10.49%`)** | `<= 8` (`5%`) |
+| **Dimensão `<= 2/4` apenas (Regra B)** | `38` | **`15`** | `0` sem correção |
+| **União em quarentena** | `72` | **`32`** | — |
+| **Excelência (`>= 90`)** | `15` (`9.26%`) | **`29` (`17.90%`)** | — |
+| **Dimensões (0–4)** | `R=2.840 U=3.377 S=3.105 P=3.827 C=3.111` | **`R=2.944 U=3.377 S=3.926 P=3.827 C=3.154`** | — |
+
+Gates: `G-01`, `G-02`, `G-05`, `G-06` = **PASS** · `G-03`, `G-08` = **PASS (ressalva)** · `G-04` = **PARTIAL** · `G-07` = **INCONCLUSIVE**.
+KPIs abertos: `M-04`, `M-06` (`232` refs voláteis), `M-07` (`sources.md` sem `Claim Supported`), `M-13` (`11/135` explícitos, `124` tópicos sem gatilho).
+
+---
+
+### 5. Reconciliação Quantitativa (`194` IDs Parciais vs `8` `extend`) e 5 Baldes de Lacunas
+
+- **Total de 382 IDs:** `187` `Completa documental` + **`194` `Parcial`** + `1` `Inconclusiva` (`A069` Go).
+- **Decomposição exata dos `194` IDs parciais** (`tables/GAP-RECONCILIATION-194-VS-8.csv`):
+  - `21` — **8 `extend` substantivos** (`A138, A142, A144, A147, A148, A149, A150, A151`)
+  - `8` — outros 2 `extend` (`A137`, `A146`)
+  - `70` — `add` quarentenados **apenas por metadados** *(resolvidos na Branch 2)*
+  - `35` — `add` nos **15 alertas `Alta`** *(12 corrigidos inline/spec incl. `A011` em PG 16.16; 3 parcialmente mitigados: `A008`, `A109`, `A120`)*
+  - `53` — `add` `Média` · `5` — `add` `Baixa` · `1` — `A096` (Electron inconclusivo) · `1` — outra revisão
+- **Total de `121` lacunas (sem teto artificial)** em [REMAINING-GAPS.csv](file:///home/antigravity/fase3-revalidation/deliverables/REMAINING-GAPS.csv):
+  - **Pesquisa externa (`external_research`):** **`96`** *(inclui 9 `extend`, `M-07`, `232` refs `M-06`, **31 URLs inconclusivas**, **50 artigos / 124 tópicos voláteis `M-13`**, `A001, A008, A061, A096`)*
+  - **Correção local (`local_fix`):** `15`
+  - **Decisão humana (`human_decision`):** `5`
+  - **Limitação de ferramenta (`tooling_limitation`):** `3`
+  - **Melhoria desejável (`desirable_improvement`):** `2`
+
+---
+
+### 6. Pacotes ZIP Obrigatórios (validados e anexados para download)
+
+| Pacote | Tamanho | Entradas | CRC | SHA-256 |
+|---|---:|---:|---|---|
+| [phase-3-audit-handoff.zip](file:///home/antigravity/fase3-revalidation/packages/phase-3-audit-handoff.zip) | `698 KB` (`714.648` B) | `80` | **OK** | `90a9ab49810c2ca7440f2f67b8489d5ac783d9dd5b4431c164200f15f1ae567a` |
+| [neon-refinement-handoff.zip](file:///home/antigravity/fase3-revalidation/packages/neon-refinement-handoff.zip) *(autossuficiente: `143` artigos da `staging` + políticas + templates + contratos + lacunas + rubricas + fontes)* | `890 KB` (`910.711` B) | `201` | **OK** | `bae4b992d0bc4bb7bebc0ad7cb593ce75d23be7fe5c8cf5f06616f0e20312915` |
+
+Ambos já estão **anexados como recursos do projeto** (disponíveis para download direto na interface).
+
+---
+
+### 7. Pendências que Dependem de Decisão Humana
+
+1. **`G-04`**: confirmar que não existem edições locais não commitadas fora do Git contra `staging 0b041e00`.
+2. **`G-07`**: concluir aprovação humana/jurídica de licenças e redistribuição dos 162 artigos.
+3. **`G-03`**: fornecer hash SHA-256 externo independente de `docs-neon-batch-06b.zip` (`7d1f73a1...0ebee2a`).
+4. **`A157`**: revisão jurídica qualificada para alegações de conformidade LGPD/GDPR.
+5. **Envio de `neon-refinement-handoff.zip`** ao Gemini Neon e **aprovação explícita futura** antes de qualquer merge de `staging` em `main`.

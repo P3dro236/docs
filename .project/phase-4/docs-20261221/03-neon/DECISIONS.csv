@@ -1,0 +1,33 @@
+article_key,path,score,direct_tickets,review_case
+A001,knowledge/ai/agents-and-harnesses.md,75.0,GAP-022,"Compare identical workloads with and without routing, counting failed retries and quality regressions."
+A002,knowledge/ai/caching-quotas-and-token-cost.md,75.0,,"Compute the cache break-even with eviction, writes and misses. Identify when to disable it."
+A004,knowledge/ai/fine-tuning.md,68.75,,Compare tuning against retrieval on a held-out task. Reject leakage under optimized execution.
+A005,knowledge/ai/local-models-and-hardware-acceleration.md,75.0,,Choose a local model for a constrained device. Include peak memory and fallback when context grows.
+A006,knowledge/ai/model-evaluation-and-tracing.md,72.5,,Show an evaluation where empty answers inflate success. Separate abstention from incorrect rejection.
+A008,knowledge/ai/rag-and-embeddings.md,65.0,GAP-038,Compare native ranked search with a pinned alternative using the same corpus and measured relevance.
+A011,knowledge/architecture/cqrs-event-sourcing-and-outbox.md,76.25,,"Decide when a transaction suffices. Trace stale update, duplicate delivery and consumer deduplication."
+A013,knowledge/architecture/domain-model-and-transaction-script.md,75.0,GAP-023,Choose transaction script or domain model as a second pricing invariant appears.
+A024,knowledge/backend/realtime-websockets-sse-and-mqtt.md,76.25,,Compare SSE and WebSockets for reconnect and replay. Demonstrate lost-event handling.
+A025,knowledge/backend/resilience-retries-and-rate-limits.md,72.5,,Evaluate retry budget against Retry-After and duplicated side effects under timeout.
+A031,knowledge/data/concurrency-locks-and-idempotency.md,75.0,GAP-024,Show two interleaved requests sharing an idempotency key but differing in payload.
+A042,knowledge/data/retention-and-sync.md,75.0,GAP-025,Trace offline deletion and stale sync. Prevent resurrection and test retention expiry.
+A044,knowledge/data/transactions-and-isolation.md,75.0,GAP-026,Contrast two isolation levels with an interleaved invariant violation and retry policy.
+A052,knowledge/design/tokens-and-themes.md,71.25,GAP-027,Show theme token selection in light and dark modes including focus and disabled states.
+A061,knowledge/frontend/nextjs.md,75.0,GAP-028,Distinguish immediate from eventual invalidation with an observable stale-read check.
+A072,knowledge/languages/lua.md,71.25,GAP-029,Pin Lua runtime and show a portability failure with a reproducible negative case.
+A081,knowledge/operations/ci-cd-and-github-actions.md,72.5,,"Verify deploy runner, artifact identity, limited permissions and failed promotion behavior."
+A086,knowledge/operations/iac-terraform-and-ansible.md,72.5,,Compare managed state and configuration drift handling after a partially applied change.
+A091,knowledge/operations/rollback-and-deployment-safety.md,72.5,,Distinguish application rollback from irreversible migration. Include failure of rollback itself.
+A094,knowledge/platforms/cli-and-automation.md,76.25,,"Test interruption, stdout vs stderr and nonzero exit on partial writes."
+A097,knowledge/platforms/distributed-systems.md,75.0,,Trace duplicate and out-of-order delivery across restart. Name the durability boundary.
+A109,knowledge/products/consumer-and-social.md,61.25,GAP-039,Review retention versus immutable audit history. Test deletion and restricted access on synthetic records.
+A120,knowledge/quality/observability-and-logging.md,61.25,GAP-040,Use canary values in structured and free-text logs. Demonstrate output verification and failure conditions.
+A121,knowledge/quality/performance-testing.md,75.0,,Show why throughput alone can hide tail latency and define a reproducible workload.
+A146,knowledge/engineering/solid-and-modular-design.md,75.0,,Use a small example where abstraction harms maintainability. Explain zero coupling denominator.
+A147,knowledge/operations/git-workflow-and-worktrees.md,72.5,GAP-017,Differentiate signature validity from trust in a signer with an isolated verification fixture.
+A148,knowledge/quality/code-review.md,72.5,GAP-018,Separate review advice from automated blocking checks with a false-positive case.
+A150,knowledge/quality/technical-debt-diagnosis.md,72.5,GAP-020,Prioritize two debts with units and sensitivity to uncertain incident rates.
+A151,knowledge/security/appsec-audit-vectors.md,72.5,GAP-021,Map controls to defensive tests and unchanged-state checks using synthetic data only.
+A152,knowledge/security/authentication-and-password-storage.md,75.0,,Separate single-factor and MFA requirements by exact normative section and recovery assumptions.
+A154,knowledge/security/backups-dr-and-incident-response.md,68.75,,"Require an isolated restore target and verify business invariants, recovery time and data loss."
+A160,knowledge/security/supply-chain-sbom-and-ssdf.md,72.5,,Separate available fixes from reachability and exposure. Show a triage decision with uncertainty.
