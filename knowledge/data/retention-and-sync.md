@@ -33,11 +33,13 @@ Every table in the Data Dictionary must declare an explicit lifecycle: **hot ret
 - **Batched deletes for non-partitioned tables**: Delete in bounded loops (`DELETE FROM sessions WHERE id IN (SELECT id FROM sessions WHERE expires_at < NOW() LIMIT 2000)`) with short pauses to keep replication lag and IOPS smooth.
 - **Hot -> Warm -> Cold tiering**: Export aged read-rarely history to immutable Parquet files in cheap object storage (`knowledge.data.object-storage`) before dropping from expensive NVMe OLTP storage.
 
+- **Expiry is a read rule; deletion is cleanup**: A TTL job or partition drop runs on a schedule, so a row can outlive its deadline by a full interval, or indefinitely if the job stops. When an expired row must not be used (sessions, reset tokens, consent-bound data), filter it on every read (`WHERE id = $1 AND expires_at > now()`) and alert when the oldest expired row is older than the promised deletion window. Stores with native TTL have the same gap: check the documented delay before promising a deadline. Deleted rows also remain in backups, replicas, and WAL until those expire.
+
 ### Data Synchronization: CDC, Replication, and Offline Client Sync
 Select the sync mechanism by topology:
 1. **Server-to-Derived Store (Search, Vector, Analytics, Cache)**:
    - **Transactional Outbox** (`knowledge.architecture.outbox`): App writes domain row + outbox event atomically; relay updates search/vector/analytics with at-least-once idempotent upserts. Simplest to operate.
-   - **Log-Based CDC (Change Data Capture — e.g., Debezium reading PostgreSQL logical replication WAL)**: Zero impact on app write path, captures all committed mutations in exact commit order, ideal when syncing dozens of tables into data lakes/warehouses. Watch out for **abandoned replication slots** filling primary disk with un-recycled WAL—always configure `max_slot_wal_keep_size` and alert on slot lag!
+   - **Log-Based CDC (Change Data Capture — e.g., Debezium reading PostgreSQL logical replication WAL)**: No application write-path change (but `wal_level = logical` adds WAL volume and decoding costs CPU), emits committed row changes in commit order per slot; DDL and, by default, sequences are not included, ideal when syncing dozens of tables into data lakes/warehouses. Watch out for **abandoned replication slots** filling primary disk with un-recycled WAL—always configure `max_slot_wal_keep_size` and alert on slot lag!
 2. **Client-to-Server / Offline-First Sync**:
    - **Pull + Push Delta Protocol**: Assign a **server-generated monotonic sequence/cursor (`sync_seq`)** (never rely on raw client wall-clock timestamps—device clocks drift by minutes/years!). Clients pull changes `WHERE sync_seq > last_seen_seq` and push queued local mutations tagged with `op_id` (idempotent) + `base_version`.
    - **Conflict Resolution**: Choose explicitly per entity—**Server-authoritative validation** (reject stale financial/inventory writes), **Field-level LWW with Hybrid Logical Clocks (HLC)** (profile settings), or **CRDTs** (Yjs / Automerge) for concurrent collaborative text/canvas editing.
@@ -66,7 +68,7 @@ CREATE TABLE webhook_deliveries (
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
-- **Anti-patterns & recurring mistakes**: Running `DELETE FROM logs WHERE created_at < NOW() - INTERVAL '90 days'` in a single massive transaction (locks table, spikes WAL, triggers autovacuum wraparound crisis); forgetting `max_slot_wal_keep_size` on PostgreSQL logical replication slots (fills disk -> primary DB crashes!); syncing offline edits using uncalibrated client `Date.now()` timestamps; forgetting to sync deletions (tombstones) so deleted records stay orphaned on clients or search indexes forever.
+- **Anti-patterns & recurring mistakes**: Running `DELETE FROM logs WHERE created_at < NOW() - INTERVAL '90 days'` in a single massive transaction (holds row locks and an old snapshot for its whole duration, spikes WAL, leaves millions of dead tuples for vacuum); forgetting `max_slot_wal_keep_size` on PostgreSQL logical replication slots (fills disk -> primary DB crashes!); syncing offline edits using uncalibrated client `Date.now()` timestamps; forgetting to sync deletions (tombstones) so deleted records stay orphaned on clients or search indexes forever.
 - **Multi-agent guidance**: Require every agent creating log/event/session/outbox tables to include an explicit expiration index or partitioning plan and a documented deletion/tombstone strategy.
 - **Compatible approaches**: Pair with [Privacy Engineering, GDPR, and LGPD](../security/privacy-lgpd-and-gdpr.md), [Object Storage and Flat Files](./object-storage-and-flat-files.md), and [SQLite and Embedded Databases](./sqlite-and-embedded.md).
 
@@ -76,6 +78,7 @@ CREATE TABLE webhook_deliveries (
 - **Migration path**: Scheduled batched TTL cleanup -> declarative time partitioning + Parquet cold archival -> logical CDC (Debezium + `max_slot_wal_keep_size`) for enterprise analytics feeds.
 - **Validation checklist**:
   - [ ] Every table has a documented retention TTL or explicit permanent/legal-hold classification.
+  - [ ] Reads of expirable data filter on `expires_at`; the cleanup job has an alert for overdue rows.
   - [ ] Append-only high-volume tables use time partitioning rather than massive unbounded `DELETE`s.
   - [ ] PostgreSQL logical replication slots enforce `max_slot_wal_keep_size` and lag alerts.
   - [ ] Client sync protocols use server monotonic cursors, idempotent operation IDs, and deletion tombstones.

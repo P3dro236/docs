@@ -44,30 +44,34 @@ ANSI SQL-92 defined 4 levels, while Berenson et al. (1995) showed real MVCC engi
 | **Repeatable Read / Snapshot Isolation** *(MySQL InnoDB default)* | Dirty reads, non-repeatable reads, lost updates (PG aborts conflicting updates with `40001`) | **Write skew** (two TXs read overlapping sets and update *disjoint* rows violating a cross-row invariant, e.g., last on-call doctor going off shift) | Ideal for multi-query consistent reports/exports and single-entity optimistic transactions; must retry `SQLSTATE 40001` |
 | **Serializable** *(PG SSI)* | All anomalies including **write skew** & phantoms | Serialization failure aborts (`SQLSTATE 40001` / `40P01`) requiring **mandatory application retry loops** | Use for complex cross-row financial/scheduling invariants when explicit row locking is error-prone |
 
-**Worked Example (unexecuted PostgreSQL `SERIALIZABLE` retry loop in TypeScript):**
+**Worked Example (tested PostgreSQL `SERIALIZABLE` retry loop in TypeScript):**
 
 ```typescript
-// Unexecuted example — mandatory bounded retry loop for SQLSTATE 40001 / 40P01
+// Tested with pg on PostgreSQL 17: bounded retry for SQLSTATE 40001 / 40P01.
+// The connection returns to the pool before the backoff, so waiting retries cannot exhaust it.
 export async function withSerializableTx<T>(pool: PgPool, fn: (tx: PgClient) => Promise<T>): Promise<T> {
   for (let attempt = 0; attempt < 4; attempt++) {
     const client = await pool.connect();
+    let broken: Error | undefined;
     try {
       await client.query("BEGIN ISOLATION LEVEL SERIALIZABLE");
       const result = await fn(client);
       await client.query("COMMIT");
       return result;
     } catch (err: any) {
-      await client.query("ROLLBACK").catch(() => {});
+      await client.query("ROLLBACK").catch((e: Error) => { broken = e; }); // unusable connection
       const retryable = err?.code === "40001" || err?.code === "40P01"; // serialization_failure / deadlock
       if (!retryable || attempt === 3) throw err;
-      await new Promise((r) => setTimeout(r, Math.floor(Math.random() * 50 * 2 ** attempt)));
     } finally {
-      client.release();
+      client.release(broken); // a truthy argument discards the connection instead of reusing it
     }
+    await new Promise((r) => setTimeout(r, Math.floor(Math.random() * 50 * 2 ** attempt)));
   }
   throw new Error("Unreachable");
 }
 ```
+
+If the connection drops while `COMMIT` is in flight, the outcome is unknown: the transaction may have committed. The loop above does not retry that case, because retrying is only safe when `fn` is idempotent (for example, guarded by an idempotency key).
 
 ## Implementation Cost and Maintenance
 

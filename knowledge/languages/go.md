@@ -41,10 +41,12 @@ Builds fast-compiling, low-memory, single-static-binary network services, CLIs, 
 4. **`net/http` server/client hardening**: Default `http.DefaultClient` and `http.ListenAndServe` have **no timeouts**! Always instantiate explicit `http.Server{ReadHeaderTimeout, ReadTimeout, WriteTimeout, IdleTimeout}` and explicit `http.Client{Timeout}` (using Go 1.22+ enhanced `http.ServeMux` routing `GET /v1/invoices/{id}` directly without heavy web frameworks!).
 5. **First-class built-in toolchain**: `gofmt`, `go vet`, `go test -race ./...` (mandatory race detector in CI!), `govulncheck` (call-graph reachability CVE scanner!), `pprof` CPU/heap/goroutine profiling, and `golangci-lint`.
 
-**Worked Example (unexecuted Go 1.27 explicit-timeout server + `errgroup` bounded fan-out):**
+**Worked Example (`errgroup` bounded fan-out; tested with `go vet` and `go test -race` on Go 1.26):**
+
+Capturing `id` and `i` in the closure is safe only when `go.mod` declares `go 1.22` or later. With an older directive the loop variables are shared.
 
 ```go
-// Unexecuted example — Go 1.27 bounded concurrency with context cancellation & wrapped errors
+// Bounded concurrency with context cancellation and wrapped errors.
 package billing
 
 import (

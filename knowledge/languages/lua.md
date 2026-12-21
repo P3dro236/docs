@@ -42,10 +42,16 @@ Embeds a tiny (~300 KB), ultra-fast, cleanly sandboxable scripting engine inside
    - Enforce **instruction-count hooks** (`lua_sethook` with `LUA_MASKCOUNT`) and a custom C **memory allocator ceiling** (`lua_newstate` allocator cap) to stop infinite `while true do end` and memory-bomb user scripts deterministically!
 3. **Valkey/Redis Lua determinism**: Keep embedded Redis/Valkey Lua scripts short (< 1 ms, blocks single-threaded shard!), deterministic (pass `now_ms` in `ARGV`—never call non-deterministic random/clock writes), and pass all touched keys strictly via `KEYS[]` (cluster hash-slot compatibility).
 
-**Worked Example (unexecuted Lua 5.5 sandboxed user-expression loader with text-only guard):**
+**Worked Example (text-only loader with an instruction quota, run on Lua 5.4.6; the calls are unchanged in the 5.5 manual):**
 
 ```lua
--- Unexecuted example — Lua 5.5 safe sandboxed script loader (text-only, zero io/os/debug)
+-- Run this in a dedicated Lua state. It limits capabilities and VM instructions, NOT memory or time in C functions.
+local MAX_INSTRUCTIONS = 1000000
+
+-- String literals reach the full string library through their metatable, whatever safe_env contains:
+-- ("x"):rep(1e9) allocates 1 GB in one instruction. Replace that index for the whole state.
+getmetatable("").__index = { sub = string.sub, upper = string.upper, lower = string.lower, len = string.len }
+
 local function run_sandboxed(source_code)
   local safe_env = {
     math = { abs = math.abs, min = math.min, max = math.max, floor = math.floor },
@@ -55,9 +61,14 @@ local function run_sandboxed(source_code)
   -- Mode "t" strictly rejects untrusted precompiled binary bytecode!
   local fn, err = load(source_code, "user_script", "t", safe_env)
   if not fn then return nil, "compile error: " .. tostring(err) end
-  return pcall(fn)
+  debug.sethook(function() error("instruction quota exceeded", 0) end, "", MAX_INSTRUCTIONS)
+  local ok, result = pcall(fn)
+  debug.sethook()
+  return ok, result
 end
 ```
+
+What this example does not cover: `..` in a loop still doubles memory with few instructions (25 iterations reach 32 MB), and the count hook does not fire inside C functions such as pattern matching. A host that accepts untrusted scripts also needs the allocator cap from `lua_newstate`, and a killable process with an OS memory limit and wall-clock timeout as the outer boundary. The hook is per coroutine, so do not expose `coroutine` without installing it in each one. Do not expose `pcall` either: a script can catch the quota error and keep running.
 
 ## Implementation Cost and Maintenance
 

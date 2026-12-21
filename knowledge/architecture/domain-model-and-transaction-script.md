@@ -50,14 +50,15 @@ Defined by Martin Fowler (*PoEAA*, 2002): each incoming request or use case maps
 | Frequent rule changes by domain experts (Core Subdomain) | Fragile | **Yes (high ROI)** |
 | Pure reporting / read-only list endpoints | **Yes** (direct SQL projection) | Never hydrate aggregates just to read! |
 
-**Worked Example (unexecuted Value Object + small Aggregate Root vs. lean Transaction Script in TypeScript):**
+**Worked Example (Value Object + small Aggregate Root vs. lean Transaction Script in TypeScript):**
 
 ```typescript
-// Unexecuted example — Rich Domain Model (Core Subdomain invariant guarded inside Aggregate Root)
+// Tested with TypeScript 7 strict and Node.js — Rich Domain Model (Core Subdomain invariant guarded inside Aggregate Root)
 export class Money {
   private constructor(readonly cents: number, readonly currency: "USD" | "BRL" | "EUR") {}
   static of(cents: number, currency: "USD" | "BRL" | "EUR"): Money {
-    if (!Number.isInteger(cents) || cents < 0) throw new Error("Money must be non-negative integer cents");
+    // isInteger accepts 2 ** 53 + 2, where neighbouring integers can no longer be told apart.
+    if (!Number.isSafeInteger(cents) || cents < 0) throw new Error("Money must be a non-negative safe integer of cents");
     return new Money(cents, currency);
   }
   add(other: Money): Money {
@@ -75,10 +76,13 @@ export class InvoiceAggregate {
   ) {}
   voidInvoice(): void {
     if (this.status === "paid") throw new Error("Paid invoices require credit note, cannot void");
+    if (this.status === "void") throw new Error("Invoice is already void");
     this.status = "void";
   }
 }
 ```
+
+**Limits of `number` for money.** `Number.MAX_SAFE_INTEGER` is 9,007,199,254,740,991, about 90 trillion in a two-decimal currency. The check in `of` also runs on the result of `add`, so an overflowing sum is rejected instead of being rounded silently. Use `bigint` in the domain and `BIGINT` or `NUMERIC` in the database when totals can exceed that, and send the value as a string in JSON, because `JSON.stringify` throws on `bigint` and `JSON.parse` rounds large integers. Not every currency has two decimals (JPY has none, KWD has three), so store the minor-unit exponent with the currency. Apply percentages and exchange rates with one documented rounding rule **before** constructing `Money`; the constructor rejects fractions and does not choose a rounding rule for the caller.
 
 ## Implementation Cost and Maintenance
 

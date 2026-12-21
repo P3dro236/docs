@@ -1,0 +1,52 @@
+package billing
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"sync/atomic"
+	"testing"
+	"time"
+)
+
+func ids(n int) []string {
+	out := make([]string, n)
+	for i := range out {
+		out[i] = fmt.Sprint(i)
+	}
+	return out
+}
+
+func TestOrderAndLimit(t *testing.T) {
+	var active, peak atomic.Int32
+	got, err := FetchBatch(context.Background(), ids(100), func(_ context.Context, id string) (string, error) {
+		if n := active.Add(1); n > peak.Load() {
+			peak.Store(n)
+		}
+		defer active.Add(-1)
+		time.Sleep(time.Millisecond)
+		return "v" + id, nil
+	})
+	if err != nil || peak.Load() > 8 {
+		t.Fatal(err, peak.Load())
+	}
+	for i, v := range got {
+		if v != "v"+fmt.Sprint(i) {
+			t.Fatal(i, v)
+		}
+	}
+}
+
+func TestFirstErrorCancelsAndIsWrapped(t *testing.T) {
+	boom := errors.New("boom")
+	_, err := FetchBatch(context.Background(), ids(20), func(ctx context.Context, id string) (string, error) {
+		if id == "3" {
+			return "", boom
+		}
+		<-ctx.Done()
+		return "", ctx.Err()
+	})
+	if !errors.Is(err, boom) {
+		t.Fatal(err)
+	}
+}

@@ -36,24 +36,24 @@ Prevents lost updates, deadlocks, double-charging, and duplicate side effects wh
 
 ### Row Locks, Advisory Locks, Deadlock Prevention, and Distributed Locks
 - **Lock modes**: Use `FOR NO KEY UPDATE` (PostgreSQL) when updating non-key columns so foreign-key checks on child tables are not blocked. Use `FOR UPDATE SKIP LOCKED` for multi-worker job queues and `FOR UPDATE NOWAIT` to fail fast instead of queueing indefinitely.
-- **Deterministic lock ordering (Deadlock prevention)**: Deadlocks happen when TX A locks row 1 then row 2 while TX B locks row 2 then row 1. **Always sort entity IDs ascending** before locking multiple rows (e.g., transfer between `min(from_id, to_id)` first, then `max(from_id, to_id)`).
+- **Deterministic lock ordering (Deadlock prevention)**: Deadlocks happen when TX A locks row 1 then row 2 while TX B locks row 2 then row 1. **Always sort entity IDs ascending** before locking multiple rows (e.g., transfer between `min(from_id, to_id)` first, then `max(from_id, to_id)`). This only removes cycles among the rows it covers, and only if **every** code path that touches them uses the same order. A cycle can still form through foreign-key checks on parent rows, unique-index waits, a multi-row `UPDATE` without a prior ordered lock, triggers, or a second table. Keep the retry for `SQLSTATE 40P01` and a `lock_timeout`.
 - **Advisory locks (`pg_advisory_xact_lock`)**: Lightweight application-scoped locks inside PostgreSQL useful for serializing singleton cron jobs or tenant-level migrations without creating dummy rows—prefer transaction-scoped (`_xact_`) over session-scoped (safe under PgBouncer transaction pooling!).
 - **Distributed locks caution**: If coordinating across completely separate non-DB resources, require **monotonic fencing tokens** validated by the downstream storage service (Kleppmann's fencing-token requirement)—lease-only locks without fencing tokens fail under GC pauses and network partitions.
 
 ### Idempotency Keys and Replay-Safe Mutations
 Networks guarantee at-least-once delivery at best (mobile retries, proxy timeouts, webhook redeliveries). Make every non-idempotent mutation (`POST /charges`, webhook handlers, queue consumers) replay-safe:
 1. Client sends a unique `Idempotency-Key` (UUID) per logical intent (aligned with IETF `draft-ietf-httpapi-idempotency-key-header`).
-2. Store `(tenant_id, idempotency_key)` with a **`UNIQUE` constraint**, a `request_hash` (SHA-256 of canonical request payload), `status` (`in_progress` | `completed`), and stored response payload inside the **same database transaction** as the domain write (or claim key up front -> execute -> persist final response).
+2. Store `(tenant_id, idempotency_key)` with a **`UNIQUE` constraint**, a `request_hash` (SHA-256 of canonical request payload), `status` (`in_progress` | `completed`), and stored response payload inside the **same database transaction** as the domain write (or claim key up front -> execute -> persist final response). The two variants behave differently. With one transaction, a concurrent duplicate waits on the unique index until the first commits, so nobody ever reads `in_progress`; a crash rolls the claim back. With a claim committed first, duplicates see `in_progress`, but a crash leaves the key stuck: add a lease (`locked_until`) and a rule for who may take it over.
 3. Behavior on replay:
    - Same key + **different** `request_hash` -> return `422 Unprocessable Content` (catches client bugs reusing keys for different charges!).
    - Same key + `in_progress` -> return `409 Conflict` (concurrent duplicate in flight).
    - Same key + `completed` -> return the exact cached response without re-executing side effects.
 4. Prune expired idempotency records after a documented window (e.g., 24–72h).
 
-**Worked Example (unexecuted deadlock-free transfer + idempotency key table in PostgreSQL):**
+**Worked Example (ordered transfer locks + idempotency key table, run on PostgreSQL 17):**
 
 ```sql
--- Unexecuted example — Idempotency ledger + deadlock-free ordered locking
+-- Idempotency ledger + ordered row locks
 CREATE TABLE idempotency_keys (
   tenant_id UUID NOT NULL,
   key TEXT NOT NULL,
@@ -65,7 +65,7 @@ CREATE TABLE idempotency_keys (
   PRIMARY KEY (tenant_id, key)
 );
 
--- Deadlock-free dual-account lock: ALWAYS lock in ascending UUID order
+-- Both accounts locked in ascending ID order. Safe only if every other writer of accounts does the same.
 -- SELECT id, balance_cents FROM accounts
 -- WHERE id IN ($1, $2) ORDER BY id ASC FOR UPDATE;
 ```
@@ -74,7 +74,7 @@ CREATE TABLE idempotency_keys (
 
 - **Setup & maintenance**: Very low for atomic conditional SQL and OCC `version` columns; Low–Medium for full idempotency-key middleware + retention cleanup job.
 - **Performance & scalability**: Ordered `FOR UPDATE` + `lock_timeout` prevents cascading lock waits; keep idempotency tables lean with TTL partitioning or scheduled batch purges.
-- **Testing strategy**: Concurrency tests firing 10 simultaneous identical `POST` requests with the same `Idempotency-Key` (assert exactly 1 ledger entry created) and reversed-order pair transfers (`A->B` and `B->A` concurrently, assert 0 deadlocks).
+- **Testing strategy**: Concurrency tests firing 10 simultaneous identical `POST` requests with the same `Idempotency-Key` (assert exactly 1 ledger entry created) and reversed-order pair transfers (`A->B` and `B->A` concurrently, assert that every transfer completes and the total balance is unchanged, and count `40P01` retries separately).
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
@@ -90,7 +90,7 @@ CREATE TABLE idempotency_keys (
   - [ ] Every financial/inventory/quota mutation is race-safe (atomic SQL, OCC, or ordered `FOR UPDATE`).
   - [ ] Multi-row lock acquisitions sort keys deterministically and set `lock_timeout`.
   - [ ] Mutating `POST` and webhook endpoints enforce DB-backed idempotency keys with payload-hash verification.
-  - [ ] Concurrency tests verify zero double-spends and zero deadlocks under parallel requests.
+  - [ ] Concurrency tests verify zero double-spends under parallel requests, and `40P01` is retried rather than returned to the user.
 
 ## Versioned Primary References
 

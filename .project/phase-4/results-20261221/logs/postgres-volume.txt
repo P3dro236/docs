@@ -1,0 +1,4 @@
+17 /var/lib/postgresql/data: running exit=0 2026-12-21 20:02:04.235 UTC [41] LOG:  database system is ready to accept connections
+17 /var/lib/postgresql: running exit=0 2026-12-21 20:02:04.621 UTC [41] LOG:  database system is ready to accept connections
+19 /var/lib/postgresql/data: exited exit=1 Error: in 18+, these Docker images are configured to store database data in a
+19 /var/lib/postgresql: running exit=0 2026-12-21 20:02:04.967 UTC [47] LOG:  database system is ready to accept connections

@@ -40,7 +40,7 @@ Per **NIST SP 800-57 Part 1 Rev. 5**:
 - **Zero-downtime rotation**: Tagging `key_version` allows decrypting historical records while encrypting all new writes with the active version.
 
 ### Transport Layer Security (TLS 1.3 and HSTS)
-Enforce **TLS 1.3 (RFC 8446)** (allow TLS 1.2 strong AEAD suites only if legacy clients require compatibility; disable SSLv3, TLS 1.0, TLS 1.1). Automate certificate renewal via ACME (`knowledge.operations.caddy`, Let's Encrypt, cert-manager). Serve `Strict-Transport-Security: max-age=31536000; includeSubDomains` once HTTPS is confirmed. Never disable TLS certificate verification (`NODE_TLS_REJECT_UNAUTHORIZED=0`, `verify=False`) in production clients.
+Enforce **TLS 1.3 (RFC 8446)** (allow TLS 1.2 strong AEAD suites only if legacy clients require compatibility; disable SSLv3, TLS 1.0, TLS 1.1). Automate certificate renewal via ACME (`knowledge.operations.caddy`, Let's Encrypt, cert-manager). Serve `Strict-Transport-Security` in steps: start with `max-age=300`, raise it to `31536000` once HTTPS works, and add `includeSubDomains` only after listing **every** subdomain, including internal hosts, legacy apps, and names run by vendors. A browser that has seen it refuses plain HTTP and offers no certificate-error bypass on all of them until `max-age` expires, and a server rollback does not undo that; the only remote fix is to serve `max-age=0` over valid HTTPS. `preload` is slower still to reverse, so treat it as a separate decision. Never disable TLS certificate verification (`NODE_TLS_REJECT_UNAUTHORIZED=0`, `verify=False`) in production clients.
 
 ### Data-at-Rest and Client Vault Storage
 Combine volume/DB encryption at rest with application-layer AEAD for high-value columns (OAuth refresh tokens, TOTP seeds, API keys, regulated identifiers). On mobile/desktop devices, store secrets exclusively in hardware-backed OS vaults (iOS/macOS Keychain, Android Keystore, Windows DPAPI/Credential Manager, Linux Secret Service)—never plaintext JSON, `SharedPreferences`, or `localStorage`.
@@ -91,6 +91,7 @@ export function encryptField(plaintext: string, key: Buffer, keyVersion: string,
 - **Validation checklist**:
   - [ ] Automated secret scanning runs in CI; zero credentials in repo or image layers.
   - [ ] TLS 1.3 enforced with automated ACME renewal and strict client cert validation.
+  - [ ] HSTS `includeSubDomains` was enabled only after an inventory showed that every subdomain serves valid HTTPS.
   - [ ] Sensitive columns use audited AEAD with fresh nonces, AAD binding, and `key_version`.
   - [ ] Client apps store secrets exclusively in OS Keychain/Keystore/DPAPI.
 

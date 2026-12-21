@@ -43,10 +43,10 @@ Any product enabling **User-Generated Content (UGC)**—comments, profiles, uplo
    - **Human moderation workbench**: Audit-logged triage queue (`Approve`, `Hide/Remove with reason`, `Temp Suspend`, `Ban`) paired with transparent user **Notice & Appeal** records (aligned with **EU DSA** notice-and-action principles—confirm statutory obligations with legal counsel!).
 4. **Resilient Feed Architecture**: Back timelines with deterministic keyset cursor pagination (`(created_at DESC, id DESC)`), virtualized scroll lists (preserving scroll position on Back!), explicit `"New posts available"` banner pill instead of violently jumping the scroll viewport while someone is reading, and optional **chronological (non-algorithmic) feed view**!
 
-**Worked Example (unexecuted immutable abuse-report snapshot & bilateral block guard in SQL):**
+**Worked Example (append-only report evidence, retention purge & bilateral block table; run on PostgreSQL 17):**
 
 ```sql
--- Unexecuted example — Bilateral block check & immutable moderation report snapshot
+-- One row per direction. Reads must check both: (viewer, author) and (author, viewer).
 CREATE TABLE user_blocks (
   blocker_id UUID NOT NULL,
   blocked_id UUID NOT NULL,
@@ -61,11 +61,33 @@ CREATE TABLE moderation_reports (
   target_type TEXT NOT NULL CHECK (target_type IN ('post', 'comment', 'profile', 'message')),
   target_id UUID NOT NULL,
   reason_code TEXT NOT NULL,
-  content_snapshot JSONB NOT NULL, -- Requires append-only DB grants/triggers, access controls, and explicit retention policy; JSONB NOT NULL alone is NOT immutable
+  content_snapshot JSONB NOT NULL,
   status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'actioned', 'dismissed')),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  purge_after TIMESTAMPTZ NOT NULL, -- from the retention policy; extend it for a legal hold
+  CHECK (purge_after > created_at)
 );
+
+-- The application may add reports and change their status. It cannot edit or delete evidence.
+CREATE ROLE moderation_app NOLOGIN;
+GRANT SELECT, INSERT ON moderation_reports TO moderation_app;
+GRANT UPDATE (status) ON moderation_reports TO moderation_app;
+
+-- The retention job may only delete rows that are due, even if its query is wrong.
+CREATE ROLE moderation_purge NOLOGIN;
+GRANT SELECT, DELETE ON moderation_reports TO moderation_purge;
+CREATE FUNCTION forbid_early_purge() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF OLD.purge_after > now() THEN
+    RAISE EXCEPTION 'report % is under retention until %', OLD.id, OLD.purge_after;
+  END IF;
+  RETURN OLD;
+END $$;
+CREATE TRIGGER moderation_reports_retention BEFORE DELETE ON moderation_reports
+  FOR EACH ROW EXECUTE FUNCTION forbid_early_purge();
 ```
+
+This protects evidence from the application, not from the table owner or a superuser, who can disable the trigger. The application must not connect as the owner. If the evidence has to withstand an administrator, also write it to storage with object lock. Snapshots contain personal data of the reporter and the reported person: restrict who can read them, log each read, and set `purge_after` from a period that legal counsel has confirmed.
 
 ## Implementation Cost and Maintenance
 

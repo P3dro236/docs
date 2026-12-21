@@ -47,12 +47,13 @@ Expose distinct endpoints with explicit responsibilities:
 | **`GET /startupz`** (Startup) | Has slow initial bootstrap finished? | One-time boot/cache/model load | Suppresses liveness/readiness until ready or timeout |
 | **External Synthetic Probe** | Can real users reach our site over public DNS + TLS? | External uptime check (Uptime Kuma, Better Stack, Blackbox Exporter) hitting public HTTPS endpoint + TLS cert expiry monitor (`< 14 days` warn!) | Pages on-call even if internal cluster network/DNS/TLS is dead |
 
-**Worked Example (unexecuted `/livez`, `/readyz`, and graceful `SIGTERM` drain in TypeScript):**
+**Worked Example (tested `/livez`, `/readyz`, and graceful `SIGTERM` drain in TypeScript):**
 
 ```typescript
-// Unexecuted example — distinct liveness vs. readiness + graceful SIGTERM flip
+// Tested with Express 5: distinct liveness and readiness, then drain, close, and a hard deadline.
+const LB_DRAIN_MS = 5_000;  // at least one readiness period x failure threshold
+const DEADLINE_MS = 20_000; // must end before the orchestrator sends SIGKILL (Kubernetes default 30s, Docker 10s)
 let isShuttingDown = false;
-process.on("SIGTERM", () => { isShuttingDown = true; }); // Immediately fail /readyz so LB drains cleanly
 
 app.get("/livez", (_req, res) => {
   res.status(200).json({ status: "alive" }); // Zero external I/O — prevents restart cascades
@@ -67,7 +68,22 @@ app.get("/readyz", async (_req, res) => {
     return res.status(503).json({ status: "db_unreachable" });
   }
 });
+
+const server = app.listen(3000);
+
+process.once("SIGTERM", async () => {
+  isShuttingDown = true; // /readyz fails from now on; requests are still served
+  setTimeout(() => process.exit(1), DEADLINE_MS).unref();
+  await new Promise((r) => setTimeout(r, LB_DRAIN_MS)); // let the load balancer stop routing here
+  setInterval(() => server.closeIdleConnections(), 250).unref(); // keep-alive sockets that turn idle after close()
+  server.close(async () => { // stops accepting and waits for active requests
+    await db.end();
+    process.exit(0);
+  });
+});
 ```
+
+Flipping readiness alone is not a graceful shutdown: a `SIGTERM` listener removes Node's default exit, so without `server.close()` the process keeps running until `SIGKILL` cuts active requests. WebSocket and server-sent event connections never finish by themselves; close them explicitly. Queue workers need the same sequence: stop taking jobs, finish or return the current one, then exit.
 
 ## Implementation Cost and Maintenance
 
@@ -78,7 +94,7 @@ app.get("/readyz", async (_req, res) => {
 ## Risks, Anti-Patterns, and Compatible Approaches
 
 - **Anti-patterns & recurring mistakes**: Putting `SELECT 1` or third-party Stripe checks inside `/livez` (restarts healthy app pods during transient DB/vendor blips); checking only internal health without an external HTTPS/DNS/TLS-expiry monitor (miss expired certs and DNS failures!); unbounded metric label cardinality (`user_id` -> Prometheus OOM); exposing unauthenticated `/metrics` or detailed dependency version errors on public internet routes (bind `/metrics` to internal port/network only!).
-- **Multi-agent guidance**: Every new backend service authored by an agent must expose separate `/livez` and `/readyz` endpoints, handle `SIGTERM` drain state, and avoid high-cardinality metric labels.
+- **Multi-agent guidance**: Every new backend service authored by an agent must expose separate `/livez` and `/readyz` endpoints, handle `SIGTERM` (fail readiness, drain, close, exit before the deadline), and avoid high-cardinality metric labels.
 - **Compatible approaches**: Pair with [Rollback and Deployment Safety](./rollback-and-deployment-safety.md), [Backups, DR, and Incident Response](../security/backups-dr-and-incident-response.md), and `knowledge.quality.observability` / `knowledge.quality.logging`.
 
 ## Simpler Alternatives and Migration Path

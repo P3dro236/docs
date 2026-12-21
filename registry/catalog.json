@@ -3618,7 +3618,7 @@
         "transaction-script",
         "value-objects"
       ],
-      "content_sha256": "5ac89d7e596c8037ee7a6ce458c62598aa964ef6959ab1616539053e8ccd3158",
+      "content_sha256": "11cb2a758429ba3ae0f8e659491197aa91760980171e7a23414df43fd8dcc16a",
       "covers": [
         "knowledge.architecture.domain-model",
         "knowledge.architecture.transaction-script"
@@ -4846,7 +4846,7 @@
         "pcc",
         "pessimistic-locking"
       ],
-      "content_sha256": "e8d79ca81eec5268cea33d1a785aaff571b9642e8f3eb5d460f60db5b053f697",
+      "content_sha256": "5145b867001ca0d39d2c11a04a9c9ec2642f7320d5905018fd93de8409791b27",
       "covers": [
         "knowledge.data.concurrency",
         "knowledge.data.idempotency",
@@ -5251,7 +5251,7 @@
         "retention",
         "ttl"
       ],
-      "content_sha256": "199f4f86820feccb4223c628d64eec5afdfe853f3b2764b99fdfd6ff296217f6",
+      "content_sha256": "3dcdba8ada2cc0fb5f2e3e6fa1570c923dd9d8e64bdb5f64a7d9f4ab1fd713f6",
       "covers": [
         "knowledge.data.retention",
         "knowledge.data.sync"
@@ -5336,7 +5336,7 @@
         "transactions",
         "write-skew"
       ],
-      "content_sha256": "1d7de999968b45fb0526ce6b876dacc24675a0768a7b803f2f02a3d16847b680",
+      "content_sha256": "e683dca767f6cae1bbe8b22ae4c4b46309c696a7d0812f6daec384d5d8c42dca",
       "covers": [
         "knowledge.data.isolation",
         "knowledge.data.transactions"
@@ -6649,7 +6649,7 @@
         "golang",
         "goroutines"
       ],
-      "content_sha256": "b87b6339979150734d416869d435ca77de14ec67974025c141c4bb06ec4a5392",
+      "content_sha256": "c2d2278bd04c7d16533916b670eac29df2e51c591a574c954014a894a6f7ea55",
       "covers": [
         "knowledge.languages.go"
       ],
@@ -6794,7 +6794,7 @@
         "openresty",
         "valkey-lua"
       ],
-      "content_sha256": "c0608ac67bfa761001c21c87ba604c7a188397c8400c9aa9a73236620ffeb4a5",
+      "content_sha256": "01aa0c00c7cebda91056c4af05c478582674813c1eedaa1d9f67ad9cc1773fb4",
       "covers": [
         "knowledge.languages.lua"
       ],
@@ -7381,7 +7381,7 @@
         "knowledge.operations.compose",
         "knowledge.operations.docker--docker"
       ],
-      "content_sha256": "93118e616a7e74ff8c8071a6cdf46ba1df9a3ea3987fa3f8bf72efd1893aa687",
+      "content_sha256": "fd53321cabb4f9f39386c78abe7daced48fcb8bc0e55a729b6924c47f0751c4f",
       "covers": [
         "knowledge.operations.compose",
         "knowledge.operations.docker"
@@ -7478,7 +7478,7 @@
         "kubernetes",
         "pdb"
       ],
-      "content_sha256": "2e0224c7d874fdb4603ad66e4f2c11047883eef2b12452cfcda4c1c19821a53b",
+      "content_sha256": "2279251c757c186d1dc1006a84cba9bfd5be3e6707d31126b03652e5f02db9c4",
       "covers": [
         "knowledge.operations.kubernetes"
       ],
@@ -7572,7 +7572,7 @@
         "readiness",
         "slo"
       ],
-      "content_sha256": "4ad77e8f993ca237aad9a35c82104d09bd99e43427ad72264e51c6eb01f3827b",
+      "content_sha256": "7ba53f02d14aa5c4efdd33362be9b41ff8214bdc86421a830897309a129092cf",
       "covers": [
         "knowledge.operations.health-checks",
         "knowledge.operations.monitoring"
@@ -8373,7 +8373,7 @@
         "progressive-rollout",
         "roadmap"
       ],
-      "content_sha256": "eb99da8060cdfbc983c9f6311aed46400ce9b32755fca50093ce7ee91410812f",
+      "content_sha256": "884f0e48cdbb78a38d68efe69d880aa9801daef7e804bcc4a22332141183bb7b",
       "covers": [
         "knowledge.product.launch",
         "knowledge.product.roadmap"
@@ -8555,7 +8555,7 @@
         "social-platforms",
         "trust-and-safety"
       ],
-      "content_sha256": "17afee6fdf643d852cc7671f2f2cd9e3aaaa7b4c626359e7dd100dd29d3ba220",
+      "content_sha256": "0bd37517ff909088b85177b26b11fd488b8ffdd489eb88379d9b7b874ecedbf3",
       "covers": [
         "knowledge.products.consumer",
         "knowledge.products.social"
@@ -9108,7 +9108,7 @@
         "profiling",
         "root-cause-analysis"
       ],
-      "content_sha256": "6db7fca41217fda2e08e4458118b55c1844d35949f69a870343b69c1703d8b52",
+      "content_sha256": "4b65980fa3be991cd036aafeb3e62e3ee9e5806880feb0bc187621b2f48f5963",
       "covers": [
         "knowledge.quality.debugging",
         "knowledge.quality.profiling"
@@ -9154,7 +9154,7 @@
         "structured-logging",
         "w3c-trace-context"
       ],
-      "content_sha256": "a33a41088db94d913f3f20ff21be9094a2051cf133139be98f009618d39d6407",
+      "content_sha256": "27ce152660c7a3185407688c1b6e9ff5c03fd43f9ab812fd83a5f5f3e781c2b0",
       "covers": [
         "knowledge.quality.logging",
         "knowledge.quality.observability"
@@ -9394,7 +9394,7 @@
         "rbac",
         "rebac"
       ],
-      "content_sha256": "8e91065cd3ae866aaa6784ba8d4ff7c2b37e3cd06c8664be1764a04fb17c86ec",
+      "content_sha256": "9049b6298fc3002e9e616da1ad8452a9e6aa02dcb11dd7e7aa4b9a87519bdf18",
       "covers": [
         "knowledge.security.abac",
         "knowledge.security.authorization",
@@ -9523,7 +9523,7 @@
         "network-segmentation",
         "zero-trust"
       ],
-      "content_sha256": "62d4a5bf4bfa51dcd1812d9cc9ae1e2591979b42cf96aece39d124f274fe8c8a",
+      "content_sha256": "d8c19b52592d6946a6f0c0f909008fbfa070972e0a425fae8bdd4ae19287923b",
       "covers": [
         "knowledge.security.containers",
         "knowledge.security.network"
@@ -9535,6 +9535,7 @@
       "id": "knowledge.security.containers",
       "kind": "knowledge",
       "links": [
+        "knowledge.operations.docker",
         "knowledge.security.cis",
         "knowledge.security.secrets"
       ],
@@ -9721,7 +9722,7 @@
         "secure-storage",
         "tls"
       ],
-      "content_sha256": "53844776a2853078d79d0b3b4c0300948a5272a6eb25e116228c90e3d7b9ef9c",
+      "content_sha256": "0132ade130df2bf81911cea5ccfa9455d0184c53b5366434f20ba2959b0d6b2e",
       "covers": [
         "knowledge.security.keys",
         "knowledge.security.secrets",

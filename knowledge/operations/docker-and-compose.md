@@ -45,11 +45,13 @@ Key Compose v5 operational capabilities:
 - **File layering**: Keep shared base in `compose.yaml`, local dev overrides (bind mounts, hot reload, exposed dev ports) in `compose.override.yaml` (auto-loaded locally), and hardened prod settings (`restart: unless-stopped`, resource limits, read-only rootfs, zero exposed DB ports, pinned digests) in `compose.prod.yaml` invoked explicitly with `docker compose -f compose.yaml -f compose.prod.yaml up -d --wait`.
 - **Log rotation invariant**: Always set bounded Docker logging (`json-file` with `max-size: "10m"`, `max-file: "5"`)—default unbounded JSON logs fill VPS root disks silently and crash hosts!
 
-**Worked Example (unexecuted hardened multi-stage Dockerfile + Compose v5 stack):**
+**Worked Example (multi-stage Dockerfile built and run; Compose file validated with `docker compose config`):**
+
+`REPLACE_WITH_DIGEST` is a placeholder and fails on purpose. Get the real value with `docker buildx imagetools inspect node:26-bookworm-slim`, and let Renovate or Dependabot update it. Keep the builder and runtime on the same Node.js major: native modules compiled for one ABI do not load in another. If you compile native modules, also build on the runtime's Debian release or an older one.
 
 ```dockerfile
-# Dockerfile (unexecuted example — multi-stage, BuildKit cache, non-root, exec-form SIGTERM)
-FROM node:26-bookworm-slim@sha256:0000000000000000000000000000000000000000000000000000000000000000 AS build
+# Dockerfile — multi-stage, BuildKit cache, non-root, exec-form CMD
+FROM node:26-bookworm-slim@sha256:REPLACE_WITH_DIGEST AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts
@@ -57,7 +59,7 @@ COPY tsconfig.json ./
 COPY src ./src
 RUN npm run build && npm prune --omit=dev
 
-FROM gcr.io/distroless/nodejs24-debian12:nonroot
+FROM gcr.io/distroless/nodejs26-debian13:nonroot@sha256:REPLACE_WITH_DIGEST
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
@@ -67,10 +69,10 @@ CMD ["dist/server.js"]
 ```
 
 ```yaml
-# compose.prod.yaml (unexecuted example — Compose Spec / v5.8, bounded logs, health-gated)
+# compose.prod.yaml — bounded logs, health-gated
 services:
   api:
-    image: ghcr.io/org/api@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    image: ghcr.io/org/api@sha256:REPLACE_WITH_DIGEST
     init: true
     restart: unless-stopped
     read_only: true
@@ -88,9 +90,14 @@ services:
     networks: [edge, internal_db]
 
   db:
-    image: postgres:19-alpine@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    image: postgres:19-alpine@sha256:REPLACE_WITH_DIGEST
     restart: unless-stopped
-    volumes: ["pgdata:/var/lib/postgresql/data"]
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_DB: app
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password # without a password the image refuses to start
+    secrets: [db_password]
+    volumes: ["pgdata:/var/lib/postgresql"] # 18+ path; 17 and older use /var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
@@ -100,10 +107,14 @@ services:
 
 volumes:
   pgdata:
+secrets:
+  db_password: { file: ./secrets/db_password }
 networks:
   edge: {}
   internal_db: { internal: true }
 ```
+
+**PostgreSQL volume path.** From version 18 the official image stores data in a versioned directory under `/var/lib/postgresql`. In our test the `postgres:19` container exited at startup when a volume was mounted at the old `/var/lib/postgresql/data` path. Changing the path does not upgrade existing data: a major upgrade still needs `pg_upgrade` or dump and restore, after a tested backup.
 
 ## Implementation Cost and Maintenance
 

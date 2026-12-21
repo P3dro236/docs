@@ -53,39 +53,46 @@ Standardize on vendor-neutral **OpenTelemetry (`OTLP`)** across all four telemet
    - Configure logger redaction paths (`authorization`, `cookie`, `set-cookie`, `password`, `token`, `secret`, `api_key`, `credit_card`, `cpf`, `ssn`, raw emails where unnecessary) directly inside the centralized logger middleware so accidental `logger.info({ req })` dumps **never** ship credentials or regulated PII into third-party log stores!
    - Guard against **Log Injection (CRLF / forged entries)** automatically by using JSON serialization (never concatenating untrusted user strings into plain-text log lines!).
 
-**Worked Example (unexecuted canonical wide-event structured JSON logger with automatic redaction in TypeScript):**
+   - **Path redaction is not a PII filter.** In Pino, `*.password` matches exactly one level: not a root `password`, not `req.body.user.password`, and never a secret inside a message, URL, or stack trace. Log an allowlisted event, and keep redaction as the second layer.
+
+**Worked Example (allowlisted canonical event with redaction as a backstop, tested with Pino 10):**
 
 ```typescript
-// Unexecuted example — Centralized Pino logger with strict secret/PII redaction + OTel trace_id
 import pino from "pino";
+
+const SECRET_KEYS = ["password", "secret", "token", "apiKey", "cardNumber", "authorization", "cookie"];
 
 export const logger = pino({
   level: process.env.LOG_LEVEL ?? "info",
   timestamp: pino.stdTimeFunctions.isoTime,
   redact: {
     paths: [
-      "req.headers.authorization",
-      "req.headers.cookie",
-      "*.password",
-      "*.secret",
-      "*.token",
-      "*.apiKey",
-      "*.cardNumber",
+      ...SECRET_KEYS.flatMap((k) => [k, `*.${k}`, `*.*.${k}`, `*.*.*.${k}`]), // root plus three levels, no deeper
+      'req.headers["set-cookie"]',
     ],
     censor: "[REDACTED]",
   },
   base: { service: "billing-api", git_sha: process.env.GIT_SHA ?? "dev" },
 });
 
-// Emit ONE canonical wide event per completed request:
-// logger.info({ trace_id, request_id, tenant_id, route: "/v1/invoices/:id", status: 200, duration_ms: 18, db_queries: 2 }, "http.request");
+const EVENT_FIELDS = [
+  "trace_id", "request_id", "tenant_id", "method", "route", "status", "duration_ms", "db_queries", "error_code",
+] as const;
+type RequestEvent = Partial<Record<(typeof EVENT_FIELDS)[number], string | number>>;
+
+// Primary control: copies known fields only, so an unexpected object never reaches the log store.
+// `route` is the template ("/v1/invoices/:id"), not the URL, which can carry tokens and identifiers.
+export function logRequest(event: RequestEvent): void {
+  const safe = Object.fromEntries(EVENT_FIELDS.filter((k) => k in event).map((k) => [k, event[k]]));
+  logger.info(safe, "http.request");
+}
 ```
 
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Low for `pino`/`slog`/`structlog` + OTel SDK auto-instrumentation + OTel Collector; Medium–High if sending un-sampled noisy logs/traces to per-GB commercial SaaS APMs (wide canonical events + tail-based trace sampling routinely cut observability bills by **60%–85%** while *improving* diagnostic clarity!).
 - **Performance & scalability**: Asynchronous non-blocking JSON loggers (`pino`, `slog`, `tracing`) add < 0.2 ms per request; never log multi-kilobyte request/response bodies synchronously on hot paths!
-- **Testing strategy**: Unit-test the logger's redaction config explicitly (pass dummy `authorization: "Bearer secret123"` and assert output contains `"[REDACTED]"` and zero occurrences of `"secret123"`!), and integration-test W3C `traceparent` propagation from HTTP ingress through async outbox/queue consumers.
+- **Testing strategy**: Unit-test the logger's redaction config explicitly (pass dummy `authorization: "Bearer secret123"` and assert output contains `"[REDACTED]"` and zero occurrences of `"secret123"`!), including at the root, at each nesting depth the application produces, and inside an `Error` message, and integration-test W3C `traceparent` propagation from HTTP ingress through async outbox/queue consumers.
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 

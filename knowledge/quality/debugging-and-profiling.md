@@ -33,7 +33,7 @@ Apply a disciplined 6-step loop (especially vital for coding agents prone to thr
 1. **Observe & Gather Exact Evidence**: Collect exact error text, full stack trace, `trace_id`, canonical log line, commit SHA, OS/runtime version, and exact input payload—never debug from a paraphrased second-hand summary!
 2. **Build a Deterministic Minimal Reproduction (MRE)**: Shrink the bug down into the smallest standalone failing test (ideally running locally in `< 2 seconds` with zero external services). If a bug is intermittent (race condition / timezone / locale), inject deterministic clocks, PRNG seeds, or parallel loops (`go test -race -count=50`, `pytest --count=50`, TSan) until it reproduces reliably!
 3. **Binary-Search the Search Space**:
-   - *Across Git history*: Run **`git bisect run <repro-test-cmd>`**—finds the exact regressing commit out of 1,000 commits automatically in `<= 10` steps!
+   - *Across Git history*: Run **`git bisect run <repro-test-cmd>`**—finds the exact regressing commit out of 1,000 commits automatically in about 10 steps, if the preconditions below hold.
    - *Across dataflow/architecture*: Cut the pipeline in half (inspect exact bytes entering DB vs. leaving API vs. reaching UI) to eliminate 50% of suspects per check.
 4. **Form & Test Falsifiable Hypotheses**: State explicitly *"If hypothesis H is true, then checking X will show Y."* Change **one variable at a time**—never edit 4 unrelated files simultaneously!
 5. **Fix the Root Cause + Lock In Regression Test**: Verify the minimal test fails **Red** before the fix, passes **Green** after the fix, and inspect whether the exact same bug class exists at sibling call sites.
@@ -52,15 +52,30 @@ Choose the right profiler class for the symptom—**CPU profilers are completely
 - **Profile realistic production-like release builds** (`--release` in Rust, `-O2`/`-O3` with frame pointers `-fno-omit-frame-pointer` in C/C++, production builds in JS/TS)—profiling debug builds measures unoptimized compiler scaffolding!
 - **Compare Before vs. After objectively**: Record baseline p50/p95/p99, CPU%, and allocs/op, apply ONE optimization, and re-measure under identical load—revert any "optimization" that hurts readability for `< 5%` unnoticeable gain!
 
-**Worked Example (unexecuted automated `git bisect` + low-overhead `pprof` / differential check workflow):**
+**`git bisect` preconditions** (each one, if false, gives a confident wrong answer):
+- The good revision was **checked** and passes, and the bad one was checked and fails. A release tag is not evidence.
+- The worktree is clean, and the test lives **outside** the history being searched. A test added with the fix does not exist in older commits, and its absence looks like a failure.
+- The test is deterministic. Repeat a flaky one inside the script and decide on the aggregate.
+- The property changed once. If it broke, was fixed, and broke again, bisect finds one of the transitions.
+- The script returns `0` for good, `1`–`124`, `126`, or `127` for bad, and `125` for "cannot test this commit" (build or install failed). A shell reports a missing command as `127`, so a typo in the script marks every commit bad.
+
+**Worked Example (tested `git bisect` script; `pprof` command not executed):**
 
 ```bash
-# Unexecuted example 1 — Automatic binary search for exact regressing commit
+# /tmp/bisect.sh, kept outside the repository. $1 is the regression test, also outside it.
+#   #!/usr/bin/env bash
+#   npm ci --silent && npm run build --silent || exit 125   # this commit cannot be tested: skip
+#   node --test "$1" || exit 1                              # defect present: bad
+
+test -z "$(git status --porcelain)" || { echo "dirty worktree"; exit 1; }
+git checkout -q v0.1.0 && bash /tmp/bisect.sh /tmp/rounding.test.mjs || { echo "v0.1.0 is not good"; exit 1; }
+git checkout -q -       # back to the failing revision
 git bisect start HEAD v0.1.0
-git bisect run npm test -- tests/regression/invoice-rounding.test.ts
+git bisect run bash /tmp/bisect.sh /tmp/rounding.test.mjs
+git bisect log          # keep as evidence, then confirm the commit by reverting it
 git bisect reset
 
-# Unexecuted example 2 — Capture 30s Go production-safe CPU profile & open Flame Graph
+# Capture a 30s Go CPU profile and open the flame graph
 go tool pprof -http=:0 "http://127.0.0.1:6060/debug/pprof/profile?seconds=30"
 # Note: NEVER expose /debug/pprof on a public internet port (bind strictly to 127.0.0.1 or internal VPC)!
 ```

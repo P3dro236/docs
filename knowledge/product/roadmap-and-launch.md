@@ -51,19 +51,27 @@ Follow a **Launch Readiness Review (LRR)** checklist (`Go / No-Go` gate) scaled 
 3. **Staged General Availability (10% -> 25% -> 50% -> 100%)**: Advance each step only when SLO error/latency budgets remain green; keep rollback/kill-switch hot throughout!
 4. **Post-Launch Review (T+7d / T+30d)**: Measure actual PRD success & guardrail metrics against targets, clean up expired rollout flags (with explicit approval per `core/approvals.md`), and capture blameless launch lessons.
 
-**Worked Example (unexecuted Go/No-Go Launch Gate YAML checklist):**
+**Worked Example (illustrative Go/No-Go launch record):**
+
+The values are sample data. A gate is "go" only when every value is backed by evidence. Record what is still open next to what passed: a list of zeros and `true` hides accepted risks and missing approvals from the person who decides.
 
 ```yaml
-# launch-readiness.yaml (unexecuted example — auditable pre-launch Go/No-Go record)
+# launch-readiness.yaml
 release: "v1.0.0-billing-portal"
+decision: "no-go" # go only when every gate passes and pending_approvals is empty
 approval_owner: "product-and-tech-lead"
+pending_approvals: ["legal: billing terms"]
 gates:
   staging_migration_and_rollback_rehearsed: true
-  security_audit_blocking_findings: 0
+  security_audit: { critical: 0, high: 0, medium: 1, low: 3, report: "audits/2026-12-17.md" }
   wcag_2_2_aa_and_mobile_375_verified: true
   backup_restore_drill_verified_at: "2026-12-18"
   prod_robots_noindex_removed: true
   billing_spend_caps_enabled: true
+open_risks: # every finding or failed check that ships, including low severity
+  - { id: "SEC-14", severity: medium, owner: "api-team", due: "2027-01-15", accepted_by: "tech-lead" }
+  - { id: "SEC-15..17", severity: low, owner: "web-team", due: "2027-02-01", accepted_by: "tech-lead" }
+not_tested: ["load above 200 req/s"]
 rollout_plan: ["internal (24h)", "beta 5% (48h)", "25% (24h)", "100%"]
 rollback_trigger: "5xx > 1% for 2m OR p99 > 800ms OR any BOLA/auth anomaly"
 ```

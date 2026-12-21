@@ -38,13 +38,15 @@ Per **NIST SP 800-207 (Zero Trust Architecture)**, never treat "inside the VPC o
 - **Zero public DB ports**: Never bind PostgreSQL, Redis, or admin dashboards to `0.0.0.0` on a public host. Remember the classic Linux VPS pitfall: **Docker modifies `iptables` directly and bypasses UFW `INPUT` rules** unless ports bind explicitly to `127.0.0.1:<port>:<port>` or firewall rules are placed in the `DOCKER-USER` chain.
 - **East-west & egress control**: Authenticate and encrypt east-west traffic (mTLS or WireGuard overlays) and restrict container outbound egress so compromised pods cannot freely exfiltrate data or reach cloud metadata (`169.254.169.254`).
 
-**Worked Example (unexecuted hardened multi-stage Dockerfile + isolated Compose stanza):**
+**Worked Example (Compose fragment, syntax checked with `docker compose config`):**
+
+`REPLACE_WITH_DIGEST` is a placeholder and fails on purpose; resolve it with `docker buildx imagetools inspect IMAGE:TAG`. The `db` service shows network isolation only. Its password, volume, and health check are in [Docker and Compose](../operations/docker-and-compose.md).
 
 ```yaml
-# compose.hardened.yaml (unexecuted example — non-root, read-only rootfs, private DB network)
+# compose.hardened.yaml — non-root, read-only rootfs, private DB network
 services:
   api:
-    image: ghcr.io/org/api@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    image: ghcr.io/org/api@sha256:REPLACE_WITH_DIGEST
     user: "10001:10001"
     read_only: true
     tmpfs: ["/tmp:noexec,nosuid,size=64m"]
@@ -54,7 +56,7 @@ services:
     mem_limit: 512m
     networks: ["edge", "internal_db"]
   db:
-    image: postgres:19-alpine@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    image: postgres:19-alpine@sha256:REPLACE_WITH_DIGEST
     networks: ["internal_db"] # Zero host ports published
 networks:
   edge: {}

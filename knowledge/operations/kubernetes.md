@@ -69,7 +69,7 @@ spec:
           labelSelector: { matchLabels: { app: billing-api } }
       containers:
         - name: api
-          image: ghcr.io/org/billing-api@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          image: ghcr.io/org/billing-api@sha256:REPLACE_WITH_DIGEST
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -85,7 +85,7 @@ spec:
             periodSeconds: 15
           lifecycle:
             preStop:
-              exec: { command: ["/bin/sh", "-c", "sleep 5"] }
+              sleep: { seconds: 5 } # native action (stable since 1.34); exec needs a shell, which distroless images lack
 ```
 
 ## Implementation Cost and Maintenance

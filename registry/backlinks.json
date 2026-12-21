@@ -11358,6 +11358,11 @@
         "source_path": "knowledge/operations/linux-vps-and-home-server.md"
       },
       {
+        "relation": "link",
+        "source_id": "knowledge.security.containers",
+        "source_path": "knowledge/security/container-and-network-hardening.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.languages.go",
         "source_path": "knowledge/languages/go.md"

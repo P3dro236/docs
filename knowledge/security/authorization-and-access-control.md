@@ -52,7 +52,7 @@ Valid permissions cannot stop workflow abuse: negative order quantities, coupon 
 - **OPA / Cedar / ReBAC**: Polyglot multi-service platforms needing unified auditable policies or nested sharing graphs.
 
 ```typescript
-// Unexecuted example — centralized default-deny RBAC + ABAC + business-rule policy
+// Tested: centralized default-deny RBAC + ABAC + business-rule policy
 export type Action = "invoice:read" | "invoice:void";
 export interface Actor { id: string; tenantId: string; permissions: ReadonlySet<string>; }
 export interface Invoice { id: string; tenantId: string; ownerId: string; status: "open" | "paid" | "void"; }
@@ -60,10 +60,20 @@ export interface Invoice { id: string; tenantId: string; ownerId: string; status
 export function authorizeInvoice(actor: Actor, action: Action, inv: Invoice): boolean {
   if (actor.tenantId !== inv.tenantId) return false; // Tenant isolation invariant
   if (!actor.permissions.has(action)) return false;  // Permission-based RBAC
-  if (action === "invoice:void" && inv.status === "paid") return false; // Business invariant
+  if (action === "invoice:void" && inv.status !== "open") return false; // Business invariant: only open invoices
   return true;
 }
 ```
+
+The policy reads a copy of the record, so a payment can land between the check and the write. Repeat the condition in the statement that changes the row:
+
+```sql
+UPDATE invoices SET status = 'void'
+WHERE id = $1 AND tenant_id = $2 AND status = 'open'
+RETURNING id; -- no row: respond 404 if the caller cannot see it, 409 if its state changed
+```
+
+Return `404` for another tenant's record so that its existence does not leak, `403` when the caller can see it but lacks the permission, and `409` when only the state forbids the action. A single boolean cannot express that difference; return a reason when the API needs it, and log every denial.
 
 ## Implementation Cost and Maintenance
 
