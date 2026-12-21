@@ -10,7 +10,7 @@ covers: [knowledge.frontend.nextjs]
 tags: [frontend, nextjs, react, ssr, full-stack, security]
 depends_on: [core.security-policy, knowledge.frontend.react, knowledge.frontend.rendering]
 related: [knowledge.operations.aws, knowledge.security.authorization, knowledge.frontend.performance]
-sources: ["https://nextjs.org/blog", "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026", "https://nextjs.org/blog/july-2026-security-release", "https://nextjs.org/docs/app/guides/data-security"]
+sources: ["https://nextjs.org/blog", "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026", "https://nextjs.org/blog/july-2026-security-release", "https://nextjs.org/docs/app/guides/data-security", "https://nextjs.org/docs/app/api-reference/functions/revalidateTag"]
 updated: 2026-12-21
 ---
 
@@ -47,13 +47,13 @@ Delivers unified React full-stack SSR, streaming, edge/CDN caching, and instant 
 4. **Hardening Rewrites, Redirects & Image Loader**: Never interpolate untrusted user input into `rewrites()` / `redirects()` external destination hostnames (SSRF / open-redirect risk—`CVE-2026-64645`); restrict `images.remotePatterns` strictly to allowlisted trusted hostnames and disable untrusted SVG optimization (`dangerouslyAllowSVG: false`, default!).
 5. **Preannounced Security Patching Discipline**: Next.js runs a scheduled security release model (e.g., July 2026 & Dec 15, 2026 coordinated advisories)—pin Active LTS (`16.5.x`) and subscribe to security advisories so patch upgrades deploy within 24–48 hours!
 
-**Worked Example (unexecuted hardened App Router Server Action with DAL authz + Zod validation):**
+**Worked example: Server Action with authorization in the data layer, Zod validation and immediate cache expiry (unexecuted; the cache behavior below was tested separately).**
 
 ```typescript
-// app/invoices/actions.ts (unexecuted example — zero trust in middleware alone!)
+// app/invoices/actions.ts
 "use server";
 import { z } from "zod";
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { requireSession, canVoidInvoice, voidInvoiceInDb } from "@/server/dal/billing"; // imports "server-only"
 
 const VoidSchema = z.object({
@@ -68,10 +68,25 @@ export async function voidInvoiceAction(rawInput: unknown) {
     throw new Error("Forbidden"); // Explicit object-level BOLA check
   }
   await voidInvoiceInDb(session.tenantId, input.invoiceId, input.reason);
-  revalidateTag(`invoices:${session.tenantId}`);
+  updateTag(`invoices:${session.tenantId}`); // the user must see their own write
   return { ok: true };
 }
 ```
+
+#### Choosing a cache invalidation call
+
+| Call | Where | Next read | Use for |
+|---|---|---|---|
+| `updateTag(tag)` | Server Actions only. Throws in a Route Handler | Waits for fresh data, and the current page refreshes | A user changing their own data, permissions or billing |
+| `revalidateTag(tag, { expire: 0 })` | Route Handlers and Server Actions | Waits for fresh data. Open pages do not refresh by themselves | Webhooks that must not leave stale data |
+| `revalidateTag(tag, "max")` | Route Handlers and Server Actions | May serve stale data while it refreshes in the background | Catalogs, docs and blogs |
+| `revalidateTag(tag)` | Deprecated in Next.js 16 | TypeScript error | Nothing. Migrate it |
+
+With `"max"`, do not promise exactly one stale response. The number depends on concurrency and on how long the refresh takes. If a stale status could cause a duplicate payment or a wrong permission check, use one of the first two calls. Keep checking the current state in the database when the user acts, because the cache is never the authority.
+
+Tags are case-sensitive and limited to 256 characters. With several replicas, invalidation reaches the other instances only through a shared cache handler.
+
+Tested with Next.js 16.5.3 on a production build (`next build && next start`) with `cacheComponents` enabled: `{ expire: 0 }` and `updateTag` returned fresh data on the first read, `"max"` returned stale data and then converged, `updateTag` threw in a Route Handler, and `tsc` rejected the one-argument call. `next dev` caches differently, so repeat this check on a production build.
 
 ## Implementation Cost and Maintenance
 
@@ -103,3 +118,4 @@ export async function voidInvoiceAction(rawInput: unknown) {
 | https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026 | Vercel / Next.js Security Team | Next.js December 2026 Security Release — 16.5.2 Active LTS & 15.5.31 Maintenance LTS (Dec 15, 2026) | 2026-12-21 | Active/Maintenance LTS versions and scheduled security release cadence |
 | https://nextjs.org/blog/july-2026-security-release | Vercel / Next.js Security Team | Next.js July 2026 Security Advisories (CVE-2026-64641..64649) | 2026-12-21 | Concrete lessons on Server Action DoS, middleware bypass defense-in-depth, and rewrite SSRF prevention |
 | https://nextjs.org/docs/app/guides/data-security | Vercel / Next.js Documentation | How to Think About Security in Next.js (Data Access Layer & server-only) | 2026-12-21 | Centralized DAL pattern, server-only isolation, and DTO projection across RSC boundaries |
+| https://nextjs.org/docs/app/api-reference/functions/revalidateTag | Vercel / Next.js Documentation | revalidateTag API reference, Next.js 16 (rolling page) | 2026-12-21 | Two-argument form, deprecated one-argument form, and stale-while-revalidate semantics |

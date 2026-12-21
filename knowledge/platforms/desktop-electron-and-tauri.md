@@ -10,7 +10,7 @@ covers: [knowledge.platforms.desktop, knowledge.platforms.electron, knowledge.pl
 tags: [platforms, desktop, electron, tauri, security, distribution]
 depends_on: [core.security-policy, knowledge.backend.rpc]
 related: [knowledge.languages.rust, knowledge.languages.typescript, knowledge.data.sqlite, knowledge.security.secrets]
-sources: ["https://v2.tauri.app/release/", "https://v2.tauri.app/security/capabilities/", "https://releases.electronjs.org/schedule", "https://www.electronjs.org/docs/latest/tutorial/security"]
+sources: ["https://v2.tauri.app/release/", "https://v2.tauri.app/security/capabilities/", "https://releases.electronjs.org/schedule", "https://www.electronjs.org/blog/electron-45-0", "https://www.electronjs.org/docs/latest/tutorial/security"]
 updated: 2026-12-21
 ---
 
@@ -41,8 +41,30 @@ Every production desktop app must engineer five cross-OS realities upfront:
 - **Trade-off**: Bundles an identical Chromium + Node.js runtime everywhere -> **100% deterministic CSS/WebGL/WebAudio rendering across Windows/macOS/Linux** and effortless Node ecosystem reuse, at the cost of **~90–150 MB** installer size, higher idle RAM (~100–250 MB+), and a **fast ~2-month major upgrade cadence** (~6-month security support window—running an EOL Electron embeds an unpatched Chromium browser with known RCE CVEs!).
 - **Mandatory Electron Security Checklist (non-negotiable!)**:
   1. `nodeIntegration: false`, `contextIsolation: true`, and `sandbox: true` on **every** `BrowserWindow` / `WebView`.
-  2. Expose only narrow, typed, schema-validated IPC functions via `preload.ts` (`contextBridge.exposeInMainWorld`)—**never** expose raw `ipcRenderer` or arbitrary `fs`/`child_process` wrappers to the renderer!
+  2. Expose only narrow, typed, schema-validated IPC functions via a preload script (`contextBridge.exposeInMainWorld`)—**never** expose raw `ipcRenderer` or arbitrary `fs`/`child_process` wrappers to the renderer!
   3. Enforce strict CSP (zero `'unsafe-inline'`/`eval`), block arbitrary external `will-navigate` / `setWindowOpenHandler` redirects, and enable Electron **Fuses** at build time (`RunAsNode: false`, `EnableNodeCliInspectArguments: false`, `OnlyLoadAppFromAsar: true`).
+
+#### Sandboxed preload scripts must be CommonJS and self-contained
+
+With `sandbox: true`, a preload script cannot use ESM `import`, whatever its file extension. It also cannot `require` your own files or npm packages. Write it in TypeScript if you like, then bundle it into one CommonJS file with only `electron` left external:
+
+```bash
+npx esbuild src/preload.ts --bundle --format=cjs --platform=browser --external:electron --outfile=dist/preload.cjs
+```
+
+What a sandboxed preload can use, tested on Linux with the OS sandbox active:
+
+| Preload content | 43.10.1 | 44.13.3 | 45.8.2 |
+|---|---|---|---|
+| CommonJS with `require("electron")`, or a bundle as above | Loads | Loads | Loads |
+| ESM `import` in `preload.mjs` | Fails | Fails | Fails |
+| `require("events")`, `require("timers")` or `require("url")` | Loads | Loads | **Fails** |
+| `Buffer` or `setImmediate` globals | Loads | Loads | **Fails** |
+| `require("fs")` | Fails | Fails | Fails |
+
+[Electron 45 removed](https://www.electronjs.org/blog/electron-45-0) the small set of Node.js shims that earlier versions provided. Before upgrading, search the bundled preload for them, including inside dependencies. Bundling with `--platform=browser` makes esbuild report Node.js imports at build time, but it does not detect the globals.
+
+A failed preload does not stop the window from opening. The page loads and `window.<yourApi>` is simply `undefined`. Listen for `preload-error` on `webContents`, and add a smoke test that calls one exposed function. Do not set `sandbox: false` to make a syntax error go away, because that removes OS isolation from the renderer.
 
 ### Tauri (2.13.x): Rust Core, System WebView, and Capability ACLs
 **Verified baseline (Dec 2026)**: **Tauri `2.13.1`** (Dec 12, 2026; `@tauri-apps/api 2.13.0`, `wry 0.58.2`, `tao 0.38.0`; supports Windows, macOS, Linux + iOS/Android mobile targets).
@@ -57,15 +79,14 @@ Every production desktop app must engineer five cross-OS realities upfront:
 | Native hardware / CPU core | **First-class Rust (zero GC, C FFI)** | Node N-API native addons (rebuilds per ABI) | **First-class direct OS/GPU/audio APIs** |
 | Security upgrade burden | Tracks OS WebView security updates automatically | Must upgrade Electron major version every 2–4 months! | Tracks OS / runtime patches |
 
-**Worked Example (unexecuted Electron hardened `BrowserWindow` + Tauri 2 capability ACL):**
+**Worked example: hardened Electron `BrowserWindow` (these `webPreferences` were tested on Electron 43 to 45) and a Tauri 2 capability file (unexecuted).**
 
 ```typescript
-// Unexecuted example — Hardened Electron 45 BrowserWindow (sandbox + contextIsolation)
 const win = new BrowserWindow({
   width: 1200,
   height: 800,
   webPreferences: {
-    preload: path.join(__dirname, "preload.mjs"),
+    preload: path.join(__dirname, "preload.cjs"),
     contextIsolation: true,
     nodeIntegration: false,
     sandbox: true,
@@ -114,4 +135,5 @@ const win = new BrowserWindow({
 | https://v2.tauri.app/release/ | Tauri Programme (Commons Conservancy) | Tauri v2 Ecosystem Releases — tauri 2.13.1 (Dec 12, 2026) | 2026-12-21 | Current Tauri 2.13.x runtime, wry/tao versions, plugins, and security capabilities model |
 | https://v2.tauri.app/security/capabilities/ | Tauri Programme | Tauri v2 Security: Capabilities & Scoped Permissions (current) | 2026-12-21 | Least-privilege per-window ACL capabilities and filesystem scope restrictions |
 | https://releases.electronjs.org/schedule | OpenJS Foundation / Electron | Electron Release Schedule — Electron 45.8.2 (Dec 17, 2026; Chromium M156) | 2026-12-21 | Electron 45/44/43 support windows, 2-month major cadence, and Chromium/Node alignment |
+| https://www.electronjs.org/blog/electron-45-0 | OpenJS Foundation / Electron | Electron 45.0.0 release notes (Oct 2026) | 2026-12-21 | Removal of Node.js shims from sandboxed preload scripts |
 | https://www.electronjs.org/docs/latest/tutorial/security | OpenJS Foundation / Electron | Electron Security Checklist & Fuses Documentation (current) | 2026-12-21 | Mandatory contextIsolation, sandbox, nodeIntegration: false, CSP, and build-time Fuses |

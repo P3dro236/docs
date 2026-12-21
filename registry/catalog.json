@@ -6322,7 +6322,7 @@
         "server-actions",
         "turbopack"
       ],
-      "content_sha256": "40b820d659e7bc530da725c29305c8d293d62df24babb2c972a595d3c6618ed3",
+      "content_sha256": "884e53634426c6dfbb3c73b19bd2e3d7d28ca0f18d74725d2dff80117c1345c0",
       "covers": [
         "knowledge.frontend.nextjs"
       ],
@@ -7897,7 +7897,7 @@
         "tauri",
         "tauri-2"
       ],
-      "content_sha256": "2b39544c6c5ae8a11f24ac54b96ceac528d18effb36e235a386f46b22f69a680",
+      "content_sha256": "b743a92f006204ba3f8d51d5192cfb8c0753b73fa77e37115d4402eb6f2e1752",
       "covers": [
         "knowledge.platforms.desktop",
         "knowledge.platforms.electron",

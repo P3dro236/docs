@@ -1,0 +1,8 @@
+PASS seed 
+PASS control: cached without invalidation 
+PASS {expire:0} first read fresh 
+PASS 'max' converges reads 2,3,3,3,3,3,3,3
+PASS 'max' concurrent burst: stale responses 1 of 12
+PASS updateTag rejected in Route Handler {"error":"Error: updateTag can only be called from within a Server Action. To invalidate cache tags in Route Handlers or other contexts, use
+PASS updateTag: same page shows own write v=4 -> v=5
+PASS updateTag: next request fresh 
