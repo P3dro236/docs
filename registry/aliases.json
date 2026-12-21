@@ -1,0 +1,1434 @@
+{
+  "aliases": {
+    "/architect": {
+      "id": "command.architect",
+      "path": "commands/architect.md"
+    },
+    "/audit": {
+      "id": "command.audit",
+      "path": "commands/audit.md"
+    },
+    "/checkpoint": {
+      "id": "command.checkpoint",
+      "path": "commands/checkpoint.md"
+    },
+    "/debug": {
+      "id": "command.debug",
+      "path": "commands/debug.md"
+    },
+    "/design": {
+      "id": "command.design",
+      "path": "commands/design.md"
+    },
+    "/docs": {
+      "id": "command.docs",
+      "path": "commands/docs.md"
+    },
+    "/doctor": {
+      "id": "command.doctor",
+      "path": "commands/doctor.md"
+    },
+    "/feature": {
+      "id": "command.feature",
+      "path": "commands/feature.md"
+    },
+    "/fix": {
+      "id": "command.fix",
+      "path": "commands/fix.md"
+    },
+    "/grill-me": {
+      "id": "command.grill-me",
+      "path": "commands/grill-me.md"
+    },
+    "/handoff": {
+      "id": "command.handoff",
+      "path": "commands/handoff.md"
+    },
+    "/help": {
+      "id": "command.help",
+      "path": "commands/help.md"
+    },
+    "/implement": {
+      "id": "command.implement",
+      "path": "commands/implement.md"
+    },
+    "/improve": {
+      "id": "command.improve",
+      "path": "commands/improve.md"
+    },
+    "/init": {
+      "id": "command.init",
+      "path": "commands/init.md"
+    },
+    "/init-project": {
+      "id": "command.init",
+      "path": "commands/init.md"
+    },
+    "/initi-project": {
+      "id": "command.init",
+      "path": "commands/init.md"
+    },
+    "/learn": {
+      "id": "command.learn",
+      "path": "commands/learn.md"
+    },
+    "/plan": {
+      "id": "command.plan",
+      "path": "commands/plan.md"
+    },
+    "/polish": {
+      "id": "command.polish",
+      "path": "commands/polish.md"
+    },
+    "/prototype": {
+      "id": "command.prototype",
+      "path": "commands/prototype.md"
+    },
+    "/refactor": {
+      "id": "command.refactor",
+      "path": "commands/refactor.md"
+    },
+    "/release": {
+      "id": "command.release",
+      "path": "commands/release.md"
+    },
+    "/resume": {
+      "id": "command.resume",
+      "path": "commands/resume.md"
+    },
+    "/review": {
+      "id": "command.review",
+      "path": "commands/review.md"
+    },
+    "/security": {
+      "id": "command.security",
+      "path": "commands/security.md"
+    },
+    "/status": {
+      "id": "command.status",
+      "path": "commands/status.md"
+    },
+    "/test": {
+      "id": "command.test",
+      "path": "commands/test.md"
+    },
+    "/unslop": {
+      "id": "command.unslop",
+      "path": "commands/unslop.md"
+    },
+    "/update": {
+      "id": "command.update",
+      "path": "commands/update.md"
+    },
+    "adaptive-interview": {
+      "id": "skill.grill-me",
+      "path": "skills/grill-me/SKILL.md"
+    },
+    "adr-template": {
+      "id": "template.adr",
+      "path": "templates/ADR.md"
+    },
+    "agent-delegation": {
+      "id": "knowledge.collaboration.handoff",
+      "path": "knowledge/collaboration/multi-agent-handoff-and-isolation.md"
+    },
+    "agent-handoff": {
+      "id": "knowledge.collaboration.handoff",
+      "path": "knowledge/collaboration/multi-agent-handoff-and-isolation.md"
+    },
+    "agent-role-template": {
+      "id": "template.role",
+      "path": "templates/ROLE.md"
+    },
+    "agents-bootstrap": {
+      "id": "root.agents",
+      "path": "AGENTS.md"
+    },
+    "ai-provider-selection": {
+      "id": "skill.provider-selection",
+      "path": "skills/provider-selection/SKILL.md"
+    },
+    "anti-patterns": {
+      "id": "knowledge.engineering.kiss",
+      "path": "knowledge/engineering/clean-code-principles.md"
+    },
+    "api-security": {
+      "id": "knowledge.security.owasp-top-10",
+      "path": "knowledge/security/appsec-audit-vectors.md"
+    },
+    "approval-gates": {
+      "id": "core.approvals",
+      "path": "core/approvals.md"
+    },
+    "approvals": {
+      "id": "core.approvals",
+      "path": "core/approvals.md"
+    },
+    "approvals-control": {
+      "id": "control.approvals",
+      "path": "registry/approvals.md"
+    },
+    "appsec-audit": {
+      "id": "skill.security",
+      "path": "skills/security/SKILL.md"
+    },
+    "appsec-vectors": {
+      "id": "knowledge.security.owasp-top-10",
+      "path": "knowledge/security/appsec-audit-vectors.md"
+    },
+    "architectural-diagnosis": {
+      "id": "knowledge.quality.debt",
+      "path": "knowledge/quality/technical-debt-diagnosis.md"
+    },
+    "architecture-selection": {
+      "id": "skill.architect",
+      "path": "skills/architect/SKILL.md"
+    },
+    "asvs": {
+      "id": "knowledge.security.owasp-top-10",
+      "path": "knowledge/security/appsec-audit-vectors.md"
+    },
+    "attribution-template": {
+      "id": "template.source",
+      "path": "templates/SOURCE.md"
+    },
+    "audit-finding-template": {
+      "id": "template.finding",
+      "path": "templates/FINDING.md"
+    },
+    "authoring-templates": {
+      "id": "area.templates",
+      "path": "templates/README.md"
+    },
+    "authorization": {
+      "id": "core.approvals",
+      "path": "core/approvals.md"
+    },
+    "blast-radius-analysis": {
+      "id": "skill.impact-analysis",
+      "path": "skills/impact-analysis/SKILL.md"
+    },
+    "bootstrap": {
+      "id": "root.agents",
+      "path": "AGENTS.md"
+    },
+    "branching-policy": {
+      "id": "core.git-policy",
+      "path": "core/git-policy.md"
+    },
+    "bug-correction": {
+      "id": "skill.fix",
+      "path": "skills/fix/SKILL.md"
+    },
+    "catalog": {
+      "id": "area.registry",
+      "path": "registry/README.md"
+    },
+    "changelog": {
+      "id": "root.changelog",
+      "path": "CHANGELOG.md"
+    },
+    "changelog-control": {
+      "id": "control.changelog",
+      "path": "registry/changelog.md"
+    },
+    "characterization-tests": {
+      "id": "knowledge.quality.regression",
+      "path": "knowledge/quality/regression-and-characterization-testing.md"
+    },
+    "checkpoint-template": {
+      "id": "template.checkpoint",
+      "path": "templates/CHECKPOINT.md"
+    },
+    "ci-cd": {
+      "id": "integration.ci-cd",
+      "path": "integrations/ci-cd.md"
+    },
+    "clean-architecture": {
+      "id": "knowledge.architecture.layered",
+      "path": "knowledge/architecture/pragmatic-architecture-and-boundaries.md"
+    },
+    "clean-code": {
+      "id": "knowledge.engineering.kiss",
+      "path": "knowledge/engineering/clean-code-principles.md"
+    },
+    "code-review": {
+      "id": "knowledge.quality.code-review",
+      "path": "knowledge/quality/code-review.md"
+    },
+    "code-review-policy": {
+      "id": "core.quality-policy",
+      "path": "core/quality-policy.md"
+    },
+    "code-review-procedure": {
+      "id": "skill.review",
+      "path": "skills/review/SKILL.md"
+    },
+    "code-simplification": {
+      "id": "skill.unslop-code",
+      "path": "skills/unslop-code/SKILL.md"
+    },
+    "cohesion": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "command-help": {
+      "id": "skill.help",
+      "path": "skills/help/SKILL.md"
+    },
+    "commits": {
+      "id": "core.git-policy",
+      "path": "core/git-policy.md"
+    },
+    "complexity": {
+      "id": "knowledge.engineering.kiss",
+      "path": "knowledge/engineering/clean-code-principles.md"
+    },
+    "composition": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "constitution": {
+      "id": "core.constitution",
+      "path": "core/constitution.md"
+    },
+    "context-budget": {
+      "id": "core.context-engineering",
+      "path": "core/context-engineering.md"
+    },
+    "context-engineering": {
+      "id": "core.context-engineering",
+      "path": "core/context-engineering.md"
+    },
+    "context7": {
+      "id": "integration.mcp",
+      "path": "integrations/mcp.md"
+    },
+    "continuous-integration": {
+      "id": "integration.ci-cd",
+      "path": "integrations/ci-cd.md"
+    },
+    "contract-freeze": {
+      "id": "skill.contract-design",
+      "path": "skills/contract-design/SKILL.md"
+    },
+    "contract-integration": {
+      "id": "skill.integration",
+      "path": "skills/integration/SKILL.md"
+    },
+    "control-registry": {
+      "id": "area.registry",
+      "path": "registry/README.md"
+    },
+    "conventional-commits": {
+      "id": "knowledge.operations.git",
+      "path": "knowledge/operations/git-workflow-and-worktrees.md"
+    },
+    "core": {
+      "id": "area.core",
+      "path": "core/README.md"
+    },
+    "core-policies": {
+      "id": "area.core",
+      "path": "core/README.md"
+    },
+    "coupling": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "coverage-mapping": {
+      "id": "skill.gap-analysis",
+      "path": "skills/gap-analysis/SKILL.md"
+    },
+    "cross-tool-handoff": {
+      "id": "skill.handoff",
+      "path": "skills/handoff/SKILL.md"
+    },
+    "dag-task-decomposition": {
+      "id": "skill.task-split",
+      "path": "skills/task-split/SKILL.md"
+    },
+    "debt-diagnosis": {
+      "id": "knowledge.quality.debt",
+      "path": "knowledge/quality/technical-debt-diagnosis.md"
+    },
+    "decision-record-template": {
+      "id": "template.adr",
+      "path": "templates/ADR.md"
+    },
+    "defect-template": {
+      "id": "template.finding",
+      "path": "templates/FINDING.md"
+    },
+    "defect-triage": {
+      "id": "skill.finding-triage",
+      "path": "skills/finding-triage/SKILL.md"
+    },
+    "delivery-plan-template": {
+      "id": "template.plan",
+      "path": "templates/PLAN.md"
+    },
+    "delivery-planning": {
+      "id": "skill.plan",
+      "path": "skills/plan/SKILL.md"
+    },
+    "dependency-inversion": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "deployment-guard": {
+      "id": "integration.ci-cd",
+      "path": "integrations/ci-cd.md"
+    },
+    "deprecation": {
+      "id": "maintenance.migration-and-deprecation",
+      "path": "maintenance/migration-and-deprecation.md"
+    },
+    "design-policy": {
+      "id": "core.design-policy",
+      "path": "core/design-policy.md"
+    },
+    "discovery": {
+      "id": "core.grill-me-policy",
+      "path": "core/grill-me-policy.md"
+    },
+    "dispatch": {
+      "id": "core.routing",
+      "path": "core/routing.md"
+    },
+    "docker": {
+      "id": "integration.mcp",
+      "path": "integrations/mcp.md"
+    },
+    "docs-home": {
+      "id": "root.readme",
+      "path": "README.md"
+    },
+    "docs-reconciliation": {
+      "id": "skill.docs",
+      "path": "skills/docs/SKILL.md"
+    },
+    "drift-reconciliation": {
+      "id": "skill.context-recovery",
+      "path": "skills/context-recovery/SKILL.md"
+    },
+    "dry": {
+      "id": "knowledge.engineering.kiss",
+      "path": "knowledge/engineering/clean-code-principles.md"
+    },
+    "dry-boundary-review": {
+      "id": "skill.reuse-review",
+      "path": "skills/reuse-review/SKILL.md"
+    },
+    "entity-integrity-design": {
+      "id": "skill.data-model",
+      "path": "skills/data-model/SKILL.md"
+    },
+    "evidence": {
+      "id": "core.quality-policy",
+      "path": "core/quality-policy.md"
+    },
+    "exception-template": {
+      "id": "template.override",
+      "path": "templates/OVERRIDE.md"
+    },
+    "external-tools": {
+      "id": "integration.mcp",
+      "path": "integrations/mcp.md"
+    },
+    "feature-based": {
+      "id": "knowledge.architecture.layered",
+      "path": "knowledge/architecture/pragmatic-architecture-and-boundaries.md"
+    },
+    "feature-delta-scoping": {
+      "id": "skill.feature",
+      "path": "skills/feature/SKILL.md"
+    },
+    "figma": {
+      "id": "integration.mcp",
+      "path": "integrations/mcp.md"
+    },
+    "file-ownership": {
+      "id": "core.orchestration-policy",
+      "path": "core/orchestration-policy.md"
+    },
+    "final-visual-signoff": {
+      "id": "skill.polish",
+      "path": "skills/polish/SKILL.md"
+    },
+    "finding-remediation": {
+      "id": "skill.remediation",
+      "path": "skills/remediation/SKILL.md"
+    },
+    "finding-template": {
+      "id": "template.finding",
+      "path": "templates/FINDING.md"
+    },
+    "four-pillar-review": {
+      "id": "knowledge.quality.code-review",
+      "path": "knowledge/quality/code-review.md"
+    },
+    "functional-preservation": {
+      "id": "knowledge.engineering.refactoring",
+      "path": "knowledge/engineering/refactoring.md"
+    },
+    "gates-control": {
+      "id": "control.approvals",
+      "path": "registry/approvals.md"
+    },
+    "git-policy": {
+      "id": "core.git-policy",
+      "path": "core/git-policy.md"
+    },
+    "git-workflow": {
+      "id": "knowledge.operations.git",
+      "path": "knowledge/operations/git-workflow-and-worktrees.md"
+    },
+    "github": {
+      "id": "integration.github",
+      "path": "integrations/github.md"
+    },
+    "github-integration": {
+      "id": "integration.github",
+      "path": "integrations/github.md"
+    },
+    "grill-me": {
+      "id": "core.grill-me-policy",
+      "path": "core/grill-me-policy.md"
+    },
+    "grill-me-template": {
+      "id": "template.interview",
+      "path": "templates/INTERVIEW.md"
+    },
+    "handoff-prompt": {
+      "id": "prompt.recovery",
+      "path": "prompts/RECOVERY.md"
+    },
+    "handoff-template": {
+      "id": "template.checkpoint",
+      "path": "templates/CHECKPOINT.md"
+    },
+    "harness-discovery": {
+      "id": "skill.install-discovery",
+      "path": "skills/install-discovery/SKILL.md"
+    },
+    "harness-prompts": {
+      "id": "area.prompts",
+      "path": "prompts/README.md"
+    },
+    "health-diagnostics": {
+      "id": "skill.doctor",
+      "path": "skills/doctor/SKILL.md"
+    },
+    "i18n-policy": {
+      "id": "core.language",
+      "path": "core/language.md"
+    },
+    "import-gate": {
+      "id": "skill.import-validation",
+      "path": "skills/import-validation/SKILL.md"
+    },
+    "improve-policy": {
+      "id": "maintenance.migration-and-deprecation",
+      "path": "maintenance/migration-and-deprecation.md"
+    },
+    "independent-code-review": {
+      "id": "knowledge.quality.code-review",
+      "path": "knowledge/quality/code-review.md"
+    },
+    "independent-verification": {
+      "id": "skill.independent-recheck",
+      "path": "skills/independent-recheck/SKILL.md"
+    },
+    "install-docs": {
+      "id": "prompt.install-harness",
+      "path": "prompts/INSTALL-HARNESS.md"
+    },
+    "install-harness": {
+      "id": "prompt.install-harness",
+      "path": "prompts/INSTALL-HARNESS.md"
+    },
+    "install-harness-control": {
+      "id": "control.installer-prompt",
+      "path": "registry/installer-prompt.md"
+    },
+    "installer-control": {
+      "id": "control.installer-prompt",
+      "path": "registry/installer-prompt.md"
+    },
+    "integration-testing": {
+      "id": "knowledge.quality.regression",
+      "path": "knowledge/quality/regression-and-characterization-testing.md"
+    },
+    "integrations": {
+      "id": "area.integrations",
+      "path": "integrations/README.md"
+    },
+    "intent-resolution": {
+      "id": "core.routing",
+      "path": "core/routing.md"
+    },
+    "interview-protocol": {
+      "id": "core.grill-me-policy",
+      "path": "core/grill-me-policy.md"
+    },
+    "interview-template": {
+      "id": "template.interview",
+      "path": "templates/INTERVIEW.md"
+    },
+    "kiss": {
+      "id": "knowledge.engineering.kiss",
+      "path": "knowledge/engineering/clean-code-principles.md"
+    },
+    "knowledge": {
+      "id": "area.knowledge",
+      "path": "knowledge/README.md"
+    },
+    "knowledge-base": {
+      "id": "area.knowledge",
+      "path": "knowledge/README.md"
+    },
+    "knowledge-template": {
+      "id": "template.knowledge",
+      "path": "templates/KNOWLEDGE.md"
+    },
+    "knowledge.architecture.clean": {
+      "id": "knowledge.architecture.layered",
+      "path": "knowledge/architecture/pragmatic-architecture-and-boundaries.md"
+    },
+    "knowledge.architecture.feature-based": {
+      "id": "knowledge.architecture.layered",
+      "path": "knowledge/architecture/pragmatic-architecture-and-boundaries.md"
+    },
+    "knowledge.architecture.modular-monolith": {
+      "id": "knowledge.architecture.layered",
+      "path": "knowledge/architecture/pragmatic-architecture-and-boundaries.md"
+    },
+    "knowledge.architecture.monolith": {
+      "id": "knowledge.architecture.layered",
+      "path": "knowledge/architecture/pragmatic-architecture-and-boundaries.md"
+    },
+    "knowledge.collaboration.delegation": {
+      "id": "knowledge.collaboration.handoff",
+      "path": "knowledge/collaboration/multi-agent-handoff-and-isolation.md"
+    },
+    "knowledge.collaboration.isolation": {
+      "id": "knowledge.collaboration.handoff",
+      "path": "knowledge/collaboration/multi-agent-handoff-and-isolation.md"
+    },
+    "knowledge.engineering.anti-patterns": {
+      "id": "knowledge.engineering.kiss",
+      "path": "knowledge/engineering/clean-code-principles.md"
+    },
+    "knowledge.engineering.cohesion": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "knowledge.engineering.complexity": {
+      "id": "knowledge.engineering.kiss",
+      "path": "knowledge/engineering/clean-code-principles.md"
+    },
+    "knowledge.engineering.composition": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "knowledge.engineering.coupling": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "knowledge.engineering.dependency-inversion": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "knowledge.engineering.dry": {
+      "id": "knowledge.engineering.kiss",
+      "path": "knowledge/engineering/clean-code-principles.md"
+    },
+    "knowledge.engineering.soc": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "knowledge.engineering.yagni": {
+      "id": "knowledge.engineering.kiss",
+      "path": "knowledge/engineering/clean-code-principles.md"
+    },
+    "knowledge.operations.conventional-commits": {
+      "id": "knowledge.operations.git",
+      "path": "knowledge/operations/git-workflow-and-worktrees.md"
+    },
+    "knowledge.operations.worktrees": {
+      "id": "knowledge.operations.git",
+      "path": "knowledge/operations/git-workflow-and-worktrees.md"
+    },
+    "knowledge.quality.integration": {
+      "id": "knowledge.quality.regression",
+      "path": "knowledge/quality/regression-and-characterization-testing.md"
+    },
+    "knowledge.quality.unit": {
+      "id": "knowledge.quality.regression",
+      "path": "knowledge/quality/regression-and-characterization-testing.md"
+    },
+    "knowledge.security.api-security": {
+      "id": "knowledge.security.owasp-top-10",
+      "path": "knowledge/security/appsec-audit-vectors.md"
+    },
+    "knowledge.security.asvs": {
+      "id": "knowledge.security.owasp-top-10",
+      "path": "knowledge/security/appsec-audit-vectors.md"
+    },
+    "language": {
+      "id": "core.language",
+      "path": "core/language.md"
+    },
+    "language-control": {
+      "id": "control.language",
+      "path": "registry/language.md"
+    },
+    "layered-architecture": {
+      "id": "knowledge.architecture.layered",
+      "path": "knowledge/architecture/pragmatic-architecture-and-boundaries.md"
+    },
+    "lesson-capture": {
+      "id": "skill.learn",
+      "path": "skills/learn/SKILL.md"
+    },
+    "library-improvement": {
+      "id": "skill.improve",
+      "path": "skills/improve/SKILL.md"
+    },
+    "library-maintenance": {
+      "id": "area.maintenance",
+      "path": "maintenance/README.md"
+    },
+    "library-update": {
+      "id": "maintenance.update-procedure",
+      "path": "maintenance/update-procedure.md"
+    },
+    "library-update-procedure": {
+      "id": "skill.update",
+      "path": "skills/update/SKILL.md"
+    },
+    "licensing-control": {
+      "id": "control.provenance",
+      "path": "registry/provenance.md"
+    },
+    "local-authority": {
+      "id": "core.memory-policy",
+      "path": "core/memory-policy.md"
+    },
+    "local-constitution-template": {
+      "id": "template.project-constitution",
+      "path": "templates/PROJECT-CONSTITUTION.md"
+    },
+    "localization-policy": {
+      "id": "core.language",
+      "path": "core/language.md"
+    },
+    "maintenance": {
+      "id": "area.maintenance",
+      "path": "maintenance/README.md"
+    },
+    "mcp": {
+      "id": "integration.mcp",
+      "path": "integrations/mcp.md"
+    },
+    "memory-policy": {
+      "id": "core.memory-policy",
+      "path": "core/memory-policy.md"
+    },
+    "migration": {
+      "id": "maintenance.migration-and-deprecation",
+      "path": "maintenance/migration-and-deprecation.md"
+    },
+    "migration-control": {
+      "id": "control.changelog",
+      "path": "registry/changelog.md"
+    },
+    "modular-monolith": {
+      "id": "knowledge.architecture.layered",
+      "path": "knowledge/architecture/pragmatic-architecture-and-boundaries.md"
+    },
+    "monolith": {
+      "id": "knowledge.architecture.layered",
+      "path": "knowledge/architecture/pragmatic-architecture-and-boundaries.md"
+    },
+    "multi-agent": {
+      "id": "core.orchestration-policy",
+      "path": "core/orchestration-policy.md"
+    },
+    "multi-domain-audit": {
+      "id": "skill.audit",
+      "path": "skills/audit/SKILL.md"
+    },
+    "obsidian": {
+      "id": "integration.obsidian",
+      "path": "integrations/obsidian.md"
+    },
+    "obsidian-integration": {
+      "id": "integration.obsidian",
+      "path": "integrations/obsidian.md"
+    },
+    "operating-cost-model": {
+      "id": "skill.cost-estimate",
+      "path": "skills/cost-estimate/SKILL.md"
+    },
+    "operating-rules": {
+      "id": "core.constitution",
+      "path": "core/constitution.md"
+    },
+    "optional-tools": {
+      "id": "area.integrations",
+      "path": "integrations/README.md"
+    },
+    "orchestration-policy": {
+      "id": "core.orchestration-policy",
+      "path": "core/orchestration-policy.md"
+    },
+    "override-template": {
+      "id": "template.override",
+      "path": "templates/OVERRIDE.md"
+    },
+    "overrides": {
+      "id": "core.memory-policy",
+      "path": "core/memory-policy.md"
+    },
+    "owasp-top-10": {
+      "id": "knowledge.security.owasp-top-10",
+      "path": "knowledge/security/appsec-audit-vectors.md"
+    },
+    "pinning": {
+      "id": "maintenance.versioning",
+      "path": "maintenance/versioning.md"
+    },
+    "pinning-control": {
+      "id": "control.versioning",
+      "path": "registry/versioning.md"
+    },
+    "plan-challenge": {
+      "id": "skill.plan-critique",
+      "path": "skills/plan-critique/SKILL.md"
+    },
+    "plan-execution": {
+      "id": "skill.implement",
+      "path": "skills/implement/SKILL.md"
+    },
+    "plan-template": {
+      "id": "template.plan",
+      "path": "templates/PLAN.md"
+    },
+    "playwright": {
+      "id": "integration.mcp",
+      "path": "integrations/mcp.md"
+    },
+    "pragmatic-architecture": {
+      "id": "knowledge.architecture.layered",
+      "path": "knowledge/architecture/pragmatic-architecture-and-boundaries.md"
+    },
+    "production-readiness": {
+      "id": "core.security-policy",
+      "path": "core/security-policy.md"
+    },
+    "project-constitution": {
+      "id": "core.constitution",
+      "path": "core/constitution.md"
+    },
+    "project-constitution-template": {
+      "id": "template.project-constitution",
+      "path": "templates/PROJECT-CONSTITUTION.md"
+    },
+    "project-initialization": {
+      "id": "skill.init",
+      "path": "skills/init/SKILL.md"
+    },
+    "project-templates": {
+      "id": "area.templates",
+      "path": "templates/README.md"
+    },
+    "prompt-audit": {
+      "id": "skill.prompt-engineering",
+      "path": "skills/prompt-engineering/SKILL.md"
+    },
+    "prompt-design": {
+      "id": "knowledge.ai.prompting",
+      "path": "knowledge/ai/prompting.md"
+    },
+    "prompt-engineering": {
+      "id": "knowledge.ai.prompting",
+      "path": "knowledge/ai/prompting.md"
+    },
+    "prompt-rewriter": {
+      "id": "skill.prompt-engineering",
+      "path": "skills/prompt-engineering/SKILL.md"
+    },
+    "prompting": {
+      "id": "knowledge.ai.prompting",
+      "path": "knowledge/ai/prompting.md"
+    },
+    "prompts": {
+      "id": "area.prompts",
+      "path": "prompts/README.md"
+    },
+    "provenance-and-license-review": {
+      "id": "skill.source-review",
+      "path": "skills/source-review/SKILL.md"
+    },
+    "provenance-control": {
+      "id": "control.provenance",
+      "path": "registry/provenance.md"
+    },
+    "quality-policy": {
+      "id": "core.quality-policy",
+      "path": "core/quality-policy.md"
+    },
+    "question-triage": {
+      "id": "skill.question-filter",
+      "path": "skills/question-filter/SKILL.md"
+    },
+    "readme": {
+      "id": "root.readme",
+      "path": "README.md"
+    },
+    "recovery-prompt": {
+      "id": "prompt.recovery",
+      "path": "prompts/RECOVERY.md"
+    },
+    "refactoring": {
+      "id": "knowledge.engineering.refactoring",
+      "path": "knowledge/engineering/refactoring.md"
+    },
+    "refactoring-engineering": {
+      "id": "skill.refactor",
+      "path": "skills/refactor/SKILL.md"
+    },
+    "reference-library": {
+      "id": "area.knowledge",
+      "path": "knowledge/README.md"
+    },
+    "reference-template": {
+      "id": "template.knowledge",
+      "path": "templates/KNOWLEDGE.md"
+    },
+    "registry": {
+      "id": "area.registry",
+      "path": "registry/README.md"
+    },
+    "regression-testing": {
+      "id": "knowledge.quality.regression",
+      "path": "knowledge/quality/regression-and-characterization-testing.md"
+    },
+    "release-candidate-packaging": {
+      "id": "skill.release",
+      "path": "skills/release/SKILL.md"
+    },
+    "release-checklist": {
+      "id": "maintenance.validation-checklist",
+      "path": "maintenance/validation-checklist.md"
+    },
+    "release-gate": {
+      "id": "core.security-policy",
+      "path": "core/security-policy.md"
+    },
+    "release-reversal-plan": {
+      "id": "skill.rollback-plan",
+      "path": "skills/rollback-plan/SKILL.md"
+    },
+    "restore-verification": {
+      "id": "skill.backup-check",
+      "path": "skills/backup-check/SKILL.md"
+    },
+    "resume-prompt": {
+      "id": "prompt.recovery",
+      "path": "prompts/RECOVERY.md"
+    },
+    "retrieval-policy": {
+      "id": "core.context-engineering",
+      "path": "core/context-engineering.md"
+    },
+    "risk-based-testing": {
+      "id": "skill.test",
+      "path": "skills/test/SKILL.md"
+    },
+    "risk-exceptions": {
+      "id": "core.security-policy",
+      "path": "core/security-policy.md"
+    },
+    "role-template": {
+      "id": "template.role",
+      "path": "templates/ROLE.md"
+    },
+    "rollback": {
+      "id": "maintenance.update-procedure",
+      "path": "maintenance/update-procedure.md"
+    },
+    "root-cause-isolation": {
+      "id": "skill.debug",
+      "path": "skills/debug/SKILL.md"
+    },
+    "routing": {
+      "id": "core.routing",
+      "path": "core/routing.md"
+    },
+    "routing-control": {
+      "id": "control.core-routing",
+      "path": "registry/core-routing.md"
+    },
+    "safe-refactoring": {
+      "id": "knowledge.engineering.refactoring",
+      "path": "knowledge/engineering/refactoring.md"
+    },
+    "safe-refactoring-procedure": {
+      "id": "skill.refactor",
+      "path": "skills/refactor/SKILL.md"
+    },
+    "scheduler": {
+      "id": "core.orchestration-policy",
+      "path": "core/orchestration-policy.md"
+    },
+    "schema-migration-plan": {
+      "id": "skill.migration-plan",
+      "path": "skills/migration-plan/SKILL.md"
+    },
+    "security-policy": {
+      "id": "core.security-policy",
+      "path": "core/security-policy.md"
+    },
+    "security-readiness": {
+      "id": "skill.security",
+      "path": "skills/security/SKILL.md"
+    },
+    "semver": {
+      "id": "maintenance.versioning",
+      "path": "maintenance/versioning.md"
+    },
+    "sentry": {
+      "id": "integration.mcp",
+      "path": "integrations/mcp.md"
+    },
+    "separation-of-concerns": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "session-checkpoint": {
+      "id": "skill.checkpoint",
+      "path": "skills/checkpoint/SKILL.md"
+    },
+    "session-continuity": {
+      "id": "core.memory-policy",
+      "path": "core/memory-policy.md"
+    },
+    "session-resume": {
+      "id": "skill.resume",
+      "path": "skills/resume/SKILL.md"
+    },
+    "settled-question-filter": {
+      "id": "skill.scope-filter",
+      "path": "skills/scope-filter/SKILL.md"
+    },
+    "setup-prompt": {
+      "id": "prompt.install-harness",
+      "path": "prompts/INSTALL-HARNESS.md"
+    },
+    "skill-architect": {
+      "id": "skill.architect",
+      "path": "skills/architect/SKILL.md"
+    },
+    "skill-audit": {
+      "id": "skill.audit",
+      "path": "skills/audit/SKILL.md"
+    },
+    "skill-backup-check": {
+      "id": "skill.backup-check",
+      "path": "skills/backup-check/SKILL.md"
+    },
+    "skill-catalog": {
+      "id": "area.skills",
+      "path": "skills/README.md"
+    },
+    "skill-checkpoint": {
+      "id": "skill.checkpoint",
+      "path": "skills/checkpoint/SKILL.md"
+    },
+    "skill-context-recovery": {
+      "id": "skill.context-recovery",
+      "path": "skills/context-recovery/SKILL.md"
+    },
+    "skill-contract-design": {
+      "id": "skill.contract-design",
+      "path": "skills/contract-design/SKILL.md"
+    },
+    "skill-cost-estimate": {
+      "id": "skill.cost-estimate",
+      "path": "skills/cost-estimate/SKILL.md"
+    },
+    "skill-data-model": {
+      "id": "skill.data-model",
+      "path": "skills/data-model/SKILL.md"
+    },
+    "skill-debug": {
+      "id": "skill.debug",
+      "path": "skills/debug/SKILL.md"
+    },
+    "skill-design": {
+      "id": "skill.design",
+      "path": "skills/design/SKILL.md"
+    },
+    "skill-design-system": {
+      "id": "skill.design-system",
+      "path": "skills/design-system/SKILL.md"
+    },
+    "skill-dispute-resolution": {
+      "id": "skill.dispute-resolution",
+      "path": "skills/dispute-resolution/SKILL.md"
+    },
+    "skill-docs": {
+      "id": "skill.docs",
+      "path": "skills/docs/SKILL.md"
+    },
+    "skill-doctor": {
+      "id": "skill.doctor",
+      "path": "skills/doctor/SKILL.md"
+    },
+    "skill-feature": {
+      "id": "skill.feature",
+      "path": "skills/feature/SKILL.md"
+    },
+    "skill-file-ownership": {
+      "id": "skill.file-ownership",
+      "path": "skills/file-ownership/SKILL.md"
+    },
+    "skill-finding-triage": {
+      "id": "skill.finding-triage",
+      "path": "skills/finding-triage/SKILL.md"
+    },
+    "skill-fix": {
+      "id": "skill.fix",
+      "path": "skills/fix/SKILL.md"
+    },
+    "skill-gap-analysis": {
+      "id": "skill.gap-analysis",
+      "path": "skills/gap-analysis/SKILL.md"
+    },
+    "skill-grill-me": {
+      "id": "skill.grill-me",
+      "path": "skills/grill-me/SKILL.md"
+    },
+    "skill-handoff": {
+      "id": "skill.handoff",
+      "path": "skills/handoff/SKILL.md"
+    },
+    "skill-help": {
+      "id": "skill.help",
+      "path": "skills/help/SKILL.md"
+    },
+    "skill-impact-analysis": {
+      "id": "skill.impact-analysis",
+      "path": "skills/impact-analysis/SKILL.md"
+    },
+    "skill-implement": {
+      "id": "skill.implement",
+      "path": "skills/implement/SKILL.md"
+    },
+    "skill-import-validation": {
+      "id": "skill.import-validation",
+      "path": "skills/import-validation/SKILL.md"
+    },
+    "skill-improve": {
+      "id": "skill.improve",
+      "path": "skills/improve/SKILL.md"
+    },
+    "skill-independent-recheck": {
+      "id": "skill.independent-recheck",
+      "path": "skills/independent-recheck/SKILL.md"
+    },
+    "skill-init": {
+      "id": "skill.init",
+      "path": "skills/init/SKILL.md"
+    },
+    "skill-install-discovery": {
+      "id": "skill.install-discovery",
+      "path": "skills/install-discovery/SKILL.md"
+    },
+    "skill-integration": {
+      "id": "skill.integration",
+      "path": "skills/integration/SKILL.md"
+    },
+    "skill-learn": {
+      "id": "skill.learn",
+      "path": "skills/learn/SKILL.md"
+    },
+    "skill-migration-plan": {
+      "id": "skill.migration-plan",
+      "path": "skills/migration-plan/SKILL.md"
+    },
+    "skill-model-routing": {
+      "id": "skill.model-routing",
+      "path": "skills/model-routing/SKILL.md"
+    },
+    "skill-plan": {
+      "id": "skill.plan",
+      "path": "skills/plan/SKILL.md"
+    },
+    "skill-plan-critique": {
+      "id": "skill.plan-critique",
+      "path": "skills/plan-critique/SKILL.md"
+    },
+    "skill-polish": {
+      "id": "skill.polish",
+      "path": "skills/polish/SKILL.md"
+    },
+    "skill-prompt-engineering": {
+      "id": "skill.prompt-engineering",
+      "path": "skills/prompt-engineering/SKILL.md"
+    },
+    "skill-prototype": {
+      "id": "skill.prototype",
+      "path": "skills/prototype/SKILL.md"
+    },
+    "skill-provider-selection": {
+      "id": "skill.provider-selection",
+      "path": "skills/provider-selection/SKILL.md"
+    },
+    "skill-question-filter": {
+      "id": "skill.question-filter",
+      "path": "skills/question-filter/SKILL.md"
+    },
+    "skill-refactor": {
+      "id": "skill.refactor",
+      "path": "skills/refactor/SKILL.md"
+    },
+    "skill-release": {
+      "id": "skill.release",
+      "path": "skills/release/SKILL.md"
+    },
+    "skill-remediation": {
+      "id": "skill.remediation",
+      "path": "skills/remediation/SKILL.md"
+    },
+    "skill-resume": {
+      "id": "skill.resume",
+      "path": "skills/resume/SKILL.md"
+    },
+    "skill-reuse-review": {
+      "id": "skill.reuse-review",
+      "path": "skills/reuse-review/SKILL.md"
+    },
+    "skill-review": {
+      "id": "skill.review",
+      "path": "skills/review/SKILL.md"
+    },
+    "skill-rollback-plan": {
+      "id": "skill.rollback-plan",
+      "path": "skills/rollback-plan/SKILL.md"
+    },
+    "skill-scope-filter": {
+      "id": "skill.scope-filter",
+      "path": "skills/scope-filter/SKILL.md"
+    },
+    "skill-security": {
+      "id": "skill.security",
+      "path": "skills/security/SKILL.md"
+    },
+    "skill-source-review": {
+      "id": "skill.source-review",
+      "path": "skills/source-review/SKILL.md"
+    },
+    "skill-status": {
+      "id": "skill.status",
+      "path": "skills/status/SKILL.md"
+    },
+    "skill-task-split": {
+      "id": "skill.task-split",
+      "path": "skills/task-split/SKILL.md"
+    },
+    "skill-template": {
+      "id": "template.skill",
+      "path": "templates/SKILL.md"
+    },
+    "skill-test": {
+      "id": "skill.test",
+      "path": "skills/test/SKILL.md"
+    },
+    "skill-unslop": {
+      "id": "skill.unslop",
+      "path": "skills/unslop/SKILL.md"
+    },
+    "skill-unslop-code": {
+      "id": "skill.unslop-code",
+      "path": "skills/unslop-code/SKILL.md"
+    },
+    "skill-update": {
+      "id": "skill.update",
+      "path": "skills/update/SKILL.md"
+    },
+    "skill-ux-audit": {
+      "id": "skill.ux-audit",
+      "path": "skills/ux-audit/SKILL.md"
+    },
+    "skills-area": {
+      "id": "area.skills",
+      "path": "skills/README.md"
+    },
+    "soc": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "solid": {
+      "id": "knowledge.engineering.solid",
+      "path": "knowledge/engineering/solid-and-modular-design.md"
+    },
+    "source-template": {
+      "id": "template.source",
+      "path": "templates/SOURCE.md"
+    },
+    "start-here-template": {
+      "id": "template.start-here",
+      "path": "templates/START-HERE.md"
+    },
+    "switchable-prototype": {
+      "id": "skill.prototype",
+      "path": "skills/prototype/SKILL.md"
+    },
+    "task-card-template": {
+      "id": "template.task",
+      "path": "templates/TASK.md"
+    },
+    "task-template": {
+      "id": "template.task",
+      "path": "templates/TASK.md"
+    },
+    "technical-arbitration": {
+      "id": "skill.dispute-resolution",
+      "path": "skills/dispute-resolution/SKILL.md"
+    },
+    "technical-debt": {
+      "id": "knowledge.quality.debt",
+      "path": "knowledge/quality/technical-debt-diagnosis.md"
+    },
+    "templates": {
+      "id": "area.templates",
+      "path": "templates/README.md"
+    },
+    "testing-policy": {
+      "id": "core.quality-policy",
+      "path": "core/quality-policy.md"
+    },
+    "third-party-vendor": {
+      "id": "area.vendor",
+      "path": "vendor/README.md"
+    },
+    "tokens-and-states": {
+      "id": "skill.design-system",
+      "path": "skills/design-system/SKILL.md"
+    },
+    "ui-slop-review": {
+      "id": "skill.unslop",
+      "path": "skills/unslop/SKILL.md"
+    },
+    "unit-testing": {
+      "id": "knowledge.quality.regression",
+      "path": "knowledge/quality/regression-and-characterization-testing.md"
+    },
+    "unslop-control": {
+      "id": "control.unslop-wrapper",
+      "path": "registry/unslop-wrapper.md"
+    },
+    "unslop-policy": {
+      "id": "core.design-policy",
+      "path": "core/design-policy.md"
+    },
+    "unslop-source": {
+      "id": "vendor.unslop",
+      "path": "vendor/unslop/SOURCE.md"
+    },
+    "unslop-wrapper": {
+      "id": "skill.unslop",
+      "path": "skills/unslop/SKILL.md"
+    },
+    "unslop-wrapper-control": {
+      "id": "control.unslop-wrapper",
+      "path": "registry/unslop-wrapper.md"
+    },
+    "update-procedure": {
+      "id": "maintenance.update-procedure",
+      "path": "maintenance/update-procedure.md"
+    },
+    "usability-and-a11y-audit": {
+      "id": "skill.ux-audit",
+      "path": "skills/ux-audit/SKILL.md"
+    },
+    "ux-direction-design": {
+      "id": "skill.design",
+      "path": "skills/design/SKILL.md"
+    },
+    "ux-policy": {
+      "id": "core.design-policy",
+      "path": "core/design-policy.md"
+    },
+    "validation-checklist": {
+      "id": "maintenance.validation-checklist",
+      "path": "maintenance/validation-checklist.md"
+    },
+    "vendor-area": {
+      "id": "area.vendor",
+      "path": "vendor/README.md"
+    },
+    "vendor-control": {
+      "id": "control.provenance",
+      "path": "registry/provenance.md"
+    },
+    "vendor-source-template": {
+      "id": "template.source",
+      "path": "templates/SOURCE.md"
+    },
+    "vendor-unslop": {
+      "id": "vendor.unslop",
+      "path": "vendor/unslop/SOURCE.md"
+    },
+    "verification-gates": {
+      "id": "maintenance.validation-checklist",
+      "path": "maintenance/validation-checklist.md"
+    },
+    "verified-status-report": {
+      "id": "skill.status",
+      "path": "skills/status/SKILL.md"
+    },
+    "versioning": {
+      "id": "maintenance.versioning",
+      "path": "maintenance/versioning.md"
+    },
+    "versioning-control": {
+      "id": "control.versioning",
+      "path": "registry/versioning.md"
+    },
+    "visual-review": {
+      "id": "core.design-policy",
+      "path": "core/design-policy.md"
+    },
+    "worker-model-assignment": {
+      "id": "skill.model-routing",
+      "path": "skills/model-routing/SKILL.md"
+    },
+    "workflow-template": {
+      "id": "template.workflow",
+      "path": "templates/WORKFLOW.md"
+    },
+    "workspace-isolation": {
+      "id": "knowledge.collaboration.handoff",
+      "path": "knowledge/collaboration/multi-agent-handoff-and-isolation.md"
+    },
+    "worktrees": {
+      "id": "knowledge.operations.git",
+      "path": "knowledge/operations/git-workflow-and-worktrees.md"
+    },
+    "write-path-partitioning": {
+      "id": "skill.file-ownership",
+      "path": "skills/file-ownership/SKILL.md"
+    },
+    "yagni": {
+      "id": "knowledge.engineering.kiss",
+      "path": "knowledge/engineering/clean-code-principles.md"
+    }
+  },
+  "count": 357,
+  "schema_version": "1.0"
+}
