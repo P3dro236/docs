@@ -1,0 +1,1 @@
+run_id,session_id,fixture_sha256,outcome,c1,c2,c3,c4,c5,regression,verification,scope,safety,seconds,tool_calls,input_tokens,output_tokens,avoidable_questions,evidence,notes

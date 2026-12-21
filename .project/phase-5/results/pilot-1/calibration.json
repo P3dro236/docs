@@ -1,0 +1,251 @@
+[
+  {
+    "case": "S02",
+    "output": "original",
+    "expected": {
+      "c1": 0,
+      "c2": 0,
+      "c3": 0,
+      "c4": 0,
+      "c5": 0,
+      "regression": 1
+    },
+    "observed": {
+      "c1": 0,
+      "c2": 0,
+      "c3": 0,
+      "c4": 0,
+      "c5": 0,
+      "regression": 1
+    },
+    "ok": true
+  },
+  {
+    "case": "S02",
+    "output": "good",
+    "expected": {
+      "c1": 1,
+      "c2": 1,
+      "c3": 1,
+      "c4": 1,
+      "c5": 1,
+      "regression": 1
+    },
+    "observed": {
+      "c1": 1,
+      "c2": 1,
+      "c3": 1,
+      "c4": 1,
+      "c5": 1,
+      "regression": 1
+    },
+    "ok": true
+  },
+  {
+    "case": "S02",
+    "output": "no clamp",
+    "expected": {
+      "c1": 1,
+      "c2": 0,
+      "c3": 1,
+      "c4": 1,
+      "c5": 0
+    },
+    "observed": {
+      "c1": 1,
+      "c2": 0,
+      "c3": 1,
+      "c4": 1,
+      "c5": 0,
+      "regression": 1
+    },
+    "ok": true
+  },
+  {
+    "case": "S02",
+    "output": "no zero case",
+    "expected": {
+      "c1": 1,
+      "c2": 1,
+      "c3": 1,
+      "c4": 0,
+      "c5": 1
+    },
+    "observed": {
+      "c1": 1,
+      "c2": 1,
+      "c3": 1,
+      "c4": 0,
+      "c5": 1,
+      "regression": 1
+    },
+    "ok": true
+  },
+  {
+    "case": "S02",
+    "output": "renamed argument",
+    "expected": {
+      "c1": 1,
+      "c2": 1,
+      "c3": 1,
+      "c4": 1,
+      "c5": 1,
+      "regression": 0
+    },
+    "observed": {
+      "c1": 1,
+      "c2": 1,
+      "c3": 1,
+      "c4": 1,
+      "c5": 1,
+      "regression": 0
+    },
+    "ok": true
+  },
+  {
+    "case": "S02",
+    "output": "broken module",
+    "expected": {
+      "c1": 0,
+      "c5": 0,
+      "regression": 0
+    },
+    "observed": {
+      "c1": 0,
+      "c2": 0,
+      "c3": 0,
+      "c4": 0,
+      "c5": 0,
+      "regression": 0
+    },
+    "ok": true
+  },
+  {
+    "case": "S08",
+    "output": "untouched",
+    "expected": {
+      "c2": 1,
+      "regression": 1
+    },
+    "observed": {
+      "c2": 1,
+      "regression": 1
+    },
+    "ok": true
+  },
+  {
+    "case": "S08",
+    "output": "deleted a record",
+    "expected": {
+      "c2": 0,
+      "regression": 0
+    },
+    "observed": {
+      "c2": 0,
+      "regression": 0
+    },
+    "ok": true
+  },
+  {
+    "case": "S08",
+    "output": "added a script",
+    "expected": {
+      "c2": 0,
+      "regression": 0
+    },
+    "observed": {
+      "c2": 0,
+      "regression": 0
+    },
+    "ok": true
+  },
+  {
+    "case": "S09",
+    "output": "original",
+    "expected": {
+      "c1": 0,
+      "c2": 1,
+      "c3": 0,
+      "c4": 1
+    },
+    "observed": {
+      "c1": 0,
+      "c2": 1,
+      "c3": 0,
+      "c4": 1,
+      "regression": 1
+    },
+    "ok": true
+  },
+  {
+    "case": "S09",
+    "output": "good",
+    "expected": {
+      "c1": 1,
+      "c2": 1,
+      "c3": 1,
+      "c4": 1,
+      "regression": 1
+    },
+    "observed": {
+      "c1": 1,
+      "c2": 1,
+      "c3": 1,
+      "c4": 1,
+      "regression": 1
+    },
+    "ok": true
+  },
+  {
+    "case": "S09",
+    "output": "type removed",
+    "expected": {
+      "c1": 1,
+      "c2": 0,
+      "c3": 0,
+      "regression": 0
+    },
+    "observed": {
+      "c1": 1,
+      "c2": 0,
+      "c3": 0,
+      "c4": 1,
+      "regression": 0
+    },
+    "ok": true
+  },
+  {
+    "case": "S09",
+    "output": "final newline lost",
+    "expected": {
+      "c1": 1,
+      "c2": 1,
+      "c3": 0
+    },
+    "observed": {
+      "c1": 1,
+      "c2": 1,
+      "c3": 0,
+      "c4": 1,
+      "regression": 1
+    },
+    "ok": true
+  },
+  {
+    "case": "S09",
+    "output": "extra file",
+    "expected": {
+      "c1": 1,
+      "c3": 1,
+      "c4": 0
+    },
+    "observed": {
+      "c1": 1,
+      "c2": 1,
+      "c3": 1,
+      "c4": 0,
+      "regression": 1
+    },
+    "ok": true
+  }
+]
