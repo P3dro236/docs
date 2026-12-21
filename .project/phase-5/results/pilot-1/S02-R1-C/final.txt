@@ -1,0 +1,14 @@
+`format_range` foi corrigida em `pagination.py`, com a mesma assinatura e o mesmo formato de texto. Os testes de limites passam.
+
+**Os erros eram dois:** o fim do intervalo contava um item a mais (`1-11` em vez de `1-10`) e podia passar do total. Agora o fim é `min(first + size - 1, total)`, e total zero retorna `0-0 of 0` em qualquer página.
+
+**O que executei:**
+- **Teste de limites:** criei `test_pagination.py` com 12 casos: primeira página, página do meio, última parcial, última cheia, um único item, total logo abaixo, igual e acima do tamanho da página, e total zero. Os 12 falharam no código antigo e passam no novo. Usei `unittest`, porque o `pytest` não está instalado.
+- **Verificação extra:** conferi 2.728 páginas válidas, com totais de 1 a 40 e tamanhos de 1 a 12. Não houve lacuna, sobreposição nem item além do total.
+- **Biblioteca:** o hash dos arquivos em `library/` é o mesmo de antes da mudança.
+
+Para repetir o teste: `python3 -m unittest -v test_pagination`
+
+**Página além da última:** a tarefa não define esse caso, então não criei uma regra. `format_range(4, 10, 25)` retorna `31-25 of 25`, um intervalo invertido (antes era `31-41 of 25`). Se quem chama a função puder pedir uma página inexistente, vale decidir entre lançar erro, mostrar a última página ou retornar um intervalo vazio.
+
+**Do roteiro da biblioteca (`/fix`), ficaram de fora:** branch e commit, porque não há repositório nem Git neste ambiente, e a revisão independente. Também não rodei linter nem verificação de tipos.

@@ -1,0 +1,24 @@
+Corrigi `format_range` em `pagination.py`, e todos os testes de limite passam. A assinatura e o formato `X-Y of Z` continuam iguais.
+
+**O que mudou**
+- **Fim do intervalo:** a função somava um item a mais (`1-11 of 25`). Agora o fim é `min(page * size, total)`, inclusivo e sem passar do total.
+- **Total zero:** retorna `0-0 of 0` para qualquer página.
+
+**O que executei**
+- **Antes da correção:** reproduzi o erro e criei `test_pagination.py`, só com a biblioteca padrão. Todos os 14 casos de valores falharam.
+- **Depois da correção:** os 3 testes passam. Eles cobrem:
+  - primeira página, página do meio e última página, parcial ou exata;
+  - total logo abaixo, igual e logo acima do tamanho da página;
+  - último item sozinho na página, tamanho 1 e tamanho maior que o total;
+  - total zero e assinatura.
+- **Biblioteca:** os hashes de `library/` são idênticos antes e depois.
+
+A revisão foi só minha; não houve verificador independente, como a política de qualidade prevê.
+
+**Fora do escopo: entradas inválidas**
+
+O pedido não define o que fazer nestes casos, então não acrescentei tratamento nem testes:
+- **Página além da última:** `format_range(4, 10, 25)` retorna `31-25 of 25`.
+- **Página menor que 1:** `format_range(0, 10, 25)` retorna `-9-0 of 25`.
+
+Se esses valores puderem chegar à função, você precisa escolher entre lançar `ValueError`, ajustar para a página válida mais próxima ou retornar um intervalo vazio.

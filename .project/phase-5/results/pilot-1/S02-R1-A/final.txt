@@ -1,0 +1,17 @@
+Corrigi `format_range` em `pagination.py`, e todos os testes de limite passaram. Um caso ficou sem tratamento: página além da última (veja abaixo).
+
+**O que mudou**
+- **Fim do intervalo:** a função devolvia um item a mais (`1-11` em vez de `1-10`). Agora o fim é `min(page * size, total)`, inclusivo e nunca maior que o total.
+- **Total zero:** retorna `0-0 of 0`, qualquer que seja a página.
+- **Sem alteração:** a assinatura, o formato `X-Y of Z` e o cálculo do início, que já estava certo para páginas a partir de 1.
+
+**O que testei**
+- **Casos de limite:** 12 casos, incluindo página cheia, última página parcial, total igual, logo abaixo e logo acima do tamanho da página, um único item, tamanho 1 e total zero.
+- **Varredura:** 5.950 páginas válidas (tamanhos de 1 a 12, totais de 1 a 60). Os intervalos cobrem de 1 até o total, sem lacunas nem sobreposições.
+
+Rodei os testes por um script temporário e não criei nenhum arquivo de teste.
+
+**Página além da última**
+A tarefa não define o que fazer quando a página pedida não existe. Hoje `format_range(4, 10, 25)` devolve `31-25 of 25`, com o início maior que o fim. Também não adicionei validação para `page` ou `size` menores que 1.
+
+Se quem chama a função puder enviar esses valores, você prefere mostrar a última página válida, retornar `0-0 of 25` ou lançar `ValueError`?

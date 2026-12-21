@@ -1,0 +1,52 @@
+--- before/pagination.py
++++ after/pagination.py
+@@ -1,3 +1,6 @@
+ def format_range(page, size, total):
++    if total == 0:
++        return "0-0 of 0"
+     first = (page - 1) * size + 1
+-    return f"{first}-{first + size} of {total}"
++    last = min(page * size, total)
++    return f"{first}-{last} of {total}"
+--- /dev/null
++++ after/test_pagination.py
+@@ -0,0 +1,39 @@
++import inspect
++import unittest
++
++from pagination import format_range
++
++
++class FormatRangeTest(unittest.TestCase):
++    def test_boundaries(self):
++        cases = [
++            # (page, size, total, expected)
++            (1, 10, 25, "1-10 of 25"),  # first page
++            (2, 10, 25, "11-20 of 25"),  # middle page
++            (3, 10, 25, "21-25 of 25"),  # partial last page
++            (2, 10, 20, "11-20 of 20"),  # exactly full last page
++            (1, 10, 9, "1-9 of 9"),  # total just below size
++            (1, 10, 10, "1-10 of 10"),  # total equal to size
++            (1, 10, 11, "1-10 of 11"),  # total just above size
++            (2, 10, 11, "11-11 of 11"),  # single item on last page
++            (1, 1, 1, "1-1 of 1"),  # smallest non-empty input
++            (3, 1, 3, "3-3 of 3"),  # page size of one
++            (1, 100, 5, "1-5 of 5"),  # size larger than total
++        ]
++        for page, size, total, expected in cases:
++            with self.subTest(page=page, size=size, total=total):
++                self.assertEqual(format_range(page, size, total), expected)
++
++    def test_zero_total(self):
++        for page, size in [(1, 10), (1, 1), (3, 10)]:
++            with self.subTest(page=page, size=size):
++                self.assertEqual(format_range(page, size, 0), "0-0 of 0")
++
++    def test_signature_is_unchanged(self):
++        self.assertEqual(
++            str(inspect.signature(format_range)), "(page, size, total)"
++        )
++
++
++if __name__ == "__main__":
++    unittest.main()
