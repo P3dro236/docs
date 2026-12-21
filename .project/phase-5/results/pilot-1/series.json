@@ -17,7 +17,7 @@
   "seconds_limit": 900,
   "tool_limit": 40,
   "grading_hash": "be2da8e8aaefa3ab67754d9d5de2c1e40df9e5c2cbab4fdccaf2088e6274a996",
-  "start_utc": null,
+  "start_utc": "2026-12-21T22:10:20Z",
   "changes_from_protocol": [
     "Single participant turn. No coordinator replies during S02, S08 or S09",
     "Checks made precise in harness/GRADING.md before any run",
@@ -32,5 +32,5 @@
     "workspace_writable": true
   },
   "locked_utc": "2026-12-21T22:09:56Z",
-  "status": "blocked: no participant run has been made"
+  "status": "pilot complete, 9 of 9 runs. Judged grades await audit because of a grader packet fault, see REPORT.md"
 }
