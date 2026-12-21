@@ -61,7 +61,7 @@ db.createCollection("catalog_items", {
         tenantId: { bsonType: "string" },
         sku: { bsonType: "string", minLength: 1 },
         schemaVersion: { bsonType: "int", minimum: 1 },
-        priceCents: { bsonType: "long", minimum: 0 },
+        priceCents: { bsonType: ["int", "long"], minimum: 0 }, // drivers send 4900 as int32, so "long" alone rejects it
         specs: { bsonType: "object" }
       }
     }

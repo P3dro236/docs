@@ -71,7 +71,7 @@ export function assertEnvironmentIntegrity(env: NodeJS.ProcessEnv): void {
   if (!appEnv || !["development", "testing", "preview", "staging", "production"].includes(appEnv)) {
     throw new Error(`Invalid APP_ENV: ${appEnv}`);
   }
-  if (appEnv !== "production" && env.STRIPE_SECRET_KEY?.startsWith("sk_live_")) {
+  if (appEnv !== "production" && /^(sk|rk)_live_/.test(env.STRIPE_SECRET_KEY ?? "")) {
     throw new Error("FATAL: Live payment key detected in non-production environment!");
   }
   if (appEnv === "production" && env.ALLOW_DEV_SEED === "true") {

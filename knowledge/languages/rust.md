@@ -39,16 +39,17 @@ Delivers C/C++-class predictable native speed, zero garbage-collector pauses, an
 4. **Async Rust (`tokio`) Pitfalls**: Never execute synchronous blocking I/O or > 1 ms CPU loops directly on `tokio` worker threads (starves the executor—use `tokio::task::spawn_blocking` or dedicated thread pools like `rayon` for CPU parallelism!); never hold a standard `std::sync::MutexGuard` across an `.await` point!
 5. **Unified Toolchain**: `Cargo` + committed `Cargo.lock` (`cargo build --locked`), `rustfmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, `cargo-audit` / `cargo-deny` (CVEs + license checks).
 
-**Worked Example (unexecuted Rust Edition 2024 typed domain error + `#![forbid(unsafe_code)]`):**
+**Worked Example (Rust Edition 2024 typed domain error + `#![forbid(unsafe_code)]`):**
 
 ```rust
-// Unexecuted example — safe Rust 2024 domain invariant with typed error & zero unwrap()
+// Tested with cargo test — safe Rust 2024 domain invariant with typed error & zero unwrap()
 #![forbid(unsafe_code)]
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum BillingError {
     NegativeAmount(i64),
     CurrencyMismatch { expected: [u8; 3], actual: [u8; 3] },
+    Overflow,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -66,7 +67,9 @@ impl Money {
         if self.currency != other.currency {
             return Err(BillingError::CurrencyMismatch { expected: self.currency, actual: other.currency });
         }
-        Ok(Self { cents: self.cents.saturating_add(other.cents), currency: self.currency })
+        // Not saturating_add: it would return a wrong total without an error.
+        let cents = self.cents.checked_add(other.cents).ok_or(BillingError::Overflow)?;
+        Ok(Self { cents, currency: self.currency })
     }
 }
 ```

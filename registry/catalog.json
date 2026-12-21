@@ -3032,7 +3032,7 @@
         "knowledge.ai.harnesses",
         "sandboxing"
       ],
-      "content_sha256": "6e7723b1d5c787e0cbc1a1b42619b07894160753783ef37670e379ccb2a23f3d",
+      "content_sha256": "425b1fff3f71b9b8d8707a6d9f866d8e637cdaf88b9d82219c95ee3d69da6699",
       "covers": [
         "knowledge.ai.agents",
         "knowledge.ai.harnesses"
@@ -3175,7 +3175,7 @@
         "model-routing",
         "provider-adapters"
       ],
-      "content_sha256": "4348024bbc4f77414051bc128aef0b9197661036d379bccd99e0ca24d8046d92",
+      "content_sha256": "e41309c1726e28f576b1f65a0ec07d4b0cef8a65f78b532191a7e442d06f0993",
       "covers": [
         "knowledge.ai.fallback",
         "knowledge.ai.provider-adapters",
@@ -3219,7 +3219,7 @@
         "qlora",
         "sft"
       ],
-      "content_sha256": "ce2e05cd3e5e91c30b4689fcfc0242f1b0c81d4a5acc3417856946dfa5cd64ac",
+      "content_sha256": "a65f4c19436a90092822080a4d0650f7f533f431b70d107032c9b9c7fb09e45a",
       "covers": [
         "knowledge.ai.fine-tuning"
       ],
@@ -3486,7 +3486,7 @@
         "tool-calling",
         "tool-poisoning"
       ],
-      "content_sha256": "549e5a8588e42cb6c91fb8861bf54e92e8fad43cc94c3ab4a35aea2e5b8694eb",
+      "content_sha256": "84686ad6f38354198c13d569ba79d2d2a2abf5e323277aa2c173db0010f4268c",
       "covers": [
         "knowledge.ai.mcp",
         "knowledge.ai.tools"
@@ -3531,7 +3531,7 @@
         "transactional-outbox",
         "upcasting"
       ],
-      "content_sha256": "5d16c51e01c546137fe5533dcb2a33b90d457e439c3b7aefacb8def716acb748",
+      "content_sha256": "e874d78d39ee270bcaf36c4165f6ed874bf492138780ce66f60cd259038d59d4",
       "covers": [
         "knowledge.architecture.cqrs",
         "knowledge.architecture.event-sourcing",
@@ -3577,7 +3577,7 @@
         "knowledge.architecture.bounded-contexts",
         "ubiquitous-language"
       ],
-      "content_sha256": "f5f4043cbd96be397eeae715a8d6fba306fbbb147c5b262b744c7bfcb13ff4cc",
+      "content_sha256": "8f258fa0016e78dfc524330746760a4987b04f3270659161aa5d853dc3795def",
       "covers": [
         "knowledge.architecture.bounded-contexts",
         "knowledge.architecture.ddd"
@@ -3813,7 +3813,7 @@
         "plugin-based",
         "serverless"
       ],
-      "content_sha256": "bdb1cd3a85fbbdd98b059f14f7ee0f69af69dae4f28186646b27f02514b5627d",
+      "content_sha256": "736fbf13902bc15a24cc2bdf335972c43c46d5cd01896f40fe98db8367f81357",
       "covers": [
         "knowledge.architecture.microservices",
         "knowledge.architecture.plugin-based",
@@ -4141,7 +4141,7 @@
         "rfc-9457",
         "validation"
       ],
-      "content_sha256": "0072effcc7ad8c0d9f71ffdb40e777662169be0e0bdb822f6d8af55c2d46a2c2",
+      "content_sha256": "452a1f5af466439136b4e6294c2e470955ae7162b6f39914ca794e5c4de8b01e",
       "covers": [
         "knowledge.backend.error-contracts",
         "knowledge.backend.pagination",
@@ -4287,7 +4287,7 @@
         "rfc-9745",
         "sunset"
       ],
-      "content_sha256": "046e18c67ed39d277a4f887f6709858f63ec6a0439bf42059afe2d7c6369a615",
+      "content_sha256": "151637d7900b6a8d72ed60ea3c06495bc8c8d974fdd020820c233630ed10b764",
       "covers": [
         "knowledge.backend.api-versioning",
         "knowledge.backend.openapi",
@@ -4387,7 +4387,7 @@
         "sse",
         "websockets"
       ],
-      "content_sha256": "a0e231fd3ee65bda690d2ae7ae89caea602c80013d530893ffa5df81f0d4adc7",
+      "content_sha256": "60f35b9618a3ad076762611e437ead513e2e60616e0db595344bffe325e84a16",
       "covers": [
         "knowledge.backend.mqtt",
         "knowledge.backend.sse",
@@ -4650,7 +4650,7 @@
         "stampede",
         "valkey"
       ],
-      "content_sha256": "e3063baf554d6e666eb199eec6e724615f3254ce3a8189c3f6b54c15d5c563a0",
+      "content_sha256": "a259c87af3894626fcbca731c27aecebdb34adb1c69a42c9ef88f84d138df0f4",
       "covers": [
         "knowledge.data.caching",
         "knowledge.data.in-memory",
@@ -4888,7 +4888,7 @@
         "mongodb",
         "nosql"
       ],
-      "content_sha256": "776c2f881bad9505af6843e4c20eaf5b88e6dc078e5bad4e7919fb5f03edadfd",
+      "content_sha256": "c2991c370d6ad77f84834f677312d59e9fb8706cf3d12a71dc1f0e9e88ee89a4",
       "covers": [
         "knowledge.data.document",
         "knowledge.data.firebase",
@@ -4970,7 +4970,7 @@
         "seeds",
         "zero-downtime-ddl"
       ],
-      "content_sha256": "5ac611db2999e9008b5af181203eb131291041dc8584e5684bf5f8378522f587",
+      "content_sha256": "df040202cff73bb322e58ea12675932a8d53f2333d045102e83bc85de13696a6",
       "covers": [
         "knowledge.data.migrations",
         "knowledge.data.seeds"
@@ -5012,7 +5012,7 @@
         "sql-server",
         "tsql"
       ],
-      "content_sha256": "4f70d8cb65010d9579ec91f7864020224bbf44597215da7eb2c72738e86c0397",
+      "content_sha256": "fe91761cf6d273f316d9a047d5d2f6945916cc890b5c0e488ec4e32a38abcbf0",
       "covers": [
         "knowledge.data.mysql",
         "knowledge.data.sql-server"
@@ -5059,7 +5059,7 @@
         "r2",
         "s3"
       ],
-      "content_sha256": "493397d886fdd2957aa052320be0f8eb0b68122348ca2b2b06c3daa7a563f2a6",
+      "content_sha256": "58a999abe6a57baf5d5b84e3a3b6ec2768bbd328d2e65346111d759113ae05ac",
       "covers": [
         "knowledge.data.flat-files",
         "knowledge.data.object-storage"
@@ -5153,7 +5153,7 @@
         "postgresql",
         "rls"
       ],
-      "content_sha256": "c573d9d8678106e94eb3acec6c5a25d0b4e6e9dd7411a6462e863b86a4cc1155",
+      "content_sha256": "7b3c205977abd735ea8a1c2601f5dab224511081a8cf47b98b0529026c7042a4",
       "covers": [
         "knowledge.data.postgres"
       ],
@@ -6416,7 +6416,7 @@
         "rsc",
         "use-effect"
       ],
-      "content_sha256": "61647d2441c65a4ad3deea6929a34bee864b35a0ba212f2bf85894ddda4422c4",
+      "content_sha256": "7cbc5d500ed03ebaf4d1aadc33a781fdcc89087407c3562418a78f18933b822d",
       "covers": [
         "knowledge.frontend.react"
       ],
@@ -6560,7 +6560,7 @@
         "raii",
         "sanitizers"
       ],
-      "content_sha256": "347da35f721748104e9c11b8af23ebe77a0527cf857ed42768cfcc5234efb04f",
+      "content_sha256": "7edd1420a26cf097809e928f211e3b2cde4fe4f1e33b627270f0cb7905a569ad",
       "covers": [
         "knowledge.languages.c",
         "knowledge.languages.cpp"
@@ -6978,7 +6978,7 @@
         "rust-2024",
         "tokio"
       ],
-      "content_sha256": "08a4495d48da6a332781f2f02155f3f29e6153b2228753203795e4dc3cce18c7",
+      "content_sha256": "6674a49bea7720250ade7b978aa83793ef98d49dfc592052056221f9ad866ad7",
       "covers": [
         "knowledge.languages.rust"
       ],
@@ -7248,7 +7248,7 @@
         "tls-termination",
         "traefik"
       ],
-      "content_sha256": "10cf37be44f8faef3a87936145c82c2fda9a19c6520b795d5de70c22755e3c2b",
+      "content_sha256": "fabebfbb030a51038753c153a8449bac66f257bee719e22ed9774c0a3d9952a7",
       "covers": [
         "knowledge.operations.caddy",
         "knowledge.operations.nginx",
@@ -7293,7 +7293,7 @@
         "oidc-deploy",
         "pipelines"
       ],
-      "content_sha256": "30c3bc830eb105703ed73c029b3570fca493d9916077149054e2f6b72406aed5",
+      "content_sha256": "c3630c53b8ca8370c32471c63182e257ddc3cf3d9d133f662021c72cb36b9665",
       "covers": [
         "knowledge.operations.ci-cd",
         "knowledge.operations.github-actions"
@@ -7524,7 +7524,7 @@
         "vps",
         "wireguard"
       ],
-      "content_sha256": "ac1e5e43601cee381c31a5004e411d51328cc78b6ec526b72b323d3b0a39287b",
+      "content_sha256": "ffc96953d2f0ce6b65575b66ef04cb7e7ec235fb66ba4ed60b6842e22c582b95",
       "covers": [
         "knowledge.operations.home-server",
         "knowledge.operations.linux",
@@ -7661,7 +7661,7 @@
         "testing",
         "twelve-factor"
       ],
-      "content_sha256": "122ab020abd7b3d8e68fd07973d0ae6a3609fcc5ac1a1eb2900eb112ec7a4a8e",
+      "content_sha256": "f649ca0972b4812a41f2d7b63b5845ec6ec1866f09f0985ff9186b8ea7a6776d",
       "covers": [
         "knowledge.operations.development",
         "knowledge.operations.preview",
@@ -7711,7 +7711,7 @@
         "reproducible-infra",
         "terraform"
       ],
-      "content_sha256": "cfc8e40c002a527d1ae9216fbb68e9e821b28dc8e84ac5c9343f2c12a7b12903",
+      "content_sha256": "ca3fe9c63fff89b095ba1aa1183f0d19b33623f7b6d951c6db485cca219bc351",
       "covers": [
         "knowledge.operations.ansible",
         "knowledge.operations.terraform"
@@ -7759,7 +7759,7 @@
         "ump",
         "vst3"
       ],
-      "content_sha256": "04f05871a61d4a8187d0610a40f76b33a326ac17d5d67bde5b20be25653cca72",
+      "content_sha256": "c7f101bd749b2250d402e4e0c8eac36a737eee1d0d09f98bd017fd984ae7ac73",
       "covers": [
         "knowledge.platforms.audio",
         "knowledge.platforms.dsp",
@@ -7947,7 +7947,7 @@
         "raft",
         "split-brain"
       ],
-      "content_sha256": "395fc039c4198dac20fcaaa31beaab6389b6f7cc809d51866256e39fed4e734f",
+      "content_sha256": "cf63d6770891b44ec49a75b455aed53c5affc67406e509083f51472c7343ab9d",
       "covers": [
         "knowledge.platforms.distributed-systems"
       ],
@@ -8000,7 +8000,7 @@
         "webusb",
         "zephyr"
       ],
-      "content_sha256": "87688c868181f93e8b338d2d63bfb2da6bc7972f27d2f6b62a5b9612d024ca4e",
+      "content_sha256": "fdecb904b12a08962c3e4d5a17d5854f6414476d24e1cf871ea5949994cd0792",
       "covers": [
         "knowledge.platforms.embedded",
         "knowledge.platforms.hardware",
@@ -9442,7 +9442,7 @@
         "rpo",
         "rto"
       ],
-      "content_sha256": "25bb4afe235afac8a69c564b01b0d7a8bdbd73326198b93e95d39582c9092259",
+      "content_sha256": "b0300878ac6b24634f2ee2722d760b7a5a082c160160942c935e23a9c98d2dfa",
       "covers": [
         "knowledge.security.backups",
         "knowledge.security.disaster-recovery",

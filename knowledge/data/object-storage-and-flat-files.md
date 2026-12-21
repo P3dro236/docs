@@ -45,11 +45,11 @@ Pick the flat-file format deliberately by use case:
 
 **Atomic local flat-file writes (crash-safe invariant)**: Never overwrite a live local config/state file in place (`open(path, 'w')` truncates immediately—a crash midway leaves a 0-byte corrupt file!). Always write to a sibling temp file in the **same filesystem/directory**, call `fsync()` on the file, execute atomic `rename(tmp, target)`, and `fsync()` the parent directory.
 
-**Worked Example (unexecuted crash-safe atomic write + S3 presigned upload contract in Python):**
+**Worked Example (crash-safe atomic write + S3 presigned upload contract in Python):**
 
 ```python
-# Unexecuted example — crash-safe atomic flat-file replacement (POSIX/NTFS same-dir rename)
-import os, tempfile
+# Tested on Linux — crash-safe atomic flat-file replacement (same-directory rename)
+import os, stat, tempfile
 
 def atomic_write_bytes(target_path: str, data: bytes) -> None:
     parent = os.path.dirname(os.path.abspath(target_path))
@@ -59,7 +59,15 @@ def atomic_write_bytes(target_path: str, data: bytes) -> None:
             f.write(data)
             f.flush()
             os.fsync(f.fileno())
+        if os.path.exists(target_path):  # mkstemp creates 0600; keep the mode other readers depend on
+            os.chmod(tmp_path, stat.S_IMODE(os.stat(target_path).st_mode))
         os.replace(tmp_path, target_path)  # Atomic rename within same filesystem
+        if os.name == "posix":  # without this, a power loss can undo the rename itself
+            dir_fd = os.open(parent, os.O_RDONLY)
+            try:
+                os.fsync(dir_fd)
+            finally:
+                os.close(dir_fd)
     except Exception:
         if os.path.exists(tmp_path):
             os.unlink(tmp_path)

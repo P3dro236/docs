@@ -52,6 +52,7 @@ CREATE TABLE jobs (
 );
 
 ALTER TABLE jobs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE jobs FORCE ROW LEVEL SECURITY; -- otherwise the table owner bypasses the policy; superusers always do
 CREATE POLICY jobs_tenant_isolation ON jobs
   USING (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
 

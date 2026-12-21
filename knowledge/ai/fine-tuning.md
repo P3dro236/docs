@@ -58,7 +58,7 @@ def validate_sft_split(train_path: str, test_path: str) -> dict:
                 if "messages" not in rec or len(rec["messages"]) < 2:
                     raise ValueError("Invalid SFT record: 'messages' must contain at least 2 entries")
                 canonical = json.dumps(
-                    [{"role": m.get("role", ""), "content": m.get("content", "").strip().lower()} for m in rec["messages"]],
+                    [{"role": m.get("role", ""), "content": str(m.get("content") or "").strip().lower()} for m in rec["messages"]],
                     sort_keys=True,
                     ensure_ascii=False,
                 )

@@ -42,10 +42,10 @@ Maintains and develops high-performance native engines, OS/embedded firmware, re
   3. **Real-time audio/DSP invariant**: Inside real-time audio callbacks, execute **zero heap allocations (`new`/`malloc`/`std::vector::push_back`)**, zero mutex locks, and zero syscalls—pre-allocate buffers and communicate via lock-free SPSC ring buffers.
   4. **Mandatory CI Sanitizers & Fuzzing**: Never ship C or C++ without running **ASan (AddressSanitizer)**, **UBSan (UndefinedBehaviorSanitizer)**, **TSan (ThreadSanitizer)**, `clang-tidy`, and **libFuzzer** on all parsers in CI!
 
-**Worked Example (unexecuted Modern C++23 `std::span` + `std::expected` zero-raw-pointer parser):**
+**Worked Example (Modern C++23 `std::span` + `std::expected` zero-raw-pointer parser):**
 
 ```cpp
-// Unexecuted example — C++23 RAII, std::span bounds safety, std::expected error return
+// Tested with g++ -std=c++23 — C++23 RAII, std::span bounds safety, std::expected error return
 #include <cstdint>
 #include <expected>
 #include <span>

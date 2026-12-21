@@ -65,28 +65,45 @@ Defined by the **WHATWG HTML Living Standard**: streams UTF-8 `text/event-stream
 | Low-latency bidirectional web/app interaction | **WebSockets (`wss://`)** | Full-duplex minimal framing after upgrade |
 | Embedded hardware / flaky wireless / fan-out telemetry | **MQTT 5.0 (over TLS)** | Tiny wire footprint, LWT, retained state, QoS 0/1, shared subscriptions |
 
-**Worked Example (unexecuted SSE endpoint with keepalive, `Last-Event-ID`, and disconnect cleanup in TypeScript):**
+**Worked Example (SSE endpoint with keepalive, `Last-Event-ID`, and disconnect cleanup in TypeScript):**
 
 ```typescript
-// Unexecuted example — hardened SSE stream with proxy flush, heartbeat, and cleanup
-export function handleInvoiceStream(req: HttpReq, res: HttpRes, bus: EventBus, tenantId: string) {
+// Tested with a stub bus — SSE stream with proxy flush, replay without a gap, heartbeat, and cleanup
+export async function handleInvoiceStream(req: HttpReq, res: HttpRes, bus: EventBus, tenantId: string) {
   res.writeHead(200, {
     "Content-Type": "text/event-stream; charset=utf-8",
     "Cache-Control": "no-cache, no-transform",
     "X-Accel-Buffering": "no", // Disables Nginx proxy buffering
   });
-  const lastEventId = req.headers["last-event-id"];
   const send = (id: string, event: string, data: unknown) => {
-    res.write(`id: ${id}\nevent: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
+    if (!res.writableEnded) res.write(`id: ${id}\nevent: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
   };
-  if (typeof lastEventId === "string") bus.replaySince(tenantId, lastEventId, send);
-  const unsubscribe = bus.subscribe(tenantId, send);
+
+  // Subscribe before replaying. In the opposite order, an event published between the two calls is lost.
+  let pending: [string, string, unknown][] | null = [];
+  const unsubscribe = bus.subscribe(tenantId, (id, event, data) => {
+    if (pending) pending.push([id, event, data]);
+    else send(id, event, data);
+  });
   const heartbeat = setInterval(() => res.write(": keepalive\n\n"), 20_000);
-  req.on("close", () => {
+  const cleanup = () => {
     clearInterval(heartbeat);
     unsubscribe();
     res.end();
-  });
+  };
+  req.on("close", cleanup);
+
+  const replayed = new Set<string>();
+  const lastEventId = req.headers["last-event-id"];
+  try {
+    if (typeof lastEventId === "string") {
+      await bus.replaySince(tenantId, lastEventId, (id, event, data) => { replayed.add(id); send(id, event, data); });
+    }
+  } catch {
+    return cleanup(); // the browser reconnects with the same Last-Event-ID
+  }
+  for (const [id, event, data] of pending) if (!replayed.has(id)) send(id, event, data);
+  pending = null;
 }
 ```
 

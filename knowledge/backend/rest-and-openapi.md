@@ -71,14 +71,22 @@ paths:
           description: Live invoice lifecycle events
           content:
             text/event-stream:
-              itemSchema:
+              itemSchema: # describes one SSE event; the payload is a JSON string inside `data`
                 type: object
-                additionalProperties: false
-                required: [eventId, invoiceId, status]
+                required: [id, event, data]
                 properties:
-                  eventId: { type: string }
-                  invoiceId: { type: string, format: uuid }
-                  status: { type: string, enum: [open, paid, void] }
+                  id: { type: string }
+                  event: { const: invoice.updated }
+                  data:
+                    type: string
+                    contentMediaType: application/json
+                    contentSchema:
+                      type: object
+                      additionalProperties: false
+                      required: [invoiceId, status]
+                      properties:
+                        invoiceId: { type: string, format: uuid }
+                        status: { type: string, enum: [open, paid, void] }
         "401":
           description: Authentication required
           content:

@@ -58,6 +58,7 @@ CREATE TABLE orders (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- Unexecuted example 2 — SQL Server 2025 enabling non-blocking RCSI + Query Store
+-- Needs no other open connection and waits without a limit; schedule it, or add WITH ROLLBACK IMMEDIATE to end them.
 ALTER DATABASE AppDb SET READ_COMMITTED_SNAPSHOT ON;
 ALTER DATABASE AppDb SET QUERY_STORE = ON (OPERATION_MODE = READ_WRITE);
 ```

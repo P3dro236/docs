@@ -51,7 +51,7 @@ Design tools as high-level, task-oriented operations for an intelligent but fall
 // Unexecuted example — narrow tool schema (tenantId NEVER exposed to model!)
 export const searchInvoicesTool = {
   name: "search_invoices",
-  description: "Search invoices in the caller's workspace by status and optional date range.",
+  description: "Search invoices in the caller's workspace by status, newest first.",
   strict: true,
   inputSchema: {
     type: "object",

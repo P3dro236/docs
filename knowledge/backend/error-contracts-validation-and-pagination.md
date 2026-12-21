@@ -55,7 +55,7 @@ Validate and parse **every** untrusted ingress surface (path params, query param
 - Fetch `limit + 1` rows to compute `has_more` accurately **without** running a costly `SELECT COUNT(*)` on millions of rows!
 - Clamp `limit` server-side (`default = 25`, `max = 100`) on every list endpoint.
 
-**Worked Example (unexecuted RFC 9457 error + cursor pagination envelope & SQL):**
+**Worked Example (RFC 9457 error + cursor pagination envelope & SQL):**
 
 ```json
 {
@@ -66,15 +66,25 @@ Validate and parse **every** untrusted ingress surface (path params, query param
   "instance": "/v1/orders",
   "request_id": "req_01JFX9W4P8",
   "errors": [
-    { "pointer": "/items/0/quantity", "code": "too_small", "message": "Must be at least 1" }
+    { "pointer": "#/items/0/quantity", "code": "too_small", "message": "Must be at least 1" }
   ]
 }
 ```
 
 ```typescript
-// Unexecuted example — opaque cursor encode/decode + limit clamping
+// Tested — opaque cursor encode/decode + limit clamping.
+// Read created_at as text (created_at::text): a JavaScript Date drops PostgreSQL microseconds, and the next page
+// then repeats or skips rows created in the same millisecond.
 export function encodeCursor(createdAtIso: string, id: string): string {
   return Buffer.from(JSON.stringify({ c: createdAtIso, i: id }), "utf8").toString("base64url");
+}
+export function decodeCursor(cursor: string): { createdAt: string; id: string } | null {
+  try {
+    const { c, i } = JSON.parse(Buffer.from(cursor, "base64url").toString("utf8"));
+    return typeof c === "string" && typeof i === "string" ? { createdAt: c, id: i } : null;
+  } catch {
+    return null; // respond 400; a cursor is client input, never trusted for tenant or permission checks
+  }
 }
 export function clampLimit(raw: number | undefined, def = 25, max = 100): number {
   if (!Number.isInteger(raw) || (raw ?? 0) < 1) return def;

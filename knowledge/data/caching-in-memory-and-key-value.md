@@ -45,10 +45,10 @@ When workloads need durable, disk-backed, predictable single-digit millisecond $
 - **Consensus KV (etcd, Consul)**: Small strongly consistent cluster metadata/leader election only (strict size/throughput limits; never for application business tables).
 - **Embedded KV (RocksDB, LMDB)**: Local high-throughput storage engines underlying larger databases.
 
-**Worked Example (unexecuted tenant-scoped cache-aside with jittered TTL + singleflight coalescing in TypeScript):**
+**Worked Example (tenant-scoped cache-aside with jittered TTL + singleflight coalescing in TypeScript):**
 
 ```typescript
-// Unexecuted example — tenant-scoped key, TTL jitter, in-process singleflight
+// Tested — tenant-scoped key, TTL jitter, in-process singleflight
 const inflight = new Map<string, Promise<unknown>>();
 
 export async function cachedFetch<T>(
@@ -59,13 +59,13 @@ export async function cachedFetch<T>(
   loader: () => Promise<T>,
 ): Promise<T> {
   const key = `v1:t:${tenantId}:${resourceKey}`;
-  const hit = await cache.get(key);
+  const hit = await cache.get(key).catch(() => null); // a cache outage is a miss, not an error
   if (hit !== null) return JSON.parse(hit) as T;
 
   if (!inflight.has(key)) {
     const work = loader().then(async (val) => {
       const jitteredTtl = Math.max(5, Math.round(baseTtlSec * (0.9 + Math.random() * 0.2)));
-      await cache.set(key, JSON.stringify(val), { EX: jitteredTtl });
+      await cache.set(key, JSON.stringify(val), { EX: jitteredTtl }).catch(() => {}); // report as a metric
       return val;
     }).finally(() => inflight.delete(key));
     inflight.set(key, work);

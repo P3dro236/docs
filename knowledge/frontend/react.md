@@ -45,13 +45,13 @@ Builds maintainable, jank-free React applications using modern React 19 primitiv
    - **Error Boundaries & `<Suspense>`**: Wrap async/route boundaries cleanly in `<ErrorBoundary>` + `<Suspense fallback={<Skeleton />}>` so localized failures never crash the entire tree.
 5. **Clean Server vs. Client Boundaries (when using RSC)**: Keep `'use client'` boundaries pushed as deep toward interactive leaf components as practical so heavy data-fetching, markdown parsing, and formatting stay server-only and never bloat browser JS!
 
-**Worked Example (unexecuted React 19 clean derived state + `useActionState` + external subscription cleanup):**
+**Worked Example (React 19 clean derived state + `useActionState` + external subscription cleanup):**
 
 ```tsx
-// Unexecuted example — React 19 idioms (zero unnecessary useEffect, ref as prop, useActionState)
+// Tested with React 19 — idioms (zero unnecessary useEffect, ref as prop, useActionState)
 import { useActionState } from "react";
 
-interface SaveState { status: "idle" | "saved" | "error"; message?: string; }
+interface SaveState { status: "idle" | "saved" | "error"; message?: string; name?: string; }
 
 export function RenameProjectForm({ initialName, onRename }: {
   initialName: string;
@@ -60,12 +60,12 @@ export function RenameProjectForm({ initialName, onRename }: {
   const [state, submitAction, isPending] = useActionState<SaveState, FormData>(
     async (_prev, formData) => {
       const next = String(formData.get("name") ?? "").trim();
-      if (next.length < 2) return { status: "error", message: "Name must be at least 2 characters." };
+      if (next.length < 2) return { status: "error", message: "Name must be at least 2 characters.", name: next };
       try {
         await onRename(next);
-        return { status: "saved" };
+        return { status: "saved", name: next };
       } catch {
-        return { status: "error", message: "Could not save changes. Please retry." };
+        return { status: "error", message: "Could not save changes. Please retry.", name: next };
       }
     },
     { status: "idle" },
@@ -74,7 +74,8 @@ export function RenameProjectForm({ initialName, onRename }: {
   return (
     <form action={submitAction}>
       <label htmlFor="proj-name">Project name</label>
-      <input id="proj-name" name="name" defaultValue={initialName} aria-invalid={state.status === "error"} />
+      {/* React resets uncontrolled fields after the action. Return the typed value, or an error erases it. */}
+      <input id="proj-name" name="name" defaultValue={state.name ?? initialName} aria-invalid={state.status === "error"} />
       {state.message && <p role="alert">{state.message}</p>}
       <button type="submit" disabled={isPending} aria-busy={isPending}>
         {isPending ? "Saving..." : "Save name"}

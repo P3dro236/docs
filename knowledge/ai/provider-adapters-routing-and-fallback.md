@@ -47,10 +47,10 @@ Design fallback across three progressive layers:
 2. **Cross-provider eval-verified fallback**: Route to a secondary provider/region **only if** that exact prompt + schema passed your golden eval suite (`knowledge.ai.model-evaluation`) on the fallback model! Keep fallback prompts compatible with the portable schema subset.
 3. **Non-AI deterministic degraded mode (highest-leverage resilience)**: Wherever AI is assistive (semantic search summary, auto-tagging, drafting), degrade gracefully to deterministic functionality (BM25 keyword search, manual form entry, clear "AI assist temporarily unavailable" state) so a provider outage never breaks core user tasks!
 
-**Worked Example (unexecuted portable `LlmPort` with circuit-aware fallback in TypeScript):**
+**Worked Example (portable `LlmPort` with circuit-aware fallback in TypeScript):**
 
 ```typescript
-// Unexecuted example — thin portable LLM adapter + error-classified fallback chain
+// Tested with stub adapters — thin portable LLM adapter + error-classified fallback chain
 export type AiErrorKind = "rate_limited" | "transient" | "timeout" | "auth" | "bad_request" | "refusal";
 export interface LlmPort {
   readonly providerId: string;
@@ -64,13 +64,13 @@ export async function completeWithFallback(
   req: NormalizedRequest,
   signal?: AbortSignal,
 ): Promise<NormalizedResponse> {
-  let lastError: unknown;
+  let lastError: unknown = new Error("No provider configured");
   for (const adapter of chain) {
     try {
       return await adapter.complete(req, signal);
     } catch (err: any) {
-      const kind: AiErrorKind = err?.kind ?? "transient";
-      if (!FALLBACK_ELIGIBLE.has(kind) || signal?.aborted) throw err;
+      // An unclassified error is usually a bug in our code: do not hide it behind another provider.
+      if (!FALLBACK_ELIGIBLE.has(err?.kind) || signal?.aborted) throw err;
       lastError = err;
     }
   }

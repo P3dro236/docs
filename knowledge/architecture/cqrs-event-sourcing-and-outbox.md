@@ -54,7 +54,7 @@ Writing to PostgreSQL and then calling `kafka.publish()` / `sqs.send()` is a **b
 **Worked Example (unexecuted PostgreSQL Transactional Outbox + `SKIP LOCKED` relay):**
 
 ```sql
--- Unexecuted example — atomic domain update + outbox insert (zero dual-write window)
+-- Atomic domain update + outbox insert (no dual-write window)
 BEGIN;
 WITH updated AS (
   UPDATE orders SET status = 'paid', version = version + 1
@@ -64,12 +64,15 @@ WITH updated AS (
 INSERT INTO outbox_events (id, aggregate_id, event_type, payload)
 SELECT $3, id, 'billing.order.paid.v1', $4::jsonb
 FROM updated;
+-- INSERT 0 0 means the order was not open or its version changed: ROLLBACK and return a conflict.
 COMMIT;
 
 -- Relay worker (safe across multiple concurrent worker replicas):
 -- SELECT id, event_type, payload FROM outbox_events
 -- WHERE published_at IS NULL ORDER BY created_at ASC LIMIT 50
 -- FOR UPDATE SKIP LOCKED;
+-- Several relays can publish two events of one aggregate out of order. If order matters, partition relays by
+-- aggregate_id, or let consumers drop events older than the aggregate version they already applied.
 ```
 
 ## Implementation Cost and Maintenance

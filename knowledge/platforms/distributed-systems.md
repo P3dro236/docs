@@ -49,10 +49,10 @@ Unlike a single-process crash (fail-stop: everything dies cleanly together), dis
 #### 5. Backpressure & End-to-End Idempotency
 Every cross-node edge requires bounded queues, explicit backpressure (rejecting new work early with `503`/`429` rather than growing unbounded RAM buffers until OOM), W3C `traceparent` correlation, and end-to-end idempotency keys ([Resilience, Retries, and Rate Limits](../backend/resilience-retries-and-rate-limits.md)).
 
-**Worked Example (unexecuted fencing-token storage guard preventing zombie-leader split-brain):**
+**Worked Example (fencing-token storage guard preventing zombie-leader split-brain):**
 
 ```sql
--- Unexecuted example — storage-layer monotonic fencing token rejecting stale zombie-leader writes
+-- Tested on PostgreSQL 17 — storage-layer monotonic fencing token rejecting stale zombie-leader writes
 CREATE TABLE protected_state (
   resource_id TEXT PRIMARY KEY,
   fencing_token BIGINT NOT NULL,
@@ -60,11 +60,14 @@ CREATE TABLE protected_state (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Storage rejects any write whose token <= highest seen token (immune to leader GC pauses!):
-UPDATE protected_state
-SET payload = $2, fencing_token = $3, updated_at = NOW()
-WHERE resource_id = $1 AND fencing_token < $3;
--- If 0 rows updated -> caller is a stale zombie leader; abort immediately!
+-- Accept the current leader (same token, so it can write many times) and newer leaders; reject older ones.
+-- The upsert also covers the first write, when no row exists yet.
+INSERT INTO protected_state (resource_id, payload, fencing_token) VALUES ($1, $2, $3)
+ON CONFLICT (resource_id) DO UPDATE
+SET payload = EXCLUDED.payload, fencing_token = EXCLUDED.fencing_token, updated_at = NOW()
+WHERE protected_state.fencing_token <= EXCLUDED.fencing_token
+RETURNING fencing_token;
+-- No row returned: a newer leader has written. Stop acting as leader.
 ```
 
 ## Implementation Cost and Maintenance
@@ -89,7 +92,7 @@ WHERE resource_id = $1 AND fencing_token < $3;
   - [ ] Local timeouts use monotonic clocks; cross-node ordering uses logical/HLC clocks or monotonic fencing tokens.
   - [ ] Safety invariants are verified under simulated network partitions, packet duplication, clock skew, and process pauses.
 
-> **Verification note (Stage 3C):** A conditional `UPDATE ... WHERE resource_id = $1 AND fencing_token < $3` returning `0` rows is ambiguous: it occurs both for a **stale fencing token** and when `resource_id` **does not yet exist**. Handle initial creation explicitly (e.g., `INSERT ... ON CONFLICT` or `SELECT`-then-`UPDATE` inside a transaction).
+> **Note:** `fencing_token < $3` in the guard would reject every write after the first one in the same term. The token orders leaders, not the writes of one leader. If delayed writes of the *same* leader can also arrive out of order, add a per-leader sequence number.
 
 ## Versioned Primary References
 

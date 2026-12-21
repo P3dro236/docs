@@ -57,21 +57,23 @@ The audio callback runs on a **hard real-time OS thread**; violating *any* rule 
   2. **SysEx chunking & pacing**: Many microcontrollers inside guitar pedals/synths have tiny 64–256 byte USB-MIDI receive FIFOs—pace large SysEx preset dumps (small chunks + inter-packet delay or ACK handshake) and verify checksums before committing presets to flash!
   3. **Hot-plug & reconnect**: Users constantly unplug USB/MIDI cables mid-session; model connection state as a clean [Finite State Machine](../architecture/state-machines-and-data-oriented.md) (`Disconnected -> Scanning -> Handshaking -> Connected -> Reconnecting`) with zero crashes on abrupt disconnect!
 
-**Worked Example (unexecuted real-time-safe zero-alloc Rust DSP one-pole gain smoother):**
+**Worked Example (real-time-safe zero-alloc Rust DSP one-pole gain smoother):**
 
 ```rust
-// Unexecuted example — Real-time-safe audio callback (zero alloc, zero lock, anti-zipper smoothing)
-use std::sync::atomic::{AtomicU32, Ordering};
+// Tested with rustc — Real-time-safe audio callback (zero alloc, zero lock, anti-zipper smoothing)
+use std::sync::{atomic::{AtomicU32, Ordering}, Arc};
 
 pub struct GainProcessor {
-    target_bits: AtomicU32, // Written by UI thread; read lock-free by audio thread
+    target_bits: Arc<AtomicU32>, // The UI thread keeps a clone and stores f32::to_bits; read lock-free here
     current_gain: f32,
     coeff: f32,             // Computed in prepare(sample_rate)
 }
 
 impl GainProcessor {
     pub fn process_block(&mut self, samples: &mut [f32]) {
-        let target = f32::from_bits(self.target_bits.load(Ordering::Relaxed)).clamp(0.0, 2.0);
+        let target = f32::from_bits(self.target_bits.load(Ordering::Relaxed));
+        // clamp() keeps NaN, and one NaN target would leave current_gain NaN, and the output silent, forever.
+        let target = if target.is_finite() { target.clamp(0.0, 2.0) } else { self.current_gain };
         for s in samples.iter_mut() {
             self.current_gain += self.coeff * (target - self.current_gain);
             let out = *s * self.current_gain;

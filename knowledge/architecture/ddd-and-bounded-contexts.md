@@ -48,18 +48,20 @@ A **Bounded Context** is the explicit semantic boundary inside which a specific 
 | **Separate Ways** | Integration cost exceeds duplication cost | Independent modules with zero shared coupling |
 | **Shared Kernel** *(use sparingly!)* | Two tightly coupled modules sharing tiny immutable primitives (`TenantId`, `Money`) | Keep tiny, versioned, and strictly backwards-compatible |
 
-**Worked Example (unexecuted Anti-Corruption Layer translating a legacy ERP payload into clean Billing language):**
+**Worked Example (Anti-Corruption Layer translating a legacy ERP payload into clean Billing language):**
 
 ```typescript
-// Unexecuted example — Anti-Corruption Layer (ACL) isolating core Billing from legacy ERP quirks
+// Tested — Anti-Corruption Layer (ACL) isolating core Billing from legacy ERP quirks
 interface LegacyErpOrderPayload { ord_num: string; amt_str: string; curr_cd: number; } // 840 = USD
 const ISO_NUMERIC_CURRENCY: Record<number, "USD" | "BRL" | "EUR"> = { 840: "USD", 986: "BRL", 978: "EUR" };
 
 export function translateLegacyOrder(raw: LegacyErpOrderPayload): { orderId: string; totalCents: number; currency: string } {
   const currency = ISO_NUMERIC_CURRENCY[raw.curr_cd];
   if (!currency) throw new Error(`Unsupported legacy currency code: ${raw.curr_cd}`);
-  const cents = Math.round(Number(raw.amt_str) * 100);
-  if (!Number.isFinite(cents) || cents < 0) throw new Error("Corrupt legacy ERP amount");
+  // Number("") is 0 and Number("0x10") is 16, so a missing amount would become a free order. Parse the exact format.
+  const m = /^(\d{1,13})(?:\.(\d{1,2}))?$/.exec(raw.amt_str.trim());
+  if (!m) throw new Error("Corrupt legacy ERP amount");
+  const cents = Number(m[1]) * 100 + Number((m[2] ?? "").padEnd(2, "0"));
   return { orderId: raw.ord_num.trim(), totalCents: cents, currency };
 }
 ```

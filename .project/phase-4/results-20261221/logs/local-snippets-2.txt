@@ -1,0 +1,31 @@
+# snippets2.mjs (Node 22.23.5, PostgreSQL 17.8, React 19, Chromium)
+PASS agent: two failures separated by a success do not escalate
+PASS agent: two consecutive failures escalate
+PASS agent: each tool result follows an assistant turn
+PASS fallback: eligible errors move on; a programming error and an empty chain surface
+PASS legacy amounts: exact cents; empty, hex, exponent and three decimals are refused
+PASS plugin: the caller is released when a plugin ignores its signal
+PASS cursor: round trip keeps microseconds; garbage gives null
+PASS sse: an event published during the replay arrives once; close releases the subscription
+PASS cache: one load for concurrent callers; a cache outage does not fail the request
+PASS fencing: first write, repeated writes of one term, a new term, then a stale leader
+PASS migration: validation in its own transaction holds no ACCESS EXCLUSIVE lock; in one file it does
+PASS rls: the table owner is filtered only with FORCE
+PASS react: a rejected name stays in the field after the action
+all passed
+# snippets2.mjs against the articles before the fix: the agent, fallback and legacy amount tests fail; the plugin test never returns
+# react test with defaultValue={initialName}: the typed value is replaced by the old name (fails)
+# system.sh
+PASS rust money: overflow is an error
+PASS audio gain: the UI thread can write, and a NaN target does not mute the output for good
+PASS c++ header parser compiles without warnings
+PASS atomic write keeps the file mode and leaves no temporary file
+PASS dataset check accepts a null content field
+     99- prefix: passwordauthentication yes
+PASS defect reproduced: the 99- file loses to 50-cloud-init.conf
+PASS the 00- file wins
+PASS restore drill passes on fresh data
+PASS restore drill fails on stale data
+PASS restore drill fails on an empty table
+PASS ci-cd workflow passes actionlint
+PASS systemd unit verifies

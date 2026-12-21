@@ -44,15 +44,16 @@ GitHub Actions is an execution plane holding deployment credentials—harden eve
 - **Protected Environments**: Bind production credentials exclusively to a GitHub **Environment** (`production`) configured with required human reviewers and branch restrictions (`main` only), aligning directly with `core/approvals.md`.
 - **Caching & Matrix hygiene**: Cache package stores keyed on lockfile hashes (`hashFiles('**/package-lock.json')`) and Docker BuildKit layers (`type=gha`), and split slow E2E suites cleanly from fast PR checks.
 
-**Worked Example (unexecuted hardened GitHub Actions CI + OIDC gated CD workflow):**
+**Worked Example (hardened GitHub Actions CI + OIDC gated CD workflow):**
 
 ```yaml
-# .github/workflows/ci-cd.yml (unexecuted example — least-privilege, OIDC, build-once)
+# .github/workflows/ci-cd.yml — least privilege, OIDC, build once (checked with actionlint, not run)
+# PIN_FULL_COMMIT_SHA is a placeholder and fails on purpose: replace it with the 40-character commit of the release.
 name: CI/CD
 on:
   pull_request:
   push:
-    branches: [staging]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -66,15 +67,37 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@0000000000000000000000000000000000000000 # pin real 40-char SHA
+      - uses: actions/checkout@PIN_FULL_COMMIT_SHA
       - run: npm ci --ignore-scripts
       - run: npm run lint && npm run typecheck && npm test
 
-  deploy-production:
+  build:
     needs: verify
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: production # Required reviewers MUST be configured in GitHub Environment settings (YAML alone does not create reviewers); IMAGE_DIGEST must be passed from the build job outputs
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@PIN_FULL_COMMIT_SHA
+      - uses: docker/setup-buildx-action@PIN_FULL_COMMIT_SHA
+      - uses: docker/login-action@PIN_FULL_COMMIT_SHA
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: push
+        uses: docker/build-push-action@PIN_FULL_COMMIT_SHA
+        with:
+          push: true
+          tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+
+  deploy-production:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment: production # required reviewers are configured in the repository settings; YAML does not create them
     permissions:
       contents: read
       id-token: write       # OIDC short-lived cloud auth (no static secrets)
@@ -82,7 +105,9 @@ jobs:
       group: deploy-production
       cancel-in-progress: false
     steps:
-      - run: echo "Promote verified digest ${IMAGE_DIGEST} with health-check gate"
+      - env:
+          IMAGE_DIGEST: ${{ needs.build.outputs.digest }} # the exact image that was built and tested, never a rebuild
+        run: echo "Promote ${IMAGE_DIGEST:?missing digest} with a health-check gate" # replace with the deploy command
 ```
 
 ## Implementation Cost and Maintenance

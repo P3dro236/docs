@@ -68,10 +68,12 @@ terraform {
 ```
 
 ```yaml
-# roles/hardening/tasks/ssh.yml (unexecuted Ansible example — idempotent SSH hardening)
+# roles/hardening/tasks/ssh.yml — idempotent SSH hardening
+# sshd keeps the FIRST value it reads and includes files in lexical order. A "99-" file loses to
+# 50-cloud-init.conf, which often sets "PasswordAuthentication yes". Confirm key login in a second session first.
 - name: Enforce SSH key-only authentication and disable root password login
   ansible.builtin.copy:
-    dest: /etc/ssh/sshd_config.d/99-hardening.conf
+    dest: /etc/ssh/sshd_config.d/00-hardening.conf
     mode: "0600"
     content: |
       PermitRootLogin no
@@ -79,6 +81,17 @@ terraform {
       KbdInteractiveAuthentication no
     validate: "/usr/sbin/sshd -t -f %s"
   notify: Reload sshd
+
+- name: Read the effective SSH configuration
+  ansible.builtin.command: /usr/sbin/sshd -T
+  register: sshd_effective
+  changed_when: false
+
+- name: Fail if another file overrides the hardening
+  ansible.builtin.assert:
+    that:
+      - "'passwordauthentication no' in sshd_effective.stdout_lines"
+      - "'permitrootlogin no' in sshd_effective.stdout_lines"
 ```
 
 ## Implementation Cost and Maintenance

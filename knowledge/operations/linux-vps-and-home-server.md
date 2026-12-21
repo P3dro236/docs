@@ -53,6 +53,7 @@ Ideal for personal dev labs, local NAS, private Git/monitoring/media services, H
 # /etc/systemd/system/pg-backup.service (unexecuted example — sandboxed systemd service)
 [Unit]
 Description=Encrypted PostgreSQL Offsite Backup
+Wants=network-online.target
 After=network-online.target
 
 [Service]
@@ -61,6 +62,8 @@ User=backup
 NoNewPrivileges=true
 ProtectSystem=strict
 PrivateTmp=true
+StateDirectory=pg-backup
+# ProtectSystem=strict makes the file system read-only: write only to $STATE_DIRECTORY (/var/lib/pg-backup) or /tmp
 ExecStart=/usr/local/bin/run-pg-backup.sh
 ```
 

@@ -81,10 +81,10 @@ src/agent-harness/
   output-guard.ts         # Tool output truncation + secret/PII redaction
 ```
 
-**Worked Example (unexecuted bounded agent harness loop with approval & thrash guard in TypeScript):**
+**Worked Example (bounded agent harness loop with approval & thrash guard in TypeScript):**
 
 ```typescript
-// Unexecuted example — bounded agent harness enforcing step, cost, thrash, and approval gates
+// Tested with a stub model — bounded agent harness enforcing step, cost, thrash, and approval gates
 export interface HarnessLimits { maxSteps: number; maxCostUsd: number; timeoutMs: number; }
 
 export async function runBoundedAgent(goal: string, limits: HarnessLimits, ctx: RunContext) {
@@ -96,11 +96,14 @@ export async function runBoundedAgent(goal: string, limits: HarnessLimits, ctx: 
 
   for (let step = 0; step < limits.maxSteps; step++) {
     if (Date.now() > deadline) return { status: "timeout", messages };
-    const reply = await ctx.llm.complete({ messages, tools: ctx.allowedTools });
+    const signal = AbortSignal.timeout(Math.max(1, deadline - Date.now())); // a hung call must not outlive the deadline
+    const reply = await ctx.llm.complete({ messages, tools: ctx.allowedTools, signal });
     spentUsd += reply.usage.costUsd;
     if (spentUsd > limits.maxCostUsd) return { status: "budget_exceeded", spentUsd };
     if (!reply.toolCalls.length) return { status: "completed", output: reply.text, spentUsd };
 
+    // Every tool result must follow the assistant turn that requested it, or providers reject the history.
+    messages.push({ role: "assistant", content: reply.text, toolCalls: reply.toolCalls });
     for (const call of reply.toolCalls) {
       if (ctx.isMutating(call.name) && !(await ctx.requestApproval(call))) {
         messages.push({ role: "tool", id: call.id, content: "ACTION_DENIED_BY_POLICY" });
@@ -112,6 +115,8 @@ export async function runBoundedAgent(goal: string, limits: HarnessLimits, ctx: 
         repeatedErrors = sig === lastErrorSig ? repeatedErrors + 1 : 1;
         lastErrorSig = sig;
         if (repeatedErrors >= 2) return { status: "escalate_thrashing", sig };
+      } else {
+        lastErrorSig = ""; // only consecutive failures count as thrashing
       }
       messages.push({ role: "tool", id: call.id, content: truncateAndRedact(res.output, 8000) });
     }

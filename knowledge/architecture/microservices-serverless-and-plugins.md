@@ -58,10 +58,10 @@ Splits a system into two clean halves (Richards & Ford, *Fundamentals of Softwar
   - *Trusted internal plugins* (payment gateways, LLM adapters, storage backends): Run in-process behind strict TypeScript/Go/Rust interfaces with try/catch error boundaries and timeouts.
   - *Untrusted third-party/user plugins*: Run **out-of-process** (WebAssembly / WASI sandbox, isolated Worker, subprocess over framed JSON-RPC / MCP `2026-07-28`, or container) with explicit capability allowlists, memory/CPU caps, and zero ambient access to host filesystem or secrets!
 
-**Worked Example (unexecuted versioned Microkernel plugin contract with fault containment in TypeScript):**
+**Worked Example (versioned Microkernel plugin contract with a caller deadline in TypeScript):**
 
 ```typescript
-// Unexecuted example — Microkernel plugin registry enforcing contract version & error isolation
+// Tested — Microkernel plugin registry enforcing contract version and a caller-side deadline
 export interface PluginContract {
   readonly id: string;
   readonly apiVersion: "1.0";
@@ -79,7 +79,10 @@ export class PluginKernel {
   async invoke(id: string, input: Record<string, unknown>, timeoutMs = 2000) {
     const plugin = this.plugins.get(id);
     if (!plugin) throw new Error(`Unknown plugin: ${id}`);
-    return plugin.execute(Object.freeze({ ...input }), AbortSignal.timeout(timeoutMs));
+    const signal = AbortSignal.timeout(timeoutMs);
+    const deadline = new Promise<never>((_, reject) => signal.addEventListener("abort", () => reject(signal.reason)));
+    // The race frees the caller when a plugin ignores the signal. It does not stop the plugin.
+    return Promise.race([plugin.execute(Object.freeze({ ...input }), signal), deadline]);
   }
 }
 ```

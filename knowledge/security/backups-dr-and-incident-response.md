@@ -43,18 +43,26 @@ Follow **NIST SP 800-61 Rev. 3** (Final, April 3, 2025—a NIST CSF 2.0 Communit
 3. **Contain, Eradicate & Recover**: Isolate compromised workloads, rotate all potentially exposed credentials/keys, patch the root cause, restore from verified clean artifacts/backups, and monitor closely for persistence.
 4. **Post-Incident Improvement**: Conduct a blameless postmortem turning findings into automated tests/guardrails, and trigger legal review for statutory breach notifications (GDPR/LGPD).
 
-**Worked Example (unexecuted isolated PostgreSQL restore verification script):**
+**Worked Example (isolated PostgreSQL restore verification script):**
 
 ```bash
-# Unexecuted example — monthly automated restore drill into disposable DB
+# Tested on PostgreSQL 17 — monthly automated restore drill into a disposable DB
 set -euo pipefail
 : "${ISOLATED_DRILL_DB_URL:?ISOLATED_DRILL_DB_URL must be set to a verified isolated restore target}"
 # WARNING: --clean emits DROP commands. Verify target DB identity/host before executing.
-pg_restore --clean --if-exists --no-owner --dbname="$ISOLATED_DRILL_DB_URL" latest.dump
+pg_restore --exit-on-error --clean --if-exists --no-owner --dbname="$ISOLATED_DRILL_DB_URL" latest.dump
 psql "$ISOLATED_DRILL_DB_URL" -v ON_ERROR_STOP=1 -c "
   SELECT 'users' AS table_name, count(*) FROM users
   UNION ALL
   SELECT 'ledger_entries', count(*) FROM ledger_entries;
+"
+# Printing counts proves nothing by itself. Fail when the data is missing or older than the promised RPO.
+psql "$ISOLATED_DRILL_DB_URL" -v ON_ERROR_STOP=1 -c "
+  DO \$\$ BEGIN
+    IF (SELECT count(*) FROM users) = 0
+       OR (SELECT coalesce(max(created_at), '-infinity') FROM ledger_entries) < now() - interval '26 hours'
+    THEN RAISE EXCEPTION 'restore drill failed: empty or stale data'; END IF;
+  END \$\$;
 "
 ```
 

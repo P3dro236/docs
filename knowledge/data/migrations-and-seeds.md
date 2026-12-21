@@ -46,12 +46,15 @@ Separate three strictly distinct data categories:
 2. **Development Seeds** (synthetic realistic accounts, multi-tenant sample orders): Deterministic fixed UUIDs and fixed timestamps, **strictly forbidden in production** (guard with explicit `NODE_ENV !== 'production'` / `ALLOW_DEV_SEED=true` check), zero real PII.
 3. **Test Fixtures**: Minimal per-test factory builders scoped to one test transaction/schema so tests never depend on global seed ordering or mutate each other's rows.
 
-**Worked Example (unexecuted lock-safe PostgreSQL Expand migration + `NOT VALID` constraint):**
+**Worked Example (lock-safe PostgreSQL Expand migration + `NOT VALID` constraint):**
 
 ```sql
--- Unexecuted example — 0014_expand_invoice_currency.sql (lock-safe, backward-compatible)
-SET lock_timeout = '3s';
-SET statement_timeout = '15s';
+-- Tested on PostgreSQL 17. Two files, because most tools run each file in ONE transaction, and a transaction keeps
+-- its strongest lock until COMMIT: validating in the first file would scan the table under ACCESS EXCLUSIVE.
+
+-- 0014_expand_invoice_currency.sql
+SET LOCAL lock_timeout = '3s';
+SET LOCAL statement_timeout = '15s';
 
 -- Step 1: Metadata-only instant column add (PG 11+ fast default without table rewrite)
 ALTER TABLE invoices ADD COLUMN IF NOT EXISTS currency_code CHAR(3);
@@ -61,7 +64,11 @@ ALTER TABLE invoices
   ADD CONSTRAINT chk_invoices_currency_code
   CHECK (currency_code IS NULL OR currency_code ~ '^[A-Z]{3}$') NOT VALID;
 
--- Step 3: Validate existing rows under lighter SHARE UPDATE EXCLUSIVE lock (allows reads & writes)
+-- 0015_validate_invoice_currency.sql (a separate transaction, after 0014 has committed)
+-- Step 3: Validate existing rows under the lighter SHARE UPDATE EXCLUSIVE lock (allows reads & writes).
+-- The scan takes time on a large table, so it needs its own statement_timeout.
+SET LOCAL lock_timeout = '3s';
+SET LOCAL statement_timeout = '30min';
 ALTER TABLE invoices VALIDATE CONSTRAINT chk_invoices_currency_code;
 ```
 

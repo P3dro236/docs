@@ -66,7 +66,8 @@ Choose the **Standard USB Device Class** first to avoid writing and signing cust
 ```
 
 ```udev
-# /etc/udev/rules.d/99-my-usb-device.rules (unexecuted example — non-root Linux USB access)
+# /etc/udev/rules.d/70-my-usb-device.rules — non-root Linux USB access
+# The number must be below 73: 73-seat-late.rules applies the uaccess tag, so a tag set in a 99- file has no effect.
 SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="0001", MODE="0660", TAG+="uaccess"
 ```
 

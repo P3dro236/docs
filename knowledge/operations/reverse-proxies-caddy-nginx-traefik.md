@@ -68,7 +68,7 @@ api.example.com {
     max_size 10MB
   }
   header {
-    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Strict-Transport-Security "max-age=31536000" # includeSubDomains only after every subdomain serves HTTPS
     X-Content-Type-Options "nosniff"
     Referrer-Policy "strict-origin-when-cross-origin"
     -Server
