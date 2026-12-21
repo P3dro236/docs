@@ -1,0 +1,118 @@
+gap_id,operation,path,target_heading,sha256,status
+GAP-011,evidence,sources-supplement.csv,## Versioned Primary References,eea12a75d2f2fa1af79d6b1b39931f64af94e310e1090f6ded1ac45f7ee36208,completed
+GAP-011,evidence,source-map.csv,## Versioned Primary References,ee0beb0a29ecf780687b3c92ba7d1e44b842d0873c8f64ea60e972d9544dd010,completed
+GAP-012,evidence,pins.csv,## Versioned Primary References,cadf9bab991f3164621dc9f43c294164eea1ee06849ec4f7e4a807dd82e5dff0,completed_with_2_flagged_rows
+GAP-013,add_fragment,content/GAP-013/harness-prompting-and-eval-case.md,"### Testing, Performance, Maintenance, and Multi-Agent Guidance",e0f38ec1aa2deea35b379ee3ce85be051afb6ec6525e3b01b764d84e689aea77,completed
+GAP-014,add_fragment,content/GAP-014/clean-architecture-and-boundary-enforcement.md,"### Objective Decision Matrix, Failure Modes, and Automated Enforcement",1f44c3e68649d6ef85446fc273e540562971917b44c0c414a06314cd1c53e165,completed
+GAP-015,add_fragment,content/GAP-015/multi-agent-empirical-coordination.md,### Objective Parallelism Criteria & Structured Handoff Contract,053a38e24e8e0dcaf69053d6c9daf209f128882881183d38be52dc9bfeb77494,completed
+GAP-016,add_fragment,content/GAP-016/multilang-complexity-and-ci-benchmarks.md,### Cyclomatic vs. Cognitive Complexity: Verified Thresholds,4b35156b65b6ca3a2f183febc4faa014e636dd528c1db55ba9be57bc089e181a,completed
+GAP-017,add_fragment,content/GAP-017/signed-commit-verification-workflow.md,### Practical Implementation (Unexecuted Worktree Lifecycle),aa86daa87ffb171c59df1ef317eb508192d9702c7d685bfd021b99c7d1f00080,completed_pending_runtime
+GAP-017,evidence,decision-review.csv,### Practical Implementation (Unexecuted Worktree Lifecycle),e2bca4b1cdb9a7ae5fcaeaa27613b980ccadd44c4dfcd02b8cdec139762fd869,completed
+GAP-018,add_fragment,content/GAP-018/pre-review-ci-and-false-positives.md,"### Automation Boundary, Multi-Agent Guidance, and Validation Checklist",5a497b7e711814744a2711041e8dea24fe5aae9942b5294725ef9a588cec7ea4,completed_pending_runtime
+GAP-018,evidence,decision-review.csv,"### Automation Boundary, Multi-Agent Guidance, and Validation Checklist",e2bca4b1cdb9a7ae5fcaeaa27613b980ccadd44c4dfcd02b8cdec139762fd869,completed
+GAP-019,add_fragment,content/GAP-019/transactional-equivalence-fakes-vs-real-db.md,### Practical Implementation (Unexecuted Behavioral Fake vs. Brittle Mock),d0488271e8bea7f78f20461699c7a95705a730a93902af64d36c88aa9dd4b506,completed_pending_runtime
+GAP-020,add_fragment,content/GAP-020/quantitative-debt-matrix-and-sensitivity.md,### Foundational Debt Models and Churn-Weighted Hotspot Prioritization,b181ed4a3e6a2032d655e4f9080b4fce92c9117322f18c4b1e45ca9dd1ab4842,completed
+GAP-020,evidence,decision-review.csv,### Foundational Debt Models and Churn-Weighted Hotspot Prioritization,e2bca4b1cdb9a7ae5fcaeaa27613b980ccadd44c4dfcd02b8cdec139762fd869,completed
+GAP-021,add_fragment,content/GAP-021/asvs-5-and-api-top10-controls.md,### Practical Implementation (Unexecuted BOLA / Mass-Assignment Negative Test),f17fae753dddef6bb371a97030d9ce84e64869a8f484a1228c4f7575ba633a37,completed_pending_runtime
+GAP-021,evidence,decision-review.csv,### Practical Implementation (Unexecuted BOLA / Mass-Assignment Negative Test),e2bca4b1cdb9a7ae5fcaeaa27613b980ccadd44c4dfcd02b8cdec139762fd869,completed
+GAP-022,propose_edit,proposed-edits.csv,"## Problem, Applicability, and Counterexamples",27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed
+GAP-022,add_fragment,content/GAP-022/agent-harness-cost-and-routing-benchmark.md,### Objective Decision Criteria & File Structure,489c57ffcd8fe5d537fc3e879c08c509654f918f9b25e4ab88ba52fc6627eb4f,completed_pending_runtime
+GAP-022,evidence,decision-review.csv,### Objective Decision Criteria & File Structure,e2bca4b1cdb9a7ae5fcaeaa27613b980ccadd44c4dfcd02b8cdec139762fd869,completed
+GAP-028,propose_edit,proposed-edits.csv,#### Five Non-Negotiable Next.js Production Security & Architecture Invariants,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed_pending_runtime
+GAP-028,add_fragment,content/GAP-028/nextjs-invalidation-semantics.md,#### Five Non-Negotiable Next.js Production Security & Architecture Invariants,5592749ab0a379ef092870204d397568597c5465987af232c6fdb4ec60aab0ac,completed_pending_runtime
+GAP-028,evidence,decision-review.csv,#### Five Non-Negotiable Next.js Production Security & Architecture Invariants,e2bca4b1cdb9a7ae5fcaeaa27613b980ccadd44c4dfcd02b8cdec139762fd869,completed
+GAP-032,propose_edit,proposed-edits.csv,### Objective Desktop Stack Decision Matrix,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed_pending_runtime
+GAP-032,add_fragment,content/GAP-032/electron-sandboxed-preload-esm-constraint.md,### Electron (45.x): Bundled Chromium + Node.js Security and Lifecycle,7ba8809e3fd98da70b21fee534b49bcbc5e478143ceabab90031857dadae1eaf,completed_pending_runtime
+GAP-038,propose_edit,proposed-edits.csv,"### Embeddings, Structure-Aware Chunking, and Hybrid RRF Retrieval",27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed_pending_runtime
+GAP-038,add_fragment,content/GAP-038/rag-bm25-and-decision-tradeoffs.md,"### Embeddings, Structure-Aware Chunking, and Hybrid RRF Retrieval",9c83885a1ec17aad154e9b6326fa6bec921da7fa28ff5654066094bffe6f8df7,completed_pending_runtime
+GAP-038,evidence,decision-review.csv,"### Embeddings, Structure-Aware Chunking, and Hybrid RRF Retrieval",e2bca4b1cdb9a7ae5fcaeaa27613b980ccadd44c4dfcd02b8cdec139762fd869,completed
+GAP-041,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-042,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-043,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-044,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-045,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-046,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-047,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-048,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-049,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-050,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-051,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-052,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-052,propose_edit,proposed-edits.csv,## Versioned Primary References,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed
+GAP-053,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-054,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-055,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-056,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-056,propose_edit,proposed-edits.csv,## Versioned Primary References,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed
+GAP-057,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-057,propose_edit,proposed-edits.csv,## Versioned Primary References,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed
+GAP-058,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-058,propose_edit,proposed-edits.csv,## Versioned Primary References,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed
+GAP-059,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-060,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-061,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-062,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-063,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-064,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-065,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-066,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-066,propose_edit,proposed-edits.csv,## Versioned Primary References,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed
+GAP-067,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-067,propose_edit,proposed-edits.csv,## Versioned Primary References,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed
+GAP-068,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-068,propose_edit,proposed-edits.csv,## Versioned Primary References,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed
+GAP-069,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-069,propose_edit,proposed-edits.csv,## Versioned Primary References,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed
+GAP-070,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-071,evidence,url-verification.csv,## Versioned Primary References,f6a796dc46891e4a9adc7efbca0bce9b7068fc7dd2a786fb902fdd3a26774c66,completed_http_status_unknown
+GAP-071,propose_edit,proposed-edits.csv,## Versioned Primary References,27cb9773f0a6c1d31dffab04cfa6a591931cedf482245845f979e21afe610944,completed
+GAP-072,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-073,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-074,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-075,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-076,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-077,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-078,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-079,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-080,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-081,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-082,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-083,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-084,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-085,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-086,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-087,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-088,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-089,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-090,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-091,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-092,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-093,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-094,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-095,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-096,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-097,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-098,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-099,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-100,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-101,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-102,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-103,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-104,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-105,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-106,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-107,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-108,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-109,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-110,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-111,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-112,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-113,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-114,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-115,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-116,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-117,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-118,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-119,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-120,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed
+GAP-121,evidence,expiration-triggers.csv,## Versioned Primary References,3af537dacbc98c512651a8b4357b11a1b6bf4fff3684c26accc5ab4daf8acf25,completed

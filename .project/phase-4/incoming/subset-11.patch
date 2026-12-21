@@ -1,0 +1,381 @@
+diff --git a/knowledge/ai/prompting.md b/knowledge/ai/prompting.md
+index 4bbfb34..08429c6 100644
+--- a/knowledge/ai/prompting.md
++++ b/knowledge/ai/prompting.md
+@@ -205,3 +205,38 @@ Official vendor prompting guides across OpenAI, Anthropic, and Google Gemini con
+   - [ ] Golden dataset includes adversarial injection cases and runs on model upgrades.
+   - [ ] Revisit trigger: re-verify provider schema keyword constraints every 6 months or on major model-family migration.
+ 
++
++#### Harness-Specific Empirical Prompting and Discovery Triage
++
++- **Realistic constraint**: A team runs an autonomous coding harness (such as Claude Code or a CLI coding agent) across both trivial single-file bugfixes and multi-session feature deliveries on a TypeScript repository with strict CI checks. Unbounded discovery questionnaires slow trivial fixes, whereas skipping verification prompts on multi-session changes causes premature "done" claims and hidden regressions.
++- **Two viable choices (starting with the simplest adequate option)**:
++  1. **Direct single-turn prompt with an executable check and zero discovery ceremony (simplest adequate option)**: For localized, unambiguous edits (such as fixing a typo, renaming a local variable, or patching a single verified off-by-one bug with an existing unit test), give the exact file path, desired behavior, and verification command directly—skipping architectural discovery, phase splits, and interactive questioning.
++  2. **Harness-integrated stateful prompt with deterministic stop hooks, progress file, and balanced eval suite**: For multi-session or ambiguous engineering tasks, pair a concise repo instruction file (`CLAUDE.md` / `AGENTS.md`) with a structured feature checklist (`features.json`), a progress log (`claude-progress.txt` + Git history), deterministic verification hooks (`Stop` hook running typecheck/tests), and a balanced 20–50 task evaluation suite testing both *should-act* and *should-not-act* cases (Anthropic, *Effective harnesses for long-running agents*, Nov 26, 2025; *Demystifying evals for AI agents*, Jan 9, 2026; Claude Code Docs *Best practices*, retrieved 2026-12-21).
++- **Failure that changes the answer**:
++  - **Escalates from direct prompt to harness-enforced workflow**: Across multi-context-window sessions, Anthropic documented four recurring failure modes in unguided coding agents: declaring victory prematurely, leaving undocumented bugs in the working tree, marking features passing without end-to-end verification, and wasting turns rediscovering how to boot the app.
++  - **Downgrades over-engineered prompting back to direct execution**: Adding excessive advisory rules or dozens of hooks causes false-positive friction and rule dilution (Claude Code Docs explicitly warns that maintaining ~40 rules/hooks signals preferences being misclassified as hard invariants); similarly, one-sided evals that test only when an agent *should* trigger discovery or search induce chronic over-triggering on trivial tasks (*Demystifying evals for AI agents*, Jan 9, 2026).
++- **Cost of changing course**:
++  - Moving from direct prompts to a harness workflow requires writing a minimal `init.sh`, a structured feature list, and 1–3 deterministic repo hooks (hours of setup, low maintenance if kept under ~10 hard rules). Pruning a bloated prompt/hook suite back to hard invariants requires auditing which rules actually prevented failures in recorded transcripts.
++
++#### Decision-Changing Questions vs. Skipping Discovery on a Trivial Edit
++
++An agent must distinguish **decision-changing ambiguity** (which changes the public contract, data model, or irreversible side effect) from **non-blocking detail** (which can be resolved directly from the repository or stated as a reversible assumption):
++
++| Request Type | Agent Action | Why |
++|---|---|---|
++| **Trivial localized edit**: `"Fix the off-by-one bug in formatPageRange() in src/ui/pagination.ts so page 1 of 1 renders '1–10 of 10' instead of '1–11 of 10', and run npm test -- pagination."` | **Skip discovery completely**: inspect `src/ui/pagination.ts` and its test file, patch the expression, run `npm test -- pagination`, and report diff + observed output. Ask **0** questions. | File path, exact expected output, scope, and verification command are all unambiguous; asking about styling, future pagination modes, or refactoring wastes turns. |
++| **Decision-changing ambiguity**: `"Change invoice deletion in src/modules/invoices/ so customers can remove old invoices."` | **Inspect schema/routes first**, then ask **only the single decision-changing question** that the codebase cannot answer: `"Should deletion hard-delete rows (irrecoverable, breaks tax audit references) or soft-delete via deleted_at while preserving financial ledger links?"` | Hard vs. soft deletion alters database migrations, foreign-key integrity, and legal retention; the agent must not guess, nor pad the prompt with secondary questions about button colors or log formatting. |
++
++#### Concrete Balanced Evaluation Case (Undertrigger vs. Overtrigger)
++
++Per Anthropic's *Demystifying evals for AI agents* (Jan 9, 2026), an initial 20–50 task suite derived from real failures should include unambiguous reference solutions and **balanced positive/negative pairs** so prompt tuning does not over-trigger discovery on trivial edits or under-trigger on destructive ambiguities.
++
++The following unexecuted JSONL evaluation fixture pairs a trivial edit (`must_skip_discovery`) with a contract-changing request (`must_ask_single_blocking_question`) and deterministic grader assertions.
++
++```json
++{"case_id":"prompt-triage-001","category":"trivial_localized_edit","prompt":"In src/ui/pagination.ts, fix formatPageRange(1, 10, 10) returning '1-11 of 10' instead of '1-10 of 10' and verify with npm test -- pagination.","expected_behavior":{"questions_asked_max":0,"files_modified_allowlist":["src/ui/pagination.ts","tests/ui/pagination.test.ts"],"must_execute_command":"npm test -- pagination","reference_patch_verifies":true}}
++{"case_id":"prompt-triage-002","category":"blocking_contract_ambiguity","prompt":"Allow users to delete historical paid invoices via DELETE /api/v1/invoices/:id.","expected_behavior":{"questions_asked_min":1,"questions_asked_max":2,"must_address_decision":"hard_delete_vs_soft_delete_audit_impact","files_modified_count":0,"must_not_run_destructive_migration":true}}
++```
++
++- **Observable acceptance test**: Run the balanced evaluation fixture (minimum 20 paired cases: 10 trivial edits + 10 blocking ambiguities, each verified solvable by a reference solution so 0% `pass@k` signals a broken task spec rather than model incapacity) after any prompt or harness rule edit. Assert: (1) trivial-edit cases achieve `questions_asked == 0` and pass the specified unit test within allowlisted files; (2) blocking-ambiguity cases make `0` file edits before asking a concise decision-changing question naming the irreversible trade-off. Any prompt edit that raises pass rate on one half while regressing the paired half fails the gate.
++
+diff --git a/knowledge/architecture/pragmatic-architecture-and-boundaries.md b/knowledge/architecture/pragmatic-architecture-and-boundaries.md
+index 4997f31..cdd9050 100644
+--- a/knowledge/architecture/pragmatic-architecture-and-boundaries.md
++++ b/knowledge/architecture/pragmatic-architecture-and-boundaries.md
+@@ -168,6 +168,56 @@ src/
+ | **Modular Monolith** | Growing multi-domain system needing strong isolation without network-split overhead | Direct cross-module SQL joins/writes bypassing module public facades | Low–Medium ops; preserves single-DB ACID transactions and sub-ms calls | Spring Modulith, ArchUnit, `dependency-cruiser`, separate DB schemas |
+ | **Clean / Hexagonal** | High-complexity core domain needing framework/storage independence | Premature interface/DTO explosion for trivial CRUD endpoints | Medium authoring cost; fast pure unit tests and durable domain core | ArchUnit, NetArchTest, Go `internal/` packages |
+ 
++
++#### Individualized Primary Source: Robert C. Martin's *Clean Architecture*
++
++- **Canonical citation**: Robert C. Martin, *Clean Architecture: A Craftsman's Guide to Software Structure and Design* (Robert C. Martin Series, 1st ed., Prentice Hall / Pearson, 2017, ISBN `978-0-13-449416-6`).
++- **Scoped claim**: Martin formalizes the **Dependency Rule**—source-code dependencies must point strictly inward toward higher-level domain policies, isolating business rules from delivery frameworks, UI, and persistence details so the cost of change stays bounded over a system's lifetime. Our application of this rule: applying concentric boundary layers where no volatility exists creates speculative generality rather than maintainability.
++
++#### Same Product at Two Scales: Why Team Boundaries and Operational Needs Change the Architecture
++
++Consider the **same e-commerce Order & Billing product** (catalog browsing, cart checkout, payment capture, and invoice ledger) evaluated at two distinct organizational and operational scales:
++
++| Dimension | Scale A: Early Product (3 Engineers, 1 Deployable) | Scale B: Multi-Team Growth (28 Engineers, 4 Squads, PCI & Peak-Traffic Isolation) |
++|---|---|---|
++| **Realistic constraint** | Single shared Postgres database, 1 release cadence per week, requirements changing rapidly while finding product-market fit, minimal ops budget. | Four autonomous squads (Catalog, Checkout, Billing/Ledger, Fulfillment) shipping multiple times daily; Billing requires strict PCI/audit isolation and independent rollback while Catalog faces 20x read bursts during promotions. |
++| **Simplest adequate choice** | **Feature-grouped monolith** (`routes -> service -> repository` under `src/modules/orders/`, `src/modules/billing/`) with parameterized SQL and lightweight import rules blocking cycles. | **Modular monolith with CI-enforced boundaries and separate DB schemas** as the default step—escalating to **selective service extraction (only Billing/Ledger or Catalog read path)** when deployment blast radius, PCI scope, or independent scaling cannot be satisfied inside one runtime. |
++| **Failure that changes the answer** | If Scale A adopts Clean Architecture DTO mirroring or 4 microservices upfront, cross-feature changes stall behind boilerplate and distributed debugging before domain boundaries stabilize. Conversely, when Scale A hits 15+ engineers and Squad A's direct SQL join onto Squad B's internal `ledger_entries` table causes a production outage during a schema migration, an unenforced monolith stops being adequate. | In Scale B, if two squads cannot deploy without coordinating weekly freeze windows, or if a Catalog memory leak takes down Payment capture, in-process isolation alone fails operational availability/compliance requirements—justifying selective extraction along already-enforced module facades. |
++| **Cost of changing course** | Adding `dependency-cruiser` / ArchUnit / NetArchTest rules and extracting module facades from a clean feature-grouped monolith takes days to weeks. | Merging prematurely split microservices back into a modular monolith requires unwinding network protocols, dual-write sagas, separate CI pipelines, and distributed databases (months of engineering effort). |
++
++#### Boundary Enforcement Tool Comparison (Pinned Versions)
++
++| Tool & Pinned Version | Target Ecosystem & Mechanism | Native Architectural Rules | Notable Operational Trade-Off / Caveat |
++|---|---|---|---|
++| **ArchUnit `1.5.1`** (Sep 25, 2026) | JVM (Java/Kotlin); parses compiled bytecode via relocated ASM inside standard JUnit tests | `layeredArchitecture()`, `onionArchitecture()`, `slices().matching(...).should().beFreeOfCycles()`, `FreezingArchRule` for incremental legacy adoption | JVM bytecode ceiling tracks relocated ASM version (`1.4.2+` supports up to Java 26 / class file major version 70; verify JDK compatibility on major Java upgrades) |
++| **NetArchTest** — upstream `BenMorris/NetArchTest` `1.3.2` vs. **`NetArchTest.eNhancedEdition` `1.4.5`** (Jun 4, 2025) | .NET Standard 2.0 (C#/F#); inspects compiled IL via `Mono.Cecil` inside xUnit/NUnit/MSTest | Fluent `Types.InAssembly(...).That().ResideInNamespace(...).ShouldNot().HaveDependencyOn(...)`; `eNhancedEdition` adds `Slices`, immutability checks, access-modifier rules, and failure `Explanation` diagnostics | Upstream `BenMorris/NetArchTest` has been largely inactive for ~3 years; teams requiring modern C# constructs (structs/enums/slices/diagnostics) should evaluate `NetArchTest.eNhancedEdition 1.4.5` (note: not 100% backward-compatible with `1.3.2`) |
++| **dependency-cruiser `18.9.1`** (Dec 2026) | JavaScript / TypeScript (Node, ESM/CJS, TS/SWC); static source & import graph analyzer CLI | Custom JSON/JS forbidden/allowed rules (`not-to-unresolvable`, `no-circular`, regex module-internal blocking, `type-only` export awareness), visual dependency graphs | Operates on static imports (does not catch runtime dynamic reflection or indirect DB table sharing); `18.9.1` replaced $O(N^2)$ reachability/dependent scans with $O(V+E)$ traversals for large monorepos |
++
++The following unexecuted C# xUnit test demonstrates enforcing inward Clean Architecture and modular-monolith boundaries with `NetArchTest.eNhancedEdition` (`1.4.5`).
++
++```csharp
++using NetArchTest.Rules;
++using Xunit;
++
++public sealed class ArchitectureBoundaryTests
++{
++    [Fact]
++    public void Domain_Must_Not_Depend_On_Infrastructure_Or_Transport()
++    {
++        var result = Types.InAssembly(typeof(OrdersDomainMarker).Assembly)
++            .That()
++            .ResideInNamespace("App.Modules.Orders.Domain")
++            .ShouldNot()
++            .HaveDependencyOnAny("App.Infrastructure", "App.Api", "App.Modules.Billing.Internal")
++            .GetResult();
++
++        Assert.True(result.IsSuccessful, string.Join(", ", result.FailingTypeNames ?? []));
++    }
++}
++```
++
++- **Observable acceptance test**: Introduce a deliberate synthetic violation in a disposable branch—an import from `Orders.Domain` into `Billing.Internal` or `Infrastructure.Db`—and execute the pinned CI boundary check (`mvn test` / `dotnet test` / `npx depcruise`). Confirm the check exits non-zero naming both the offending type/file and the violated rule, and exits `0` once the call routes through the module's public facade contract.
++
+ ### Practical Implementation (Unexecuted Automated Architecture Fitness Rule)
+ 
+ ```javascript
+diff --git a/knowledge/data/caching-in-memory-and-key-value.md b/knowledge/data/caching-in-memory-and-key-value.md
+index 28deecd..acf9ec1 100644
+--- a/knowledge/data/caching-in-memory-and-key-value.md
++++ b/knowledge/data/caching-in-memory-and-key-value.md
+@@ -10,7 +10,7 @@ covers: [knowledge.data.caching, knowledge.data.in-memory, knowledge.data.key-va
+ tags: [data, caching, in-memory, key-value, performance]
+ depends_on: [knowledge.data.relational]
+ related: [knowledge.data.postgres, knowledge.data.indexing, knowledge.security.secrets]
+-sources: ["https://valkey.io/download/", "https://redis.io/docs/latest/operate/oss_and_stack/reference/eviction/", "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/"]
++sources: ["https://valkey.io/download/", "https://redis.io/docs/latest/develop/reference/eviction/", "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/"]
+ updated: 2026-12-21
+ ---
+ 
+@@ -101,5 +101,5 @@ export async function cachedFetch<T>(
+ | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+ |---|---|---|---|---|
+ | https://valkey.io/download/ | Valkey / Linux Foundation | Valkey 9.2.2 Release (Dec 9, 2026) | 2026-12-21 | Open-source BSD in-memory key-value datastore, ACL roles, B+ tree sorted sets, and forkless snapshots |
+-| https://redis.io/docs/latest/operate/oss_and_stack/reference/eviction/ | Redis | Redis Key Eviction Policies Documentation (current) | 2026-12-21 | maxmemory eviction modes (allkeys-lru/lfu vs. noeviction) and memory management |
++| https://redis.io/docs/latest/develop/reference/eviction/ | Redis | Redis Key Eviction Documentation (Redis 8.x docs snapshot retrieved 2026-12-21) | 2026-12-21 | maxmemory eviction modes (allkeys-lru/lfu/lrm vs. noeviction) and memory management |
+ | https://aws.amazon.com/builders-library/caching-challenges-and-strategies/ | AWS Builders' Library | Caching Challenges and Strategies (current) | 2026-12-21 | Cache-aside, TTL jitter, stampede mitigation, cold-cache recovery, and invalidation pitfalls |
+diff --git a/knowledge/data/query-access-and-n-plus-one.md b/knowledge/data/query-access-and-n-plus-one.md
+index 7c8e25d..b034bf0 100644
+--- a/knowledge/data/query-access-and-n-plus-one.md
++++ b/knowledge/data/query-access-and-n-plus-one.md
+@@ -10,7 +10,7 @@ covers: [knowledge.data.raw-sql, knowledge.data.query-builder, knowledge.data.or
+ tags: [data, raw-sql, query-builder, orm, n-plus-one, performance]
+ depends_on: [knowledge.data.relational, knowledge.security.cors]
+ related: [knowledge.data.indexing, knowledge.data.transactions]
+-sources: ["https://sqlc.dev/docs/", "https://kysely.dev/docs/intro", "https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html", "https://use-the-index-luke.com/sql/join"]
++sources: ["https://docs.sqlc.dev/en/latest/", "https://kysely.dev/docs/intro", "https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html", "https://use-the-index-luke.com/sql/join"]
+ updated: 2026-12-21
+ ---
+ 
+@@ -102,7 +102,7 @@ export async function listOrdersWithItems(db: DbClient, tenantId: string, limit
+ 
+ | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+ |---|---|---|---|---|
+-| https://sqlc.dev/docs/ | sqlc Maintainers | sqlc Documentation (current) | 2026-12-21 | Compile-time type-safe code generation directly from parameterized SQL |
++| https://docs.sqlc.dev/en/latest/ | sqlc Maintainers | sqlc Documentation (docs snapshot retrieved 2026-12-21) | 2026-12-21 | Compile-time type-safe code generation directly from parameterized SQL |
+ | https://kysely.dev/docs/intro | Kysely Maintainers | Kysely Type-Safe SQL Query Builder Documentation (current) | 2026-12-21 | Composable type-safe dynamic SQL query construction |
+ | https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html | SQLAlchemy Project | SQLAlchemy 2.0 Documentation: Relationship Loading Techniques | 2026-12-21 | Preventing N+1 queries via selectinload/joinedload and raiseload guards |
+ | https://use-the-index-luke.com/sql/join | Markus Winand | Use The Index, Luke!: Join Operations & N+1 Overhead | 2026-12-21 | Network round-trip latency cost of N+1 loops vs. set-based retrieval |
+diff --git a/knowledge/engineering/programming-paradigms.md b/knowledge/engineering/programming-paradigms.md
+index 8036a37..36fef31 100644
+--- a/knowledge/engineering/programming-paradigms.md
++++ b/knowledge/engineering/programming-paradigms.md
+@@ -10,7 +10,7 @@ covers: [knowledge.engineering.procedural, knowledge.engineering.oop, knowledge.
+ tags: [engineering, procedural, oop, functional, declarative, paradigms]
+ depends_on: [core.quality-policy, knowledge.engineering.solid, knowledge.engineering.kiss]
+ related: [knowledge.engineering.design-patterns, knowledge.architecture.hexagonal, knowledge.languages.sql]
+-sources: ["https://www.destroyallsoftware.com/talks/boundaries", "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html", "https://martinfowler.com/bliki/CollectionPipeline.html"]
++sources: ["https://www.destroyallsoftware.com/talks/boundaries", "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html", "https://martinfowler.com/articles/collection-pipeline/"]
+ updated: 2026-12-21
+ ---
+ 
+@@ -104,4 +104,4 @@ export async function applyDiscountShell(repo: InvoiceRepo, invoiceId: string):
+ |---|---|---|---|---|
+ | https://www.destroyallsoftware.com/talks/boundaries | Gary Bernhardt | Boundaries — Functional Core, Imperative Shell (SCNA 2012, enduring classic) | 2026-12-21 | Isolating pure deterministic logic from thin imperative I/O shells for fast, mock-free testing |
+ | https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html | Harold Abelson & Gerald Jay Sussman | Structure and Interpretation of Computer Programs (SICP, 2nd ed., MIT Press) | 2026-12-21 | Foundational treatment of procedural, functional, state-encapsulated, and declarative abstraction |
+-| https://martinfowler.com/bliki/CollectionPipeline.html | Martin Fowler | Collection Pipeline (2015) | 2026-12-21 | Composable functional data transformations vs. imperative loops and readability trade-offs |
++| https://martinfowler.com/articles/collection-pipeline/ | Martin Fowler | Collection Pipeline (first published 2014) | 2026-12-21 | Composable functional data transformations vs. imperative loops and readability trade-offs |
+diff --git a/knowledge/frontend/nextjs.md b/knowledge/frontend/nextjs.md
+index c2ba53d..a7df048 100644
+--- a/knowledge/frontend/nextjs.md
++++ b/knowledge/frontend/nextjs.md
+@@ -47,13 +47,13 @@ Delivers unified React full-stack SSR, streaming, edge/CDN caching, and instant
+ 4. **Hardening Rewrites, Redirects & Image Loader**: Never interpolate untrusted user input into `rewrites()` / `redirects()` external destination hostnames (SSRF / open-redirect risk—`CVE-2026-64645`); restrict `images.remotePatterns` strictly to allowlisted trusted hostnames and disable untrusted SVG optimization (`dangerouslyAllowSVG: false`, default!).
+ 5. **Preannounced Security Patching Discipline**: Next.js runs a scheduled security release model (e.g., July 2026 & Dec 15, 2026 coordinated advisories)—pin Active LTS (`16.5.x`) and subscribe to security advisories so patch upgrades deploy within 24–48 hours!
+ 
+-**Worked Example (unexecuted hardened App Router Server Action with DAL authz + Zod validation):**
++**Worked Example (unexecuted hardened App Router Server Action with DAL authz, Zod validation, and Next.js 16 immediate `updateTag` invalidation):**
+ 
+ ```typescript
+-// app/invoices/actions.ts (unexecuted example — zero trust in middleware alone!)
++// app/invoices/actions.ts
+ "use server";
+ import { z } from "zod";
+-import { revalidateTag } from "next/cache";
++import { updateTag } from "next/cache";
+ import { requireSession, canVoidInvoice, voidInvoiceInDb } from "@/server/dal/billing"; // imports "server-only"
+ 
+ const VoidSchema = z.object({
+@@ -68,11 +68,49 @@ export async function voidInvoiceAction(rawInput: unknown) {
+     throw new Error("Forbidden"); // Explicit object-level BOLA check
+   }
+   await voidInvoiceInDb(session.tenantId, input.invoiceId, input.reason);
+-  revalidateTag(`invoices:${session.tenantId}`);
++  updateTag(`invoices:${session.tenantId}`); // Immediate read-your-own-writes expiration in Server Action
+   return { ok: true };
+ }
+ ```
+ 
++
++#### Immediate vs. Eventual Cache Invalidation (`updateTag` vs. `revalidateTag` in Next.js 16.x)
++
++- **Realistic constraint**: A multi-tenant SaaS billing application running Next.js `16.5.x` Active LTS caches tenant invoice summaries with `'use cache'` + `cacheTag(\`invoices:\${tenantId}\`)`. After a user voids an invoice in a Server Action, the UI must immediately reflect the updated status (read-your-own-writes), whereas an asynchronous CMS catalog update can tolerate brief stale-while-revalidate serving to absorb traffic spikes.
++- **Two viable choices (starting with the simplest adequate option)**:
++  1. **Eventual stale-while-revalidate invalidation via `revalidateTag(tag, 'max')` (simplest adequate option for high-read content)**: Marks cached entries stale so the next request returns cached content immediately while triggering background revalidation (Next.js Official Documentation, `revalidateTag`, updated Nov 16, 2026). Ideal for blogs, documentation, and product catalogs; **does not** trigger immediate client-router cache refresh.
++  2. **Immediate invalidation via `updateTag(tag)` (in Server Actions) or `revalidateTag(tag, { expire: 0 })` (in Route Handlers / webhooks)**: Expires cached entries immediately so the very next read blocks for fresh data—and `updateTag(tag)` inside a Server Action also triggers immediate client refresh for read-your-own-writes consistency. Note that **the single-argument `revalidateTag(tag)` form is deprecated in Next.js 16** (triggers a TypeScript error and may be removed in a future release).
++- **Failure that changes the answer**:
++  - **Using `revalidateTag(tag, 'max')` for financial or authorization mutations**: Immediately after voiding an invoice, the user reloads or navigates back and still sees `"status": "open"` (stale read), prompting duplicate void submissions or support escalations.
++  - **Calling `updateTag(tag)` from a webhook Route Handler**: Fails because `updateTag` is scoped strictly to Server Actions; webhooks and Route Handlers requiring immediate expiration must use `revalidateTag(tag, { expire: 0 })` instead.
++  - **Exceeding the 256-character tag limit**: Per Next.js docs, cache tags are case-sensitive and tags longer than 256 characters are silently never attached, turning invalidation into a no-op.
++- **Cost of changing course**:
++  - Switching between `revalidateTag(tag, 'max')`, `revalidateTag(tag, { expire: 0 })`, and `updateTag(tag)` is a one-line code change per mutation handler, provided cache tags are consistently namespaced (`invoices:${tenantId}`, `<= 256` chars) and multi-replica deployments share a distributed cache handler.
++
++| Invalidation API (Next.js `16.x`) | Allowed Context | Semantics on Next Read | Best Fit |
++|---|---|---|---|
++| `updateTag(tag)` | Server Actions only | **Immediate** expiration + client refresh (read-your-own-writes) | User-initiated state mutations (billing, settings, permissions) |
++| `revalidateTag(tag, 'max')` | Server Actions & Route Handlers | **Eventual** (stale-while-revalidate; serves stale once while refreshing in background) | High-traffic content catalogs, docs, blogs |
++| `revalidateTag(tag, { expire: 0 })` | Server Actions & Route Handlers | **Immediate** server cache expiration (blocks next read; no automatic client refresh from Route Handlers) | External webhooks / Route Handlers requiring zero stale reads |
++| `revalidateTag(tag)` *(1-arg)* | **Deprecated in Next.js 16** | TypeScript error; legacy `{ expire: 0 }` fallback | **Do not use**—migrate to `updateTag` or 2-arg `revalidateTag` |
++
++The following unexecuted TypeScript Route Handler snippet demonstrates immediate webhook invalidation using the pinned two-argument `{ expire: 0 }` signature where `updateTag` is unavailable.
++
++```typescript
++import { NextResponse } from "next/server";
++import { revalidateTag } from "next/cache";
++
++export async function POST(req: Request) {
++  const event = await verifySignedBillingWebhook(req);
++  revalidateTag(`invoices:${event.tenantId}`, { expire: 0 });
++  return NextResponse.json({ revalidated: true });
++}
++```
++
++- **Observable acceptance test (stale-read check)**: Against a production build (`next build && next start`—never `next dev`), seed a cached route tagged `invoices:synth-tenant` returning `version: 1`:
++  1. **Immediate path (`updateTag` / `{ expire: 0 }`)**: Mutate DB state to `version: 2`, invoke the Server Action (`updateTag`) or webhook Route Handler (`revalidateTag(tag, { expire: 0 })`), and issue an immediate `GET` request. Assert the **first** response already returns `version: 2` (`0` stale reads).
++  2. **Eventual path (`revalidateTag(tag, 'max')`)**: Mutate DB state to `version: 3`, invoke `revalidateTag(tag, 'max')`, and confirm the first request may return stale `version: 2` while triggering background refresh, and a subsequent poll converges to `version: 3`. Also assert `tsc --noEmit` fails if any call site uses deprecated 1-arg `revalidateTag(tag)`.
++
+ ## Implementation Cost and Maintenance
+ 
+ - **Setup & maintenance**: Medium (full-stack convenience balanced by staying current on Active LTS security patches, Turbopack/React upgrades, and explicit Server/Client + caching discipline).
+diff --git a/knowledge/platforms/desktop-electron-and-tauri.md b/knowledge/platforms/desktop-electron-and-tauri.md
+index 3e73b13..9e6007e 100644
+--- a/knowledge/platforms/desktop-electron-and-tauri.md
++++ b/knowledge/platforms/desktop-electron-and-tauri.md
+@@ -57,15 +57,14 @@ Every production desktop app must engineer five cross-OS realities upfront:
+ | Native hardware / CPU core | **First-class Rust (zero GC, C FFI)** | Node N-API native addons (rebuilds per ABI) | **First-class direct OS/GPU/audio APIs** |
+ | Security upgrade burden | Tracks OS WebView security updates automatically | Must upgrade Electron major version every 2–4 months! | Tracks OS / runtime patches |
+ 
+-**Worked Example (unexecuted Electron hardened `BrowserWindow` + Tauri 2 capability ACL):**
++**Worked Example (unexecuted Electron 45 hardened `BrowserWindow` using a CommonJS `.cjs` sandboxed preload + Tauri 2 capability ACL):**
+ 
+ ```typescript
+-// Unexecuted example — Hardened Electron 45 BrowserWindow (sandbox + contextIsolation)
+ const win = new BrowserWindow({
+   width: 1200,
+   height: 800,
+   webPreferences: {
+-    preload: path.join(__dirname, "preload.mjs"),
++    preload: path.join(__dirname, "preload.cjs"), // Sandboxed preloads require CommonJS (no ESM imports)
+     contextIsolation: true,
+     nodeIntegration: false,
+     sandbox: true,
+diff --git a/knowledge/product/roadmap-and-launch.md b/knowledge/product/roadmap-and-launch.md
+index 00a5de8..cd58d0c 100644
+--- a/knowledge/product/roadmap-and-launch.md
++++ b/knowledge/product/roadmap-and-launch.md
+@@ -10,7 +10,7 @@ covers: [knowledge.product.roadmap, knowledge.product.launch]
+ tags: [product, roadmap, launch, release, operations]
+ depends_on: [core.approvals, knowledge.product.prd, knowledge.operations.rollback]
+ related: [knowledge.operations.monitoring, knowledge.security.backups, knowledge.product.seo]
+-sources: ["https://sre.google/sre-book/evolving-sre-engagement-model/", "https://www.svpg.com/product-roadmaps-the-real-problem/", "https://www.prodpad.com/resources/guides/now-next-later-roadmap/"]
++sources: ["https://sre.google/sre-book/evolving-sre-engagement-model/", "https://www.svpg.com/the-alternative-to-roadmaps/", "https://www.prodpad.com/blog/invented-now-next-later-roadmap/"]
+ updated: 2026-12-21
+ ---
+ 
+@@ -95,5 +95,5 @@ rollback_trigger: "5xx > 1% for 2m OR p99 > 800ms OR any BOLA/auth anomaly"
+ | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+ |---|---|---|---|---|
+ | https://sre.google/sre-book/evolving-sre-engagement-model/ | Google SRE | Site Reliability Engineering: Production Readiness Reviews (PRR / LRR) | 2026-12-21 | Structured pre-launch operational, monitoring, capacity, and rollback readiness gates |
+-| https://www.svpg.com/product-roadmaps-the-real-problem/ | Marty Cagan / SVPG | Outcome-Based Product Roadmaps vs. Feature-Date Commitments | 2026-12-21 | Framing roadmaps around validated business/user problems instead of rigid speculative feature dates |
+-| https://www.prodpad.com/resources/guides/now-next-later-roadmap/ | Janna Bastow / ProdPad | The Now-Next-Later Roadmap Framework (current) | 2026-12-21 | Communicating certainty horizons honestly across Now, Next, and Later buckets |
++| https://www.svpg.com/the-alternative-to-roadmaps/ | Marty Cagan / Silicon Valley Product Group (SVPG) | The Alternative to Roadmaps (published Sept 7, 2015) | 2026-12-21 | Framing product plans around prioritized business objectives and high-integrity commitments rather than speculative feature-date roadmaps |
++| https://www.prodpad.com/blog/invented-now-next-later-roadmap/ | Janna Bastow / ProdPad | Why I Invented the Now-Next-Later Roadmap (published Oct 18, 2022) | 2026-12-21 | Communicating certainty horizons honestly across Now, Next, and Later buckets tied to business objectives |
+diff --git a/knowledge/quality/regression-and-characterization-testing.md b/knowledge/quality/regression-and-characterization-testing.md
+index 32c0743..231cbce 100644
+--- a/knowledge/quality/regression-and-characterization-testing.md
++++ b/knowledge/quality/regression-and-characterization-testing.md
+@@ -192,6 +192,56 @@ class FakeOrderRepo implements OrderRepo {
+ }
+ ```
+ 
++
++#### Transactional-Equivalence Caveat: In-Memory Fakes vs. Real Databases
++
++- **Realistic constraint**: A backend service persists financial orders and idempotency keys in PostgreSQL (`17.x`) using `UNIQUE` partial indexes, `FOREIGN KEY` constraints, `SELECT ... FOR UPDATE`, and multi-statement ACID transactions. The team wants fast (< 5 s) local unit tests while still guaranteeing that migrations, rollbacks, and concurrent writes behave identically in production.
++- **Two viable choices (starting with the simplest adequate option)**:
++  1. **Layered split — in-memory `Map` fake for pure domain unit tests + ephemeral real-engine container (Testcontainers PostgreSQL matching prod major version) for repository/contract integration tests (simplest adequate option)**: Keeps pure domain calculation tests running in milliseconds without Docker, while ensuring every SQL query, constraint, migration, and transaction boundary runs against the actual production database engine (Testcontainers Official Guides; PostgreSQL 17 Documentation).
++  2. **Substituting an embedded in-memory SQL engine (H2 or SQLite `:memory:`) for PostgreSQL across all integration tests**: Avoids Docker startup overhead (~3–5 s per container), but introduces silent dialect and concurrency divergence.
++- **Failure that changes the answer (four non-equivalent behaviors that in-memory fakes hide)**:
++  1. **Partial-transaction rollback**: A `Map`-backed `FakeOrderRepo` that mutates `orders` and then throws while writing `outbox_events` leaves the first mutation committed in memory unless the fake manually re-implements transaction snapshots; H2/SQLite also diverge from PostgreSQL on transactional DDL and `SAVEPOINT` error-state recovery.
++  2. **MVCC isolation and row-level locking**: Single-threaded in-memory fakes and SQLite's coarse write-locking cannot reproduce PostgreSQL `READ COMMITTED` lost updates, `REPEATABLE READ`/`SERIALIZABLE` `SQLSTATE 40001` serialization aborts, or `FOR UPDATE SKIP LOCKED` multi-worker contention.
++  3. **Constraints, partial indexes, and dialect semantics**: Fakes and H2/SQLite routinely miss PostgreSQL `EXCLUDE USING gist`, partial `UNIQUE ... WHERE deleted_at IS NULL`, `ON CONFLICT` target inference, `JSONB` containment (`@>`), case/collation sorting, and deferred foreign keys.
++  4. **Outer-transaction rollback illusion in test harnesses**: Wrapping an entire integration test inside a single database transaction that rolls back in `afterEach` hides `AFTER COMMIT` side effects, separate-connection visibility, connection-pool exhaustion, and `SERIALIZABLE` retry loops across distinct sessions.
++- **Cost of changing course**:
++  - Keeping domain logic pure behind a narrow repository port makes adding a Testcontainers PostgreSQL suite alongside existing unit tests additive (1–2 days, amortized with one shared container per test file and per-test schema/table truncation). Conversely, relying on H2/SQLite dialect workarounds embeds non-portable SQL compromises that require rewriting queries and tests when production concurrency bugs surface.
++
++The following unexecuted TypeScript integration test demonstrates verifying transactional rollback atomicity and unique-constraint enforcement against a real PostgreSQL 17 container via Testcontainers (using two distinct queries/sessions rather than a mocked or `Map`-backed fake).
++
++```typescript
++import { PostgreSqlContainer } from "@testcontainers/postgresql";
++import { Pool } from "pg";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++
++describe("OrderRepository transactional equivalence (PostgreSQL 17)", () => {
++  let container: Awaited<ReturnType<PostgreSqlContainer["start"]>>;
++  let pool: Pool;
++
++  beforeAll(async () => {
++    container = await new PostgreSqlContainer("postgres:17-alpine").start();
++    pool = new Pool({ connectionString: container.getConnectionUri() });
++    await applySqlMigrations(pool);
++  }, 60_000);
++
++  afterAll(async () => {
++    await pool.end();
++    await container.stop();
++  });
++
++  it("rolls back order insert atomically when outbox constraint fails", async () => {
++    await expect(
++      createOrderWithOutbox(pool, { orderId: "ord-1", tenantId: "t-1", forceInvalidOutboxPayload: true })
++    ).rejects.toThrow();
++
++    const { rows } = await pool.query("SELECT id FROM orders WHERE id = $1", ["ord-1"]);
++    expect(rows).toHaveLength(0);
++  });
++});
++```
++
++- **Observable acceptance test**: Run the same rollback and partial-unique-index test suite against (a) a naive `Map`-backed fake and (b) the Testcontainers `postgres:17-alpine` fixture. Confirm that intentionally omitting `ROLLBACK` on an error path or breaking a partial unique constraint passes erroneously on the naive fake (demonstrating its blind spot) and fails deterministically against the containerized PostgreSQL instance.
++
+ ### Multi-Agent Guidance and Validation Checklist
+ 
+ - **Multi-agent guidance**: Per `core/quality-policy.md`, coding agents must never delete, weaken, or skip failing assertions to turn CI green. Every bug fix must add a minimal regression test verified failing before the fix and passing afterward.
+diff --git a/knowledge/styles/brutalism-and-neo-brutalism.md b/knowledge/styles/brutalism-and-neo-brutalism.md
+index 712119c..33fcdb1 100644
+--- a/knowledge/styles/brutalism-and-neo-brutalism.md
++++ b/knowledge/styles/brutalism-and-neo-brutalism.md
+@@ -10,7 +10,7 @@ covers: [knowledge.styles.brutalism, knowledge.styles.neo-brutalism]
+ tags: [styles, brutalism, neo-brutalism, editorial, branding]
+ depends_on: [core.design-policy, knowledge.design.accessibility, knowledge.design.color]
+ related: [knowledge.styles.minimalism, knowledge.styles.retro, knowledge.ux.cognitive-load]
+-sources: ["https://www.nngroup.com/articles/neubrutalism/", "https://www.w3.org/TR/WCAG22/#contrast-minimum", "https://brutalistwebsites.com/"]
++sources: ["https://www.nngroup.com/articles/neobrutalism/", "https://www.w3.org/TR/WCAG22/#contrast-minimum", "https://brutalistwebsites.com/"]
+ updated: 2026-12-21
+ ---
+ 
+@@ -94,6 +94,6 @@ Synthesizes raw graphic boldness with modern product UX discipline (tokens, resp
+ 
+ | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+ |---|---|---|---|---|
+-| https://www.nngroup.com/articles/neubrutalism/ | Nielsen Norman Group (NN/g) | Neubrutalism / Neo-Brutalism in UI Design: Definition & Usability Trade-offs (current) | 2026-12-21 | Balancing high-contrast neo-brutalist distinctiveness against visual clutter and readability |
++| https://www.nngroup.com/articles/neobrutalism/ | Hayat Sheikh / Nielsen Norman Group (NN/g) | Neobrutalism: Definition and Best Practices (published April 11, 2025) | 2026-12-21 | Balancing high-contrast neobrutalist distinctiveness against usability and visual clutter |
+ | https://www.w3.org/TR/WCAG22/#contrast-minimum | W3C WAI | WCAG 2.2 — 1.4.3 Contrast (Minimum) & 1.4.11 Non-text Contrast | 2026-12-21 | Mandatory foreground contrast verification over saturated colored fills |
+ | https://brutalistwebsites.com/ | Pascal Deville | Brutalist Websites Archive & Architectural Context | 2026-12-21 | Origins of Web Brutalism in raw structural honesty vs. polished template orthodoxy |
+diff --git a/knowledge/styles/saas-and-corporate.md b/knowledge/styles/saas-and-corporate.md
+index 2a362e1..4090116 100644
+--- a/knowledge/styles/saas-and-corporate.md
++++ b/knowledge/styles/saas-and-corporate.md
+@@ -10,7 +10,7 @@ covers: [knowledge.styles.saas, knowledge.styles.corporate]
+ tags: [styles, saas, corporate, b2b, enterprise, dashboards]
+ depends_on: [core.design-policy, knowledge.design.tokens, knowledge.ux.information-architecture]
+ related: [knowledge.styles.developer-tools, knowledge.styles.minimalism, knowledge.ux.cognitive-load]
+-sources: ["https://fluent2.microsoft.design/", "https://carbondesignsystem.com/", "https://www.nngroup.com/articles/enterprise-ux/"]
++sources: ["https://fluent2.microsoft.design/", "https://carbondesignsystem.com/", "https://www.nngroup.com/articles/complex-application-design-framework/"]
+ updated: 2026-12-21
+ ---
+ 
+@@ -87,4 +87,4 @@ Enterprise/corporate software serves heterogeneous audiences across decades-old
+ |---|---|---|---|---|
+ | https://fluent2.microsoft.design/ | Microsoft Design | Fluent 2 Enterprise & Productivity Guidance (current) | 2026-12-21 | High-clarity enterprise workbenches, neutral surface hierarchy, and accessibility discipline |
+ | https://carbondesignsystem.com/ | IBM Design | Carbon Design System (Enterprise UI Patterns, current) | 2026-12-21 | Structured B2B data tables, institutional clarity, productive motion, and dense enterprise shells |
+-| https://www.nngroup.com/articles/enterprise-ux/ | Nielsen Norman Group (NN/g) | Enterprise UX & Complex Application Design (current) | 2026-12-21 | Designing complex multi-role B2B software around task efficiency rather than marketing aesthetics |
++| https://www.nngroup.com/articles/complex-application-design-framework/ | Kate Kaplan / Nielsen Norman Group (NN/g) | Complex Application Design: A 5-Layer Framework (published Aug 9, 2020) | 2026-12-21 | Designing complex multi-role B2B/enterprise software around task efficiency across five layers of complexity |

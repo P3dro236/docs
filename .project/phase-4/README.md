@@ -1,5 +1,7 @@
 # Phase 4 review · 2026-12-21
 
+Start with [the Claude handoff](CLAUDE-HANDOFF.md). The [Neon delivery](incoming/neon/) has now been recovered and verified. Earlier reports describe the previous state.
+
 This snapshot records the review of staging at `3eb431d3199454387b9a604ec034cf8c6b703794`. The project files in this folder are evidence. They are excluded from live agent discovery. Historical instructions and simulated scores do not authorize edits or promotion.
 
 - [Work queue](docs-20261221/FILA.csv) · 121 items, including 25 local tasks and 96 research items.
@@ -10,6 +12,6 @@ This snapshot records the review of staging at `3eb431d3199454387b9a604ec034cf8c
 - [Historical packages](docs-20261221/05-historico/) and [file checksums](docs-20261221/SHA256SUMS.txt).
 - [Live skills](../../skills/README.md) and [skill checksums at review time](skills.sha256).
 
-Open `docs-20261221/index.html` locally after checkout to filter the queue. The bundled Windows installer is optional and pinned to the original baseline. It is unnecessary for this checkout. The original Neon refinement output archive was unavailable. Verify that archive before considering any proposed import.
+Open `docs-20261221/index.html` locally after checkout to filter the queue. The bundled Windows installer is optional and pinned to the original baseline. It is unnecessary for this checkout.
 
 The first independent task is GAP-038, access isolation in the retrieval example. Track query optimization separately. Keep main unchanged pending release review.

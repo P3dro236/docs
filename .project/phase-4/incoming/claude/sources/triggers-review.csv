@@ -1,0 +1,136 @@
+topic_id,file_path,signal_in_baseline,neon_row_present,fields_4of4,claude_note
+knowledge.ai.prompting,knowledge/ai/prompting.md,explicit (preserved),False,n/a,preserved; Neon did not modify
+knowledge.operations.conventional-commits,knowledge/operations/git-workflow-and-worktrees.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.git,knowledge/operations/git-workflow-and-worktrees.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.worktrees,knowledge/operations/git-workflow-and-worktrees.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.api-security,knowledge/security/appsec-audit-vectors.md,explicit (preserved),False,n/a,preserved; Neon did not modify
+knowledge.security.asvs,knowledge/security/appsec-audit-vectors.md,explicit (preserved),False,n/a,preserved; Neon did not modify
+knowledge.security.owasp-top-10,knowledge/security/appsec-audit-vectors.md,explicit (preserved),False,n/a,preserved; Neon did not modify
+knowledge.ai.agents,knowledge/ai/agents-and-harnesses.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.fallback,knowledge/ai/provider-adapters-routing-and-fallback.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.model-evaluation,knowledge/ai/model-evaluation-and-tracing.md,Revisão indireta,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.rag,knowledge/ai/rag-and-embeddings.md,Revisão indireta,True,True,asserts ORDER BY before LIMIT while patched ANN CTE disables HNSW; ParadeDB AM rename (0.25) not tracked
+knowledge.ai.structured-output,knowledge/ai/structured-output-and-streaming.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.forms,knowledge/frontend/state-and-forms.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.performance,knowledge/frontend/performance-and-bundling.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.react,knowledge/frontend/react.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.rendering,knowledge/frontend/rendering-and-routing.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.routing,knowledge/frontend/rendering-and-routing.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.ci-cd,knowledge/operations/ci-cd-and-github-actions.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.docker,knowledge/operations/docker-and-compose.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.monitoring,knowledge/operations/monitoring-and-health-checks.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.rollback,knowledge/operations/rollback-and-deployment-safety.md,Revisão indireta,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.authentication,knowledge/security/authentication-and-password-storage.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.authorization,knowledge/security/authorization-and-access-control.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.cors,knowledge/security/web-input-output-and-cors.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.gdpr,knowledge/security/privacy-lgpd-and-gdpr.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.lgpd,knowledge/security/privacy-lgpd-and-gdpr.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.oauth,knowledge/security/sessions-and-oauth.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.password-storage,knowledge/security/authentication-and-password-storage.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.rbac,knowledge/security/authorization-and-access-control.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.secrets,knowledge/security/secrets-keys-and-tls.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.sessions,knowledge/security/sessions-and-oauth.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.supply-chain,knowledge/security/supply-chain-sbom-and-ssdf.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.threat-modeling,knowledge/security/threat-modeling-and-secure-design.md,explicit (preserved),False,n/a,preserved; Neon did not modify
+knowledge.ai.caching,knowledge/ai/caching-quotas-and-token-cost.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.context,knowledge/ai/context-and-memory.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.cpu,knowledge/ai/local-models-and-hardware-acceleration.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.embeddings,knowledge/ai/rag-and-embeddings.md,Revisão indireta,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.fine-tuning,knowledge/ai/fine-tuning.md,Revisão indireta,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.gpu,knowledge/ai/local-models-and-hardware-acceleration.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.harnesses,knowledge/ai/agents-and-harnesses.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.local-models,knowledge/ai/local-models-and-hardware-acceleration.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.mcp,knowledge/ai/tools-and-mcp.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.memory,knowledge/ai/context-and-memory.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.npu,knowledge/ai/local-models-and-hardware-acceleration.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.provider-adapters,knowledge/ai/provider-adapters-routing-and-fallback.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.quotas,knowledge/ai/caching-quotas-and-token-cost.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.routing,knowledge/ai/provider-adapters-routing-and-fallback.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.streaming,knowledge/ai/structured-output-and-streaming.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.token-cost,knowledge/ai/caching-quotas-and-token-cost.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.tools,knowledge/ai/tools-and-mcp.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.ai.tracing,knowledge/ai/model-evaluation-and-tracing.md,Revisão indireta,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.angular,knowledge/frontend/angular.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.browser,knowledge/frontend/html-css-and-browser-platform.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.bundling,knowledge/frontend/performance-and-bundling.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.css,knowledge/frontend/html-css-and-browser-platform.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.html,knowledge/frontend/html-css-and-browser-platform.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.localization,knowledge/frontend/localization.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.nextjs,knowledge/frontend/nextjs.md,Revisão indireta,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.state,knowledge/frontend/state-and-forms.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.svelte,knowledge/frontend/vue-and-svelte.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.frontend.vue,knowledge/frontend/vue-and-svelte.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.ansible,knowledge/operations/iac-terraform-and-ansible.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.aws,knowledge/operations/cloud-providers-aws-gcp-azure-vercel.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.azure,knowledge/operations/cloud-providers-aws-gcp-azure-vercel.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.caddy,knowledge/operations/reverse-proxies-caddy-nginx-traefik.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.cloud,knowledge/operations/cloud-and-cost-optimization.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.compose,knowledge/operations/docker-and-compose.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.cost-optimization,knowledge/operations/cloud-and-cost-optimization.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.development,knowledge/operations/environments-and-promotion.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.gcp,knowledge/operations/cloud-providers-aws-gcp-azure-vercel.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.github-actions,knowledge/operations/ci-cd-and-github-actions.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.health-checks,knowledge/operations/monitoring-and-health-checks.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.home-server,knowledge/operations/linux-vps-and-home-server.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.kubernetes,knowledge/operations/kubernetes.md,Revisão indireta,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.linux,knowledge/operations/linux-vps-and-home-server.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.nginx,knowledge/operations/reverse-proxies-caddy-nginx-traefik.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.preview,knowledge/operations/environments-and-promotion.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.production,knowledge/operations/environments-and-promotion.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.staging,knowledge/operations/environments-and-promotion.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.terraform,knowledge/operations/iac-terraform-and-ansible.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.testing,knowledge/operations/environments-and-promotion.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.traefik,knowledge/operations/reverse-proxies-caddy-nginx-traefik.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.vercel,knowledge/operations/cloud-providers-aws-gcp-azure-vercel.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.operations.vps,knowledge/operations/linux-vps-and-home-server.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.android,knowledge/platforms/mobile-android-and-ios.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.cli,knowledge/platforms/cli-and-automation.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.desktop,knowledge/platforms/desktop-electron-and-tauri.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.ios,knowledge/platforms/mobile-android-and-ios.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.abac,knowledge/security/authorization-and-access-control.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.backups,knowledge/security/backups-dr-and-incident-response.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.business-rules,knowledge/security/authorization-and-access-control.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.cis,knowledge/security/cis-and-masvs-baselines.md,explicit (preserved),False,n/a,preserved; Neon did not modify
+knowledge.security.consent,knowledge/security/privacy-lgpd-and-gdpr.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.containers,knowledge/security/container-and-network-hardening.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.defaults,knowledge/security/threat-modeling-and-secure-design.md,explicit (preserved),False,n/a,preserved; Neon did not modify
+knowledge.security.deletion,knowledge/security/privacy-lgpd-and-gdpr.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.disaster-recovery,knowledge/security/backups-dr-and-incident-response.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.identity,knowledge/security/authentication-and-password-storage.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.incident-response,knowledge/security/backups-dr-and-incident-response.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.input,knowledge/security/web-input-output-and-cors.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.keys,knowledge/security/secrets-keys-and-tls.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.least-privilege,knowledge/security/authorization-and-access-control.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.masvs,knowledge/security/cis-and-masvs-baselines.md,explicit (preserved),False,n/a,preserved; Neon did not modify
+knowledge.security.mfa,knowledge/security/authentication-and-password-storage.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.network,knowledge/security/container-and-network-hardening.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.nist-ssdf,knowledge/security/supply-chain-sbom-and-ssdf.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.output,knowledge/security/web-input-output-and-cors.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.privacy,knowledge/security/privacy-lgpd-and-gdpr.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.risk,knowledge/security/threat-modeling-and-secure-design.md,explicit (preserved),False,n/a,preserved; Neon did not modify
+knowledge.security.sbom,knowledge/security/supply-chain-sbom-and-ssdf.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.secure-design,knowledge/security/threat-modeling-and-secure-design.md,explicit (preserved),False,n/a,preserved; Neon did not modify
+knowledge.security.storage,knowledge/security/secrets-keys-and-tls.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.tls,knowledge/security/secrets-keys-and-tls.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.security.trust-boundaries,knowledge/security/threat-modeling-and-secure-design.md,explicit (preserved),False,n/a,preserved; Neon did not modify
+knowledge.security.uploads,knowledge/security/web-input-output-and-cors.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.audio,knowledge/platforms/audio-dsp-and-midi.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.automation,knowledge/platforms/cli-and-automation.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.browser-extensions,knowledge/platforms/browser-extensions.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.distributed-systems,knowledge/platforms/distributed-systems.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.dsp,knowledge/platforms/audio-dsp-and-midi.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.electron,knowledge/platforms/desktop-electron-and-tauri.md,Sem comprovação explícita,True,True,misses already-occurred Electron 45 sandboxed-preload API removal
+knowledge.platforms.embedded,knowledge/platforms/embedded-hardware-serial-and-usb.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.flutter,knowledge/platforms/cross-platform-mobile-flutter-and-rn.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.games,knowledge/platforms/games-godot-and-unity.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.godot,knowledge/platforms/games-godot-and-unity.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.hardware,knowledge/platforms/embedded-hardware-serial-and-usb.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.libraries,knowledge/platforms/libraries-and-sdks.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.midi,knowledge/platforms/audio-dsp-and-midi.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.mobile,knowledge/platforms/mobile-android-and-ios.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.react-native,knowledge/platforms/cross-platform-mobile-flutter-and-rn.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.sdk,knowledge/platforms/libraries-and-sdks.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.serial,knowledge/platforms/embedded-hardware-serial-and-usb.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.tauri,knowledge/platforms/desktop-electron-and-tauri.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.unity,knowledge/platforms/games-godot-and-unity.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
+knowledge.platforms.usb,knowledge/platforms/embedded-hardware-serial-and-usb.md,Sem comprovação explícita,True,True,ok (structure); version claims inherited from baseline/Neon patch
