@@ -30,7 +30,7 @@ related:
   - knowledge.engineering.refactoring
   - knowledge.quality.code-review
   - knowledge.quality.debt
-sources: [SRC-001, SRC-006]
+sources: [SRC-001, SRC-006, "https://www.sonarsource.com/docs/CognitiveComplexity.pdf", "https://ieeexplore.ieee.org/document/1702388", "https://kentcdodds.com/blog/aha-programming", "https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction"]
 provenance: "Normalized from user-owned local engineering standards SRC-001 and SRC-006; dead-code removal harmonized with core.constitution and core.approvals."
 updated: 2026-12-21
 ---

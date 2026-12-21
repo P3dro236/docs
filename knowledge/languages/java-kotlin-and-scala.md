@@ -10,7 +10,7 @@ covers: [knowledge.languages.java, knowledge.languages.kotlin, knowledge.languag
 tags: [languages, java, kotlin, scala, jvm, backend, android]
 depends_on: [core.quality-policy]
 related: [knowledge.languages.csharp, knowledge.architecture.hexagonal, knowledge.operations.docker]
-sources: ["https://openjdk.org/projects/jdk/27/", "https://kotlinlang.org/docs/whatsnew-eap.html", "https://www.scala-lang.org/news/3.9/"]
+sources: ["https://openjdk.org/projects/jdk/27/", "https://kotlinlang.org/docs/whatsnew-eap.html", "https://www.scala-lang.org/news/3.9/", "https://www.oracle.com/news/announcement/oracle-releases-java-27-2026-09-15/"]
 updated: 2026-12-21
 ---
 
@@ -90,6 +90,7 @@ public static String formatResult(PaymentResult res) {
 
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
-| https://openjdk.org/projects/jdk/27/ | OpenJDK | JDK 27 General Availability (Sept 15, 2026) & JDK 25 LTS | 2026-12-21 | Java 25 LTS baseline and Java 27 JEPs (G1 default, compact object headers, post-quantum TLS 1.3, JFR redaction) |
+| https://openjdk.org/projects/jdk/27/ | OpenJDK | JDK 27 project page | 2026-12-21 | JDK 27 schedule and JEP list |
+| https://www.oracle.com/news/announcement/oracle-releases-java-27-2026-09-15/ | Oracle | Oracle Releases Java 27 (Sept 15, 2026) | 2026-12-21 | Java 27 general availability and JEPs 523, 527, 534, 536 |
 | https://kotlinlang.org/docs/whatsnew-eap.html | JetBrains | Kotlin 2.5.0 Release (Dec 2, 2026) & K2 / Kotlin/Wasm Stable | 2026-12-21 | Kotlin 2.5.0 stability, K2 compiler, Kotlin/Wasm Stable, and Kotlin Multiplatform |
 | https://www.scala-lang.org/news/3.9/ | Scala Center / VirtusLab | Scala 3.9 LTS (Sept 3, 2026) & Scala 3.10.1 (Nov 11, 2026) | 2026-12-21 | Scala 3.9 LTS for libraries, VarHandle JDK 24+ compatibility, Named Tuples, and Better Fors |

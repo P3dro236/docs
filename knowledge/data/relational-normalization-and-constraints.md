@@ -92,6 +92,6 @@ CREATE TABLE order_items (
 
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
-| https://dl.acm.org/doi/10.1145/362384.362685 | Edgar F. Codd | A Relational Model of Data for Large Shared Data Banks, CACM (1970) | 2026-12-21 | Foundational relational algebra, logical data independence, and normal forms |
+| https://dl.acm.org/doi/10.1145/362384.362685 | Edgar F. Codd | A Relational Model of Data for Large Shared Data Banks, CACM (1970) | 2026-12-21 | Relational model, data independence, and first normal form (elimination of nonsimple domains); later normal forms are not defined here |
 | https://www.postgresql.org/docs/current/ddl-constraints.html | PostgreSQL Global Development Group | PostgreSQL 19 Documentation: Constraints (Nov 2026) | 2026-12-21 | CHECK, NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, and EXCLUSION constraints |
 | https://dataintensive.net/ | Martin Kleppmann | Designing Data-Intensive Applications (O'Reilly, 2017) | 2026-12-21 | Relational vs. document trade-offs, normalization, and derived data views |

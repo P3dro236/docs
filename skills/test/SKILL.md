@@ -62,5 +62,5 @@ updated: 2026-12-21
 
 - Policies: [core/quality-policy.md](../../core/quality-policy.md)
 - Skills: [skill.debug](../debug/SKILL.md), [skill.fix](../fix/SKILL.md), [skill.refactor](../refactor/SKILL.md), [skill.review](../review/SKILL.md)
-- Note on Phase 2 knowledge: Stack-specific test framework patterns (`knowledge.quality.unit`, `knowledge.quality.integration`, `knowledge.quality.end-to-end`) are curated in `knowledge/` and extended in Phase 2 where absent.
+- Knowledge to load on demand: Test levels and tools: [regression-and-characterization-testing](../../knowledge/quality/regression-and-characterization-testing.md), [contracts-and-end-to-end](../../knowledge/quality/contracts-and-end-to-end.md), [coverage-and-mutation](../../knowledge/quality/coverage-and-mutation.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`QUALITY-POLICY.md`, `SKILLS-INVENTORY.md`) + normalized owned `SRC-022` (`testing-strategy.md` characterization and anti-pattern rules).

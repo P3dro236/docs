@@ -103,5 +103,5 @@ rollback_trigger: "5xx > 1% for 2m OR p99 > 800ms OR any BOLA/auth anomaly"
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://sre.google/sre-book/evolving-sre-engagement-model/ | Google SRE | Site Reliability Engineering: Production Readiness Reviews (PRR / LRR) | 2026-12-21 | Structured pre-launch operational, monitoring, capacity, and rollback readiness gates |
-| https://www.svpg.com/the-alternative-to-roadmaps/ | Marty Cagan / Silicon Valley Product Group (SVPG) | The Alternative to Roadmaps (published Sept 7, 2015) | 2026-12-21 | Framing product plans around prioritized business objectives and high-integrity commitments rather than speculative feature-date roadmaps |
+| https://www.svpg.com/the-alternative-to-roadmaps/ | Marty Cagan / Silicon Valley Product Group (SVPG) | The Alternative to Roadmaps (published Sept 7, 2015) | 2026-12-21 | Framing product plans around prioritized business objectives rather than speculative feature-date roadmaps |
 | https://www.prodpad.com/blog/invented-now-next-later-roadmap/ | Janna Bastow / ProdPad | Why I Invented the Now-Next-Later Roadmap (published Oct 18, 2022) | 2026-12-21 | Communicating certainty horizons honestly across Now, Next, and Later buckets tied to business objectives |

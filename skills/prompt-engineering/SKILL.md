@@ -112,5 +112,5 @@ Identify the requested mode automatically from user intent:
 
 - Policies: [core/language.md](../../core/language.md), [core/security-policy.md](../../core/security-policy.md)
 - Skills: [skill.provider-selection](../provider-selection/SKILL.md), [skill.model-routing](../model-routing/SKILL.md)
-- Note on Phase 2 knowledge: Domain prompt evaluation datasets (`knowledge.ai.prompting`) are curated separately in `knowledge/` and extended in Phase 2 where absent.
+- Knowledge to load on demand: Prompt structure and evaluation method: [prompting](../../knowledge/ai/prompting.md), [model-evaluation-and-tracing](../../knowledge/ai/model-evaluation-and-tracing.md). Load only what the task needs.
 - Provenance: Normalized in English from owned local skill `SRC-100` (`.agents/skills/prompt-engineering/SKILL.md`), proposed as an evidenced Phase 1 addition (`skill.prompt-engineering`).

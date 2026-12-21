@@ -740,11 +740,6 @@
       },
       {
         "relation": "link",
-        "source_id": "area.knowledge",
-        "source_path": "knowledge/README.md"
-      },
-      {
-        "relation": "link",
         "source_id": "area.workflows",
         "source_path": "workflows/README.md"
       },
@@ -864,8 +859,28 @@
     "area.knowledge": [
       {
         "relation": "link",
+        "source_id": "area.skills",
+        "source_path": "skills/README.md"
+      },
+      {
+        "relation": "link",
         "source_id": "root.readme",
         "source_path": "README.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.architect",
+        "source_path": "skills/architect/SKILL.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.data-model",
+        "source_path": "skills/data-model/SKILL.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.design",
+        "source_path": "skills/design/SKILL.md"
       },
       {
         "relation": "related",
@@ -1172,6 +1187,11 @@
       }
     ],
     "area.skills": [
+      {
+        "relation": "link",
+        "source_id": "area.knowledge",
+        "source_path": "knowledge/README.md"
+      },
       {
         "relation": "link",
         "source_id": "root.readme",
@@ -6857,6 +6877,16 @@
         "source_path": "knowledge/backend/resilience-retries-and-rate-limits.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.cost-estimate",
+        "source_path": "skills/cost-estimate/SKILL.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.provider-selection",
+        "source_path": "skills/provider-selection/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.ai.context",
         "source_path": "knowledge/ai/context-and-memory.md"
@@ -6934,6 +6964,11 @@
         "relation": "link",
         "source_id": "knowledge.products.ai-interface",
         "source_path": "knowledge/products/ai-interface.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.provider-selection",
+        "source_path": "skills/provider-selection/SKILL.md"
       },
       {
         "relation": "related",
@@ -7042,6 +7077,16 @@
         "source_path": "knowledge/quality/observability-and-logging.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.prompt-engineering",
+        "source_path": "skills/prompt-engineering/SKILL.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.provider-selection",
+        "source_path": "skills/provider-selection/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.ai.agents",
         "source_path": "knowledge/ai/agents-and-harnesses.md"
@@ -7127,6 +7172,11 @@
         "relation": "link",
         "source_id": "knowledge.collaboration.handoff",
         "source_path": "knowledge/collaboration/multi-agent-handoff-and-isolation.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.prompt-engineering",
+        "source_path": "skills/prompt-engineering/SKILL.md"
       },
       {
         "relation": "related",
@@ -7393,6 +7443,11 @@
         "source_path": "knowledge/platforms/distributed-systems.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.architect",
+        "source_path": "skills/architect/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.architecture.cqrs",
         "source_path": "knowledge/architecture/cqrs-event-sourcing-and-outbox.md"
@@ -7423,6 +7478,11 @@
         "relation": "link",
         "source_id": "knowledge.languages.java",
         "source_path": "knowledge/languages/java-kotlin-and-scala.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.architect",
+        "source_path": "skills/architect/SKILL.md"
       },
       {
         "relation": "related",
@@ -7522,6 +7582,11 @@
         "source_path": "knowledge/security/appsec-audit-vectors.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.architect",
+        "source_path": "skills/architect/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "area.knowledge",
         "source_path": "knowledge/README.md"
@@ -7547,6 +7612,11 @@
         "relation": "link",
         "source_id": "knowledge.languages.lua",
         "source_path": "knowledge/languages/lua.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.architect",
+        "source_path": "skills/architect/SKILL.md"
       },
       {
         "relation": "related",
@@ -7760,6 +7830,11 @@
         "relation": "link",
         "source_id": "area.knowledge",
         "source_path": "knowledge/README.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.contract-design",
+        "source_path": "skills/contract-design/SKILL.md"
       }
     ],
     "knowledge.backend.local-first": [
@@ -7851,6 +7926,11 @@
         "relation": "link",
         "source_id": "knowledge.products.dashboards",
         "source_path": "knowledge/products/dashboards-and-management.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.contract-design",
+        "source_path": "skills/contract-design/SKILL.md"
       },
       {
         "relation": "related",
@@ -8054,6 +8134,11 @@
         "source_path": "knowledge/quality/contracts-and-end-to-end.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.contract-design",
+        "source_path": "skills/contract-design/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.backend.graphql",
         "source_path": "knowledge/backend/graphql.md"
@@ -8094,6 +8179,11 @@
         "relation": "link",
         "source_id": "knowledge.platforms.desktop",
         "source_path": "knowledge/platforms/desktop-electron-and-tauri.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.contract-design",
+        "source_path": "skills/contract-design/SKILL.md"
       },
       {
         "relation": "related",
@@ -8461,6 +8551,11 @@
         "source_path": "knowledge/data/er-notations-and-schema-diagrams.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.data-model",
+        "source_path": "skills/data-model/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.architecture.ddd",
         "source_path": "knowledge/architecture/ddd-and-bounded-contexts.md"
@@ -8516,6 +8611,11 @@
         "relation": "link",
         "source_id": "knowledge.products.ecommerce",
         "source_path": "knowledge/products/ecommerce-and-finance.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.migration-plan",
+        "source_path": "skills/migration-plan/SKILL.md"
       },
       {
         "relation": "related",
@@ -8612,6 +8712,11 @@
         "source_path": "knowledge/quality/performance-testing.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.data-model",
+        "source_path": "skills/data-model/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.data.caching",
         "source_path": "knowledge/data/caching-in-memory-and-key-value.md"
@@ -8697,6 +8802,11 @@
         "relation": "link",
         "source_id": "knowledge.operations.staging",
         "source_path": "knowledge/operations/environments-and-promotion.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.migration-plan",
+        "source_path": "skills/migration-plan/SKILL.md"
       },
       {
         "relation": "related",
@@ -8922,6 +9032,11 @@
         "source_path": "knowledge/languages/sql.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.backup-check",
+        "source_path": "skills/backup-check/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.ai.rag",
         "source_path": "knowledge/ai/rag-and-embeddings.md"
@@ -9064,6 +9179,11 @@
         "source_path": "knowledge/data/document-mongodb-and-firebase.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.data-model",
+        "source_path": "skills/data-model/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.data.chen",
         "source_path": "knowledge/data/er-notations-and-schema-diagrams.md"
@@ -9099,6 +9219,11 @@
         "relation": "link",
         "source_id": "knowledge.data.sqlite",
         "source_path": "knowledge/data/sqlite-and-embedded.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.backup-check",
+        "source_path": "skills/backup-check/SKILL.md"
       },
       {
         "relation": "related",
@@ -9382,6 +9507,16 @@
         "source_path": "knowledge/ux/heuristics-usability-and-error-prevention.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.design-system",
+        "source_path": "skills/design-system/SKILL.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.ux-audit",
+        "source_path": "skills/ux-audit/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.design.color",
         "source_path": "knowledge/design/color-and-branding.md"
@@ -9457,6 +9592,11 @@
         "relation": "link",
         "source_id": "knowledge.styles.brutalism",
         "source_path": "knowledge/styles/brutalism-and-neo-brutalism.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.design",
+        "source_path": "skills/design/SKILL.md"
       },
       {
         "relation": "related",
@@ -9568,6 +9708,11 @@
         "relation": "link",
         "source_id": "knowledge.design.tokens",
         "source_path": "knowledge/design/tokens-and-themes.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.design-system",
+        "source_path": "skills/design-system/SKILL.md"
       },
       {
         "relation": "related",
@@ -9801,6 +9946,11 @@
         "source_path": "knowledge/styles/platform-design-languages.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.design-system",
+        "source_path": "skills/design-system/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.frontend.html",
         "source_path": "knowledge/frontend/html-css-and-browser-platform.md"
@@ -9861,6 +10011,11 @@
         "relation": "link",
         "source_id": "knowledge.ux.gestalt",
         "source_path": "knowledge/ux/gestalt.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.design",
+        "source_path": "skills/design/SKILL.md"
       },
       {
         "relation": "related",
@@ -11130,6 +11285,11 @@
         "source_path": "knowledge/operations/cloud-and-cost-optimization.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.cost-estimate",
+        "source_path": "skills/cost-estimate/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.frontend.nextjs",
         "source_path": "knowledge/frontend/nextjs.md"
@@ -11284,6 +11444,11 @@
         "relation": "link",
         "source_id": "knowledge.product.discovery",
         "source_path": "knowledge/product/discovery-feasibility-and-cost-risk.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.cost-estimate",
+        "source_path": "skills/cost-estimate/SKILL.md"
       },
       {
         "relation": "related",
@@ -11686,6 +11851,11 @@
         "relation": "link",
         "source_id": "knowledge.product.roadmap",
         "source_path": "knowledge/product/roadmap-and-launch.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.migration-plan",
+        "source_path": "skills/migration-plan/SKILL.md"
       },
       {
         "relation": "related",
@@ -12232,6 +12402,11 @@
         "source_path": "knowledge/quality/contracts-and-end-to-end.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.ux-audit",
+        "source_path": "skills/ux-audit/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.quality.contracts",
         "source_path": "knowledge/quality/contracts-and-end-to-end.md"
@@ -12371,6 +12546,11 @@
         "source_path": "knowledge/quality/tdd-bdd-atdd-and-spec-driven.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.test",
+        "source_path": "skills/test/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.quality.accessibility",
         "source_path": "knowledge/quality/accessibility-testing.md"
@@ -12391,6 +12571,11 @@
         "relation": "link",
         "source_id": "knowledge.quality.tdd",
         "source_path": "knowledge/quality/tdd-bdd-atdd-and-spec-driven.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.test",
+        "source_path": "skills/test/SKILL.md"
       },
       {
         "relation": "related",
@@ -12568,6 +12753,11 @@
         "source_path": "knowledge/security/appsec-audit-vectors.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.test",
+        "source_path": "skills/test/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "area.knowledge",
         "source_path": "knowledge/README.md"
@@ -12729,6 +12919,11 @@
         "source_path": "knowledge/security/appsec-audit-vectors.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.security",
+        "source_path": "skills/security/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.ai.tools",
         "source_path": "knowledge/ai/tools-and-mcp.md"
@@ -12829,6 +13024,11 @@
         "relation": "link",
         "source_id": "knowledge.security.secrets",
         "source_path": "knowledge/security/secrets-keys-and-tls.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.backup-check",
+        "source_path": "skills/backup-check/SKILL.md"
       },
       {
         "relation": "related",
@@ -13107,6 +13307,11 @@
         "relation": "link",
         "source_id": "knowledge.security.threat-modeling",
         "source_path": "knowledge/security/threat-modeling-and-secure-design.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.security",
+        "source_path": "skills/security/SKILL.md"
       },
       {
         "relation": "related",
@@ -13519,6 +13724,11 @@
         "source_path": "knowledge/security/appsec-audit-vectors.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.security",
+        "source_path": "skills/security/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.languages.c",
         "source_path": "knowledge/languages/c-and-cpp.md"
@@ -13715,6 +13925,11 @@
         "source_path": "knowledge/ux/gestalt.md"
       },
       {
+        "relation": "link",
+        "source_id": "skill.ux-audit",
+        "source_path": "skills/ux-audit/SKILL.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.styles.brutalism",
         "source_path": "knowledge/styles/brutalism-and-neo-brutalism.md"
@@ -13770,6 +13985,11 @@
         "relation": "link",
         "source_id": "knowledge.ux.information-architecture",
         "source_path": "knowledge/ux/information-architecture.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.design",
+        "source_path": "skills/design/SKILL.md"
       },
       {
         "relation": "related",
@@ -13854,6 +14074,11 @@
         "relation": "link",
         "source_id": "knowledge.ux.mental-models",
         "source_path": "knowledge/ux/mental-models-personas-and-journeys.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.design",
+        "source_path": "skills/design/SKILL.md"
       },
       {
         "relation": "related",
@@ -14005,6 +14230,11 @@
         "relation": "link",
         "source_id": "knowledge.ux.microcopy",
         "source_path": "knowledge/ux/microcopy-and-deceptive-patterns.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "skill.ux-audit",
+        "source_path": "skills/ux-audit/SKILL.md"
       },
       {
         "relation": "related",

@@ -27,3 +27,4 @@ updated: 2026-12-21
 | [update-procedure.md](update-procedure.md) | `maintenance.update-procedure` | Session-start update checks, pin resolution, safe fast-forward updates, offline/dirty preservation, and rollback |
 | [migration-and-deprecation.md](migration-and-deprecation.md) | `maintenance.migration-and-deprecation` | Deprecation mapping, migration notes, `/improve` continuous refinement, and private benchmark separation |
 | [validation-checklist.md](validation-checklist.md) | `maintenance.validation-checklist` | Pre-release automated and manual checks, fixture verification, hygiene gates, and honesty rules |
+| [review-triggers.csv](review-triggers.csv) | (data file) | For 135 volatile topics: version basis, the event that makes the article stale, the assumption at risk, and the retest |

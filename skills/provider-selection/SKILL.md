@@ -65,5 +65,5 @@ updated: 2026-12-21
 
 - Policies: [core/grill-me-policy.md](../../core/grill-me-policy.md), [core/security-policy.md](../../core/security-policy.md)
 - Skills: [skill.cost-estimate](../cost-estimate/SKILL.md), [skill.model-routing](../model-routing/SKILL.md), [skill.prompt-engineering](../prompt-engineering/SKILL.md)
-- Note on Phase 2 knowledge: Detailed provider adapter and eval benchmarks (`knowledge.ai.*`) are deferred to Phase 2 where absent.
+- Knowledge to load on demand: Adapters, evaluation and cost: [provider-adapters-routing-and-fallback](../../knowledge/ai/provider-adapters-routing-and-fallback.md), [model-evaluation-and-tracing](../../knowledge/ai/model-evaluation-and-tracing.md), [caching-quotas-and-token-cost](../../knowledge/ai/caching-quotas-and-token-cost.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`GRILL-ME-SPECIFICATION.md`, `SKILLS-INVENTORY.md`).

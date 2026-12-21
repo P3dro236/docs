@@ -69,5 +69,5 @@ updated: 2026-12-21
 
 - Policies & Templates: [core/design-policy.md](../../core/design-policy.md), [core/quality-policy.md](../../core/quality-policy.md), [templates/FINDING.md](../../templates/FINDING.md)
 - Skills: [skill.unslop](../unslop/SKILL.md), [skill.polish](../polish/SKILL.md), [skill.finding-triage](../finding-triage/SKILL.md)
-- Note on Phase 2 knowledge: Detailed WCAG 2.2 and heuristic reference guides (`knowledge.ux.*`, `knowledge.design.accessibility`) are deferred to Phase 2 where absent.
+- Knowledge to load on demand: Usability and accessibility criteria: [heuristics-usability-and-error-prevention](../../knowledge/ux/heuristics-usability-and-error-prevention.md), [cognitive-load-and-progressive-disclosure](../../knowledge/ux/cognitive-load-and-progressive-disclosure.md), [accessibility](../../knowledge/design/accessibility.md), [accessibility-testing](../../knowledge/quality/accessibility-testing.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`DESIGN-POLICY.md`, `QUALITY-POLICY.md`, `SKILLS-INVENTORY.md`).

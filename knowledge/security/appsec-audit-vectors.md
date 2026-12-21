@@ -23,7 +23,7 @@ related:
   - knowledge.quality.code-review
   - knowledge.engineering.kiss
   - template.finding
-sources: [SRC-013, SRC-033]
+sources: [SRC-013, SRC-033, "https://top10.owasp.org/2025/", "https://asvs.owasp.org/", "https://api-security.owasp.org/editions/2023/en/0x11-t10/", "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/", "https://csrc.nist.gov/pubs/sp/800/218/a/final"]
 provenance: "Normalized from user-owned local security auditor role standard SRC-013 and security pillar checklist SRC-033; harmonized with core.security-policy first-publication blocking rules."
 updated: 2026-12-21
 ---

@@ -20,7 +20,7 @@ related:
   - knowledge.engineering.refactoring
   - knowledge.architecture.layered
   - knowledge.quality.code-review
-sources: [SRC-021, SRC-038]
+sources: [SRC-021, SRC-038, "https://wiki.c2.com/?WardExplainsDebtMetaphor", "https://martinfowler.com/bliki/TechnicalDebtQuadrant.html", "https://docs.sonarsource.com/sonarqube-server/latest/user-guide/code-metrics/metrics-definition/", "https://pragprog.com/titles/atcrime2/your-code-as-a-crime-scene-second-edition/"]
 provenance: "Normalized from user-owned local architectural diagnosis guide SRC-021 and Phase 2 gate criteria SRC-038; harmonized with core.quality-policy scope and dead-code rules."
 updated: 2026-12-21
 ---

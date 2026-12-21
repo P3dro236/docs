@@ -50,7 +50,7 @@ The `docs` library never requires Python at runtime: every workflow and installa
 
 ## Tests
 
-Regression tests use only the standard library and synthetic data:
+Regression tests use only the standard library. Two files use synthetic data; `test_repository_content.py` checks the knowledge index, source lists and review triggers of this checkout:
 
 ```bash
 python3 -m unittest discover -s scripts/tests

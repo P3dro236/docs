@@ -62,5 +62,5 @@ updated: 2026-12-21
 
 - Policies: [core/security-policy.md](../../core/security-policy.md)
 - Skills: [skill.migration-plan](../migration-plan/SKILL.md), [skill.contract-design](../contract-design/SKILL.md), [skill.backup-check](../backup-check/SKILL.md)
-- Note on Phase 2 knowledge: Engine-specific modeling/indexing references (`knowledge.data.*`) are deferred to Phase 2 where absent.
+- Knowledge to load on demand: Modeling, constraints and engine behavior: [modeling-levels-and-dictionary](../../knowledge/data/modeling-levels-and-dictionary.md), [relational-normalization-and-constraints](../../knowledge/data/relational-normalization-and-constraints.md), [indexing](../../knowledge/data/indexing.md), plus the article for the engine in use from [the knowledge index](../../knowledge/README.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`GRILL-ME-SPECIFICATION.md`, `SECURITY-POLICY.md`, `SKILLS-INVENTORY.md`).

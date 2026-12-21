@@ -21,7 +21,7 @@ related:
   - knowledge.security.owasp-top-10
   - knowledge.quality.regression
   - template.finding
-sources: [SRC-012, SRC-025, SRC-032, SRC-033, SRC-034]
+sources: [SRC-012, SRC-025, SRC-032, SRC-033, SRC-034, "https://google.github.io/eng-practices/review/", "https://dl.acm.org/doi/10.1145/2491411.2491444", "https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/", "https://github.blog/changelog/2025-10-28-upcoming-deprecation-of-codeql-action-v3/", "https://github.com/Bachmann1234/diff_cover"]
 provenance: "Normalized from user-owned local code-review standards SRC-012, SRC-025, SRC-032, SRC-033, and SRC-034; harmonized with core.quality-policy triad, first-publication severity gate, 3-attempt escalation, and separate visual verdicts."
 updated: 2026-12-21
 ---
@@ -153,7 +153,7 @@ Every real finding must specify:
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://google.github.io/eng-practices/review/ | Google | Engineering Practices: Code Review Developer Guide (current) | 2026-12-21 | Codebase health improvement criterion, Nit labeling, and turnaround norms |
-| https://dl.acm.org/doi/10.1145/2491411.2491444 | Peter C. Rigby & Christian Bird | Convergent Contemporary Software Peer Review Practices, ESEC/FSE (2013) | 2026-12-21 | Empirical findings favoring small, frequent peer reviews across OSS and Microsoft |
+| https://dl.acm.org/doi/10.1145/2491411.2491444 | Peter C. Rigby & Christian Bird | Convergent Contemporary Software Peer Review Practices, ESEC/FSE (2013) | 2026-12-21 | Review practices converge across OSS, Google, Microsoft and AMD; review widens the set of files a developer knows (abstract read; it does not state a preferred review size) |
 | https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/ | Jason Cohen / SmartBear (Cisco Study) | Best Kept Secrets of Peer Code Review (2006 / updated) | 2026-12-21 | Empirical 200-400 LOC and 60-minute inspection ceilings for defect density |
 | https://github.blog/changelog/2025-10-28-upcoming-deprecation-of-codeql-action-v3/ | GitHub | Upcoming deprecation of CodeQL Action v3 (Oct 28, 2025) | 2026-12-21 | v3 deprecation in December 2026 and move to v4 |
 | https://github.com/Bachmann1234/diff_cover | diff-cover Maintainers | diff-cover 12.0.0 | 2026-12-21 | Coverage gate on changed lines |

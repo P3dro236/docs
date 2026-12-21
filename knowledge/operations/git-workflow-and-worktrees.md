@@ -23,7 +23,7 @@ related:
   - knowledge.quality.code-review
   - integration.github
   - integration.ci-cd
-sources: [SRC-006, SRC-008]
+sources: [SRC-006, SRC-008, "https://www.conventionalcommits.org/en/v1.0.0/", "https://git-scm.com/docs/git-worktree", "https://semver.org/spec/v2.0.0.html", "https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgsshallowedSignersFile"]
 provenance: "Normalized from user-owned local engineering rules SRC-006 and cross-tool concurrency protocol SRC-008; branch naming, English commits, staging flow, PR gates, and deploy-guarded push harmonized with core.git-policy and core.memory-policy."
 updated: 2026-12-21
 ---

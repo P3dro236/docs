@@ -24,7 +24,7 @@ related:
   - knowledge.operations.git
   - integration.obsidian
   - template.checkpoint
-sources: [SRC-005, SRC-008, SRC-037]
+sources: [SRC-005, SRC-008, SRC-037, "https://www.anthropic.com/engineering/building-effective-agents", "https://git-scm.com/docs/git-worktree", "https://en.wikipedia.org/wiki/Amdahl%27s_law", "https://www.anthropic.com/engineering/multi-agent-research-system", "https://arxiv.org/abs/2503.13657v3"]
 provenance: "Normalized from user-owned local multi-agent workflow SRC-005, cross-tool handoff protocol SRC-008, and role orchestration guide SRC-037; harmonized with core.memory-policy (.agents/ canonical portable state, optional Obsidian integration) and core.orchestration-policy."
 updated: 2026-12-21
 ---

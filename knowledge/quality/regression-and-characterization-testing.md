@@ -23,7 +23,7 @@ related:
   - knowledge.engineering.refactoring
   - knowledge.quality.code-review
   - knowledge.quality.debt
-sources: [SRC-016, SRC-022, SRC-024, SRC-038]
+sources: [SRC-016, SRC-022, SRC-024, SRC-038, "http://xunitpatterns.com/Test%20Double.html", "https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055", "https://docs.pact.io/", "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html"]
 provenance: "Normalized from user-owned local testing and regression prevention standards SRC-016, SRC-022, SRC-024, and SRC-038."
 updated: 2026-12-21
 ---

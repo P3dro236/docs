@@ -61,5 +61,5 @@ updated: 2026-12-21
 
 - Policies: [core/approvals.md](../../core/approvals.md), [core/grill-me-policy.md](../../core/grill-me-policy.md)
 - Skills: [skill.plan](../plan/SKILL.md), [skill.provider-selection](../provider-selection/SKILL.md)
-- Note on Phase 2 knowledge: Cloud FinOps and vendor-specific pricing benchmarks (`knowledge.operations.cost-optimization`) are deferred to Phase 2 where absent.
+- Knowledge to load on demand: Cost drivers and provider limits (confirm prices on the provider page; articles hold no current price list): [cloud-and-cost-optimization](../../knowledge/operations/cloud-and-cost-optimization.md), [cloud-providers-aws-gcp-azure-vercel](../../knowledge/operations/cloud-providers-aws-gcp-azure-vercel.md), [caching-quotas-and-token-cost](../../knowledge/ai/caching-quotas-and-token-cost.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`GRILL-ME-SPECIFICATION.md`, `SKILLS-INVENTORY.md`).

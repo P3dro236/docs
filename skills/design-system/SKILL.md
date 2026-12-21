@@ -68,5 +68,5 @@ updated: 2026-12-21
 
 - Policy & Workflow: [core/design-policy.md](../../core/design-policy.md), [workflows/visual-design.md](../../workflows/visual-design.md)
 - Skills: [skill.design](../design/SKILL.md), [skill.unslop](../unslop/SKILL.md), [skill.polish](../polish/SKILL.md)
-- Note on Phase 2 knowledge: Deep token architectures and accessibility implementation guides (`knowledge.design.tokens`, `knowledge.design.accessibility`) are deferred to Phase 2 where absent.
+- Knowledge to load on demand: Tokens, components and accessible states: [tokens-and-themes](../../knowledge/design/tokens-and-themes.md), [responsive-and-components](../../knowledge/design/responsive-and-components.md), [accessibility](../../knowledge/design/accessibility.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`DESIGN-POLICY.md`, `SKILLS-INVENTORY.md`).

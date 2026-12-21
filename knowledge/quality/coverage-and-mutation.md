@@ -92,4 +92,4 @@ A test calling `calculateDiscount(100, "VIP")` with `expect(res).toBeDefined()` 
 |---|---|---|---|---|
 | https://martinfowler.com/bliki/TestCoverage.html | Martin Fowler | Test Coverage (2012, enduring reference) | 2026-12-21 | Using coverage to discover untested code rather than chasing vanity numerical targets |
 | https://stryker-mutator.io/docs/ | Stryker Mutator Project | Stryker Mutation Testing Documentation (JS/TS, .NET, Scala — current) | 2026-12-21 | Incremental mutation testing mechanics and measuring true test assertion strength |
-| https://testing.googleblog.com/2020/08/code-coverage-best-practices.html | Marko Ivanković et al. / Google Testing Blog | Code Coverage Best Practices (2020) | 2026-12-21 | Empirical case for per-change (diff) coverage over static global repo thresholds |
+| https://testing.googleblog.com/2020/08/code-coverage-best-practices.html | Marko Ivanković et al. / Google Testing Blog | Code Coverage Best Practices (2020) | 2026-12-21 | Google practice: no single ideal number, and per-commit coverage goals are more useful than whole-project ones |

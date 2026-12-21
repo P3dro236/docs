@@ -17,7 +17,7 @@ related:
   - area.knowledge
   - knowledge.collaboration.handoff
   - knowledge.quality.code-review
-sources: [SRC-100]
+sources: [SRC-100, "https://platform.openai.com/docs/guides/prompt-engineering", "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview", "https://ai.google.dev/gemini-api/docs/prompting-strategies", "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/", "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents", "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"]
 provenance: "Normalized from user-owned local prompt-engineering standard SRC-100."
 updated: 2026-12-21
 ---

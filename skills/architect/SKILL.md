@@ -56,7 +56,7 @@ updated: 2026-12-21
 
 ## Fallback When Tools Are Unavailable
 
-- **Missing domain reference articles**: Note explicitly when specialist domain benchmarks (for example, specific distributed-systems or cloud topology references tracked in `knowledge.architecture.*` for Phase 2) are absent, and ground trade-offs strictly in verified official documentation and observed repository constraints.
+- **Missing domain reference articles**: If no article in [the knowledge index](../../knowledge/README.md) covers the decision, or its `status` is `partial`, say so and ground the trade-off in official documentation and observed repository constraints.
 
 ## Acceptance Evidence and Failure Behavior
 
@@ -71,5 +71,5 @@ updated: 2026-12-21
 
 - Policies & Templates: [core/approvals.md](../../core/approvals.md), [templates/ADR.md](../../templates/ADR.md)
 - Skills: [skill.contract-design](../contract-design/SKILL.md), [skill.impact-analysis](../impact-analysis/SKILL.md), [skill.plan](../plan/SKILL.md)
-- Note on Phase 2 knowledge: Detailed architectural style catalogs (`knowledge.architecture.*`) are curated separately and extended in Phase 2 where absent.
+- Knowledge to load on demand: Style comparison and fit: [pragmatic-architecture-and-boundaries](../../knowledge/architecture/pragmatic-architecture-and-boundaries.md), [hexagonal-and-onion](../../knowledge/architecture/hexagonal-and-onion.md), [microservices-serverless-and-plugins](../../knowledge/architecture/microservices-serverless-and-plugins.md), [event-driven-and-sagas](../../knowledge/architecture/event-driven-and-sagas.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`GRILL-ME-SPECIFICATION.md`, `SKILLS-INVENTORY.md`) + normalized owned `SRC-003` (`ARCHITECTURE.md` proportionality and boundary rules) and `SRC-009`.

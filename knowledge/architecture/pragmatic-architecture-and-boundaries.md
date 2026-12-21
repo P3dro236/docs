@@ -30,7 +30,7 @@ related:
   - knowledge.engineering.solid
   - knowledge.engineering.refactoring
   - knowledge.quality.debt
-sources: [SRC-003, SRC-021]
+sources: [SRC-003, SRC-021, "https://martinfowler.com/bliki/MonolithFirst.html", "https://martinfowler.com/eaaCatalog/", "https://www.archunit.org/userguide/html/000_Index.html", "https://github.com/sverweij/dependency-cruiser", "https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/"]
 provenance: "Normalized from user-owned local architecture standard SRC-003 and architectural diagnosis guide SRC-021."
 updated: 2026-12-21
 ---

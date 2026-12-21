@@ -17,7 +17,7 @@ updated: 2026-12-21
 
 `skills/` contains repeatable, executable engineering procedures (`skills/<name>/SKILL.md`). Each skill defines explicit triggers, exclusions, minimal read prerequisites, host permission boundaries, ordered decision steps, honest fallbacks, acceptance evidence, and failure/stagnation behavior.
 
-Skills never grant host permissions or bypass explicit approval gates in [core/approvals.md](../core/approvals.md). Where a skill references specialist domain knowledge that is still pending Phase 2 research, that gap is stated explicitly rather than fabricated inside the procedure.
+Skills never grant host permissions or bypass explicit approval gates in [core/approvals.md](../core/approvals.md). Skills link the [knowledge articles](../knowledge/README.md) they may need. Load only the one the task calls for; if none covers it, say so instead of filling the gap from memory.
 
 ## Discovery and Grill Me
 

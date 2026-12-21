@@ -61,5 +61,5 @@ updated: 2026-12-21
 
 - Policy & Workflows: [core/security-policy.md](../../core/security-policy.md), [workflows/migration.md](../../workflows/migration.md), [workflows/first-release.md](../../workflows/first-release.md)
 - Skills: [skill.migration-plan](../migration-plan/SKILL.md), [skill.rollback-plan](../rollback-plan/SKILL.md), [skill.release](../release/SKILL.md)
-- Note on Phase 2 knowledge: Engine-specific backup/PITR procedures (`knowledge.operations.*`, `knowledge.data.*`) are deferred to Phase 2 where absent.
+- Knowledge to load on demand: Backup, restore and retention: [backups-dr-and-incident-response](../../knowledge/security/backups-dr-and-incident-response.md), [postgres](../../knowledge/data/postgres.md), [retention-and-sync](../../knowledge/data/retention-and-sync.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`SECURITY-POLICY.md`, `WORKFLOWS-INVENTORY.md`, `SKILLS-INVENTORY.md`).

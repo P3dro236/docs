@@ -10,7 +10,7 @@ covers: [knowledge.products.developer-tools, knowledge.products.productivity]
 tags: [products, developer-tools, productivity, keyboard-first, local-first]
 depends_on: [core.design-policy, knowledge.styles.developer-tools, knowledge.ux.fitts]
 related: [knowledge.platforms.cli, knowledge.backend.local-first, knowledge.ux.nielsen]
-sources: ["https://www.inkandswitch.com/local-first/", "https://www.sap.com/design-system/btp/components/components/command-palette/usage", "https://clig.dev/"]
+sources: ["https://www.inkandswitch.com/local-first/", "https://www.sap.com/design-system/btp/components/components/command-palette/usage", "https://clig.dev/", "https://www.nngroup.com/articles/ui-accelerators/"]
 updated: 2026-12-21
 ---
 

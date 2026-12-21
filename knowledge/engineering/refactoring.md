@@ -21,7 +21,7 @@ related:
   - knowledge.quality.debt
   - knowledge.quality.code-review
   - knowledge.collaboration.handoff
-sources: [SRC-004, SRC-018, SRC-023, SRC-037, SRC-038]
+sources: [SRC-004, SRC-018, SRC-023, SRC-037, SRC-038, "https://refactoring.com/catalog/", "https://martinfowler.com/bliki/BranchByAbstraction.html", "https://martinfowler.com/bliki/StranglerFigApplication.html", "https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055", "https://ast-grep.github.io/"]
 provenance: "Consolidated and normalized from user-owned local refactoring standards SRC-004, SRC-018, SRC-023, SRC-037, and SRC-038; trigger rules and dead-code gates harmonized with core.constitution and core.approvals."
 updated: 2026-12-21
 ---

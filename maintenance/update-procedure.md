@@ -31,7 +31,8 @@ Run [scripts/update.py](../scripts/update.py) (defaulting to `--dry-run` inspect
 3. **Inspect executable and permission diffs**: Before fast-forwarding, inspect incoming changes to `scripts/`, `adapters/`, executable hooks, or permission-sensitive files. **Never execute newly arrived code or hooks merely because they arrived in an update.**
 4. **Validate in isolation**: Verify frontmatter, links, IDs, and schema checks against the candidate revision (or an isolated temporary checkout) before applying.
 5. **Fast-forward only**: Advance a clean managed checkout using fast-forward (`git merge --ff-only`) only when compatible with SemVer rules and the resolved pin.
-6. **Re-index if needed**: Confirm `registry/` matches the updated revision.
+6. **Check volatile topics**: Compare tool and standard releases since the article's `updated` date with [review-triggers.csv](review-triggers.csv). For each change event that happened, run the listed retest and update the article, its `updated` date and the row together. The version basis was recorded during research on 2026-12-21; confirm it at the source before you rely on it.
+7. **Re-index if needed**: Confirm `registry/` matches the updated revision.
 
 ## Failure and Offline Behavior
 

@@ -74,5 +74,5 @@ updated: 2026-12-21
 
 - Policy & Workflow: [core/security-policy.md](../../core/security-policy.md), [workflows/first-release.md](../../workflows/first-release.md)
 - Skills: [skill.audit](../audit/SKILL.md), [skill.finding-triage](../finding-triage/SKILL.md), [skill.backup-check](../backup-check/SKILL.md), [skill.rollback-plan](../rollback-plan/SKILL.md)
-- Note on Phase 2 knowledge: Deep control catalogs (`knowledge.security.owasp-top-10`, `knowledge.security.asvs`, `knowledge.security.api-security`) are curated in `knowledge/` and extended in Phase 2 where absent.
+- Knowledge to load on demand: Control catalogs and threat modeling: [appsec-audit-vectors](../../knowledge/security/appsec-audit-vectors.md), [threat-modeling-and-secure-design](../../knowledge/security/threat-modeling-and-secure-design.md), [authorization-and-access-control](../../knowledge/security/authorization-and-access-control.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`SECURITY-POLICY.md`, `SKILLS-INVENTORY.md`) + normalized owned `SRC-013` (five AppSec inspection vectors, stripped of local paths).

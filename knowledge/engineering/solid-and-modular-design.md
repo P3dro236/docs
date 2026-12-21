@@ -33,7 +33,7 @@ related:
   - knowledge.engineering.refactoring
   - knowledge.architecture.layered
   - knowledge.quality.code-review
-sources: [SRC-002, SRC-006, SRC-021]
+sources: [SRC-002, SRC-006, SRC-021, "https://dl.acm.org/doi/10.1145/361598.361623", "https://ieeexplore.ieee.org/document/5388187", "https://dl.acm.org/doi/10.1145/197320.197383", "https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494166"]
 provenance: "Normalized from user-owned local engineering standards SRC-002, SRC-006, and diagnostic guide SRC-021."
 updated: 2026-12-21
 ---

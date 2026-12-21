@@ -70,5 +70,5 @@ updated: 2026-12-21
 
 - Policy & Workflow: [core/design-policy.md](../../core/design-policy.md), [workflows/visual-design.md](../../workflows/visual-design.md)
 - Skills: [skill.prototype](../prototype/SKILL.md), [skill.design-system](../design-system/SKILL.md), [skill.unslop](../unslop/SKILL.md)
-- Note on Phase 2 knowledge: Domain UX laws and visual style catalogs (`knowledge.ux.*`, `knowledge.design.*`, `knowledge.styles.*`) are deferred to Phase 2 research where absent.
+- Knowledge to load on demand: Interaction, visual and style choices; pick the one that matches the brief: [information-architecture](../../knowledge/ux/information-architecture.md), [interaction-laws-fitts-hick-jakob](../../knowledge/ux/interaction-laws-fitts-hick-jakob.md), [typography-and-hierarchy](../../knowledge/design/typography-and-hierarchy.md), [color-and-branding](../../knowledge/design/color-and-branding.md), and the directions listed under Styles in [the knowledge index](../../knowledge/README.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`DESIGN-POLICY.md`, `SKILLS-INVENTORY.md`).

@@ -62,5 +62,5 @@ updated: 2026-12-21
 
 - Policies: [core/orchestration-policy.md](../../core/orchestration-policy.md)
 - Workflows & Skills: [workflows/parallel-delivery.md](../../workflows/parallel-delivery.md), [skill.impact-analysis](../impact-analysis/SKILL.md), [skill.integration](../integration/SKILL.md)
-- Note on Phase 2 knowledge: Protocol-specific design references (`knowledge.backend.*`, `knowledge.api.*`) are deferred to Phase 2 where absent.
+- Knowledge to load on demand: Protocol-specific contracts: [rest-and-openapi](../../knowledge/backend/rest-and-openapi.md), [graphql](../../knowledge/backend/graphql.md), [rpc-grpc-and-ipc](../../knowledge/backend/rpc-grpc-and-ipc.md), [error-contracts-validation-and-pagination](../../knowledge/backend/error-contracts-validation-and-pagination.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`MULTI-AGENT-ORCHESTRATION.md`, `SKILLS-INVENTORY.md`).

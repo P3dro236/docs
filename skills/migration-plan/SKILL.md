@@ -63,5 +63,5 @@ updated: 2026-12-21
 ## Related Knowledge and Sources
 
 - Workflows & Skills: [workflows/migration.md](../../workflows/migration.md), [skill.backup-check](../backup-check/SKILL.md), [skill.rollback-plan](../rollback-plan/SKILL.md), [skill.data-model](../data-model/SKILL.md)
-- Note on Phase 2 knowledge: Engine-specific DDL locking/tuning guides (`knowledge.data.*`) are deferred to Phase 2 where absent.
+- Knowledge to load on demand: Lock behavior, expand-contract and rollback: [migrations-and-seeds](../../knowledge/data/migrations-and-seeds.md), [concurrency-locks-and-idempotency](../../knowledge/data/concurrency-locks-and-idempotency.md), [rollback-and-deployment-safety](../../knowledge/operations/rollback-and-deployment-safety.md). Load only what the task needs.
 - Provenance: `phase-0-spec` (`SKILLS-INVENTORY.md`, `WORKFLOWS-INVENTORY.md`, `SECURITY-POLICY.md`).
