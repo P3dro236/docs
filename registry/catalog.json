@@ -1,5 +1,5 @@
 {
-  "count": 200,
+  "count": 351,
   "entries": [
     {
       "aliases": [],
@@ -414,17 +414,168 @@
       "kind": "area",
       "links": [
         "area.core",
+        "knowledge.ai.agents",
+        "knowledge.ai.caching",
+        "knowledge.ai.context",
+        "knowledge.ai.fallback",
+        "knowledge.ai.fine-tuning",
+        "knowledge.ai.local-models",
+        "knowledge.ai.model-evaluation",
         "knowledge.ai.prompting",
+        "knowledge.ai.rag",
+        "knowledge.ai.structured-output",
+        "knowledge.ai.tools",
+        "knowledge.architecture.cqrs",
+        "knowledge.architecture.ddd",
+        "knowledge.architecture.domain-model",
+        "knowledge.architecture.event-driven",
+        "knowledge.architecture.hexagonal",
         "knowledge.architecture.layered",
+        "knowledge.architecture.microservices",
+        "knowledge.architecture.mvc",
+        "knowledge.architecture.state-machines",
+        "knowledge.architecture.vertical-slice",
+        "knowledge.backend.graphql",
+        "knowledge.backend.local-first",
+        "knowledge.backend.modular-services",
+        "knowledge.backend.pagination",
+        "knowledge.backend.queues",
+        "knowledge.backend.resilience",
+        "knowledge.backend.rest",
+        "knowledge.backend.rpc",
+        "knowledge.backend.websockets",
+        "knowledge.collaboration.conflict-resolution",
         "knowledge.collaboration.handoff",
+        "knowledge.collaboration.integration",
+        "knowledge.collaboration.model-selection",
+        "knowledge.collaboration.task-graph",
+        "knowledge.data.caching",
+        "knowledge.data.chen",
+        "knowledge.data.columnar",
+        "knowledge.data.conceptual-model",
+        "knowledge.data.concurrency",
+        "knowledge.data.document",
+        "knowledge.data.indexing",
+        "knowledge.data.migrations",
+        "knowledge.data.mysql",
+        "knowledge.data.object-storage",
+        "knowledge.data.orm",
+        "knowledge.data.postgres",
+        "knowledge.data.relational",
+        "knowledge.data.retention",
+        "knowledge.data.sqlite",
+        "knowledge.data.transactions",
+        "knowledge.design.accessibility",
+        "knowledge.design.color",
+        "knowledge.design.motion",
+        "knowledge.design.reduced-motion",
+        "knowledge.design.responsive",
+        "knowledge.design.spacing",
+        "knowledge.design.svg",
+        "knowledge.design.tokens",
+        "knowledge.design.typography",
+        "knowledge.design.webgl",
+        "knowledge.engineering.aha",
+        "knowledge.engineering.design-patterns",
+        "knowledge.engineering.functional",
         "knowledge.engineering.kiss",
         "knowledge.engineering.refactoring",
         "knowledge.engineering.solid",
+        "knowledge.frontend.angular",
+        "knowledge.frontend.forms",
+        "knowledge.frontend.html",
+        "knowledge.frontend.localization",
+        "knowledge.frontend.nextjs",
+        "knowledge.frontend.performance",
+        "knowledge.frontend.react",
+        "knowledge.frontend.rendering",
+        "knowledge.frontend.vue",
+        "knowledge.languages.c",
+        "knowledge.languages.csharp",
+        "knowledge.languages.go",
+        "knowledge.languages.java",
+        "knowledge.languages.javascript",
+        "knowledge.languages.lua",
+        "knowledge.languages.php",
+        "knowledge.languages.python",
+        "knowledge.languages.r",
+        "knowledge.languages.rust",
+        "knowledge.languages.shell",
+        "knowledge.languages.sql",
+        "knowledge.languages.swift",
+        "knowledge.languages.typescript",
+        "knowledge.operations.aws",
+        "knowledge.operations.caddy",
+        "knowledge.operations.ci-cd",
+        "knowledge.operations.cloud",
+        "knowledge.operations.docker",
         "knowledge.operations.git",
+        "knowledge.operations.kubernetes",
+        "knowledge.operations.linux",
+        "knowledge.operations.monitoring",
+        "knowledge.operations.rollback",
+        "knowledge.operations.staging",
+        "knowledge.operations.terraform",
+        "knowledge.platforms.audio",
+        "knowledge.platforms.browser-extensions",
+        "knowledge.platforms.cli",
+        "knowledge.platforms.desktop",
+        "knowledge.platforms.distributed-systems",
+        "knowledge.platforms.embedded",
+        "knowledge.platforms.flutter",
+        "knowledge.platforms.games",
+        "knowledge.platforms.libraries",
+        "knowledge.platforms.mobile",
+        "knowledge.product.adr",
+        "knowledge.product.discovery",
+        "knowledge.product.prd",
+        "knowledge.product.roadmap",
+        "knowledge.product.seo",
+        "knowledge.product.user-stories",
+        "knowledge.products.ai-interface",
+        "knowledge.products.consumer",
+        "knowledge.products.dashboards",
+        "knowledge.products.developer-tools",
+        "knowledge.products.ecommerce",
+        "knowledge.products.education",
+        "knowledge.products.games",
+        "knowledge.products.landing-page",
+        "knowledge.quality.accessibility",
         "knowledge.quality.code-review",
+        "knowledge.quality.contracts",
+        "knowledge.quality.coverage",
         "knowledge.quality.debt",
+        "knowledge.quality.debugging",
+        "knowledge.quality.observability",
+        "knowledge.quality.performance",
         "knowledge.quality.regression",
+        "knowledge.quality.tdd",
+        "knowledge.security.authentication",
+        "knowledge.security.authorization",
+        "knowledge.security.backups",
+        "knowledge.security.cis",
+        "knowledge.security.containers",
+        "knowledge.security.cors",
         "knowledge.security.owasp-top-10",
+        "knowledge.security.privacy",
+        "knowledge.security.secrets",
+        "knowledge.security.sessions",
+        "knowledge.security.supply-chain",
+        "knowledge.security.threat-modeling",
+        "knowledge.styles.apple-inspired",
+        "knowledge.styles.bento",
+        "knowledge.styles.brutalism",
+        "knowledge.styles.developer-tools",
+        "knowledge.styles.minimalism",
+        "knowledge.styles.retro",
+        "knowledge.styles.saas",
+        "knowledge.ux.cognitive-load",
+        "knowledge.ux.fitts",
+        "knowledge.ux.gestalt",
+        "knowledge.ux.information-architecture",
+        "knowledge.ux.mental-models",
+        "knowledge.ux.microcopy",
+        "knowledge.ux.nielsen",
         "template.knowledge"
       ],
       "path": "knowledge/README.md",
@@ -2726,6 +2877,295 @@
     },
     {
       "aliases": [
+        "agent-harness",
+        "agentic-workflows",
+        "ai-agents",
+        "excessive-agency",
+        "knowledge.ai.harnesses",
+        "sandboxing"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "core.security-policy",
+        "knowledge.ai.prompting"
+      ],
+      "id": "knowledge.ai.agents",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.caching",
+        "knowledge.ai.context",
+        "knowledge.ai.model-evaluation",
+        "knowledge.ai.structured-output",
+        "knowledge.ai.tools",
+        "knowledge.collaboration.conflict-resolution",
+        "knowledge.collaboration.task-graph",
+        "knowledge.security.containers"
+      ],
+      "path": "knowledge/ai/agents-and-harnesses.md",
+      "related": [
+        "knowledge.ai.context",
+        "knowledge.ai.model-evaluation",
+        "knowledge.ai.tools",
+        "knowledge.collaboration.task-graph"
+      ],
+      "status": "active",
+      "tags": [
+        "agents",
+        "ai",
+        "harnesses",
+        "orchestration",
+        "security"
+      ],
+      "title": "AI Agents and Execution Harnesses: Bounded Loops, Sandboxing, and Reliability",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "ai-quotas",
+        "knowledge.ai.quotas",
+        "knowledge.ai.token-cost",
+        "kv-cache",
+        "llm-finops",
+        "prompt-caching",
+        "semantic-cache",
+        "token-cost"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "knowledge.ai.prompting",
+        "knowledge.operations.cloud"
+      ],
+      "id": "knowledge.ai.caching",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.context",
+        "knowledge.ai.model-evaluation",
+        "knowledge.operations.cloud"
+      ],
+      "path": "knowledge/ai/caching-quotas-and-token-cost.md",
+      "related": [
+        "knowledge.ai.context",
+        "knowledge.ai.fallback",
+        "knowledge.data.caching"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "caching",
+        "cost-optimization",
+        "quotas",
+        "token-cost"
+      ],
+      "title": "AI Prompt Caching, Quotas, Rate Limits, and Token Cost Engineering",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "ai-memory",
+        "compaction",
+        "context-rot",
+        "episodic-memory",
+        "knowledge.ai.context--context-engineering",
+        "knowledge.ai.memory",
+        "semantic-memory"
+      ],
+      "depends_on": [
+        "core.context-engineering",
+        "core.memory-policy",
+        "knowledge.ai.prompting"
+      ],
+      "id": "knowledge.ai.context",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.caching",
+        "knowledge.ai.rag",
+        "knowledge.collaboration.integration",
+        "knowledge.security.privacy"
+      ],
+      "path": "knowledge/ai/context-and-memory.md",
+      "related": [
+        "knowledge.ai.agents",
+        "knowledge.ai.caching",
+        "knowledge.ai.rag",
+        "knowledge.security.privacy"
+      ],
+      "status": "active",
+      "tags": [
+        "agents",
+        "ai",
+        "context",
+        "memory",
+        "reliability"
+      ],
+      "title": "Context Engineering, Compaction, and Multi-Tier AI Memory Systems",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "ai-fallback",
+        "degraded-mode",
+        "knowledge.ai.provider-adapters",
+        "knowledge.ai.routing",
+        "llm-gateway",
+        "llm-portability",
+        "model-routing",
+        "provider-adapters"
+      ],
+      "depends_on": [
+        "knowledge.ai.model-evaluation",
+        "knowledge.ai.prompting"
+      ],
+      "id": "knowledge.ai.fallback",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.caching",
+        "knowledge.ai.structured-output",
+        "knowledge.collaboration.model-selection"
+      ],
+      "path": "knowledge/ai/provider-adapters-routing-and-fallback.md",
+      "related": [
+        "knowledge.ai.caching",
+        "knowledge.ai.local-models",
+        "knowledge.collaboration.model-selection"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "fallback",
+        "provider-adapters",
+        "resilience",
+        "routing"
+      ],
+      "title": "Portable AI Provider Adapters, Model Routing, and Resilient Fallback",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "distillation",
+        "dpo",
+        "fine-tuning",
+        "lora",
+        "model-adaptation",
+        "qlora",
+        "sft"
+      ],
+      "depends_on": [
+        "knowledge.ai.model-evaluation",
+        "knowledge.ai.prompting"
+      ],
+      "id": "knowledge.ai.fine-tuning",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.local-models",
+        "knowledge.ai.model-evaluation",
+        "knowledge.ai.rag",
+        "knowledge.security.supply-chain"
+      ],
+      "path": "knowledge/ai/fine-tuning.md",
+      "related": [
+        "knowledge.ai.caching",
+        "knowledge.ai.local-models",
+        "knowledge.ai.rag"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "cost",
+        "fine-tuning",
+        "mlops",
+        "training"
+      ],
+      "title": "Fine-Tuning (SFT, LoRA/QLoRA, DPO/RL) vs. Prompting and RAG",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cpu-inference",
+        "gguf",
+        "gpu-vram",
+        "knowledge.ai.cpu",
+        "knowledge.ai.gpu",
+        "knowledge.ai.npu",
+        "local-llm",
+        "local-models",
+        "npu",
+        "onnx-runtime",
+        "quantization",
+        "safetensors",
+        "vllm"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.ai.fallback"
+      ],
+      "id": "knowledge.ai.local-models",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.fallback",
+        "knowledge.ai.fine-tuning",
+        "knowledge.security.supply-chain"
+      ],
+      "path": "knowledge/ai/local-models-and-hardware-acceleration.md",
+      "related": [
+        "knowledge.ai.caching",
+        "knowledge.ai.model-evaluation",
+        "knowledge.security.supply-chain"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "cpu",
+        "gpu",
+        "hardware",
+        "inference",
+        "local-models",
+        "npu"
+      ],
+      "title": "Local Model Inference and Hardware Execution Across CPU, GPU, and NPU",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "evals",
+        "genai-observability",
+        "knowledge.ai.tracing",
+        "llm-as-a-judge",
+        "llm-tracing",
+        "model-evaluation",
+        "otel-genai"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.ai.prompting",
+        "knowledge.operations.monitoring"
+      ],
+      "id": "knowledge.ai.model-evaluation",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.fallback",
+        "knowledge.ai.prompting",
+        "knowledge.operations.monitoring"
+      ],
+      "path": "knowledge/ai/model-evaluation-and-tracing.md",
+      "related": [
+        "knowledge.ai.agents",
+        "knowledge.ai.fallback",
+        "knowledge.ai.rag",
+        "knowledge.security.privacy"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "model-evaluation",
+        "observability",
+        "quality",
+        "tracing"
+      ],
+      "title": "Empirical AI Model Evaluation Harnesses and OpenTelemetry GenAI Tracing",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
         "prompt-design",
         "prompt-engineering",
         "prompting"
@@ -2757,6 +3197,321 @@
         "verification"
       ],
       "title": "Structured Prompt Engineering and Execution Integrity",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "chunking",
+        "embeddings",
+        "hybrid-search",
+        "knowledge.ai.embeddings",
+        "rag",
+        "reranking",
+        "retrieval-augmented-generation",
+        "rrf"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.ai.prompting",
+        "knowledge.data.columnar"
+      ],
+      "id": "knowledge.ai.rag",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.model-evaluation",
+        "knowledge.data.columnar",
+        "knowledge.security.privacy"
+      ],
+      "path": "knowledge/ai/rag-and-embeddings.md",
+      "related": [
+        "knowledge.ai.fine-tuning",
+        "knowledge.ai.model-evaluation",
+        "knowledge.data.postgres"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "embeddings",
+        "rag",
+        "retrieval",
+        "search"
+      ],
+      "title": "Retrieval-Augmented Generation (RAG), Embeddings, Chunking, and Hybrid Search",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "constrained-decoding",
+        "json-schema",
+        "knowledge.ai.streaming",
+        "sse-llm",
+        "streaming",
+        "structured-output",
+        "ttft"
+      ],
+      "depends_on": [
+        "knowledge.ai.prompting"
+      ],
+      "id": "knowledge.ai.structured-output",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.caching",
+        "knowledge.ai.prompting",
+        "knowledge.operations.caddy"
+      ],
+      "path": "knowledge/ai/structured-output-and-streaming.md",
+      "related": [
+        "knowledge.ai.caching",
+        "knowledge.ai.fallback",
+        "knowledge.operations.caddy"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "json-schema",
+        "latency",
+        "streaming",
+        "structured-output"
+      ],
+      "title": "Constrained Structured Outputs and Low-Latency Token/Event Streaming",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "function-calling",
+        "knowledge.ai.mcp",
+        "knowledge.ai.tools--mcp",
+        "llm-tools",
+        "model-context-protocol",
+        "tool-calling",
+        "tool-poisoning"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.ai.agents"
+      ],
+      "id": "knowledge.ai.tools",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.agents",
+        "knowledge.security.authorization",
+        "knowledge.security.sessions"
+      ],
+      "path": "knowledge/ai/tools-and-mcp.md",
+      "related": [
+        "knowledge.ai.structured-output",
+        "knowledge.security.authorization",
+        "knowledge.security.sessions"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "mcp",
+        "protocols",
+        "security",
+        "tools"
+      ],
+      "title": "LLM Tool Design and Model Context Protocol (MCP 2026-07-28)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cqrs",
+        "dual-write",
+        "event-sourcing",
+        "knowledge.architecture.event-sourcing",
+        "knowledge.architecture.outbox",
+        "outbox-pattern",
+        "projections",
+        "transactional-outbox",
+        "upcasting"
+      ],
+      "depends_on": [
+        "knowledge.architecture.ddd",
+        "knowledge.data.transactions"
+      ],
+      "id": "knowledge.architecture.cqrs",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.event-driven",
+        "knowledge.data.retention",
+        "knowledge.data.transactions",
+        "knowledge.security.privacy"
+      ],
+      "path": "knowledge/architecture/cqrs-event-sourcing-and-outbox.md",
+      "related": [
+        "knowledge.architecture.event-driven",
+        "knowledge.data.concurrency",
+        "knowledge.security.privacy"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "consistency",
+        "cqrs",
+        "event-sourcing",
+        "events",
+        "outbox"
+      ],
+      "title": "CQRS, Event Sourcing, and the Transactional Outbox Pattern",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "anti-corruption-layer",
+        "bounded-contexts",
+        "context-mapping",
+        "ddd",
+        "domain-driven-design",
+        "knowledge.architecture.bounded-contexts",
+        "ubiquitous-language"
+      ],
+      "depends_on": [
+        "knowledge.architecture.layered"
+      ],
+      "id": "knowledge.architecture.ddd",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.domain-model",
+        "knowledge.architecture.layered",
+        "knowledge.data.conceptual-model"
+      ],
+      "path": "knowledge/architecture/ddd-and-bounded-contexts.md",
+      "related": [
+        "knowledge.architecture.domain-model",
+        "knowledge.architecture.microservices",
+        "knowledge.data.conceptual-model"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "boundaries",
+        "bounded-contexts",
+        "ddd",
+        "domain-modeling"
+      ],
+      "title": "Domain-Driven Design (DDD), Subdomains, Bounded Contexts, and Context Mapping",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "aggregates",
+        "anemic-domain-model",
+        "domain-model",
+        "knowledge.architecture.transaction-script",
+        "transaction-script",
+        "value-objects"
+      ],
+      "depends_on": [
+        "knowledge.architecture.ddd",
+        "knowledge.data.transactions"
+      ],
+      "id": "knowledge.architecture.domain-model",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.cqrs",
+        "knowledge.architecture.state-machines",
+        "knowledge.architecture.vertical-slice",
+        "knowledge.data.concurrency"
+      ],
+      "path": "knowledge/architecture/domain-model-and-transaction-script.md",
+      "related": [
+        "knowledge.architecture.cqrs",
+        "knowledge.architecture.state-machines",
+        "knowledge.engineering.kiss"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "ddd",
+        "domain-model",
+        "tactical-design",
+        "transaction-script"
+      ],
+      "title": "Tactical Business Logic Patterns: Rich Domain Model vs. Transaction Script",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "asyncapi",
+        "choreography",
+        "cloudevents",
+        "compensating-transaction",
+        "eda",
+        "event-driven",
+        "knowledge.architecture.saga",
+        "orchestration",
+        "saga"
+      ],
+      "depends_on": [
+        "knowledge.architecture.cqrs",
+        "knowledge.data.concurrency"
+      ],
+      "id": "knowledge.architecture.event-driven",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.cqrs",
+        "knowledge.architecture.state-machines",
+        "knowledge.data.transactions",
+        "knowledge.operations.monitoring"
+      ],
+      "path": "knowledge/architecture/event-driven-and-sagas.md",
+      "related": [
+        "knowledge.architecture.microservices",
+        "knowledge.data.retention",
+        "knowledge.operations.monitoring"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "distributed-systems",
+        "event-driven",
+        "messaging",
+        "saga"
+      ],
+      "title": "Event-Driven Architecture (AsyncAPI 3.1 / CloudEvents) and the Saga Pattern",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "clean-boundaries",
+        "hexagonal",
+        "knowledge.architecture.hexagonal--dependency-inversion",
+        "knowledge.architecture.onion",
+        "knowledge.architecture.ports-and-adapters-alias",
+        "onion-architecture",
+        "ports-and-adapters"
+      ],
+      "depends_on": [
+        "knowledge.architecture.layered",
+        "knowledge.engineering.solid"
+      ],
+      "id": "knowledge.architecture.hexagonal",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.cqrs",
+        "knowledge.architecture.ddd",
+        "knowledge.architecture.layered",
+        "knowledge.architecture.vertical-slice",
+        "knowledge.collaboration.task-graph",
+        "knowledge.engineering.solid",
+        "knowledge.quality.regression"
+      ],
+      "path": "knowledge/architecture/hexagonal-and-onion.md",
+      "related": [
+        "knowledge.architecture.ddd",
+        "knowledge.architecture.vertical-slice",
+        "knowledge.data.orm"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "boundaries",
+        "hexagonal",
+        "onion",
+        "ports-and-adapters"
+      ],
+      "title": "Hexagonal (Ports and Adapters) and Onion Architecture",
       "version": "0.1.0"
     },
     {
@@ -2808,6 +3563,587 @@
     },
     {
       "aliases": [
+        "distributed-monolith",
+        "extensibility",
+        "faas",
+        "knowledge.architecture.plugin-based",
+        "knowledge.architecture.serverless",
+        "microkernel",
+        "microservices",
+        "plugin-based",
+        "serverless"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "knowledge.architecture.ddd",
+        "knowledge.architecture.layered"
+      ],
+      "id": "knowledge.architecture.microservices",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.event-driven",
+        "knowledge.architecture.layered",
+        "knowledge.operations.aws",
+        "knowledge.operations.cloud",
+        "knowledge.operations.kubernetes"
+      ],
+      "path": "knowledge/architecture/microservices-serverless-and-plugins.md",
+      "related": [
+        "knowledge.architecture.event-driven",
+        "knowledge.operations.cloud",
+        "knowledge.operations.kubernetes"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "microkernel",
+        "microservices",
+        "plugin-based",
+        "scalability",
+        "serverless"
+      ],
+      "title": "Microservices, Serverless Compute, and Plugin-Based (Microkernel) Architectures",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "flux",
+        "knowledge.architecture.flux",
+        "knowledge.architecture.mvi",
+        "knowledge.architecture.mvp",
+        "knowledge.architecture.mvvm",
+        "mvc",
+        "mvi",
+        "mvp",
+        "mvvm",
+        "udf",
+        "ui-architecture",
+        "unidirectional-data-flow"
+      ],
+      "depends_on": [
+        "knowledge.engineering.solid"
+      ],
+      "id": "knowledge.architecture.mvc",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.state-machines"
+      ],
+      "path": "knowledge/architecture/ui-presentation-architectures.md",
+      "related": [
+        "knowledge.architecture.hexagonal",
+        "knowledge.architecture.state-machines"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "flux",
+        "frontend",
+        "mvc",
+        "mvi",
+        "mvp",
+        "mvvm",
+        "ui"
+      ],
+      "title": "UI Presentation Architectures Compared: MVC, MVP, MVVM, MVI, and Flux",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "data-driven",
+        "data-oriented",
+        "dod",
+        "ecs",
+        "fsm",
+        "knowledge.architecture.data-driven",
+        "knowledge.architecture.data-oriented",
+        "scxml",
+        "soa",
+        "state-machines",
+        "statecharts",
+        "xstate"
+      ],
+      "depends_on": [
+        "knowledge.engineering.kiss"
+      ],
+      "id": "knowledge.architecture.state-machines",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.domain-model",
+        "knowledge.architecture.mvc",
+        "knowledge.security.authorization"
+      ],
+      "path": "knowledge/architecture/state-machines-and-data-oriented.md",
+      "related": [
+        "knowledge.architecture.domain-model",
+        "knowledge.architecture.mvc",
+        "knowledge.security.authorization"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "data-driven",
+        "data-oriented",
+        "performance",
+        "state-machines"
+      ],
+      "title": "Finite State Machines (Statecharts), Data-Driven Architecture, and Data-Oriented Design",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "knowledge.architecture.package-by-layer",
+        "package-by-feature",
+        "package-by-layer",
+        "screaming-architecture",
+        "vertical-slice",
+        "vsa"
+      ],
+      "depends_on": [
+        "knowledge.architecture.layered",
+        "knowledge.engineering.solid"
+      ],
+      "id": "knowledge.architecture.vertical-slice",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.cqrs",
+        "knowledge.architecture.hexagonal",
+        "knowledge.architecture.layered",
+        "knowledge.collaboration.task-graph",
+        "knowledge.engineering.refactoring"
+      ],
+      "path": "knowledge/architecture/vertical-slice-and-packaging.md",
+      "related": [
+        "knowledge.architecture.cqrs",
+        "knowledge.architecture.hexagonal",
+        "knowledge.collaboration.task-graph"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "modularity",
+        "package-by-layer",
+        "vertical-slice"
+      ],
+      "title": "Vertical Slice Architecture vs. Package-by-Layer Organization",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "bff-graph",
+        "dataloader",
+        "graphql",
+        "graphql-2026",
+        "oneof-input",
+        "persisted-queries"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.data.orm",
+        "knowledge.security.authorization"
+      ],
+      "id": "knowledge.backend.graphql",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.resilience",
+        "knowledge.data.orm",
+        "knowledge.security.authorization"
+      ],
+      "path": "knowledge/backend/graphql.md",
+      "related": [
+        "knowledge.backend.pagination",
+        "knowledge.backend.resilience",
+        "knowledge.backend.rest"
+      ],
+      "status": "active",
+      "tags": [
+        "api-design",
+        "backend",
+        "graphql",
+        "performance",
+        "security"
+      ],
+      "title": "GraphQL (September 2026 Spec): Schema Design, DataLoader Batching, and Production Security",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "automerge",
+        "crdt",
+        "hlc",
+        "knowledge.backend.offline-first",
+        "local-first",
+        "offline-first",
+        "opfs",
+        "powersync",
+        "sync-engine",
+        "yjs"
+      ],
+      "depends_on": [
+        "knowledge.data.retention",
+        "knowledge.data.sqlite"
+      ],
+      "id": "knowledge.backend.local-first",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.retention",
+        "knowledge.data.sqlite",
+        "knowledge.security.secrets"
+      ],
+      "path": "knowledge/backend/local-first-and-offline-first.md",
+      "related": [
+        "knowledge.backend.modular-services",
+        "knowledge.data.concurrency",
+        "knowledge.security.secrets"
+      ],
+      "status": "active",
+      "tags": [
+        "backend",
+        "crdt",
+        "local-first",
+        "offline-first",
+        "sqlite",
+        "sync"
+      ],
+      "title": "Local-First and Offline-First Backend & Sync Architecture",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "appwrite",
+        "baas",
+        "backend-topology",
+        "knowledge.backend.baas",
+        "knowledge.backend.serverless-backends",
+        "modular-services",
+        "pocketbase",
+        "serverless-backends",
+        "supabase"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.architecture.layered"
+      ],
+      "id": "knowledge.backend.modular-services",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.layered",
+        "knowledge.backend.local-first",
+        "knowledge.operations.aws",
+        "knowledge.operations.cloud"
+      ],
+      "path": "knowledge/backend/service-topologies-and-baas.md",
+      "related": [
+        "knowledge.architecture.microservices",
+        "knowledge.backend.local-first",
+        "knowledge.operations.cloud"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "baas",
+        "backend",
+        "modular-services",
+        "serverless-backends"
+      ],
+      "title": "Backend Topologies: Modular Services, Serverless Backends, and BaaS",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cursor-pagination",
+        "error-contracts",
+        "input-schemas",
+        "keyset-pagination",
+        "knowledge.backend.error-contracts",
+        "knowledge.backend.validation",
+        "pagination",
+        "problem-details",
+        "rfc-9457",
+        "validation"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.backend.rest",
+        "knowledge.data.indexing"
+      ],
+      "id": "knowledge.backend.pagination",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.rest",
+        "knowledge.data.indexing",
+        "knowledge.security.cors"
+      ],
+      "path": "knowledge/backend/error-contracts-validation-and-pagination.md",
+      "related": [
+        "knowledge.data.postgres",
+        "knowledge.security.authorization",
+        "knowledge.security.cors"
+      ],
+      "status": "active",
+      "tags": [
+        "api-design",
+        "backend",
+        "error-contracts",
+        "pagination",
+        "validation"
+      ],
+      "title": "HTTP Error Contracts (RFC 9457), Boundary Validation, and Cursor vs. Offset Pagination",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "background-jobs",
+        "dlq",
+        "hmac",
+        "job-queue",
+        "knowledge.backend.webhooks",
+        "queues",
+        "standard-webhooks",
+        "webhooks"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.architecture.cqrs",
+        "knowledge.data.concurrency"
+      ],
+      "id": "knowledge.backend.queues",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.cqrs",
+        "knowledge.backend.resilience",
+        "knowledge.data.postgres",
+        "knowledge.security.cors"
+      ],
+      "path": "knowledge/backend/queues-and-webhooks.md",
+      "related": [
+        "knowledge.backend.resilience",
+        "knowledge.operations.monitoring",
+        "knowledge.security.cors"
+      ],
+      "status": "active",
+      "tags": [
+        "async",
+        "backend",
+        "queues",
+        "reliability",
+        "security",
+        "webhooks"
+      ],
+      "title": "Durable Background Queues and Production Webhooks (Inbound & Outbound)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "bulkhead",
+        "circuit-breaker",
+        "gcra",
+        "jitter",
+        "knowledge.backend.rate-limits",
+        "knowledge.backend.retries",
+        "load-shedding",
+        "rate-limits",
+        "resilience",
+        "retries",
+        "timeouts",
+        "token-bucket"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.backend.rest",
+        "knowledge.data.concurrency"
+      ],
+      "id": "knowledge.backend.resilience",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.caching",
+        "knowledge.data.concurrency",
+        "knowledge.operations.monitoring"
+      ],
+      "path": "knowledge/backend/resilience-retries-and-rate-limits.md",
+      "related": [
+        "knowledge.ai.fallback",
+        "knowledge.operations.monitoring",
+        "knowledge.security.authentication"
+      ],
+      "status": "active",
+      "tags": [
+        "backend",
+        "rate-limits",
+        "reliability",
+        "resilience",
+        "retries",
+        "security"
+      ],
+      "title": "Backend Resilience, Safe Retries with Jitter, and Rate Limiting (GCRA / Token Bucket)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "api-versioning",
+        "http-api",
+        "knowledge.backend.api-versioning",
+        "knowledge.backend.openapi",
+        "openapi",
+        "openapi-3-2",
+        "rest",
+        "rfc-9110",
+        "rfc-9745",
+        "sunset"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.authorization",
+        "knowledge.security.cors"
+      ],
+      "id": "knowledge.backend.rest",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.modular-services",
+        "knowledge.backend.pagination",
+        "knowledge.backend.rpc",
+        "knowledge.collaboration.task-graph",
+        "knowledge.security.cors"
+      ],
+      "path": "knowledge/backend/rest-and-openapi.md",
+      "related": [
+        "knowledge.backend.pagination",
+        "knowledge.backend.rpc",
+        "knowledge.data.concurrency"
+      ],
+      "status": "active",
+      "tags": [
+        "api-versioning",
+        "backend",
+        "contracts",
+        "http",
+        "openapi",
+        "rest"
+      ],
+      "title": "RESTful HTTP Semantics (RFC 9110), OpenAPI 3.2 Contracts, and API Versioning",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "connectrpc",
+        "grpc",
+        "ipc",
+        "json-rpc",
+        "knowledge.backend.grpc",
+        "knowledge.backend.ipc",
+        "named-pipes",
+        "protobuf",
+        "rpc",
+        "trpc",
+        "unix-domain-sockets"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.backend.rest"
+      ],
+      "id": "knowledge.backend.rpc",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.tools",
+        "knowledge.backend.resilience",
+        "knowledge.backend.rest"
+      ],
+      "path": "knowledge/backend/rpc-grpc-and-ipc.md",
+      "related": [
+        "knowledge.ai.tools",
+        "knowledge.architecture.microservices",
+        "knowledge.backend.resilience"
+      ],
+      "status": "active",
+      "tags": [
+        "backend",
+        "grpc",
+        "ipc",
+        "performance",
+        "protocols",
+        "rpc"
+      ],
+      "title": "Action RPC (JSON-RPC / Connect / tRPC), gRPC (Protobuf), and Local IPC",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "eventsource",
+        "knowledge.backend.mqtt",
+        "knowledge.backend.sse",
+        "mqtt",
+        "mqtt-5",
+        "realtime",
+        "rfc-6455",
+        "server-sent-events",
+        "sse",
+        "websockets"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.operations.caddy",
+        "knowledge.security.sessions"
+      ],
+      "id": "knowledge.backend.websockets",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.structured-output",
+        "knowledge.operations.caddy",
+        "knowledge.security.secrets"
+      ],
+      "path": "knowledge/backend/realtime-websockets-sse-and-mqtt.md",
+      "related": [
+        "knowledge.ai.structured-output",
+        "knowledge.backend.queues",
+        "knowledge.backend.resilience"
+      ],
+      "status": "active",
+      "tags": [
+        "backend",
+        "mqtt",
+        "realtime",
+        "sse",
+        "streaming",
+        "websockets"
+      ],
+      "title": "Realtime Transport Protocols: WebSockets (RFC 6455), Server-Sent Events (SSE), and MQTT 5.0",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "arbitration",
+        "conflict-resolution",
+        "dispute-resolution",
+        "escalation",
+        "knowledge.collaboration.conflict-resolution--approval-gates",
+        "knowledge.collaboration.escalation"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "core.orchestration-policy"
+      ],
+      "id": "knowledge.collaboration.conflict-resolution",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.collaboration.integration",
+        "knowledge.quality.code-review"
+      ],
+      "path": "knowledge/collaboration/conflict-resolution-and-escalation.md",
+      "related": [
+        "knowledge.collaboration.integration",
+        "knowledge.quality.code-review"
+      ],
+      "status": "active",
+      "tags": [
+        "collaboration",
+        "conflict-resolution",
+        "escalation",
+        "governance"
+      ],
+      "title": "Technical Conflict Resolution, Arbitration, and Human Escalation Protocols",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
         "agent-delegation",
         "agent-handoff",
         "knowledge.collaboration.delegation",
@@ -2827,6 +4163,10 @@
         "core.orchestration-policy",
         "integration.obsidian",
         "knowledge.ai.prompting",
+        "knowledge.collaboration.conflict-resolution",
+        "knowledge.collaboration.integration",
+        "knowledge.collaboration.model-selection",
+        "knowledge.collaboration.task-graph",
         "knowledge.operations.git",
         "knowledge.quality.code-review",
         "template.checkpoint"
@@ -2851,6 +4191,1278 @@
         "multi-agent"
       ],
       "title": "Multi-Agent Role Delegation, Workspace Isolation, and Cross-Tool Handoff",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "checkpoints",
+        "context-recovery",
+        "handoff-state",
+        "integration-gate",
+        "knowledge.collaboration.checkpoints",
+        "staged-merge"
+      ],
+      "depends_on": [
+        "core.orchestration-policy",
+        "knowledge.collaboration.task-graph"
+      ],
+      "id": "knowledge.collaboration.integration",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.collaboration.conflict-resolution",
+        "knowledge.collaboration.task-graph"
+      ],
+      "path": "knowledge/collaboration/integration-and-checkpoints.md",
+      "related": [
+        "knowledge.collaboration.conflict-resolution",
+        "knowledge.operations.git",
+        "knowledge.quality.code-review"
+      ],
+      "status": "active",
+      "tags": [
+        "checkpoints",
+        "collaboration",
+        "integration",
+        "verification"
+      ],
+      "title": "Staged Integration Gates and Durable Session Checkpoints",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "agent-model-routing",
+        "model-selection",
+        "model-tiering"
+      ],
+      "depends_on": [
+        "core.orchestration-policy"
+      ],
+      "id": "knowledge.collaboration.model-selection",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.collaboration.task-graph"
+      ],
+      "path": "knowledge/collaboration/model-selection.md",
+      "related": [
+        "knowledge.ai.prompting",
+        "knowledge.collaboration.conflict-resolution",
+        "knowledge.collaboration.task-graph"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "collaboration",
+        "cost",
+        "model-selection",
+        "quality"
+      ],
+      "title": "Capability-Tiered Model Selection for Multi-Agent Engineering Workflows",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "dag",
+        "knowledge.collaboration.ownership",
+        "knowledge.collaboration.parallelism",
+        "knowledge.collaboration.task-graph--file-ownership",
+        "multi-agent-scheduling",
+        "parallelism",
+        "task-graph"
+      ],
+      "depends_on": [
+        "core.orchestration-policy",
+        "knowledge.collaboration.handoff"
+      ],
+      "id": "knowledge.collaboration.task-graph",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.collaboration.handoff",
+        "knowledge.collaboration.integration",
+        "knowledge.operations.git"
+      ],
+      "path": "knowledge/collaboration/task-graph-and-parallelism.md",
+      "related": [
+        "knowledge.collaboration.integration",
+        "knowledge.operations.git"
+      ],
+      "status": "active",
+      "tags": [
+        "collaboration",
+        "multi-agent",
+        "ownership",
+        "parallelism",
+        "task-graph"
+      ],
+      "title": "Task Graphs, Bounded Parallelism, and File Ownership in Multi-Agent Delivery",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cache-aside",
+        "caching",
+        "dynamodb",
+        "in-memory",
+        "key-value",
+        "knowledge.data.in-memory",
+        "knowledge.data.key-value",
+        "redis",
+        "stampede",
+        "valkey"
+      ],
+      "depends_on": [
+        "knowledge.data.relational"
+      ],
+      "id": "knowledge.data.caching",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.indexing",
+        "knowledge.security.secrets"
+      ],
+      "path": "knowledge/data/caching-in-memory-and-key-value.md",
+      "related": [
+        "knowledge.data.indexing",
+        "knowledge.data.postgres",
+        "knowledge.security.secrets"
+      ],
+      "status": "active",
+      "tags": [
+        "caching",
+        "data",
+        "in-memory",
+        "key-value",
+        "performance"
+      ],
+      "title": "Caching Strategies, In-Memory Data Stores, and Key-Value Engines (Valkey 9.2 / Redis)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "chen",
+        "crows-foot",
+        "dbml",
+        "erd",
+        "knowledge.data.crow-foot",
+        "knowledge.data.dbml",
+        "knowledge.data.mermaid",
+        "knowledge.data.uml",
+        "mermaid-er",
+        "schema-diagrams",
+        "uml-data"
+      ],
+      "depends_on": [
+        "knowledge.data.conceptual-model"
+      ],
+      "id": "knowledge.data.chen",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.conceptual-model",
+        "knowledge.data.migrations"
+      ],
+      "path": "knowledge/data/er-notations-and-schema-diagrams.md",
+      "related": [
+        "knowledge.data.migrations",
+        "knowledge.data.relational"
+      ],
+      "status": "active",
+      "tags": [
+        "chen",
+        "crow-foot",
+        "data",
+        "dbml",
+        "diagrams",
+        "mermaid",
+        "uml"
+      ],
+      "title": "ER Modeling Notations and Diagram-as-Code: Chen, Crow's Foot, UML, Mermaid, and DBML",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "clickhouse",
+        "columnar",
+        "duckdb",
+        "graph-db",
+        "hnsw",
+        "knowledge.data.graph",
+        "knowledge.data.time-series",
+        "knowledge.data.vector",
+        "neo4j",
+        "olap",
+        "parquet",
+        "pgvector",
+        "time-series",
+        "timescaledb",
+        "vector-db"
+      ],
+      "depends_on": [
+        "knowledge.data.postgres",
+        "knowledge.data.relational"
+      ],
+      "id": "knowledge.data.columnar",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.object-storage",
+        "knowledge.data.postgres",
+        "knowledge.security.privacy"
+      ],
+      "path": "knowledge/data/analytical-time-series-graph-and-vector.md",
+      "related": [
+        "knowledge.data.indexing",
+        "knowledge.data.object-storage"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "analytics",
+        "columnar",
+        "data",
+        "graph",
+        "time-series",
+        "vector"
+      ],
+      "title": "Specialist Storage Engines: Columnar (OLAP), Time-Series, Graph, and Vector Search",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "conceptual-model",
+        "data-dictionary",
+        "data-modeling",
+        "knowledge.data.dictionary",
+        "knowledge.data.logical-model",
+        "knowledge.data.physical-model",
+        "logical-model",
+        "physical-model",
+        "three-schema"
+      ],
+      "depends_on": [
+        "core.quality-policy"
+      ],
+      "id": "knowledge.data.conceptual-model",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.chen",
+        "knowledge.data.indexing",
+        "knowledge.data.relational",
+        "knowledge.security.privacy"
+      ],
+      "path": "knowledge/data/modeling-levels-and-dictionary.md",
+      "related": [
+        "knowledge.data.chen",
+        "knowledge.data.migrations",
+        "knowledge.data.relational"
+      ],
+      "status": "active",
+      "tags": [
+        "conceptual-model",
+        "data",
+        "dictionary",
+        "logical-model",
+        "modeling",
+        "physical-model"
+      ],
+      "title": "Conceptual, Logical, and Physical Data Modeling and Data Dictionaries",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "concurrency",
+        "deadlocks",
+        "idempotency",
+        "knowledge.data.idempotency",
+        "knowledge.data.locks",
+        "locks",
+        "occ",
+        "optimistic-locking",
+        "pcc",
+        "pessimistic-locking"
+      ],
+      "depends_on": [
+        "knowledge.data.transactions"
+      ],
+      "id": "knowledge.data.concurrency",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.transactions",
+        "knowledge.security.authorization"
+      ],
+      "path": "knowledge/data/concurrency-locks-and-idempotency.md",
+      "related": [
+        "knowledge.data.postgres",
+        "knowledge.security.authorization"
+      ],
+      "status": "active",
+      "tags": [
+        "concurrency",
+        "data",
+        "idempotency",
+        "locks",
+        "reliability"
+      ],
+      "title": "Concurrency Control (OCC vs. PCC), Database Locking, and Idempotency Keys",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "bson",
+        "document-db",
+        "firebase",
+        "firestore",
+        "knowledge.data.firebase",
+        "knowledge.data.mongodb",
+        "mongodb",
+        "nosql"
+      ],
+      "depends_on": [
+        "knowledge.data.relational"
+      ],
+      "id": "knowledge.data.document",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.postgres",
+        "knowledge.data.relational",
+        "knowledge.security.authorization"
+      ],
+      "path": "knowledge/data/document-mongodb-and-firebase.md",
+      "related": [
+        "knowledge.data.postgres",
+        "knowledge.security.authorization"
+      ],
+      "status": "active",
+      "tags": [
+        "data",
+        "document",
+        "firebase",
+        "mongodb",
+        "nosql"
+      ],
+      "title": "Document Databases: Aggregate Modeling, MongoDB 9.0, and Firebase Firestore",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "b-tree",
+        "brin",
+        "composite-index",
+        "covering-index",
+        "explain-analyze",
+        "gin",
+        "indexing",
+        "partial-index"
+      ],
+      "depends_on": [
+        "knowledge.data.relational"
+      ],
+      "id": "knowledge.data.indexing",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.migrations",
+        "knowledge.data.orm"
+      ],
+      "path": "knowledge/data/indexing.md",
+      "related": [
+        "knowledge.data.orm",
+        "knowledge.data.postgres"
+      ],
+      "status": "active",
+      "tags": [
+        "data",
+        "indexing",
+        "performance",
+        "query-tuning",
+        "sql"
+      ],
+      "title": "Database Indexing Strategies: B-Tree, Composite Order, Covering, Partial, GIN/GiST, and BRIN",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "expand-contract",
+        "fixtures",
+        "knowledge.data.seeds",
+        "lock-timeout",
+        "migrations",
+        "seeds",
+        "zero-downtime-ddl"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "knowledge.data.relational"
+      ],
+      "id": "knowledge.data.migrations",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.indexing",
+        "knowledge.data.postgres",
+        "knowledge.security.backups"
+      ],
+      "path": "knowledge/data/migrations-and-seeds.md",
+      "related": [
+        "knowledge.data.indexing",
+        "knowledge.data.postgres",
+        "knowledge.security.backups"
+      ],
+      "status": "active",
+      "tags": [
+        "data",
+        "migrations",
+        "recovery",
+        "schema-evolution",
+        "seeds"
+      ],
+      "title": "Zero-Downtime Database Migrations (Expand-Contract) and Deterministic Seeding",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "innodb",
+        "knowledge.data.sql-server",
+        "mssql",
+        "mysql",
+        "sql-server",
+        "tsql"
+      ],
+      "depends_on": [
+        "knowledge.data.relational"
+      ],
+      "id": "knowledge.data.mysql",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.indexing",
+        "knowledge.data.migrations",
+        "knowledge.data.postgres",
+        "knowledge.data.transactions"
+      ],
+      "path": "knowledge/data/mysql-and-sql-server.md",
+      "related": [
+        "knowledge.data.indexing",
+        "knowledge.data.postgres",
+        "knowledge.data.transactions"
+      ],
+      "status": "active",
+      "tags": [
+        "data",
+        "mysql",
+        "relational",
+        "sql",
+        "sql-server"
+      ],
+      "title": "MySQL (9.7 / 8.4 LTS) and Microsoft SQL Server (2025) Engineering Guide",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "csv",
+        "flat-files",
+        "jsonl",
+        "knowledge.data.flat-files",
+        "knowledge.data.object-storage--parquet",
+        "minio",
+        "ndjson",
+        "object-storage",
+        "presigned-urls",
+        "r2",
+        "s3"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.cors"
+      ],
+      "id": "knowledge.data.object-storage",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.columnar",
+        "knowledge.data.postgres",
+        "knowledge.data.sqlite",
+        "knowledge.security.backups",
+        "knowledge.security.cors"
+      ],
+      "path": "knowledge/data/object-storage-and-flat-files.md",
+      "related": [
+        "knowledge.data.columnar",
+        "knowledge.data.retention",
+        "knowledge.security.backups"
+      ],
+      "status": "active",
+      "tags": [
+        "blobs",
+        "data",
+        "flat-files",
+        "object-storage",
+        "storage"
+      ],
+      "title": "Object Storage (S3-Compatible) and Structured Flat Files (Parquet, JSONL, CSV, SQLite)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "drizzle",
+        "knowledge.data.n-plus-one",
+        "knowledge.data.orm--dataloader",
+        "knowledge.data.query-builder",
+        "knowledge.data.raw-sql",
+        "kysely",
+        "n-plus-one",
+        "orm",
+        "query-builder",
+        "raw-sql",
+        "sqlc"
+      ],
+      "depends_on": [
+        "knowledge.data.relational",
+        "knowledge.security.cors"
+      ],
+      "id": "knowledge.data.orm",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.indexing",
+        "knowledge.security.cors"
+      ],
+      "path": "knowledge/data/query-access-and-n-plus-one.md",
+      "related": [
+        "knowledge.data.indexing",
+        "knowledge.data.transactions"
+      ],
+      "status": "active",
+      "tags": [
+        "data",
+        "n-plus-one",
+        "orm",
+        "performance",
+        "query-builder",
+        "raw-sql"
+      ],
+      "title": "Data Access Layers: Raw SQL, Query Builders, ORMs, and N+1 Query Elimination",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "autovacuum",
+        "jsonb",
+        "mvcc",
+        "pg",
+        "pgbouncer",
+        "postgres",
+        "postgresql",
+        "rls"
+      ],
+      "depends_on": [
+        "knowledge.data.relational",
+        "knowledge.data.transactions"
+      ],
+      "id": "knowledge.data.postgres",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.columnar",
+        "knowledge.data.indexing",
+        "knowledge.data.migrations",
+        "knowledge.data.sqlite",
+        "knowledge.security.backups"
+      ],
+      "path": "knowledge/data/postgres.md",
+      "related": [
+        "knowledge.data.columnar",
+        "knowledge.data.indexing",
+        "knowledge.data.migrations",
+        "knowledge.security.backups"
+      ],
+      "status": "active",
+      "tags": [
+        "data",
+        "oltp",
+        "postgres",
+        "relational",
+        "sql"
+      ],
+      "title": "PostgreSQL Engineering: Storage, MVCC, Connection Pooling, Partitioning, and Extensions",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "3nf",
+        "bcnf",
+        "constraints",
+        "denormalization",
+        "foreign-keys",
+        "knowledge.data.constraints",
+        "knowledge.data.denormalization",
+        "knowledge.data.normalization",
+        "normalization",
+        "rdbms",
+        "relational"
+      ],
+      "depends_on": [
+        "knowledge.data.conceptual-model"
+      ],
+      "id": "knowledge.data.relational",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.columnar",
+        "knowledge.data.indexing",
+        "knowledge.data.object-storage",
+        "knowledge.data.postgres",
+        "knowledge.data.transactions"
+      ],
+      "path": "knowledge/data/relational-normalization-and-constraints.md",
+      "related": [
+        "knowledge.data.indexing",
+        "knowledge.data.postgres",
+        "knowledge.data.transactions"
+      ],
+      "status": "active",
+      "tags": [
+        "constraints",
+        "data",
+        "denormalization",
+        "integrity",
+        "normalization",
+        "relational"
+      ],
+      "title": "Relational Theory, Normalization (1NF–BCNF), Controlled Denormalization, and Integrity Constraints",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "archival",
+        "cdc",
+        "data-sync",
+        "debezium",
+        "knowledge.data.retention--crdt",
+        "knowledge.data.retention--hlc",
+        "knowledge.data.sync",
+        "retention",
+        "ttl"
+      ],
+      "depends_on": [
+        "knowledge.data.relational",
+        "knowledge.security.privacy"
+      ],
+      "id": "knowledge.data.retention",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.object-storage",
+        "knowledge.data.sqlite",
+        "knowledge.security.privacy"
+      ],
+      "path": "knowledge/data/retention-and-sync.md",
+      "related": [
+        "knowledge.data.object-storage",
+        "knowledge.data.postgres",
+        "knowledge.data.sqlite"
+      ],
+      "status": "active",
+      "tags": [
+        "compliance",
+        "data",
+        "lifecycle",
+        "retention",
+        "sync"
+      ],
+      "title": "Data Retention Lifecycles, Archival, and Multi-Device / Multi-Store Synchronization",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "embedded-db",
+        "knowledge.data.embedded",
+        "litestream",
+        "local-db",
+        "sqlite",
+        "sqlite3",
+        "wal"
+      ],
+      "depends_on": [
+        "knowledge.data.relational"
+      ],
+      "id": "knowledge.data.sqlite",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.postgres",
+        "knowledge.data.retention"
+      ],
+      "path": "knowledge/data/sqlite-and-embedded.md",
+      "related": [
+        "knowledge.data.columnar",
+        "knowledge.data.postgres",
+        "knowledge.data.retention"
+      ],
+      "status": "active",
+      "tags": [
+        "data",
+        "embedded",
+        "local-first",
+        "relational",
+        "sqlite"
+      ],
+      "title": "SQLite (3.55) and Embedded Databases for Local-First, Edge, and Single-Node Apps",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "acid",
+        "isolation-levels",
+        "knowledge.data.isolation",
+        "read-committed",
+        "repeatable-read",
+        "serializable",
+        "transactions",
+        "write-skew"
+      ],
+      "depends_on": [
+        "knowledge.data.relational"
+      ],
+      "id": "knowledge.data.transactions",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.concurrency",
+        "knowledge.data.postgres"
+      ],
+      "path": "knowledge/data/transactions-and-isolation.md",
+      "related": [
+        "knowledge.data.concurrency",
+        "knowledge.data.mysql",
+        "knowledge.data.postgres"
+      ],
+      "status": "active",
+      "tags": [
+        "acid",
+        "consistency",
+        "data",
+        "isolation",
+        "transactions"
+      ],
+      "title": "ACID Transactions and SQL Isolation Levels (Read Committed, Snapshot/RR, Serializable)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "a11y",
+        "accessibility",
+        "aria",
+        "focus-visible",
+        "target-size",
+        "wcag",
+        "wcag-2-2",
+        "wcag-aa"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.tokens"
+      ],
+      "id": "knowledge.design.accessibility",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.reduced-motion",
+        "knowledge.design.tokens"
+      ],
+      "path": "knowledge/design/accessibility.md",
+      "related": [
+        "knowledge.design.color",
+        "knowledge.design.reduced-motion",
+        "knowledge.design.responsive"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "compliance",
+        "design",
+        "inclusive-design",
+        "wcag-2-2"
+      ],
+      "title": "Accessible Visual & Interaction Design (W3C WCAG 2.2 AA & EN 301 549)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "branding",
+        "color",
+        "contrast",
+        "css-color-4",
+        "knowledge.design.branding",
+        "oklch",
+        "palette",
+        "visual-identity"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.tokens"
+      ],
+      "id": "knowledge.design.color",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.design.tokens",
+        "knowledge.design.typography"
+      ],
+      "path": "knowledge/design/color-and-branding.md",
+      "related": [
+        "knowledge.design.accessibility",
+        "knowledge.design.typography"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "branding",
+        "color",
+        "design",
+        "tokens"
+      ],
+      "title": "Color Systems (OKLCH / CSS Color 4) and Task-First Brand Expression",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "animation",
+        "cubic-bezier",
+        "easing",
+        "knowledge.design.easing",
+        "knowledge.design.transitions",
+        "motion",
+        "springs",
+        "transitions",
+        "view-transitions"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.tokens"
+      ],
+      "id": "knowledge.design.motion",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.design.reduced-motion",
+        "knowledge.design.tokens"
+      ],
+      "path": "knowledge/design/motion-easing-and-transitions.md",
+      "related": [
+        "knowledge.design.accessibility",
+        "knowledge.design.reduced-motion",
+        "knowledge.design.responsive"
+      ],
+      "status": "active",
+      "tags": [
+        "design",
+        "easing",
+        "motion",
+        "performance",
+        "transitions",
+        "ux"
+      ],
+      "title": "Purposeful UI Motion, Easing Curves, and Transitions (View Transitions API)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "gestures",
+        "knowledge.design.gestures",
+        "knowledge.design.scroll",
+        "prefers-reduced-motion",
+        "reduced-motion",
+        "scroll",
+        "scroll-driven-animations",
+        "scroll-snap",
+        "touch-action"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.accessibility",
+        "knowledge.design.motion"
+      ],
+      "id": "knowledge.design.reduced-motion",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.design.motion",
+        "knowledge.design.webgl"
+      ],
+      "path": "knowledge/design/reduced-motion-scroll-and-gestures.md",
+      "related": [
+        "knowledge.design.motion",
+        "knowledge.design.responsive"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "design",
+        "gestures",
+        "mobile-web",
+        "reduced-motion",
+        "scroll"
+      ],
+      "title": "Reduced Motion, Scroll-Driven Interactions (Baseline 2026), and Accessible Touch Gestures",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "components",
+        "container-queries",
+        "design-system",
+        "headless-ui",
+        "knowledge.design.components",
+        "knowledge.design.responsive--composition",
+        "mobile-first",
+        "responsive"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.spacing",
+        "knowledge.design.tokens"
+      ],
+      "id": "knowledge.design.responsive",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.design.spacing",
+        "knowledge.design.tokens"
+      ],
+      "path": "knowledge/design/responsive-and-components.md",
+      "related": [
+        "knowledge.design.accessibility",
+        "knowledge.design.reduced-motion"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "components",
+        "design",
+        "mobile-web",
+        "responsive"
+      ],
+      "title": "Responsive Web Design (Container Queries) and Accessible Component Architecture",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "4pt-grid",
+        "8pt-grid",
+        "css-grid",
+        "density",
+        "grids",
+        "knowledge.design.density",
+        "knowledge.design.grids",
+        "spacing",
+        "subgrid",
+        "whitespace"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.tokens"
+      ],
+      "id": "knowledge.design.spacing",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.responsive",
+        "knowledge.design.typography"
+      ],
+      "path": "knowledge/design/spacing-density-and-grids.md",
+      "related": [
+        "knowledge.design.accessibility",
+        "knowledge.design.responsive",
+        "knowledge.design.typography"
+      ],
+      "status": "active",
+      "tags": [
+        "density",
+        "design",
+        "grids",
+        "layout",
+        "spacing"
+      ],
+      "title": "Spatial Systems, Task-Matched Density, and Modern CSS Grids / Subgrid",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "2d-canvas",
+        "canvas",
+        "hidpi",
+        "icon-sprites",
+        "knowledge.design.canvas",
+        "offscreencanvas",
+        "svg",
+        "svgo",
+        "vector-graphics"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "core.security-policy",
+        "knowledge.design.accessibility"
+      ],
+      "id": "knowledge.design.svg",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.design.tokens",
+        "knowledge.design.webgl",
+        "knowledge.security.cors"
+      ],
+      "path": "knowledge/design/svg-and-canvas.md",
+      "related": [
+        "knowledge.design.color",
+        "knowledge.design.webgl",
+        "knowledge.security.cors"
+      ],
+      "status": "active",
+      "tags": [
+        "canvas",
+        "design",
+        "graphics",
+        "performance",
+        "security",
+        "svg"
+      ],
+      "title": "Vector Graphics (SVG) and 2D Immediate-Mode Rendering (HTML Canvas)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "color-scheme",
+        "dark-mode",
+        "design-tokens",
+        "dtcg",
+        "knowledge.design.themes",
+        "light-dark",
+        "style-dictionary",
+        "themes"
+      ],
+      "depends_on": [
+        "core.design-policy"
+      ],
+      "id": "knowledge.design.tokens",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.design.color",
+        "knowledge.design.responsive"
+      ],
+      "path": "knowledge/design/tokens-and-themes.md",
+      "related": [
+        "knowledge.design.accessibility",
+        "knowledge.design.color",
+        "knowledge.design.responsive"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "design",
+        "design-system",
+        "themes",
+        "tokens"
+      ],
+      "title": "Design Tokens (DTCG 2025.10) and Multi-Mode Theming (Light, Dark, System, High-Contrast)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "knowledge.design.hierarchy",
+        "scanability",
+        "tabular-nums",
+        "type-scale",
+        "typography",
+        "variable-fonts",
+        "visual-hierarchy"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.tokens"
+      ],
+      "id": "knowledge.design.typography",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.design.spacing"
+      ],
+      "path": "knowledge/design/typography-and-hierarchy.md",
+      "related": [
+        "knowledge.design.accessibility",
+        "knowledge.design.responsive",
+        "knowledge.design.spacing"
+      ],
+      "status": "active",
+      "tags": [
+        "design",
+        "hierarchy",
+        "performance",
+        "readability",
+        "typography"
+      ],
+      "title": "Typography Engineering and Visual Hierarchy",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "3d",
+        "gallery",
+        "gltf",
+        "knowledge.design.3d",
+        "knowledge.design.gallery",
+        "lightbox",
+        "responsive-images",
+        "threejs",
+        "webgl",
+        "webgl2",
+        "webgpu"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.accessibility",
+        "knowledge.design.reduced-motion"
+      ],
+      "id": "knowledge.design.webgl",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.design.reduced-motion",
+        "knowledge.design.svg"
+      ],
+      "path": "knowledge/design/webgl-3d-and-gallery.md",
+      "related": [
+        "knowledge.design.responsive",
+        "knowledge.design.svg",
+        "knowledge.platforms.games"
+      ],
+      "status": "active",
+      "tags": [
+        "3d",
+        "design",
+        "gallery",
+        "media",
+        "performance",
+        "webgl",
+        "webgpu"
+      ],
+      "title": "GPU Graphics (WebGPU / WebGL2), Interactive 3D Design, and Accessible Media Galleries",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "aha",
+        "avoid-hasty-abstractions",
+        "knowledge.engineering.rule-of-three",
+        "knowledge.engineering.wet",
+        "rule-of-three",
+        "wet",
+        "write-everything-twice",
+        "wrong-abstraction"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.engineering.kiss",
+        "knowledge.engineering.refactoring"
+      ],
+      "id": "knowledge.engineering.aha",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.vertical-slice",
+        "knowledge.engineering.kiss",
+        "knowledge.engineering.refactoring"
+      ],
+      "path": "knowledge/engineering/abstraction-heuristics-wet-aha-rule-of-three.md",
+      "related": [
+        "knowledge.architecture.vertical-slice",
+        "knowledge.engineering.design-patterns",
+        "knowledge.engineering.solid"
+      ],
+      "status": "active",
+      "tags": [
+        "abstraction",
+        "aha",
+        "engineering",
+        "maintainability",
+        "rule-of-three",
+        "wet"
+      ],
+      "title": "Abstraction Heuristics: Balancing WET, AHA, and the Rule of Three Against Premature Coupling",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "adapter",
+        "design-patterns",
+        "encapsulation",
+        "factory",
+        "gof",
+        "information-hiding",
+        "knowledge.engineering.encapsulation",
+        "law-of-demeter",
+        "strategy",
+        "tell-dont-ask"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.engineering.kiss",
+        "knowledge.engineering.solid"
+      ],
+      "id": "knowledge.engineering.design-patterns",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.state-machines",
+        "knowledge.engineering.aha",
+        "knowledge.engineering.functional",
+        "knowledge.engineering.solid"
+      ],
+      "path": "knowledge/engineering/encapsulation-and-design-patterns.md",
+      "related": [
+        "knowledge.architecture.hexagonal",
+        "knowledge.engineering.aha",
+        "knowledge.engineering.functional"
+      ],
+      "status": "active",
+      "tags": [
+        "clean-code",
+        "design-patterns",
+        "encapsulation",
+        "engineering",
+        "modularity",
+        "oop"
+      ],
+      "title": "Information Hiding (Encapsulation) and Pragmatic Modern Design Patterns",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "declarative",
+        "fp",
+        "functional",
+        "functional-core-imperative-shell",
+        "imperative",
+        "knowledge.engineering.declarative",
+        "knowledge.engineering.oop",
+        "knowledge.engineering.procedural",
+        "object-oriented",
+        "oop",
+        "paradigms",
+        "procedural"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.engineering.kiss",
+        "knowledge.engineering.solid"
+      ],
+      "id": "knowledge.engineering.functional",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.domain-model",
+        "knowledge.architecture.hexagonal",
+        "knowledge.engineering.design-patterns",
+        "knowledge.engineering.solid"
+      ],
+      "path": "knowledge/engineering/programming-paradigms.md",
+      "related": [
+        "knowledge.architecture.hexagonal",
+        "knowledge.engineering.design-patterns",
+        "knowledge.languages.sql"
+      ],
+      "status": "active",
+      "tags": [
+        "declarative",
+        "engineering",
+        "functional",
+        "oop",
+        "paradigms",
+        "procedural"
+      ],
+      "title": "Pragmatic Programming Paradigms: Procedural, OOP, Functional, and Declarative",
       "version": "0.1.0"
     },
     {
@@ -2994,6 +5606,1160 @@
     },
     {
       "aliases": [
+        "angular",
+        "angular-21",
+        "angular-22",
+        "angular-aria",
+        "angular-signals",
+        "signal-forms",
+        "zoneless"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.frontend.forms",
+        "knowledge.languages.typescript"
+      ],
+      "id": "knowledge.frontend.angular",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.frontend.forms",
+        "knowledge.languages.typescript"
+      ],
+      "path": "knowledge/frontend/angular.md",
+      "related": [
+        "knowledge.design.accessibility",
+        "knowledge.frontend.forms",
+        "knowledge.frontend.rendering"
+      ],
+      "status": "active",
+      "tags": [
+        "angular",
+        "enterprise",
+        "frontend",
+        "signals",
+        "typescript"
+      ],
+      "title": "Modern Angular (v21 / v22): Zoneless Signals, Signal Forms, `httpResource`, and Angular Aria",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "accessibility-forms",
+        "form-validation",
+        "forms",
+        "frontend-state",
+        "knowledge.frontend.state",
+        "optimistic-ui",
+        "server-state",
+        "tanstack-query"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.architecture.mvc",
+        "knowledge.ux.nielsen"
+      ],
+      "id": "knowledge.frontend.forms",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.pagination",
+        "knowledge.frontend.react",
+        "knowledge.ux.microcopy",
+        "knowledge.ux.nielsen"
+      ],
+      "path": "knowledge/frontend/state-and-forms.md",
+      "related": [
+        "knowledge.backend.pagination",
+        "knowledge.design.accessibility",
+        "knowledge.frontend.react"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "forms",
+        "frontend",
+        "state",
+        "ux",
+        "validation"
+      ],
+      "title": "Frontend State Taxonomy and Accessible, Resilient Forms Engineering",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "browser",
+        "cascade-layers",
+        "crp",
+        "css",
+        "html",
+        "knowledge.frontend.browser",
+        "knowledge.frontend.css",
+        "semantic-html",
+        "speculation-rules",
+        "web-platform"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "core.security-policy",
+        "knowledge.design.accessibility"
+      ],
+      "id": "knowledge.frontend.html",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.frontend.performance",
+        "knowledge.frontend.rendering",
+        "knowledge.security.sessions"
+      ],
+      "path": "knowledge/frontend/html-css-and-browser-platform.md",
+      "related": [
+        "knowledge.design.tokens",
+        "knowledge.frontend.performance",
+        "knowledge.security.cors"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "browser",
+        "css",
+        "frontend",
+        "html",
+        "web-platform"
+      ],
+      "title": "Web Platform Foundations: Semantic HTML, Modern CSS Architecture, and Browser Internals",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "bidi",
+        "i18n",
+        "icu-messageformat",
+        "internationalization",
+        "intl",
+        "l10n",
+        "localization",
+        "rtl"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.frontend.html"
+      ],
+      "id": "knowledge.frontend.localization",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.typography",
+        "knowledge.frontend.html",
+        "knowledge.ux.microcopy"
+      ],
+      "path": "knowledge/frontend/localization.md",
+      "related": [
+        "knowledge.design.spacing",
+        "knowledge.frontend.rendering",
+        "knowledge.ux.microcopy"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "frontend",
+        "i18n",
+        "localization",
+        "ux"
+      ],
+      "title": "Frontend Internationalization (i18n) and Localization (l10n): ICU, `Intl`, RTL, and Pseudo-Localization",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "app-router",
+        "cache-components",
+        "next-16",
+        "nextjs",
+        "opennext",
+        "server-actions",
+        "turbopack"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.frontend.react",
+        "knowledge.frontend.rendering"
+      ],
+      "id": "knowledge.frontend.nextjs",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.frontend.react",
+        "knowledge.frontend.rendering",
+        "knowledge.operations.aws",
+        "knowledge.security.authorization"
+      ],
+      "path": "knowledge/frontend/nextjs.md",
+      "related": [
+        "knowledge.frontend.performance",
+        "knowledge.operations.aws",
+        "knowledge.security.authorization"
+      ],
+      "status": "active",
+      "tags": [
+        "frontend",
+        "full-stack",
+        "nextjs",
+        "react",
+        "security",
+        "ssr"
+      ],
+      "title": "Next.js (16.5 Active LTS / 15.5 Maintenance LTS): App Router, Cache Components, Security, and Portability",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "bundling",
+        "cls",
+        "code-splitting",
+        "core-web-vitals",
+        "frontend-performance",
+        "inp",
+        "knowledge.frontend.bundling",
+        "lcp",
+        "rolldown",
+        "vite",
+        "vite-8"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.frontend.html"
+      ],
+      "id": "knowledge.frontend.performance",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.webgl",
+        "knowledge.frontend.html",
+        "knowledge.frontend.rendering",
+        "knowledge.operations.monitoring"
+      ],
+      "path": "knowledge/frontend/performance-and-bundling.md",
+      "related": [
+        "knowledge.design.typography",
+        "knowledge.design.webgl",
+        "knowledge.frontend.rendering"
+      ],
+      "status": "active",
+      "tags": [
+        "bundling",
+        "core-web-vitals",
+        "frontend",
+        "performance",
+        "rolldown",
+        "vite"
+      ],
+      "title": "Frontend Performance (Core Web Vitals: LCP, INP, CLS) and Modern Bundling (Vite 8 / Rolldown)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "hooks",
+        "jsx",
+        "react",
+        "react-19",
+        "react-compiler",
+        "rsc",
+        "use-effect"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.frontend.forms",
+        "knowledge.languages.typescript"
+      ],
+      "id": "knowledge.frontend.react",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.frontend.forms",
+        "knowledge.frontend.nextjs",
+        "knowledge.frontend.performance",
+        "knowledge.frontend.vue",
+        "knowledge.platforms.flutter"
+      ],
+      "path": "knowledge/frontend/react.md",
+      "related": [
+        "knowledge.frontend.forms",
+        "knowledge.frontend.nextjs",
+        "knowledge.frontend.rendering"
+      ],
+      "status": "active",
+      "tags": [
+        "frontend",
+        "performance",
+        "react",
+        "typescript",
+        "ui"
+      ],
+      "title": "Modern React (19.x & React Compiler 1.0): Purity, Actions, Server/Client Boundaries, and Effect Restraint",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "hydration",
+        "islands",
+        "isr",
+        "knowledge.frontend.rendering--routing",
+        "knowledge.frontend.routing",
+        "navigation-api",
+        "rendering",
+        "spa",
+        "ssg",
+        "ssr"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.frontend.html",
+        "knowledge.ux.information-architecture"
+      ],
+      "id": "knowledge.frontend.rendering",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.frontend.nextjs",
+        "knowledge.frontend.performance",
+        "knowledge.ux.information-architecture"
+      ],
+      "path": "knowledge/frontend/rendering-and-routing.md",
+      "related": [
+        "knowledge.frontend.nextjs",
+        "knowledge.frontend.performance",
+        "knowledge.frontend.react"
+      ],
+      "status": "active",
+      "tags": [
+        "frontend",
+        "performance",
+        "rendering",
+        "routing",
+        "spa",
+        "ssr"
+      ],
+      "title": "Web Rendering Architectures (SSG, SSR, Streaming, Islands, SPA) and Client/Server Routing",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "knowledge.frontend.svelte",
+        "nuxt",
+        "pinia",
+        "runes",
+        "svelte",
+        "svelte-5",
+        "sveltekit",
+        "vapor-mode",
+        "vue",
+        "vue-3"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.frontend.forms",
+        "knowledge.languages.typescript"
+      ],
+      "id": "knowledge.frontend.vue",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.frontend.forms",
+        "knowledge.frontend.html",
+        "knowledge.frontend.performance"
+      ],
+      "path": "knowledge/frontend/vue-and-svelte.md",
+      "related": [
+        "knowledge.frontend.forms",
+        "knowledge.frontend.performance",
+        "knowledge.frontend.rendering"
+      ],
+      "status": "active",
+      "tags": [
+        "frontend",
+        "performance",
+        "reactivity",
+        "svelte",
+        "sveltekit",
+        "vue"
+      ],
+      "title": "Compiler-Driven Reactivity: Vue (3.5 / 3.6 Vapor Trajectory) and Svelte (5 Runes / SvelteKit)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "c",
+        "c-plus-plus",
+        "c23",
+        "cmake",
+        "cpp",
+        "cpp23",
+        "cpp26",
+        "knowledge.languages.cpp",
+        "raii",
+        "sanitizers"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "core.security-policy"
+      ],
+      "id": "knowledge.languages.c",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.state-machines",
+        "knowledge.languages.go",
+        "knowledge.languages.rust"
+      ],
+      "path": "knowledge/languages/c-and-cpp.md",
+      "related": [
+        "knowledge.architecture.state-machines",
+        "knowledge.languages.rust",
+        "knowledge.security.threat-modeling"
+      ],
+      "status": "active",
+      "tags": [
+        "c",
+        "cpp",
+        "dsp",
+        "embedded",
+        "languages",
+        "security",
+        "systems"
+      ],
+      "title": "Modern C (C23) and C++ (C++23 / C++26): RAII, Memory-Safety Hardening, and Sanitizers",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "aspnet-core",
+        "c-sharp",
+        "csharp",
+        "csharp-15",
+        "dotnet",
+        "dotnet-10-lts",
+        "dotnet-11",
+        "native-aot"
+      ],
+      "depends_on": [
+        "core.quality-policy"
+      ],
+      "id": "knowledge.languages.csharp",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.vertical-slice",
+        "knowledge.data.postgres",
+        "knowledge.languages.c",
+        "knowledge.languages.rust",
+        "knowledge.operations.docker"
+      ],
+      "path": "knowledge/languages/csharp.md",
+      "related": [
+        "knowledge.architecture.vertical-slice",
+        "knowledge.data.mysql",
+        "knowledge.languages.java"
+      ],
+      "status": "active",
+      "tags": [
+        "backend",
+        "csharp",
+        "desktop",
+        "dotnet",
+        "games",
+        "languages"
+      ],
+      "title": "Modern C# (14 / 15) and .NET (10 LTS / 11 STS): Union Types, Async, Native AOT, and Tooling",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cloud-native",
+        "context-context",
+        "go",
+        "go-1-27",
+        "golang",
+        "goroutines"
+      ],
+      "depends_on": [
+        "core.quality-policy"
+      ],
+      "id": "knowledge.languages.go",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.rpc",
+        "knowledge.data.postgres",
+        "knowledge.languages.c",
+        "knowledge.languages.python",
+        "knowledge.languages.rust",
+        "knowledge.languages.swift",
+        "knowledge.languages.typescript",
+        "knowledge.operations.docker"
+      ],
+      "path": "knowledge/languages/go.md",
+      "related": [
+        "knowledge.backend.rpc",
+        "knowledge.languages.rust",
+        "knowledge.operations.docker"
+      ],
+      "status": "active",
+      "tags": [
+        "backend",
+        "cli",
+        "concurrency",
+        "go",
+        "languages",
+        "operations"
+      ],
+      "title": "Go (1.27): Pragmatic Concurrency, Explicit Error Handling, and Cloud-Native Tooling",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "java",
+        "java-25-lts",
+        "java-27",
+        "jvm",
+        "kmp",
+        "knowledge.languages.kotlin",
+        "knowledge.languages.scala",
+        "kotlin",
+        "kotlin-2-5",
+        "scala",
+        "scala-3-9-lts"
+      ],
+      "depends_on": [
+        "core.quality-policy"
+      ],
+      "id": "knowledge.languages.java",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.hexagonal",
+        "knowledge.data.postgres",
+        "knowledge.languages.go",
+        "knowledge.languages.rust",
+        "knowledge.operations.docker"
+      ],
+      "path": "knowledge/languages/java-kotlin-and-scala.md",
+      "related": [
+        "knowledge.architecture.hexagonal",
+        "knowledge.languages.csharp",
+        "knowledge.operations.docker"
+      ],
+      "status": "active",
+      "tags": [
+        "android",
+        "backend",
+        "java",
+        "jvm",
+        "kotlin",
+        "languages",
+        "scala"
+      ],
+      "title": "JVM Languages: Java (25 LTS / 27), Kotlin (2.5), and Scala (3.9 LTS / 3.10)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "ecmascript",
+        "es2026",
+        "esm",
+        "javascript",
+        "js",
+        "node-26-lts",
+        "nodejs",
+        "temporal"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "core.security-policy"
+      ],
+      "id": "knowledge.languages.javascript",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.resilience",
+        "knowledge.languages.c",
+        "knowledge.languages.go",
+        "knowledge.languages.rust",
+        "knowledge.languages.typescript",
+        "knowledge.operations.docker",
+        "knowledge.security.supply-chain"
+      ],
+      "path": "knowledge/languages/javascript.md",
+      "related": [
+        "knowledge.backend.resilience",
+        "knowledge.languages.typescript",
+        "knowledge.operations.docker"
+      ],
+      "status": "active",
+      "tags": [
+        "javascript",
+        "languages",
+        "nodejs",
+        "runtime",
+        "web"
+      ],
+      "title": "Modern JavaScript (ECMAScript 2025/2026) and Node.js 26 LTS Runtime Engineering",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "embedded-scripting",
+        "lua",
+        "lua-5-5",
+        "luajit",
+        "neovim",
+        "openresty",
+        "valkey-lua"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "core.security-policy"
+      ],
+      "id": "knowledge.languages.lua",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.microservices",
+        "knowledge.backend.resilience",
+        "knowledge.languages.c",
+        "knowledge.languages.rust"
+      ],
+      "path": "knowledge/languages/lua.md",
+      "related": [
+        "knowledge.architecture.microservices",
+        "knowledge.backend.resilience",
+        "knowledge.languages.c"
+      ],
+      "status": "active",
+      "tags": [
+        "embedded",
+        "games",
+        "languages",
+        "lua",
+        "redis",
+        "scripting"
+      ],
+      "title": "Lua (5.5 / LuaJIT): Lightweight Embedded Scripting, Game Logic, and Edge Extensions",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "knowledge.languages.ruby",
+        "laravel",
+        "php",
+        "php-8-5",
+        "php-8-6",
+        "phpstan",
+        "rails",
+        "ruby",
+        "ruby-4-0",
+        "symfony",
+        "yjit"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "core.security-policy"
+      ],
+      "id": "knowledge.languages.php",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.mvc",
+        "knowledge.data.orm",
+        "knowledge.data.postgres",
+        "knowledge.languages.go",
+        "knowledge.languages.python",
+        "knowledge.languages.rust",
+        "knowledge.languages.typescript"
+      ],
+      "path": "knowledge/languages/php-and-ruby.md",
+      "related": [
+        "knowledge.architecture.mvc",
+        "knowledge.backend.rest",
+        "knowledge.security.cors"
+      ],
+      "status": "active",
+      "tags": [
+        "backend",
+        "languages",
+        "php",
+        "ruby",
+        "web"
+      ],
+      "title": "Server-Side Web Scripting Ecosystems: Modern PHP (8.6 / 8.5) and Ruby (4.0 / 3.4)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "asyncio",
+        "mypy",
+        "pydantic",
+        "pyright",
+        "python",
+        "python-3-15",
+        "ruff",
+        "uv"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "core.security-policy"
+      ],
+      "id": "knowledge.languages.python",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.model-evaluation",
+        "knowledge.data.object-storage",
+        "knowledge.languages.go",
+        "knowledge.languages.rust"
+      ],
+      "path": "knowledge/languages/python.md",
+      "related": [
+        "knowledge.ai.model-evaluation",
+        "knowledge.backend.pagination",
+        "knowledge.data.object-storage"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "backend",
+        "data",
+        "languages",
+        "python",
+        "typing"
+      ],
+      "title": "Modern Python (3.15): Static Typing, `uv`/`ruff` Tooling, Concurrency, and Safe Idioms",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cran",
+        "data-table",
+        "quarto",
+        "r-4-6",
+        "r-lang",
+        "renv",
+        "statistics",
+        "tidyverse"
+      ],
+      "depends_on": [
+        "core.quality-policy"
+      ],
+      "id": "knowledge.languages.r",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.columnar",
+        "knowledge.data.object-storage",
+        "knowledge.languages.go",
+        "knowledge.languages.python",
+        "knowledge.languages.typescript"
+      ],
+      "path": "knowledge/languages/r.md",
+      "related": [
+        "knowledge.data.columnar",
+        "knowledge.data.object-storage",
+        "knowledge.languages.python"
+      ],
+      "status": "active",
+      "tags": [
+        "analytics",
+        "data-science",
+        "languages",
+        "r",
+        "statistics"
+      ],
+      "title": "R (4.6): Statistical Computing, Reproducible Analysis (`renv`), and Production Boundaries",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "borrow-checker",
+        "cargo",
+        "clippy",
+        "memory-safety",
+        "rust",
+        "rust-2024",
+        "tokio"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "core.security-policy"
+      ],
+      "id": "knowledge.languages.rust",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.state-machines",
+        "knowledge.languages.c",
+        "knowledge.languages.go",
+        "knowledge.languages.python",
+        "knowledge.languages.typescript"
+      ],
+      "path": "knowledge/languages/rust.md",
+      "related": [
+        "knowledge.architecture.state-machines",
+        "knowledge.languages.c",
+        "knowledge.languages.go"
+      ],
+      "status": "active",
+      "tags": [
+        "languages",
+        "performance",
+        "rust",
+        "security",
+        "systems"
+      ],
+      "title": "Rust (1.100 / Edition 2024): Memory Safety, Ownership, Fearless Concurrency, and Tooling",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "automation",
+        "bash",
+        "knowledge.languages.powershell",
+        "posix-sh",
+        "powershell",
+        "powershell-7-6-lts",
+        "pwsh",
+        "shell",
+        "shellcheck"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "core.security-policy"
+      ],
+      "id": "knowledge.languages.shell",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.languages.go",
+        "knowledge.languages.python",
+        "knowledge.operations.ci-cd",
+        "knowledge.operations.linux"
+      ],
+      "path": "knowledge/languages/shell-and-powershell.md",
+      "related": [
+        "knowledge.languages.python",
+        "knowledge.operations.ci-cd",
+        "knowledge.operations.linux"
+      ],
+      "status": "active",
+      "tags": [
+        "bash",
+        "languages",
+        "operations",
+        "powershell",
+        "scripting",
+        "shell"
+      ],
+      "title": "Automation & Ops Scripting: POSIX Shell / Bash and PowerShell 7.6 LTS",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cte",
+        "query-language",
+        "set-based-sql",
+        "sql",
+        "sql-2023",
+        "window-functions"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.data.relational"
+      ],
+      "id": "knowledge.languages.sql",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.indexing",
+        "knowledge.data.orm",
+        "knowledge.data.postgres"
+      ],
+      "path": "knowledge/languages/sql.md",
+      "related": [
+        "knowledge.data.indexing",
+        "knowledge.data.orm",
+        "knowledge.data.postgres",
+        "knowledge.data.sqlite"
+      ],
+      "status": "active",
+      "tags": [
+        "data",
+        "databases",
+        "languages",
+        "relational",
+        "sql"
+      ],
+      "title": "Modern SQL (ISO/IEC 9075:2023): Set-Based Idioms, Window Functions, CTEs, and Dialect Portability",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "dart",
+        "dart-3-14",
+        "dart2wasm",
+        "flutter",
+        "knowledge.languages.dart",
+        "swift",
+        "swift-6",
+        "swift-6-3",
+        "swiftui"
+      ],
+      "depends_on": [
+        "core.quality-policy"
+      ],
+      "id": "knowledge.languages.swift",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.mvc",
+        "knowledge.operations.ci-cd",
+        "knowledge.security.cis"
+      ],
+      "path": "knowledge/languages/swift-and-dart.md",
+      "related": [
+        "knowledge.architecture.mvc",
+        "knowledge.languages.java",
+        "knowledge.security.cis"
+      ],
+      "status": "active",
+      "tags": [
+        "cross-platform",
+        "dart",
+        "desktop",
+        "languages",
+        "mobile",
+        "swift"
+      ],
+      "title": "Client & Cross-Platform AOT Languages: Swift (6.3) and Dart (3.14)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "discriminated-unions",
+        "strict-typescript",
+        "ts",
+        "tsc",
+        "tsgo",
+        "typescript"
+      ],
+      "depends_on": [
+        "core.quality-policy"
+      ],
+      "id": "knowledge.languages.typescript",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.pagination",
+        "knowledge.languages.c",
+        "knowledge.languages.javascript",
+        "knowledge.languages.rust"
+      ],
+      "path": "knowledge/languages/typescript.md",
+      "related": [
+        "knowledge.architecture.state-machines",
+        "knowledge.backend.pagination",
+        "knowledge.languages.javascript"
+      ],
+      "status": "active",
+      "tags": [
+        "backend",
+        "languages",
+        "typescript",
+        "typing",
+        "web"
+      ],
+      "title": "TypeScript (7.0 Native / 6.0): Strict Typing, Module Resolution, and Runtime Boundaries",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "aws",
+        "azure",
+        "cloud-providers",
+        "gcp",
+        "google-cloud",
+        "knowledge.operations.azure",
+        "knowledge.operations.gcp",
+        "knowledge.operations.vercel",
+        "paas",
+        "vercel"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "knowledge.operations.cloud"
+      ],
+      "id": "knowledge.operations.aws",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.operations.cloud",
+        "knowledge.operations.staging",
+        "knowledge.operations.terraform"
+      ],
+      "path": "knowledge/operations/cloud-providers-aws-gcp-azure-vercel.md",
+      "related": [
+        "knowledge.operations.ci-cd",
+        "knowledge.operations.cloud",
+        "knowledge.operations.terraform"
+      ],
+      "status": "active",
+      "tags": [
+        "aws",
+        "azure",
+        "cloud",
+        "gcp",
+        "operations",
+        "vercel"
+      ],
+      "title": "Platform Selection and Operational Primitives: AWS, GCP, Azure, and Vercel",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "acme",
+        "caddy",
+        "knowledge.operations.nginx",
+        "knowledge.operations.traefik",
+        "load-balancer",
+        "nginx",
+        "reverse-proxy",
+        "tls-termination",
+        "traefik"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.secrets"
+      ],
+      "id": "knowledge.operations.caddy",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.operations.docker",
+        "knowledge.operations.linux",
+        "knowledge.security.secrets"
+      ],
+      "path": "knowledge/operations/reverse-proxies-caddy-nginx-traefik.md",
+      "related": [
+        "knowledge.operations.docker",
+        "knowledge.operations.kubernetes",
+        "knowledge.operations.linux"
+      ],
+      "status": "active",
+      "tags": [
+        "caddy",
+        "networking",
+        "nginx",
+        "operations",
+        "tls",
+        "traefik"
+      ],
+      "title": "Edge Reverse Proxies Compared: Caddy (v2.11), Nginx (1.30), and Traefik (v3.7)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "continuous-delivery",
+        "github-actions",
+        "knowledge.operations.ci-cd--ci-cd",
+        "knowledge.operations.ci-cd--continuous-integration",
+        "knowledge.operations.github-actions",
+        "oidc-deploy",
+        "pipelines"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "core.git-policy",
+        "knowledge.operations.git",
+        "knowledge.security.supply-chain"
+      ],
+      "id": "knowledge.operations.ci-cd",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.operations.rollback",
+        "knowledge.operations.staging",
+        "knowledge.security.supply-chain"
+      ],
+      "path": "knowledge/operations/ci-cd-and-github-actions.md",
+      "related": [
+        "knowledge.operations.docker",
+        "knowledge.operations.rollback",
+        "knowledge.operations.staging"
+      ],
+      "status": "active",
+      "tags": [
+        "automation",
+        "ci-cd",
+        "github-actions",
+        "operations",
+        "supply-chain"
+      ],
+      "title": "CI/CD Pipeline Architecture and Hardened GitHub Actions",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "billing-alerts",
+        "cloud",
+        "cloud-strategy",
+        "cost-optimization",
+        "egress",
+        "finops",
+        "knowledge.operations.cost-optimization",
+        "right-sizing"
+      ],
+      "depends_on": [
+        "core.approvals"
+      ],
+      "id": "knowledge.operations.cloud",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.object-storage",
+        "knowledge.operations.aws",
+        "knowledge.operations.linux"
+      ],
+      "path": "knowledge/operations/cloud-and-cost-optimization.md",
+      "related": [
+        "knowledge.operations.aws",
+        "knowledge.operations.linux",
+        "knowledge.operations.terraform"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "cloud",
+        "cost-optimization",
+        "finops",
+        "operations"
+      ],
+      "title": "Cloud Architecture Strategy and FinOps Cost Optimization",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "buildkit",
+        "compose-v5",
+        "containers",
+        "docker-compose",
+        "dockerfile",
+        "knowledge.operations.compose",
+        "knowledge.operations.docker--docker"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.containers"
+      ],
+      "id": "knowledge.operations.docker",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.operations.caddy",
+        "knowledge.operations.kubernetes",
+        "knowledge.operations.linux",
+        "knowledge.security.containers"
+      ],
+      "path": "knowledge/operations/docker-and-compose.md",
+      "related": [
+        "knowledge.operations.ci-cd",
+        "knowledge.operations.kubernetes",
+        "knowledge.operations.linux"
+      ],
+      "status": "active",
+      "tags": [
+        "compose",
+        "containers",
+        "docker",
+        "operations",
+        "reproducible-infra"
+      ],
+      "title": "Docker Engine (29.x) and Docker Compose (v5.8): Reproducible Images and Multi-Container Stacks",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
         "conventional-commits",
         "git-workflow",
         "knowledge.operations.conventional-commits",
@@ -3036,6 +6802,1293 @@
         "worktrees"
       ],
       "title": "Git Workflow, Conventional Commits, and Worktree Isolation",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "argocd",
+        "gateway-api",
+        "gitops",
+        "helm",
+        "hpa",
+        "k8s",
+        "kubernetes",
+        "pdb"
+      ],
+      "depends_on": [
+        "knowledge.operations.docker",
+        "knowledge.security.containers"
+      ],
+      "id": "knowledge.operations.kubernetes",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.operations.monitoring",
+        "knowledge.operations.rollback",
+        "knowledge.operations.terraform"
+      ],
+      "path": "knowledge/operations/kubernetes.md",
+      "related": [
+        "knowledge.operations.monitoring",
+        "knowledge.operations.rollback",
+        "knowledge.operations.terraform"
+      ],
+      "status": "active",
+      "tags": [
+        "cloud-native",
+        "containers",
+        "kubernetes",
+        "operations",
+        "orchestration"
+      ],
+      "title": "Kubernetes (1.36–1.38): Orchestration Architecture, Workload Safety, and Adoption Criteria",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "debian-13",
+        "home-server",
+        "knowledge.operations.home-server",
+        "knowledge.operations.vps",
+        "linux",
+        "self-hosting",
+        "systemd",
+        "tailscale",
+        "ubuntu-26-04",
+        "vps",
+        "wireguard"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.containers"
+      ],
+      "id": "knowledge.operations.linux",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.operations.docker",
+        "knowledge.operations.terraform",
+        "knowledge.security.backups"
+      ],
+      "path": "knowledge/operations/linux-vps-and-home-server.md",
+      "related": [
+        "knowledge.operations.caddy",
+        "knowledge.operations.docker",
+        "knowledge.operations.terraform",
+        "knowledge.security.backups"
+      ],
+      "status": "active",
+      "tags": [
+        "home-server",
+        "infrastructure",
+        "linux",
+        "operations",
+        "self-hosted",
+        "vps"
+      ],
+      "title": "Linux Server Operations (Ubuntu 26.04 LTS / Debian 13), VPS Hardening, and Home Servers",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "alerting",
+        "health-checks",
+        "knowledge.operations.health-checks",
+        "liveness",
+        "monitoring",
+        "opentelemetry",
+        "prometheus",
+        "readiness",
+        "slo"
+      ],
+      "depends_on": [
+        "core.quality-policy"
+      ],
+      "id": "knowledge.operations.monitoring",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.operations.rollback",
+        "knowledge.security.backups"
+      ],
+      "path": "knowledge/operations/monitoring-and-health-checks.md",
+      "related": [
+        "knowledge.operations.kubernetes",
+        "knowledge.operations.rollback",
+        "knowledge.security.backups"
+      ],
+      "status": "active",
+      "tags": [
+        "health-checks",
+        "monitoring",
+        "observability",
+        "operations",
+        "reliability"
+      ],
+      "title": "Production Monitoring (RED/USE, SLOs, OpenTelemetry, Prometheus 3.x) and Health Checks",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "blue-green",
+        "canary",
+        "deployment-safety",
+        "feature-flags",
+        "knowledge.operations.rollback--rollback",
+        "rolling-deploy"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "knowledge.data.migrations",
+        "knowledge.operations.ci-cd",
+        "knowledge.operations.monitoring"
+      ],
+      "id": "knowledge.operations.rollback",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.migrations",
+        "knowledge.operations.monitoring",
+        "knowledge.security.backups"
+      ],
+      "path": "knowledge/operations/rollback-and-deployment-safety.md",
+      "related": [
+        "knowledge.operations.docker",
+        "knowledge.operations.kubernetes",
+        "knowledge.security.backups"
+      ],
+      "status": "active",
+      "tags": [
+        "deployment",
+        "operations",
+        "recovery",
+        "reliability",
+        "rollback"
+      ],
+      "title": "Safe Deployment Strategies, Automated Verification Gates, and Fast Rollback Engineering",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "development",
+        "env-isolation",
+        "environments",
+        "knowledge.operations.development",
+        "knowledge.operations.preview",
+        "knowledge.operations.production",
+        "knowledge.operations.testing",
+        "preview",
+        "production",
+        "staging",
+        "testing",
+        "twelve-factor"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "core.security-policy",
+        "knowledge.operations.ci-cd"
+      ],
+      "id": "knowledge.operations.staging",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.data.migrations",
+        "knowledge.operations.ci-cd",
+        "knowledge.operations.cloud"
+      ],
+      "path": "knowledge/operations/environments-and-promotion.md",
+      "related": [
+        "knowledge.data.migrations",
+        "knowledge.operations.cloud",
+        "knowledge.operations.rollback"
+      ],
+      "status": "active",
+      "tags": [
+        "development",
+        "environments",
+        "operations",
+        "preview",
+        "production",
+        "staging",
+        "testing"
+      ],
+      "title": "Isolated Environments and Promotion Lifecycle: Development, Testing, Preview, Staging, and Production",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "ansible",
+        "configuration-management",
+        "hcl",
+        "iac",
+        "knowledge.operations.ansible",
+        "opentofu",
+        "reproducible-infra",
+        "terraform"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "core.security-policy",
+        "knowledge.security.secrets"
+      ],
+      "id": "knowledge.operations.terraform",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.operations.cloud",
+        "knowledge.operations.linux"
+      ],
+      "path": "knowledge/operations/iac-terraform-and-ansible.md",
+      "related": [
+        "knowledge.operations.cloud",
+        "knowledge.operations.linux"
+      ],
+      "status": "active",
+      "tags": [
+        "ansible",
+        "iac",
+        "opentofu",
+        "operations",
+        "reproducible-infra",
+        "terraform"
+      ],
+      "title": "Reproducible Infrastructure as Code: Terraform (1.17) / OpenTofu (1.13) and Ansible (core 2.22)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "audio",
+        "clap",
+        "dsp",
+        "juce",
+        "knowledge.platforms.dsp",
+        "knowledge.platforms.midi",
+        "midi",
+        "midi-2",
+        "real-time-audio",
+        "sysex",
+        "ump",
+        "vst3"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.architecture.state-machines"
+      ],
+      "id": "knowledge.platforms.audio",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.state-machines",
+        "knowledge.languages.c",
+        "knowledge.languages.rust",
+        "knowledge.platforms.desktop",
+        "knowledge.platforms.embedded"
+      ],
+      "path": "knowledge/platforms/audio-dsp-and-midi.md",
+      "related": [
+        "knowledge.languages.c",
+        "knowledge.languages.rust",
+        "knowledge.platforms.desktop",
+        "knowledge.platforms.embedded"
+      ],
+      "status": "active",
+      "tags": [
+        "audio",
+        "dsp",
+        "midi",
+        "music",
+        "platforms",
+        "real-time"
+      ],
+      "title": "Real-Time Audio, Digital Signal Processing (DSP), Plugin ABIs (CLAP/VST3/AU), and MIDI 1.0/2.0",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "browser-extensions",
+        "chrome-extensions",
+        "declarative-net-request",
+        "manifest-v3",
+        "mv3",
+        "webextensions"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.languages.typescript",
+        "knowledge.security.cors"
+      ],
+      "id": "knowledge.platforms.browser-extensions",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.languages.typescript",
+        "knowledge.security.cors",
+        "knowledge.security.sessions"
+      ],
+      "path": "knowledge/platforms/browser-extensions.md",
+      "related": [
+        "knowledge.platforms.desktop",
+        "knowledge.security.sessions"
+      ],
+      "status": "active",
+      "tags": [
+        "browser-extensions",
+        "platforms",
+        "security",
+        "web"
+      ],
+      "title": "Browser Extensions (Manifest V3): Ephemeral Service Workers, Least-Privilege Permissions, and Cross-Browser Portability",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cli",
+        "clig",
+        "command-line",
+        "cron",
+        "exit-codes",
+        "knowledge.platforms.automation",
+        "knowledge.platforms.cli--automation",
+        "knowledge.platforms.cli--playwright",
+        "stdout-stderr"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "core.security-policy"
+      ],
+      "id": "knowledge.platforms.cli",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.languages.go",
+        "knowledge.languages.rust",
+        "knowledge.languages.shell",
+        "knowledge.operations.monitoring"
+      ],
+      "path": "knowledge/platforms/cli-and-automation.md",
+      "related": [
+        "knowledge.languages.go",
+        "knowledge.languages.rust",
+        "knowledge.languages.shell",
+        "knowledge.operations.ci-cd"
+      ],
+      "status": "active",
+      "tags": [
+        "automation",
+        "cli",
+        "developer-tools",
+        "operations",
+        "platforms"
+      ],
+      "title": "Ergonomic CLI Engineering (`clig.dev`) and Reliable Workflow Automation",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "auto-update",
+        "code-signing",
+        "desktop",
+        "electron",
+        "electron-45",
+        "knowledge.platforms.electron",
+        "knowledge.platforms.tauri",
+        "notarization",
+        "tauri",
+        "tauri-2"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.backend.rpc"
+      ],
+      "id": "knowledge.platforms.desktop",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.rpc",
+        "knowledge.data.sqlite",
+        "knowledge.languages.rust",
+        "knowledge.platforms.audio",
+        "knowledge.platforms.embedded",
+        "knowledge.security.secrets"
+      ],
+      "path": "knowledge/platforms/desktop-electron-and-tauri.md",
+      "related": [
+        "knowledge.data.sqlite",
+        "knowledge.languages.rust",
+        "knowledge.languages.typescript",
+        "knowledge.security.secrets"
+      ],
+      "status": "active",
+      "tags": [
+        "desktop",
+        "distribution",
+        "electron",
+        "platforms",
+        "security",
+        "tauri"
+      ],
+      "title": "Desktop Application Engineering: Native Shells, Electron (45), and Tauri (2.13)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cap-theorem",
+        "consensus",
+        "distributed-systems",
+        "jepsen",
+        "linearizability",
+        "pacelc",
+        "raft",
+        "split-brain"
+      ],
+      "depends_on": [
+        "knowledge.architecture.event-driven",
+        "knowledge.backend.resilience",
+        "knowledge.data.transactions"
+      ],
+      "id": "knowledge.platforms.distributed-systems",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.event-driven",
+        "knowledge.backend.local-first",
+        "knowledge.backend.resilience",
+        "knowledge.data.concurrency"
+      ],
+      "path": "knowledge/platforms/distributed-systems.md",
+      "related": [
+        "knowledge.backend.local-first",
+        "knowledge.data.concurrency",
+        "knowledge.operations.kubernetes"
+      ],
+      "status": "active",
+      "tags": [
+        "architecture",
+        "consensus",
+        "distributed-systems",
+        "platforms",
+        "reliability"
+      ],
+      "title": "Distributed Systems Fundamentals: Partial Failures, Clocks, Consensus (Raft), and Fault Validation",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cobs",
+        "embassy",
+        "embedded",
+        "freertos",
+        "hardware",
+        "hid",
+        "hil",
+        "knowledge.platforms.hardware",
+        "knowledge.platforms.serial",
+        "knowledge.platforms.usb",
+        "rtos",
+        "serial",
+        "uart",
+        "usb",
+        "webusb",
+        "zephyr"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.architecture.state-machines"
+      ],
+      "id": "knowledge.platforms.embedded",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.languages.c",
+        "knowledge.languages.rust",
+        "knowledge.platforms.audio",
+        "knowledge.security.supply-chain"
+      ],
+      "path": "knowledge/platforms/embedded-hardware-serial-and-usb.md",
+      "related": [
+        "knowledge.languages.c",
+        "knowledge.languages.rust",
+        "knowledge.platforms.audio",
+        "knowledge.security.supply-chain"
+      ],
+      "status": "active",
+      "tags": [
+        "embedded",
+        "firmware",
+        "hardware",
+        "platforms",
+        "serial",
+        "usb"
+      ],
+      "title": "Embedded Firmware (Zephyr 4.5 / Rust Embassy), Hardware Integration, Serial/UART, and USB",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cross-platform-mobile",
+        "expo",
+        "flutter-3-47",
+        "impeller",
+        "knowledge.platforms.flutter--flutter",
+        "knowledge.platforms.react-native",
+        "react-native",
+        "react-native-0-89"
+      ],
+      "depends_on": [
+        "knowledge.platforms.mobile"
+      ],
+      "id": "knowledge.platforms.flutter",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.languages.swift",
+        "knowledge.languages.typescript",
+        "knowledge.platforms.mobile"
+      ],
+      "path": "knowledge/platforms/cross-platform-mobile-flutter-and-rn.md",
+      "related": [
+        "knowledge.languages.swift",
+        "knowledge.languages.typescript",
+        "knowledge.security.cis"
+      ],
+      "status": "active",
+      "tags": [
+        "cross-platform",
+        "flutter",
+        "mobile",
+        "platforms",
+        "react-native"
+      ],
+      "title": "Cross-Platform Mobile Frameworks: Flutter (3.44–3.47) and React Native (0.89)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "fixed-timestep",
+        "game-dev",
+        "games",
+        "gdscript",
+        "godot",
+        "godot-4-8",
+        "knowledge.platforms.godot",
+        "knowledge.platforms.unity",
+        "unity",
+        "unity-6"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.architecture.state-machines"
+      ],
+      "id": "knowledge.platforms.games",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.state-machines",
+        "knowledge.languages.csharp",
+        "knowledge.platforms.audio"
+      ],
+      "path": "knowledge/platforms/games-godot-and-unity.md",
+      "related": [
+        "knowledge.languages.c",
+        "knowledge.languages.csharp",
+        "knowledge.languages.lua",
+        "knowledge.platforms.audio"
+      ],
+      "status": "active",
+      "tags": [
+        "games",
+        "godot",
+        "platforms",
+        "real-time",
+        "unity"
+      ],
+      "title": "Game Platform Engineering: Fixed-Timestep Loops, Godot (4.8), and Unity (6.3 LTS / 6.6)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "api-compatibility",
+        "client-sdk",
+        "knowledge.platforms.libraries--semver",
+        "knowledge.platforms.sdk",
+        "libraries",
+        "packages",
+        "sdk",
+        "tree-shaking"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.backend.rest",
+        "knowledge.operations.git"
+      ],
+      "id": "knowledge.platforms.libraries",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.resilience",
+        "knowledge.backend.rest",
+        "knowledge.security.supply-chain"
+      ],
+      "path": "knowledge/platforms/libraries-and-sdks.md",
+      "related": [
+        "knowledge.backend.resilience",
+        "knowledge.languages.typescript",
+        "knowledge.security.supply-chain"
+      ],
+      "status": "active",
+      "tags": [
+        "contracts",
+        "libraries",
+        "packaging",
+        "platforms",
+        "sdk",
+        "semver"
+      ],
+      "title": "Reusable Library Design and Idiomatic Client SDK Engineering",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "android",
+        "api-36",
+        "ios",
+        "ios-26",
+        "ios-27",
+        "jetpack-compose",
+        "knowledge.platforms.android",
+        "knowledge.platforms.ios",
+        "knowledge.platforms.mobile--swiftui",
+        "mobile",
+        "xcode"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.architecture.mvc",
+        "knowledge.security.cis"
+      ],
+      "id": "knowledge.platforms.mobile",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.architecture.mvc",
+        "knowledge.backend.local-first",
+        "knowledge.platforms.flutter",
+        "knowledge.security.cis"
+      ],
+      "path": "knowledge/platforms/mobile-android-and-ios.md",
+      "related": [
+        "knowledge.backend.local-first",
+        "knowledge.languages.java",
+        "knowledge.languages.swift",
+        "knowledge.platforms.flutter"
+      ],
+      "status": "active",
+      "tags": [
+        "android",
+        "ios",
+        "mobile",
+        "native",
+        "platforms"
+      ],
+      "title": "Mobile Platform Engineering: Android (API 36 / Android 16) and iOS (iOS 26/27)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "adr",
+        "architecture-decision-record",
+        "design-doc",
+        "knowledge.product.rfc",
+        "madr",
+        "madr-4",
+        "rfc",
+        "technical-proposal"
+      ],
+      "depends_on": [
+        "core.approvals"
+      ],
+      "id": "knowledge.product.adr",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.collaboration.conflict-resolution",
+        "knowledge.product.prd",
+        "knowledge.security.threat-modeling"
+      ],
+      "path": "knowledge/product/adr-and-rfc.md",
+      "related": [
+        "knowledge.collaboration.conflict-resolution",
+        "knowledge.product.discovery",
+        "knowledge.product.prd"
+      ],
+      "status": "active",
+      "tags": [
+        "adr",
+        "architecture",
+        "documentation",
+        "governance",
+        "product",
+        "rfc"
+      ],
+      "title": "Architecture Decision Records (MADR 4.0) and Technical RFCs",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cost-risk",
+        "feasibility",
+        "knowledge.product.cost-risk",
+        "knowledge.product.discovery--discovery",
+        "knowledge.product.feasibility",
+        "opportunity-solution-tree",
+        "product-discovery",
+        "reversibility",
+        "tco",
+        "technical-spike"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "core.grill-me-policy"
+      ],
+      "id": "knowledge.product.discovery",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.operations.cloud",
+        "knowledge.product.adr",
+        "knowledge.product.prd"
+      ],
+      "path": "knowledge/product/discovery-feasibility-and-cost-risk.md",
+      "related": [
+        "knowledge.operations.cloud",
+        "knowledge.product.adr",
+        "knowledge.product.prd"
+      ],
+      "status": "active",
+      "tags": [
+        "cost-risk",
+        "discovery",
+        "feasibility",
+        "planning",
+        "product",
+        "strategy"
+      ],
+      "title": "Product Discovery, Technical Feasibility Spikes, and Cost-Risk Modeling",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "knowledge.product.scope",
+        "mvp-scoping",
+        "non-goals",
+        "prd",
+        "product-requirements",
+        "scope",
+        "scope-creep"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "core.grill-me-policy"
+      ],
+      "id": "knowledge.product.prd",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.product.adr",
+        "knowledge.product.discovery",
+        "knowledge.product.roadmap",
+        "knowledge.product.user-stories"
+      ],
+      "path": "knowledge/product/prd-and-scope.md",
+      "related": [
+        "knowledge.product.adr",
+        "knowledge.product.discovery",
+        "knowledge.product.user-stories"
+      ],
+      "status": "active",
+      "tags": [
+        "governance",
+        "planning",
+        "prd",
+        "product",
+        "scope"
+      ],
+      "title": "Product Requirements Documents (PRD) and Disciplined Scope Control",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "go-live",
+        "knowledge.product.launch",
+        "knowledge.product.roadmap--release-checklist",
+        "launch",
+        "launch-readiness",
+        "now-next-later",
+        "progressive-rollout",
+        "roadmap"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "knowledge.operations.rollback",
+        "knowledge.product.prd"
+      ],
+      "id": "knowledge.product.roadmap",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.operations.monitoring",
+        "knowledge.operations.rollback",
+        "knowledge.product.seo",
+        "knowledge.quality.debt"
+      ],
+      "path": "knowledge/product/roadmap-and-launch.md",
+      "related": [
+        "knowledge.operations.monitoring",
+        "knowledge.product.seo",
+        "knowledge.security.backups"
+      ],
+      "status": "active",
+      "tags": [
+        "launch",
+        "operations",
+        "product",
+        "release",
+        "roadmap"
+      ],
+      "title": "Outcome-Based Product Roadmaps and Production Launch Readiness",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "canonical",
+        "crawlability",
+        "json-ld",
+        "robots-txt",
+        "search-essentials",
+        "seo",
+        "sitemap",
+        "structured-data"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.frontend.html",
+        "knowledge.frontend.performance",
+        "knowledge.frontend.rendering"
+      ],
+      "id": "knowledge.product.seo",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.frontend.localization",
+        "knowledge.frontend.rendering",
+        "knowledge.products.landing-page"
+      ],
+      "path": "knowledge/product/seo.md",
+      "related": [
+        "knowledge.frontend.localization",
+        "knowledge.operations.staging",
+        "knowledge.products.landing-page"
+      ],
+      "status": "active",
+      "tags": [
+        "discoverability",
+        "frontend",
+        "product",
+        "seo",
+        "web"
+      ],
+      "title": "Technical SEO and Search Discoverability (Google Search Essentials 2026)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "acceptance-criteria",
+        "definition-of-done",
+        "invest",
+        "knowledge.product.acceptance",
+        "knowledge.product.user-stories--dod",
+        "user-stories",
+        "vertical-slicing"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.product.prd"
+      ],
+      "id": "knowledge.product.user-stories",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.product.prd",
+        "knowledge.quality.code-review",
+        "knowledge.quality.tdd",
+        "knowledge.ux.mental-models"
+      ],
+      "path": "knowledge/product/user-stories-and-acceptance.md",
+      "related": [
+        "knowledge.collaboration.task-graph",
+        "knowledge.quality.tdd",
+        "knowledge.ux.mental-models"
+      ],
+      "status": "active",
+      "tags": [
+        "acceptance",
+        "planning",
+        "product",
+        "quality",
+        "user-stories"
+      ],
+      "title": "Actionable User Stories (INVEST) and Testable Acceptance Criteria",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "ai-interface",
+        "ai-ux",
+        "chat-ui",
+        "copilot-ux",
+        "human-in-the-loop",
+        "pair-guidebook",
+        "streaming-ux"
+      ],
+      "depends_on": [
+        "core.approvals",
+        "core.design-policy",
+        "knowledge.ai.agents",
+        "knowledge.ai.structured-output"
+      ],
+      "id": "knowledge.products.ai-interface",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.agents",
+        "knowledge.ai.fallback",
+        "knowledge.ai.rag",
+        "knowledge.ai.structured-output",
+        "knowledge.products.developer-tools"
+      ],
+      "path": "knowledge/products/ai-interface.md",
+      "related": [
+        "knowledge.ai.rag",
+        "knowledge.ux.mental-models",
+        "knowledge.ux.nielsen"
+      ],
+      "status": "active",
+      "tags": [
+        "ai",
+        "ai-interface",
+        "products",
+        "streaming",
+        "trust",
+        "ux"
+      ],
+      "title": "AI Product Interfaces: Calibrated Trust, Streaming UX, Artifacts, and Human-in-the-Loop Controls",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "consumer-apps",
+        "consumer-ux",
+        "feeds",
+        "knowledge.products.social",
+        "moderation",
+        "notifications",
+        "social-platforms",
+        "trust-and-safety"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "core.security-policy",
+        "knowledge.security.privacy",
+        "knowledge.ux.microcopy"
+      ],
+      "id": "knowledge.products.consumer",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.platforms.mobile",
+        "knowledge.security.privacy",
+        "knowledge.ux.microcopy"
+      ],
+      "path": "knowledge/products/consumer-and-social.md",
+      "related": [
+        "knowledge.backend.pagination",
+        "knowledge.backend.resilience",
+        "knowledge.platforms.mobile"
+      ],
+      "status": "active",
+      "tags": [
+        "consumer",
+        "mobile-first",
+        "privacy",
+        "products",
+        "safety",
+        "social"
+      ],
+      "title": "Consumer Applications and Social Platforms: Mobile Ergonomics, Feeds, Trust & Safety",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "admin-panel",
+        "analytics-ui",
+        "backoffice",
+        "bulk-actions",
+        "dashboards",
+        "data-viz",
+        "knowledge.products.management",
+        "kpi-cards",
+        "management"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.spacing",
+        "knowledge.ux.information-architecture"
+      ],
+      "id": "knowledge.products.dashboards",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.pagination",
+        "knowledge.security.authorization",
+        "knowledge.styles.saas"
+      ],
+      "path": "knowledge/products/dashboards-and-management.md",
+      "related": [
+        "knowledge.backend.pagination",
+        "knowledge.security.authorization",
+        "knowledge.styles.saas"
+      ],
+      "status": "active",
+      "tags": [
+        "b2b",
+        "dashboards",
+        "density",
+        "management",
+        "products",
+        "tables"
+      ],
+      "title": "Operational Dashboards and B2B Management Workbenches",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "command-palette",
+        "developer-tools-product",
+        "devtool-ux",
+        "knowledge.products.productivity",
+        "productivity-apps",
+        "quick-capture",
+        "undo-redo"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.styles.developer-tools",
+        "knowledge.ux.fitts"
+      ],
+      "id": "knowledge.products.developer-tools",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.local-first",
+        "knowledge.platforms.cli",
+        "knowledge.products.ai-interface",
+        "knowledge.styles.developer-tools"
+      ],
+      "path": "knowledge/products/developer-tools-and-productivity.md",
+      "related": [
+        "knowledge.backend.local-first",
+        "knowledge.platforms.cli",
+        "knowledge.ux.nielsen"
+      ],
+      "status": "active",
+      "tags": [
+        "developer-tools",
+        "keyboard-first",
+        "local-first",
+        "productivity",
+        "products"
+      ],
+      "title": "Developer Tools and Personal/Team Productivity Products",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "banking-ux",
+        "baymard",
+        "checkout-ux",
+        "ecommerce",
+        "finance",
+        "fintech",
+        "knowledge.products.finance",
+        "ledger-ui",
+        "pci-dss"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "core.security-policy",
+        "knowledge.data.concurrency",
+        "knowledge.frontend.forms"
+      ],
+      "id": "knowledge.products.ecommerce",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.queues",
+        "knowledge.data.concurrency",
+        "knowledge.frontend.forms",
+        "knowledge.security.authentication",
+        "knowledge.security.authorization",
+        "knowledge.ux.microcopy"
+      ],
+      "path": "knowledge/products/ecommerce-and-finance.md",
+      "related": [
+        "knowledge.security.authentication",
+        "knowledge.ux.microcopy",
+        "knowledge.ux.nielsen"
+      ],
+      "status": "active",
+      "tags": [
+        "checkout",
+        "compliance",
+        "ecommerce",
+        "finance",
+        "products",
+        "security"
+      ],
+      "title": "High-Trust Transactional Products: E-Commerce and Financial Applications",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "active-recall",
+        "assessments",
+        "e-learning",
+        "edtech",
+        "education",
+        "lms",
+        "spaced-repetition"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.accessibility",
+        "knowledge.ux.cognitive-load"
+      ],
+      "id": "knowledge.products.education",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.security.privacy",
+        "knowledge.ux.cognitive-load"
+      ],
+      "path": "knowledge/products/education.md",
+      "related": [
+        "knowledge.design.typography",
+        "knowledge.frontend.forms",
+        "knowledge.security.privacy"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "education",
+        "privacy",
+        "products",
+        "ux"
+      ],
+      "title": "Education & Learning Products (EdTech): Active Learning UX, Accessible Assessments, and Learner Privacy",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "audio-plugin-ui",
+        "daw-ux",
+        "game-accessibility",
+        "game-ui",
+        "games-ux",
+        "hud",
+        "knowledge.products.professional-audio",
+        "pro-audio",
+        "professional-audio"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.platforms.audio",
+        "knowledge.platforms.games"
+      ],
+      "id": "knowledge.products.games",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.platforms.audio",
+        "knowledge.platforms.games",
+        "knowledge.styles.developer-tools"
+      ],
+      "path": "knowledge/products/games-and-professional-audio.md",
+      "related": [
+        "knowledge.design.svg",
+        "knowledge.platforms.desktop",
+        "knowledge.styles.developer-tools"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "games",
+        "products",
+        "professional-audio",
+        "real-time",
+        "ux"
+      ],
+      "title": "Real-Time Interactive Product UX: Games Interfaces and Professional Audio Software",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "case-study-ux",
+        "conversion-ux",
+        "knowledge.products.portfolio",
+        "landing-page",
+        "marketing-site",
+        "personal-site",
+        "portfolio"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.typography",
+        "knowledge.frontend.performance"
+      ],
+      "id": "knowledge.products.landing-page",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.webgl",
+        "knowledge.frontend.performance",
+        "knowledge.styles.minimalism",
+        "knowledge.ux.microcopy"
+      ],
+      "path": "knowledge/products/landing-pages-and-portfolios.md",
+      "related": [
+        "knowledge.design.webgl",
+        "knowledge.frontend.rendering",
+        "knowledge.ux.microcopy"
+      ],
+      "status": "active",
+      "tags": [
+        "conversion",
+        "landing-page",
+        "performance",
+        "portfolio",
+        "products",
+        "seo"
+      ],
+      "title": "High-Conversion Landing Pages and Scannable Portfolios",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "a11y-testing",
+        "accessibility-testing",
+        "axe-core",
+        "keyboard-testing",
+        "screen-reader-testing",
+        "wcag-testing"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "core.quality-policy",
+        "knowledge.design.accessibility"
+      ],
+      "id": "knowledge.quality.accessibility",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.frontend.forms",
+        "knowledge.quality.contracts"
+      ],
+      "path": "knowledge/quality/accessibility-testing.md",
+      "related": [
+        "knowledge.design.reduced-motion",
+        "knowledge.frontend.forms",
+        "knowledge.quality.contracts"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "playwright",
+        "quality",
+        "testing",
+        "wcag-2-2"
+      ],
+      "title": "Accessibility Quality Engineering: Automated Gates (`axe-core`) and Manual WCAG 2.2 AA Verification",
       "version": "0.1.0"
     },
     {
@@ -3088,6 +8141,83 @@
     },
     {
       "aliases": [
+        "contract-testing",
+        "e2e",
+        "end-to-end",
+        "knowledge.quality.contracts--playwright",
+        "knowledge.quality.end-to-end",
+        "pact",
+        "playwright-1-65",
+        "schema-conformance"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.backend.rest",
+        "knowledge.quality.regression"
+      ],
+      "id": "knowledge.quality.contracts",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.rest",
+        "knowledge.quality.accessibility",
+        "knowledge.quality.regression"
+      ],
+      "path": "knowledge/quality/contracts-and-end-to-end.md",
+      "related": [
+        "knowledge.backend.rest",
+        "knowledge.operations.ci-cd",
+        "knowledge.quality.accessibility"
+      ],
+      "status": "active",
+      "tags": [
+        "ci-cd",
+        "contracts",
+        "end-to-end",
+        "playwright",
+        "quality",
+        "testing"
+      ],
+      "title": "Contract Testing (Schema & Consumer-Driven) and Resilient End-to-End Testing (Playwright 1.65)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "branch-coverage",
+        "code-coverage",
+        "coverage",
+        "diff-coverage",
+        "mutation-testing",
+        "stryker"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.quality.regression"
+      ],
+      "id": "knowledge.quality.coverage",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.quality.code-review",
+        "knowledge.quality.regression",
+        "knowledge.quality.tdd"
+      ],
+      "path": "knowledge/quality/coverage-and-mutation.md",
+      "related": [
+        "knowledge.quality.code-review",
+        "knowledge.quality.tdd"
+      ],
+      "status": "active",
+      "tags": [
+        "ci-cd",
+        "coverage",
+        "mutation-testing",
+        "quality",
+        "testing"
+      ],
+      "title": "Test Coverage Engineering: Line vs. Branch Coverage, Diff Gates, and Mutation Testing",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
         "architectural-diagnosis",
         "debt-diagnosis",
         "technical-debt"
@@ -3125,6 +8255,126 @@
         "testability"
       ],
       "title": "Technical Debt and Architectural Health Diagnosis",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "debugging",
+        "ebpf-profiling",
+        "flame-graphs",
+        "git-bisect",
+        "jfr",
+        "knowledge.quality.profiling",
+        "pprof",
+        "profiling",
+        "root-cause-analysis"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.quality.observability"
+      ],
+      "id": "knowledge.quality.debugging",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.collaboration.conflict-resolution",
+        "knowledge.quality.observability",
+        "knowledge.quality.performance",
+        "knowledge.quality.tdd"
+      ],
+      "path": "knowledge/quality/debugging-and-profiling.md",
+      "related": [
+        "knowledge.operations.monitoring",
+        "knowledge.quality.performance",
+        "knowledge.quality.tdd"
+      ],
+      "status": "active",
+      "tags": [
+        "debugging",
+        "diagnostics",
+        "performance",
+        "profiling",
+        "quality"
+      ],
+      "title": "Systematic Scientific Debugging and Production Profiling (CPU, Heap, Off-CPU, eBPF)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "canonical-log-lines",
+        "knowledge.quality.logging",
+        "knowledge.quality.observability--opentelemetry",
+        "logging",
+        "o11y",
+        "observability",
+        "pii-redaction",
+        "structured-logging",
+        "w3c-trace-context"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.operations.monitoring"
+      ],
+      "id": "knowledge.quality.observability",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ai.model-evaluation",
+        "knowledge.operations.monitoring",
+        "knowledge.quality.debugging"
+      ],
+      "path": "knowledge/quality/observability-and-logging.md",
+      "related": [
+        "knowledge.ai.model-evaluation",
+        "knowledge.quality.debugging",
+        "knowledge.security.privacy"
+      ],
+      "status": "active",
+      "tags": [
+        "debugging",
+        "logging",
+        "observability",
+        "opentelemetry",
+        "quality",
+        "security"
+      ],
+      "title": "Production Observability (OpenTelemetry & W3C Trace Context) and Structured Logging",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "coordinated-omission",
+        "k6",
+        "load-testing",
+        "performance-testing",
+        "soak-testing",
+        "stress-testing"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.operations.monitoring"
+      ],
+      "id": "knowledge.quality.performance",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.backend.resilience",
+        "knowledge.data.indexing",
+        "knowledge.operations.monitoring",
+        "knowledge.quality.debugging"
+      ],
+      "path": "knowledge/quality/performance-testing.md",
+      "related": [
+        "knowledge.backend.resilience",
+        "knowledge.data.indexing",
+        "knowledge.quality.debugging"
+      ],
+      "status": "active",
+      "tags": [
+        "load-testing",
+        "performance",
+        "quality",
+        "reliability",
+        "scalability"
+      ],
+      "title": "Performance & Load Testing (Grafana k6): Workload Modeling, Coordinated Omission, and SLO Gates",
       "version": "0.1.0"
     },
     {
@@ -3170,6 +8420,285 @@
     },
     {
       "aliases": [
+        "atdd",
+        "bdd",
+        "executable-specs",
+        "gherkin",
+        "knowledge.quality.atdd",
+        "knowledge.quality.bdd",
+        "knowledge.quality.specification-driven",
+        "sdd",
+        "specification-driven",
+        "tdd",
+        "test-driven-development"
+      ],
+      "depends_on": [
+        "core.quality-policy",
+        "knowledge.quality.regression"
+      ],
+      "id": "knowledge.quality.tdd",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.collaboration.task-graph",
+        "knowledge.quality.contracts",
+        "knowledge.quality.coverage",
+        "knowledge.quality.regression"
+      ],
+      "path": "knowledge/quality/tdd-bdd-atdd-and-spec-driven.md",
+      "related": [
+        "knowledge.collaboration.task-graph",
+        "knowledge.quality.contracts",
+        "knowledge.quality.coverage"
+      ],
+      "status": "active",
+      "tags": [
+        "atdd",
+        "bdd",
+        "quality",
+        "specification-driven",
+        "tdd",
+        "testing"
+      ],
+      "title": "Test-First and Specification-Driven Development: TDD, ATDD, BDD, and SDD",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "argon2id",
+        "auth",
+        "authn",
+        "identity",
+        "knowledge.security.identity",
+        "knowledge.security.mfa",
+        "knowledge.security.password-storage",
+        "mfa",
+        "passkeys",
+        "passwords",
+        "webauthn"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.owasp-top-10"
+      ],
+      "id": "knowledge.security.authentication",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.authorization",
+        "knowledge.security.secrets",
+        "knowledge.security.sessions",
+        "knowledge.security.threat-modeling"
+      ],
+      "path": "knowledge/security/authentication-and-password-storage.md",
+      "related": [
+        "knowledge.security.authorization",
+        "knowledge.security.secrets",
+        "knowledge.security.sessions"
+      ],
+      "status": "active",
+      "tags": [
+        "authentication",
+        "identity",
+        "mfa",
+        "password-storage",
+        "security"
+      ],
+      "title": "Authentication, Password Storage, MFA, and Digital Identity",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "abac",
+        "access-control",
+        "authz",
+        "bola",
+        "business-rules",
+        "idor",
+        "knowledge.security.abac",
+        "knowledge.security.business-rules",
+        "knowledge.security.least-privilege",
+        "knowledge.security.rbac",
+        "least-privilege",
+        "rbac",
+        "rebac"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.authentication"
+      ],
+      "id": "knowledge.security.authorization",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.owasp-top-10",
+        "knowledge.security.sessions"
+      ],
+      "path": "knowledge/security/authorization-and-access-control.md",
+      "related": [
+        "knowledge.security.owasp-top-10",
+        "knowledge.security.sessions"
+      ],
+      "status": "active",
+      "tags": [
+        "abac",
+        "authorization",
+        "business-rules",
+        "least-privilege",
+        "rbac",
+        "security"
+      ],
+      "title": "Authorization, RBAC, ABAC, Least Privilege, and Business-Rule Security",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "3-2-1-1-0",
+        "backups",
+        "disaster-recovery",
+        "dr",
+        "incident-response",
+        "knowledge.security.disaster-recovery",
+        "knowledge.security.incident-response",
+        "nist-800-61",
+        "rpo",
+        "rto"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.secrets"
+      ],
+      "id": "knowledge.security.backups",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.privacy"
+      ],
+      "path": "knowledge/security/backups-dr-and-incident-response.md",
+      "related": [
+        "knowledge.security.privacy",
+        "knowledge.security.threat-modeling"
+      ],
+      "status": "active",
+      "tags": [
+        "backups",
+        "disaster-recovery",
+        "incident-response",
+        "resilience",
+        "security"
+      ],
+      "title": "Backups (3-2-1-1-0), Disaster Recovery (RPO/RTO), and Incident Response (NIST SP 800-61r3)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cis",
+        "cis-benchmarks",
+        "hardening-baselines",
+        "knowledge.security.masvs",
+        "mastg",
+        "masvs",
+        "mobile-security"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.supply-chain"
+      ],
+      "id": "knowledge.security.cis",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.containers",
+        "knowledge.security.sessions"
+      ],
+      "path": "knowledge/security/cis-and-masvs-baselines.md",
+      "related": [
+        "knowledge.security.containers",
+        "knowledge.security.secrets"
+      ],
+      "status": "active",
+      "tags": [
+        "cis",
+        "hardening",
+        "masvs",
+        "mobile",
+        "security"
+      ],
+      "title": "CIS Hardening Benchmarks and Mobile Security Baselines (OWASP MASVS / MASTG v2)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "container-security",
+        "docker-security",
+        "egress-filtering",
+        "knowledge.security.network",
+        "network-segmentation",
+        "zero-trust"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.secrets"
+      ],
+      "id": "knowledge.security.containers",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.cis",
+        "knowledge.security.secrets"
+      ],
+      "path": "knowledge/security/container-and-network-hardening.md",
+      "related": [
+        "knowledge.security.cis",
+        "knowledge.security.supply-chain"
+      ],
+      "status": "active",
+      "tags": [
+        "containers",
+        "hardening",
+        "network",
+        "security",
+        "zero-trust"
+      ],
+      "title": "Container Runtime Security and Zero-Trust Network Segmentation",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cors",
+        "csp",
+        "file-uploads",
+        "input-validation",
+        "knowledge.security.input",
+        "knowledge.security.output",
+        "knowledge.security.uploads",
+        "output-encoding",
+        "sqli",
+        "ssrf",
+        "xss"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.owasp-top-10"
+      ],
+      "id": "knowledge.security.cors",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.sessions"
+      ],
+      "path": "knowledge/security/web-input-output-and-cors.md",
+      "related": [
+        "knowledge.security.authorization",
+        "knowledge.security.sessions"
+      ],
+      "status": "active",
+      "tags": [
+        "cors",
+        "input",
+        "output",
+        "security",
+        "uploads",
+        "web-security"
+      ],
+      "title": "CORS, Input Validation, Output Encoding, CSP, and Secure File Uploads",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
         "api-security",
         "appsec-vectors",
         "asvs",
@@ -3189,6 +8718,9 @@
         "knowledge.architecture.layered",
         "knowledge.quality.code-review",
         "knowledge.quality.regression",
+        "knowledge.security.authorization",
+        "knowledge.security.supply-chain",
+        "knowledge.security.threat-modeling",
         "template.finding"
       ],
       "path": "knowledge/security/appsec-audit-vectors.md",
@@ -3211,6 +8743,760 @@
         "security"
       ],
       "title": "Application Security Audit Vectors: OWASP Top 10, ASVS Alignment, and API Security",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "anpd",
+        "consent",
+        "crypto-shredding",
+        "deletion",
+        "gdpr",
+        "knowledge.security.consent",
+        "knowledge.security.deletion",
+        "knowledge.security.gdpr",
+        "knowledge.security.lgpd",
+        "lgpd",
+        "pii",
+        "privacy",
+        "rtbf"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.secrets"
+      ],
+      "id": "knowledge.security.privacy",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.backups",
+        "knowledge.security.secrets"
+      ],
+      "path": "knowledge/security/privacy-lgpd-and-gdpr.md",
+      "related": [
+        "knowledge.security.authorization",
+        "knowledge.security.backups"
+      ],
+      "status": "active",
+      "tags": [
+        "compliance",
+        "consent",
+        "deletion",
+        "gdpr",
+        "lgpd",
+        "privacy",
+        "security"
+      ],
+      "title": "Privacy Engineering, GDPR, LGPD, Consent Ledger, and Data Deletion",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "envelope-encryption",
+        "hsts",
+        "https",
+        "keys",
+        "kms",
+        "knowledge.security.keys",
+        "knowledge.security.storage",
+        "knowledge.security.tls",
+        "secrets",
+        "secure-storage",
+        "tls"
+      ],
+      "depends_on": [
+        "core.security-policy"
+      ],
+      "id": "knowledge.security.secrets",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.backups",
+        "knowledge.security.privacy"
+      ],
+      "path": "knowledge/security/secrets-keys-and-tls.md",
+      "related": [
+        "knowledge.security.authentication",
+        "knowledge.security.backups"
+      ],
+      "status": "active",
+      "tags": [
+        "cryptography",
+        "keys",
+        "secrets",
+        "security",
+        "storage",
+        "tls"
+      ],
+      "title": "Secrets Management, Cryptographic Keys, TLS 1.3, and Secure Storage",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "bff",
+        "cookies",
+        "jwt",
+        "knowledge.security.oauth",
+        "oauth",
+        "oauth2",
+        "oidc",
+        "pkce",
+        "rfc-9700",
+        "sessions"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.authentication"
+      ],
+      "id": "knowledge.security.sessions",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.authentication",
+        "knowledge.security.cors"
+      ],
+      "path": "knowledge/security/sessions-and-oauth.md",
+      "related": [
+        "knowledge.security.authorization",
+        "knowledge.security.cors"
+      ],
+      "status": "active",
+      "tags": [
+        "oauth",
+        "oidc",
+        "security",
+        "sessions",
+        "tokens"
+      ],
+      "title": "Session Management, Token Boundaries, and OAuth 2.0 / OIDC (RFC 9700)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cyclonedx",
+        "knowledge.security.nist-ssdf",
+        "knowledge.security.sbom",
+        "nist-ssdf",
+        "provenance",
+        "sbom",
+        "slsa",
+        "spdx",
+        "supply-chain",
+        "vex"
+      ],
+      "depends_on": [
+        "core.security-policy",
+        "knowledge.security.threat-modeling"
+      ],
+      "id": "knowledge.security.supply-chain",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.cis",
+        "knowledge.security.containers"
+      ],
+      "path": "knowledge/security/supply-chain-sbom-and-ssdf.md",
+      "related": [
+        "knowledge.security.cis",
+        "knowledge.security.containers"
+      ],
+      "status": "active",
+      "tags": [
+        "nist-ssdf",
+        "sbom",
+        "sdlc",
+        "security",
+        "supply-chain"
+      ],
+      "title": "Software Supply Chain Security (SLSA v1.2), SBOM (CycloneDX v1.7), and NIST SSDF",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "fail-closed",
+        "knowledge.security.defaults",
+        "knowledge.security.risk",
+        "knowledge.security.secure-design",
+        "knowledge.security.trust-boundaries",
+        "risk-management",
+        "secure-design",
+        "stride",
+        "threat-modeling",
+        "trust-boundaries"
+      ],
+      "depends_on": [
+        "core.security-policy"
+      ],
+      "id": "knowledge.security.threat-modeling",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.owasp-top-10"
+      ],
+      "path": "knowledge/security/threat-modeling-and-secure-design.md",
+      "related": [
+        "knowledge.security.owasp-top-10",
+        "knowledge.security.supply-chain"
+      ],
+      "status": "active",
+      "tags": [
+        "defaults",
+        "risk",
+        "secure-design",
+        "security",
+        "threat-modeling",
+        "trust-boundaries"
+      ],
+      "title": "Threat Modeling, Secure Design, Trust Boundaries, Safe Defaults, and Risk Management",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "apple-inspired",
+        "fluent-2",
+        "hig",
+        "knowledge.styles.fluent",
+        "knowledge.styles.material",
+        "liquid-glass",
+        "m3-expressive",
+        "material-3",
+        "platform-styles"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.accessibility",
+        "knowledge.design.tokens"
+      ],
+      "id": "knowledge.styles.apple-inspired",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.tokens",
+        "knowledge.platforms.mobile",
+        "knowledge.styles.bento"
+      ],
+      "path": "knowledge/styles/platform-design-languages.md",
+      "related": [
+        "knowledge.platforms.mobile",
+        "knowledge.styles.bento",
+        "knowledge.ux.fitts"
+      ],
+      "status": "active",
+      "tags": [
+        "apple-inspired",
+        "design-systems",
+        "fluent",
+        "material",
+        "styles"
+      ],
+      "title": "Platform Design Languages: Apple-Inspired (HIG / Liquid Glass), Material 3 Expressive, and Fluent 2",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "backdrop-filter",
+        "bento",
+        "bento-grid",
+        "frosted-glass",
+        "glassmorphism",
+        "knowledge.styles.glassmorphism",
+        "prefers-reduced-transparency"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.accessibility",
+        "knowledge.design.spacing"
+      ],
+      "id": "knowledge.styles.bento",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.design.spacing",
+        "knowledge.styles.apple-inspired"
+      ],
+      "path": "knowledge/styles/bento-and-glassmorphism.md",
+      "related": [
+        "knowledge.design.responsive",
+        "knowledge.design.tokens",
+        "knowledge.styles.apple-inspired"
+      ],
+      "status": "active",
+      "tags": [
+        "accessibility",
+        "bento",
+        "css",
+        "glassmorphism",
+        "layout",
+        "styles"
+      ],
+      "title": "Bento Modular Grids and Glassmorphism: Layout Composition, Blur Performance, and Contrast Safety",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "brutalism",
+        "hard-shadows",
+        "high-contrast-ui",
+        "knowledge.styles.neo-brutalism",
+        "neo-brutalism",
+        "neubrutalism",
+        "web-brutalism"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.accessibility",
+        "knowledge.design.color"
+      ],
+      "id": "knowledge.styles.brutalism",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.design.color",
+        "knowledge.styles.minimalism",
+        "knowledge.styles.retro"
+      ],
+      "path": "knowledge/styles/brutalism-and-neo-brutalism.md",
+      "related": [
+        "knowledge.styles.minimalism",
+        "knowledge.styles.retro",
+        "knowledge.ux.cognitive-load"
+      ],
+      "status": "active",
+      "tags": [
+        "branding",
+        "brutalism",
+        "editorial",
+        "neo-brutalism",
+        "styles"
+      ],
+      "title": "Web Brutalism and Neo-Brutalism: Structural Honesty, Bold Contrast, and Usability Guardrails",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "developer-tools-style",
+        "devtools-ui",
+        "hardware-ui",
+        "industrial",
+        "instrumentation",
+        "knowledge.styles.industrial",
+        "linear-inspired"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.spacing",
+        "knowledge.design.typography"
+      ],
+      "id": "knowledge.styles.developer-tools",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.spacing",
+        "knowledge.design.svg",
+        "knowledge.platforms.audio",
+        "knowledge.platforms.desktop"
+      ],
+      "path": "knowledge/styles/developer-tools-and-industrial.md",
+      "related": [
+        "knowledge.platforms.audio",
+        "knowledge.platforms.desktop",
+        "knowledge.ux.fitts"
+      ],
+      "status": "active",
+      "tags": [
+        "dark-mode",
+        "density",
+        "developer-tools",
+        "industrial",
+        "precision",
+        "styles"
+      ],
+      "title": "Developer Tools and Industrial Visual Directions: Precision, High Density, and Tactile Clarity",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "editorial",
+        "editorial-design",
+        "knowledge.styles.editorial",
+        "knowledge.styles.minimalism--whitespace",
+        "minimalism",
+        "minimalist-ui",
+        "typography-led"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.spacing",
+        "knowledge.design.typography"
+      ],
+      "id": "knowledge.styles.minimalism",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.typography",
+        "knowledge.styles.developer-tools",
+        "knowledge.ux.gestalt"
+      ],
+      "path": "knowledge/styles/minimalism-and-editorial.md",
+      "related": [
+        "knowledge.design.accessibility",
+        "knowledge.ux.cognitive-load",
+        "knowledge.ux.gestalt"
+      ],
+      "status": "active",
+      "tags": [
+        "clarity",
+        "editorial",
+        "minimalism",
+        "styles",
+        "typography"
+      ],
+      "title": "Minimalism and Editorial Visual Directions: Restraint, Reading Rhythm, and Signifier Safety",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "art-direction",
+        "cyberpunk-ui",
+        "experimental",
+        "futuristic",
+        "knowledge.styles.experimental",
+        "knowledge.styles.futuristic",
+        "pixel-art",
+        "retro",
+        "retro-ui",
+        "sci-fi-hud"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.accessibility",
+        "knowledge.design.reduced-motion"
+      ],
+      "id": "knowledge.styles.retro",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.reduced-motion",
+        "knowledge.design.webgl",
+        "knowledge.styles.developer-tools"
+      ],
+      "path": "knowledge/styles/retro-futuristic-and-experimental.md",
+      "related": [
+        "knowledge.design.webgl",
+        "knowledge.styles.brutalism",
+        "knowledge.styles.developer-tools"
+      ],
+      "status": "active",
+      "tags": [
+        "branding",
+        "creative",
+        "experimental",
+        "futuristic",
+        "retro",
+        "styles"
+      ],
+      "title": "Expressive Visual Directions: Retro, Futuristic, and Experimental Web Design",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "b2b-design",
+        "corporate",
+        "enterprise-ui",
+        "institutional-trust",
+        "knowledge.styles.corporate",
+        "saas",
+        "saas-ui"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.tokens",
+        "knowledge.ux.information-architecture"
+      ],
+      "id": "knowledge.styles.saas",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.spacing",
+        "knowledge.styles.developer-tools",
+        "knowledge.ux.information-architecture"
+      ],
+      "path": "knowledge/styles/saas-and-corporate.md",
+      "related": [
+        "knowledge.styles.developer-tools",
+        "knowledge.styles.minimalism",
+        "knowledge.ux.cognitive-load"
+      ],
+      "status": "active",
+      "tags": [
+        "b2b",
+        "corporate",
+        "dashboards",
+        "enterprise",
+        "saas",
+        "styles"
+      ],
+      "title": "Modern SaaS and Corporate Enterprise Visual Directions: Clarity, Trust, and Brand Differentiation",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "cognitive-load",
+        "defaults",
+        "knowledge.ux.cognitive-load--chunking",
+        "knowledge.ux.progressive-disclosure",
+        "progressive-disclosure",
+        "staged-disclosure",
+        "working-memory"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.ux.gestalt"
+      ],
+      "id": "knowledge.ux.cognitive-load",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ux.fitts",
+        "knowledge.ux.gestalt",
+        "knowledge.ux.nielsen"
+      ],
+      "path": "knowledge/ux/cognitive-load-and-progressive-disclosure.md",
+      "related": [
+        "knowledge.design.spacing",
+        "knowledge.ux.fitts",
+        "knowledge.ux.information-architecture"
+      ],
+      "status": "active",
+      "tags": [
+        "cognitive-load",
+        "forms",
+        "progressive-disclosure",
+        "usability",
+        "ux"
+      ],
+      "title": "Cognitive Load Management and Progressive Disclosure",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "choice-overload",
+        "fitts-law",
+        "hick-hyman",
+        "hicks-law",
+        "jakobs-law",
+        "knowledge.ux.fitts--target-size",
+        "knowledge.ux.hick",
+        "knowledge.ux.jakob",
+        "ux-laws"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.accessibility"
+      ],
+      "id": "knowledge.ux.fitts",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.ux.cognitive-load",
+        "knowledge.ux.nielsen"
+      ],
+      "path": "knowledge/ux/interaction-laws-fitts-hick-jakob.md",
+      "related": [
+        "knowledge.design.spacing",
+        "knowledge.ux.cognitive-load",
+        "knowledge.ux.information-architecture"
+      ],
+      "status": "active",
+      "tags": [
+        "ergonomics",
+        "fitts",
+        "hick",
+        "interaction-design",
+        "jakob",
+        "ux"
+      ],
+      "title": "Empirical Interaction Laws: Fitts's Law, Hick-Hyman Law, and Jakob's Law",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "common-region",
+        "figure-ground",
+        "gestalt",
+        "proximity",
+        "similarity",
+        "visual-grouping"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.design.spacing",
+        "knowledge.design.typography"
+      ],
+      "id": "knowledge.ux.gestalt",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.spacing",
+        "knowledge.design.typography",
+        "knowledge.ux.cognitive-load"
+      ],
+      "path": "knowledge/ux/gestalt.md",
+      "related": [
+        "knowledge.design.accessibility",
+        "knowledge.ux.cognitive-load",
+        "knowledge.ux.information-architecture"
+      ],
+      "status": "active",
+      "tags": [
+        "gestalt",
+        "hierarchy",
+        "layout",
+        "perception",
+        "ux"
+      ],
+      "title": "Gestalt Principles of Perceptual Organization in Interface Design",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "card-sorting",
+        "findability",
+        "ia",
+        "information-architecture",
+        "navigation",
+        "taxonomy",
+        "tree-testing"
+      ],
+      "depends_on": [
+        "core.design-policy"
+      ],
+      "id": "knowledge.ux.information-architecture",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ux.fitts",
+        "knowledge.ux.mental-models"
+      ],
+      "path": "knowledge/ux/information-architecture.md",
+      "related": [
+        "knowledge.ux.cognitive-load",
+        "knowledge.ux.fitts",
+        "knowledge.ux.mental-models"
+      ],
+      "status": "active",
+      "tags": [
+        "information-architecture",
+        "navigation",
+        "search",
+        "taxonomy",
+        "ux"
+      ],
+      "title": "Information Architecture (IA): Taxonomy, Navigation Systems, Labeling, and Findability",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "journey-mapping",
+        "jtbd",
+        "knowledge.ux.journeys",
+        "knowledge.ux.mental-models--conceptual-model",
+        "knowledge.ux.personas",
+        "mental-models",
+        "personas",
+        "service-blueprint",
+        "user-journeys"
+      ],
+      "depends_on": [
+        "core.design-policy"
+      ],
+      "id": "knowledge.ux.mental-models",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.ux.information-architecture",
+        "knowledge.ux.nielsen"
+      ],
+      "path": "knowledge/ux/mental-models-personas-and-journeys.md",
+      "related": [
+        "knowledge.ux.information-architecture",
+        "knowledge.ux.nielsen"
+      ],
+      "status": "active",
+      "tags": [
+        "discovery",
+        "journeys",
+        "mental-models",
+        "personas",
+        "research",
+        "ux"
+      ],
+      "title": "Mental Models, Evidence-Based Personas (JTBD), and End-to-End User Journeys",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "dark-patterns",
+        "deceptive-patterns",
+        "dsa-art-25",
+        "empty-states",
+        "error-messages",
+        "knowledge.ux.dark-patterns",
+        "microcopy",
+        "ux-writing"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "knowledge.security.privacy"
+      ],
+      "id": "knowledge.ux.microcopy",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.security.privacy",
+        "knowledge.ux.nielsen"
+      ],
+      "path": "knowledge/ux/microcopy-and-deceptive-patterns.md",
+      "related": [
+        "knowledge.security.privacy",
+        "knowledge.ux.nielsen"
+      ],
+      "status": "active",
+      "tags": [
+        "compliance",
+        "copywriting",
+        "dark-patterns",
+        "ethics",
+        "microcopy",
+        "ux"
+      ],
+      "title": "Actionable UI Microcopy and Avoiding Deceptive Design Patterns (Dark Patterns)",
+      "version": "0.1.0"
+    },
+    {
+      "aliases": [
+        "error-prevention",
+        "heuristic-evaluation",
+        "iso-9241-11",
+        "knowledge.ux.error-prevention",
+        "knowledge.ux.usability",
+        "nielsen-heuristics",
+        "slips-vs-mistakes",
+        "undo",
+        "usability",
+        "usability-testing"
+      ],
+      "depends_on": [
+        "core.design-policy",
+        "core.quality-policy"
+      ],
+      "id": "knowledge.ux.nielsen",
+      "kind": "knowledge",
+      "links": [
+        "knowledge.design.accessibility",
+        "knowledge.ux.microcopy"
+      ],
+      "path": "knowledge/ux/heuristics-usability-and-error-prevention.md",
+      "related": [
+        "knowledge.design.accessibility",
+        "knowledge.ux.cognitive-load",
+        "knowledge.ux.microcopy"
+      ],
+      "status": "active",
+      "tags": [
+        "error-prevention",
+        "nielsen",
+        "quality",
+        "testing",
+        "usability",
+        "ux"
+      ],
+      "title": "Usability Engineering (ISO 9241-11), Nielsen's 10 Heuristics, and Error Prevention",
       "version": "0.1.0"
     },
     {
