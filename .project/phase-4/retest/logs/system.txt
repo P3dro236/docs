@@ -1,0 +1,10 @@
+PASS rust money: overflow is an error
+PASS audio gain: the UI thread can write, and a NaN target does not mute the output for good
+PASS c++ header parser compiles without warnings
+PASS atomic write keeps the file mode and leaves no temporary file
+     99- prefix: passwordauthentication yes
+PASS defect reproduced: the 99- file loses to 50-cloud-init.conf
+PASS the 00- file wins
+PASS ci-cd workflow passes actionlint
+PASS systemd unit verifies
+exit 0

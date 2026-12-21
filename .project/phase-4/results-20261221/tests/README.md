@@ -10,7 +10,7 @@ Synthetic data only. Each fixture was run on 2026-12-21 and its output is in [..
 | `local-snippets/snippets.mjs` | Same database. Create an empty npm project with `"type": "module"`, install `pg pino express esbuild typescript @types/node @types/pg @types/express`, then run `node PATH/snippets.mjs REPO_ROOT` in it. It extracts the TypeScript and SQL blocks from the current articles. |
 | `local-snippets/*.sh` | `bash SCRIPT REPO_ROOT`. Need `lua5.4`, Git and Node.js, Go, or Docker with network access, respectively for `lua_sandbox`, `bisect`, `go_errgroup`, `compose_and_image`. |
 | `local-snippets/snippets2.mjs` | As `snippets.mjs`, plus `react@19 react-dom@19` and Playwright with Chromium. |
-| `local-snippets/system.sh` | Rust, C++, Python, OpenSSH, `pg_restore`, workflow, and systemd blocks. Run as root in a disposable machine; requirements are in its header. |
+| `local-snippets/system.sh` | Rust, C++, Python, OpenSSH, workflow, and systemd blocks. Run as root in a disposable machine; requirements are in its header. |
 | `local-snippets/decisions.sh` | Behaviour behind the decision tables: idempotency races, write skew, inbox, Lua versions, CLI write errors, rollback script, partial apply. `TOFU=PATH bash decisions.sh REPO_ROOT`; requirements are in its header. |
 | `decision_numbers.py` | Prints the calculated values used in the decision tables. |
 | `asvs-negative/harness.ts` | Application stub for the negative test suite in `knowledge/security/appsec-audit-vectors.md`. Extract that block with `extract.py` next to the stub and run it with Vitest. The log also lists each seeded defect and the test that caught it. |

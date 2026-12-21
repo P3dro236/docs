@@ -1,0 +1,6 @@
+ISOLATED_DRILL_DB_URL=''
+WORK/drill.sh: line 3: ISOLATED_DRILL_DB_URL: ISOLATED_DRILL_DB_URL must be set to a verified isolated restore target
+exit 1
+ISOLATED_DRILL_DB_URL='postgresql://outside.invalid/other'
+CALLED pg_restore --exit-on-error --clean --if-exists --no-owner --dbname=postgresql://outside.invalid/other latest.dump
+exit 0

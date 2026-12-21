@@ -756,7 +756,7 @@
     },
     {
       "aliases": [],
-      "content_sha256": "d39336c32287b4a9083fccbfb8dff9291b3220b39b63df0f16e2224c0871bded",
+      "content_sha256": "5a839a17b623eb440892c2e688c7a821dcf8180e62c90e63fb5a133efb5fc284",
       "covers": [],
       "depends_on": [],
       "id": "area.scripts",
@@ -4971,7 +4971,7 @@
         "seeds",
         "zero-downtime-ddl"
       ],
-      "content_sha256": "df040202cff73bb322e58ea12675932a8d53f2333d045102e83bc85de13696a6",
+      "content_sha256": "e485ff6f6582a5aa6b34931911e337b625a9ae16ad9d05afe418d5ea903aac68",
       "covers": [
         "knowledge.data.migrations",
         "knowledge.data.seeds"
@@ -9443,7 +9443,7 @@
         "rpo",
         "rto"
       ],
-      "content_sha256": "e28effe73c380f15c1964a65d3454b777c59f023e1c7f5ae6c18a6acd9dd7cdd",
+      "content_sha256": "4ed9f2c1f68ea545f23f0f71b38338e5fc0091a479c75e10fba55dd40c765b38",
       "covers": [
         "knowledge.security.backups",
         "knowledge.security.disaster-recovery",
@@ -12027,7 +12027,7 @@
         "restore-verification",
         "skill-backup-check"
       ],
-      "content_sha256": "1a574a269888fd49d8bdd4e93d01b5b5dd1d94b956b2569be1487d713b4e5181",
+      "content_sha256": "8ca0afaf1ebd8a00e4fa63a902a1c87e98ec701b7417ce5b5ea723fd30dc90a9",
       "covers": [],
       "depends_on": [
         "core.approvals",

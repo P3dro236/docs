@@ -1,0 +1,21 @@
+PASS complete data: loss measured as 15 minutes (exit 0)
+     restore drill passed: server=SYSTEM_ID last_source_commit=2026-12-21T12:00:00Z loss_seconds=900 restore_to_verified_seconds=0
+PASS stale backup: production committed until 13:45 (exit 1)
+     restore drill failed: lost 7200 s of data, target is 3600 s
+PASS reference older than the backup (exit 1)
+     restore drill failed: reference 2026-12-21T11:30:00Z does not fit the restored data (loss '-900')
+PASS reference that is not a time (exit 1)
+     restore drill failed: cannot measure the loss
+PASS empty tables (exit 1)
+     restore drill failed: no users, no ledger entries
+PASS one cent missing in one entry (exit 1)
+     restore drill failed: unbalanced ledger entry
+PASS entry that lost all its lines (exit 1)
+     restore drill failed: unbalanced ledger entry
+PASS lines that lost their entry (exit 1)
+     restore drill failed: ledger line without an entry
+PASS host name points to the production stand-in (exit 1)
+     restore drill failed: server is 'SYSTEM_ID', expected 'SYSTEM_ID'
+PASS the production stand-in is unchanged
+PASS unknown host (exit 1)
+     restore drill failed: cannot identify the server

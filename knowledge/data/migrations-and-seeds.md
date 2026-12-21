@@ -43,7 +43,7 @@ During rolling deployments, **version $N$ (old code) and version $N+1$ (new code
 ### Deterministic Database Seeding and Fixtures
 Separate three strictly distinct data categories:
 1. **Reference / Lookup Data** (currencies, permissions, system roles): **Idempotent** (`INSERT ... ON CONFLICT DO UPDATE/NOTHING`), versioned alongside migrations, safe to run in all environments including production.
-2. **Development Seeds** (synthetic realistic accounts, multi-tenant sample orders): Deterministic fixed UUIDs and fixed timestamps, **strictly forbidden in production** (guard with explicit `NODE_ENV !== 'production'` / `ALLOW_DEV_SEED=true` check), zero real PII.
+2. **Development Seeds** (synthetic realistic accounts, multi-tenant sample orders): Deterministic fixed UUIDs and fixed timestamps, **strictly forbidden in production** zero real PII. `NODE_ENV` and `ALLOW_DEV_SEED` describe the process, not the database it is connected to. Make the seed ask the database: continue only if `system_identifier` from `pg_control_system()` is on a list of development servers, or the database was created by this run ([restore drill example](../security/backups-dr-and-incident-response.md)).
 3. **Test Fixtures**: Minimal per-test factory builders scoped to one test transaction/schema so tests never depend on global seed ordering or mutate each other's rows.
 
 **Worked Example (lock-safe PostgreSQL Expand migration + `NOT VALID` constraint):**

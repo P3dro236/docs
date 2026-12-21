@@ -39,8 +39,9 @@ updated: 2026-12-21
 1. **Inventory every persistent store and secret dependency**: List primary databases, binary/object storage, encryption keys/KMS dependencies (a backup is useless without its decryption key), and schema/migration state required to recover cleanly.
 2. **Audit backup policy and isolation**: Verify backup cadence (vs. RPO), retention window, encryption at rest/in transit, off-host/cross-zone isolation, and access restrictions preventing compromised application credentials from deleting backups.
 3. **Execute or verify an isolated restore drill**:
-   - Restore a recent backup/snapshot into a clean isolated target environment.
-   - Verify checksum/integrity, row counts or critical invariants, application read/write boot against the restored copy, and measure actual elapsed recovery time vs. target RTO.
+   - Restore a recent backup/snapshot into a database that the drill itself creates. Before the first write, compare the identity that the server reports with a trusted record. A variable or URL that says "isolated" is not evidence; if the identity is unclear, stop.
+   - Verify checksum/integrity, critical business invariants (row counts alone are not enough), and application read/write boot against the restored copy.
+   - Measure data loss against the last source commit recorded outside the backup, and the elapsed time until the application check passes. Compare them with the target RPO and RTO.
 4. **Record sanitized restore evidence**: Document exact backup identifier/timestamp (sanitized), isolated restore target, elapsed time vs. RTO, verified integrity checks, and any discovered gaps (for example, missing migrations or missing object-store sync).
 5. **Gate risky migrations and first release**: Mark backup verification `pass` ONLY with observed restore proof; if restore could not be executed, mark `unverified` (`pending` before destructive migrations or public production launch).
 
