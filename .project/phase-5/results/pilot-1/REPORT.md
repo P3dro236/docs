@@ -60,6 +60,7 @@ These are not experimental results and were not added to `results.csv`.
 Needs Docker, Git, Python 3.11+ and a signed-in Claude Code CLI. It uses the plan's normal quota and refuses to start when `ANTHROPIC_API_KEY` is set. Run from this folder:
 
 ```bash
+python3 harness/selftest.py          # scripted model, no quota used
 python3 harness/run.py preflight     # then commit series.json and calibration.json
 python3 harness/run.py trio S02-R1   # commit and push
 python3 harness/run.py trio S08-R1   # commit and push

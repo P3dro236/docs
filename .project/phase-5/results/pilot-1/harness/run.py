@@ -45,18 +45,19 @@ def save(path, value):
 
 
 def grading_hash():
-    return sha(''.join(sha((HERE / n).read_bytes()) for n in LOCKED))
+    return sha(''.join(sha((HERE / n).read_bytes().replace(b'\r\n', b'\n')) for n in LOCKED))
 
 
 def claude():
-    path = shutil.which('claude')
-    bench.require(path, 'Claude Code CLI not found')
+    path = shutil.which('claude.exe') if sys.platform == 'win32' else shutil.which('claude')
+    # A Windows .cmd shim would alter quoted arguments and survive a kill, so only the native program is accepted.
+    bench.require(path, 'Native Claude Code CLI not found on PATH')
     return path
 
 
 def clean_env():
     """The host environment without variables of a surrounding Claude session."""
-    keep = {'CLAUDE_CONFIG_DIR', 'CLAUDE_CODE_OAUTH_TOKEN'}
+    keep = {'CLAUDE_CONFIG_DIR', 'CLAUDE_CODE_OAUTH_TOKEN', 'CLAUDE_CODE_GIT_BASH_PATH'}
     env = {k: v for k, v in os.environ.items() if k in keep or not k.startswith(('CLAUDE', 'MCP_', 'CCR_'))}
     return {**env, 'CLAUDE_CODE_DISABLE_AUTO_MEMORY': '1', 'DISABLE_AUTOUPDATER': '1',
             'MCP_CONNECTION_NONBLOCKING': '0'}  # tools must be ready before the first turn
@@ -70,7 +71,7 @@ def base_command(system):
 
 def stream(command, prompt, seconds, raw, stop=None):
     """Run one new CLI process in an empty directory. Returns events, elapsed seconds and the limit reached."""
-    with tempfile.TemporaryDirectory(prefix='session-') as cwd, open(raw, 'wb') as out, open(str(raw) + '.err', 'wb') as err:
+    with tempfile.TemporaryDirectory(prefix='session-', ignore_cleanup_errors=True) as cwd, open(raw, 'wb') as out, open(str(raw) + '.err', 'wb') as err:
         start = time.monotonic()
         p = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=out, stderr=err, cwd=cwd, env=clean_env())
         p.stdin.write(prompt.encode()); p.stdin.close()
@@ -86,7 +87,7 @@ def stream(command, prompt, seconds, raw, stop=None):
                 time.sleep(0.05)
         elapsed = round(time.monotonic() - start, 2)
     events = []
-    for line in Path(raw).read_text(encoding='utf8').splitlines():
+    for line in Path(raw).read_bytes().decode('utf8', 'replace').split('\n'):
         try:
             events.append(json.loads(line))
         except ValueError:
@@ -153,7 +154,7 @@ def execute(run_id, folder):
     result = next((e for e in events if e.get('type') == 'result'), None)
     session, bad = contamination(events)
     log_path = folder / 'tools.jsonl'
-    log = [json.loads(x) for x in log_path.read_text(encoding='utf8').splitlines()] if log_path.exists() else []
+    log = [json.loads(x) for x in log_path.read_text(encoding='utf8').split('\n') if x] if log_path.exists() else []
     if (folder / 'infrastructure-error').exists():
         bad.append('tool server failure')
     retries = sum(1 for e in events if e.get('type') == 'system' and e.get('subtype') == 'api_retry')

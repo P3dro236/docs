@@ -16,7 +16,7 @@
   "telemetry_source": "Claude Code stream-json result event and the tool server log",
   "seconds_limit": 900,
   "tool_limit": 40,
-  "grading_hash": "480a919af5ed36e0e93514dbab0b2484331906e40c469e1fd98f14f39d0c3810",
+  "grading_hash": "97fc67a29034ec40caa1a8ef970e98c66b788b4ee98cefd8a178a7aecb054070",
   "start_utc": null,
   "changes_from_protocol": [
     "Single participant turn. No coordinator replies during S02, S08 or S09",
@@ -31,6 +31,6 @@
     "runs_as_root": false,
     "workspace_writable": true
   },
-  "locked_utc": "2026-12-21T21:36:31Z",
+  "locked_utc": "2026-12-21T21:52:11Z",
   "status": "blocked: no participant run has been made"
 }
