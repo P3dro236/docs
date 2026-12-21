@@ -57,7 +57,7 @@ These are not experimental results and were not added to `results.csv`.
 
 ## How to run the pilot
 
-Needs Docker, Git, Python 3.11+ and a signed-in Claude Code CLI. It uses the plan's normal quota and refuses to start when `ANTHROPIC_API_KEY` is set. Run from this folder:
+Needs Docker, Git, Python 3.11+ and a signed-in Claude Code CLI. It uses the plan's normal quota. It refuses to start with an API key, without a subscription sign-in, or when `ANTHROPIC_BASE_URL` is set. Run from this folder:
 
 ```bash
 python3 harness/selftest.py          # scripted model, no quota used

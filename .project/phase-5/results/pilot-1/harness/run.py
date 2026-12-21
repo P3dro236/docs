@@ -63,6 +63,23 @@ def clean_env():
             'MCP_CONNECTION_NONBLOCKING': '0'}  # tools must be ready before the first turn
 
 
+def require_plan():
+    """Refuse anything but the signed-in subscription at the default address. Values are never printed."""
+    if os.environ.get('P5_MOCK'):
+        return
+    paid = [k for k in ('ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN') if os.environ.get(k)]
+    bench.require(not paid, f'{paid} set, so runs could be billed per call. Unset it to use the signed-in plan.')
+    bench.require(not os.environ.get('ANTHROPIC_BASE_URL'), 'ANTHROPIC_BASE_URL is set, so runs could go to another provider.')
+    p = subprocess.run([claude(), 'auth', 'status', '--json'], capture_output=True, env=clean_env(), timeout=60)
+    try:
+        status = json.loads(p.stdout)
+    except ValueError:
+        status = {}
+    ok = (status.get('loggedIn') and status.get('subscriptionType') and status.get('apiProvider') == 'firstParty'
+          and status.get('authMethod') != 'api_key' and not status.get('apiKeySource'))
+    bench.require(ok, f"No subscription sign-in (method: {status.get('authMethod')}). Run: claude auth login")
+
+
 def base_command(system):
     return [claude(), '-p', '--model', MODEL, '--effort', EFFORT, '--system-prompt', system, '--setting-sources', '',
             '--strict-mcp-config', '--disable-slash-commands', '--no-chrome', '--no-session-persistence',
@@ -355,8 +372,7 @@ if __name__ == '__main__':
     t.add_argument('prefix')
     t.add_argument('--attempt', type=int, default=1)
     a = p.parse_args()
-    bench.require(not os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('P5_MOCK'),
-                  'ANTHROPIC_API_KEY is set, so runs would be billed per call. Unset it to use the signed-in plan.')
+    require_plan()
     bench.require(not a.mock_seconds or os.environ.get('P5_MOCK'), '--mock-seconds is for harness tests only')
     SECONDS = a.mock_seconds or SECONDS
     state = a.state.resolve()
