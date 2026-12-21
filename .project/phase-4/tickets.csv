@@ -1,122 +1,122 @@
 id,priority,batch,target,category,original_owner,claude_assessment,operations,owner,status,commit,evidence
-GAP-038,P1,A,A008,residual_high_alert,external_research,partial,propose_edit + add_fragment,Claude,open,,
-GAP-001,P1,LOCAL,EXTEND-11,local_triple_diff,human_decision,local_context,,Claude,needs decision,,
-GAP-002,P1,LOCAL,BATCH,licensing,human_decision,local_context,,Claude,needs decision,,
-GAP-003,P1,LOCAL,BATCH,provenance,human_decision,local_context,,Claude,needs decision,,
-GAP-004,P1,LOCAL,A157,legal_review,human_decision,local_context,,Claude,needs decision,,
-GAP-005,P1,LOCAL,RELEASE,release_promotion,human_decision,local_context,,Claude,needs decision,,
-GAP-011,P1,E,BATCH,citation_schema,external_research,partial,,Claude,open,,
-GAP-012,P1,E,BATCH,version_pinning,external_research,partial,,Claude,open,,
-GAP-013,P1,B,A137,extend_substantive_gap,external_research,complete,add_fragment,Claude,open,,
-GAP-014,P1,B,A138,extend_substantive_gap,external_research,complete,add_fragment,Claude,open,,
-GAP-015,P1,B,A142,extend_substantive_gap,external_research,partial,add_fragment,Claude,open,,
-GAP-016,P1,B,A144,extend_substantive_gap,external_research,partial,add_fragment,Claude,open,,
-GAP-017,P1,B,A147,extend_substantive_gap,external_research,partial,add_fragment,Claude,open,,
-GAP-018,P1,B,A148,extend_substantive_gap,external_research,partial,add_fragment,Claude,open,,
-GAP-019,P1,B,A149,extend_substantive_gap,external_research,complete,add_fragment,Claude,open,,
-GAP-020,P1,B,A150,extend_substantive_gap,external_research,partial,add_fragment,Claude,open,,
-GAP-021,P1,A,A151,extend_substantive_gap,external_research,partial,add_fragment,Claude,open,,
-GAP-032,P1,B,A096,article_defect_inconclusivo,external_research,conflicting,propose_edit + add_fragment,Claude,open,,
-GAP-039,P1,LOCAL,A109,residual_high_alert,local_fix,local_context,,Claude,open,,
-GAP-040,P1,LOCAL,A120,residual_high_alert,local_fix,local_context,,Claude,open,,
-GAP-006,P2,LOCAL,SCRIPTS,validator_blind_spot,tooling_limitation,local_context,,Claude,open,,
-GAP-008,P2,LOCAL,A069,offline_env_limit,tooling_limitation,local_context,,Claude,open,,
-GAP-009,P2,LOCAL,SCRIPTS,native_resolver,desirable_improvement,local_context,,Claude,open,,
-GAP-022,P2,B,A001,article_defect_média,external_research,partial,propose_edit + add_fragment,Claude,open,,
-GAP-023,P2,LOCAL,A013,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-024,P2,LOCAL,A031,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-025,P2,LOCAL,A042,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-026,P2,LOCAL,A044,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-027,P2,LOCAL,A052,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-028,P2,B,A061,article_defect_média,external_research,complete,propose_edit + add_fragment,Claude,open,,
-GAP-029,P2,LOCAL,A072,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-030,P2,LOCAL,A084,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-031,P2,LOCAL,A089,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-033,P2,LOCAL,A105,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-034,P2,LOCAL,A119,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-035,P2,LOCAL,A153,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-036,P2,LOCAL,A156,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-037,P2,LOCAL,A158,article_defect_média,local_fix,local_context,,Claude,open,,
-GAP-072,P2,C,A001,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-073,P2,C,A002,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-074,P2,C,A003,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-075,P2,C,A004,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-076,P2,C,A005,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-077,P2,C,A006,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-078,P2,C,A007,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-079,P2,C,A008,expiration_trigger,external_research,partial,,Claude,open,,
-GAP-080,P2,C,A009,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-081,P2,C,A010,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-082,P2,C,A058,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-083,P2,C,A059,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-084,P2,C,A060,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-085,P2,C,A061,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-086,P2,C,A062,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-087,P2,C,A063,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-088,P2,C,A064,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-089,P2,C,A065,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-090,P2,C,A066,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-091,P2,C,A081,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-092,P2,C,A082,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-093,P2,C,A083,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-094,P2,C,A084,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-095,P2,C,A085,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-096,P2,C,A086,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-097,P2,C,A087,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-098,P2,C,A088,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-099,P2,C,A089,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-100,P2,C,A090,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-101,P2,C,A091,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-102,P2,C,A092,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-103,P2,C,A093,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-104,P2,C,A094,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-105,P2,C,A095,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-106,P2,C,A096,expiration_trigger,external_research,partial,,Claude,open,,
-GAP-107,P2,C,A097,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-108,P2,C,A098,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-109,P2,C,A099,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-110,P2,C,A100,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-111,P2,C,A101,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-112,P2,C,A147,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-113,P2,C,A152,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-114,P2,C,A153,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-115,P2,C,A154,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-116,P2,C,A156,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-117,P2,C,A157,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-118,P2,C,A158,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-119,P2,C,A159,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-120,P2,C,A160,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-121,P2,C,A162,expiration_trigger,external_research,complete,,Claude,open,,
-GAP-007,P3,LOCAL,A013|A016|A146,parser_limit,tooling_limitation,local_context,,Claude,open,,
-GAP-010,P3,LOCAL,CORE,onboarding,desirable_improvement,local_context,,Claude,open,,
-GAP-041,P3,D,A149,url_verification,external_research,complete,,Claude,open,,
-GAP-042,P3,D,A101,url_verification,external_research,complete,,Claude,open,,
-GAP-043,P3,D,A146,url_verification,external_research,inconclusive,,Claude,open,,
-GAP-044,P3,D,A044,url_verification,external_research,inconclusive,,Claude,open,,
-GAP-045,P3,D,A148,url_verification,external_research,inconclusive,,Claude,open,,
-GAP-046,P3,D,A033;A036,url_verification,external_research,inconclusive,,Claude,open,,
-GAP-047,P3,D,A056;A146,url_verification,external_research,inconclusive,,Claude,open,,
-GAP-048,P3,D,A041,url_verification,external_research,inconclusive,,Claude,open,,
-GAP-049,P3,D,A067,url_verification,external_research,complete,,Claude,open,,
-GAP-050,P3,D,A134,url_verification,external_research,inconclusive,,Claude,open,,
-GAP-051,P3,D,A113,url_verification,external_research,inconclusive,,Claude,open,,
-GAP-052,P3,D,A057,url_verification,external_research,complete,propose_edit,Claude,open,,
-GAP-053,P3,D,A070,url_verification,external_research,inconclusive,,Claude,open,,
-GAP-054,P3,D,A134,url_verification,external_research,inconclusive,,Claude,open,,
-GAP-055,P3,D,A077,url_verification,external_research,complete,,Claude,open,,
-GAP-056,P3,D,A030,url_verification,external_research,complete,propose_edit,Claude,open,,
-GAP-057,P3,D,A040,url_verification,external_research,complete,propose_edit,Claude,open,,
-GAP-058,P3,D,A094,url_verification,external_research,conflicting,propose_edit,Claude,open,,
-GAP-059,P3,D,A149,url_verification,external_research,complete,,Claude,open,,
-GAP-060,P3,D,A118,url_verification,external_research,complete,,Claude,open,,
-GAP-061,P3,D,A125,url_verification,external_research,complete,,Claude,open,,
-GAP-062,P3,D,A104,url_verification,external_research,complete,,Claude,open,,
-GAP-063,P3,D,A076,url_verification,external_research,complete,,Claude,open,,
-GAP-064,P3,D,A161,url_verification,external_research,complete,,Claude,open,,
-GAP-065,P3,D,A012,url_verification,external_research,complete,,Claude,open,,
-GAP-066,P3,D,A111,url_verification,external_research,complete,propose_edit,Claude,open,,
-GAP-067,P3,D,A129,url_verification,external_research,complete,propose_edit,Claude,open,,
-GAP-068,P3,D,A124,url_verification,external_research,complete,propose_edit,Claude,open,,
-GAP-069,P3,D,A105,url_verification,external_research,complete,propose_edit,Claude,open,,
-GAP-070,P3,D,A092;A114,url_verification,external_research,conflicting,,Claude,open,,
-GAP-071,P3,D,A105,url_verification,external_research,complete,propose_edit,Claude,open,,
+GAP-038,P1,A,A008,residual_high_alert,external_research,partial,propose_edit + add_fragment,Claude,verified,88140f7,results-20261221/logs/rag-access.txt; results-20261221/logs/rag-ann.txt
+GAP-001,P1,LOCAL,EXTEND-11,local_triple_diff,human_decision,local_context,,Pedro,needs decision,,Compare the local copies of the 11 extended articles with this branch; only Pedro has the local files
+GAP-002,P1,LOCAL,BATCH,licensing,human_decision,local_context,,Pedro,needs decision,,Pedro must choose the license terms for the published library
+GAP-003,P1,LOCAL,BATCH,provenance,human_decision,local_context,,Pedro,needs decision,,"Pedro must confirm the ownership of the SRC-IDs, whose originals are not in the repository"
+GAP-004,P1,LOCAL,A157,legal_review,human_decision,local_context,,Pedro,needs decision,,The LGPD and GDPR article needs review by a qualified lawyer
+GAP-005,P1,LOCAL,RELEASE,release_promotion,human_decision,local_context,,Pedro,needs decision,,Promotion to staging and main was outside this assignment
+GAP-011,P1,E,BATCH,citation_schema,external_research,partial,,Claude,in progress,bb075ef,"results-20261221/coverage/sources-539.csv records how each source was checked. 506 claims are not yet checked against the source text. Owner of the next step: next research round. Next test: open 20 sources, highest-risk articles first, and compare the claim"
+GAP-012,P1,E,BATCH,version_pinning,external_research,partial,,Pedro,needs decision,bb075ef,results-20261221/coverage/pins-232.csv. 177 of 232 are rolling pages labeled with a retrieval date. Pedro must decide whether that label is enough or an archived copy is required
+GAP-013,P1,B,A137,extend_substantive_gap,external_research,complete,add_fragment,Claude,verified,0732983,Article re-read; validate and content tests
+GAP-014,P1,B,A138,extend_substantive_gap,external_research,complete,add_fragment,Claude,verified,0732983,Article re-read; paraphrase of Martin reworded
+GAP-015,P1,B,A142,extend_substantive_gap,external_research,partial,add_fragment,Claude,verified,0732983,Quotes compared with the opened sources
+GAP-016,P1,B,A144,extend_substantive_gap,external_research,partial,add_fragment,Claude,verified,0732983,results-20261221/logs/complexity.txt
+GAP-017,P1,B,A147,extend_substantive_gap,external_research,partial,add_fragment,Claude,blocked,0732983,"Text and workflow corrected and checked with actionlint. BLOCKED: the workflow never ran on GitHub, because that needs a disposable repository that Pedro has to authorize. Next test: run it there on a good and a bad pull request. The signature part is verified: results-20261221/logs/signed-commits.txt"
+GAP-018,P1,B,A148,extend_substantive_gap,external_research,partial,add_fragment,Claude,blocked,0732983,"Text and workflow corrected and checked with actionlint. BLOCKED: the workflow never ran on GitHub, because that needs a disposable repository that Pedro has to authorize. Next test: run it there on a good and a bad pull request"
+GAP-019,P1,B,A149,extend_substantive_gap,external_research,complete,add_fragment,Claude,verified,0732983,results-20261221/logs/testcontainers.txt
+GAP-020,P1,B,A150,extend_substantive_gap,external_research,partial,add_fragment,Claude,verified,0732983,Formulas repaired; text integrity check passes; arithmetic checked by hand
+GAP-021,P1,A,A151,extend_substantive_gap,external_research,partial,add_fragment,Claude,verified,0732983,results-20261221/logs/asvs-negative.txt
+GAP-032,P1,B,A096,article_defect_inconclusivo,external_research,conflicting,propose_edit + add_fragment,Claude,verified,7acdad8,results-20261221/logs/electron-preload.jsonl
+GAP-039,P1,LOCAL,A109,residual_high_alert,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-040,P1,LOCAL,A120,residual_high_alert,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-006,P2,LOCAL,SCRIPTS,validator_blind_spot,tooling_limitation,local_context,,Claude,verified,a384266,scripts/tests/test_library_checks.py
+GAP-008,P2,LOCAL,A069,offline_env_limit,tooling_limitation,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-009,P2,LOCAL,SCRIPTS,native_resolver,desirable_improvement,local_context,,Claude,verified,a384266,scripts/tests/test_library_checks.py
+GAP-022,P2,B,A001,article_defect_média,external_research,partial,propose_edit + add_fragment,Claude,verified,0732983,Formulas repaired; text integrity check passes; break-even checked by hand; loop in results-20261221/logs/local-snippets-2.txt
+GAP-023,P2,LOCAL,A013,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-024,P2,LOCAL,A031,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-025,P2,LOCAL,A042,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-026,P2,LOCAL,A044,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-027,P2,LOCAL,A052,article_defect_média,local_fix,local_context,,Claude,verified,5499218,Contrast values recalculated in 94be119 by results-20261221/tests/decision_numbers.py
+GAP-028,P2,B,A061,article_defect_média,external_research,complete,propose_edit + add_fragment,Claude,verified,7acdad8,results-20261221/logs/nextjs-cache.txt
+GAP-029,P2,LOCAL,A072,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-030,P2,LOCAL,A084,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/postgres-volume.txt; results-20261221/logs/local-snippets-2.txt
+GAP-031,P2,LOCAL,A089,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-033,P2,LOCAL,A105,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-034,P2,LOCAL,A119,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-035,P2,LOCAL,A153,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-036,P2,LOCAL,A156,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-037,P2,LOCAL,A158,article_defect_média,local_fix,local_context,,Claude,verified,09635fa,results-20261221/logs/local-snippets.txt
+GAP-072,P2,C,A001,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-073,P2,C,A002,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-074,P2,C,A003,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-075,P2,C,A004,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-076,P2,C,A005,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-077,P2,C,A006,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-078,P2,C,A007,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-079,P2,C,A008,expiration_trigger,external_research,partial,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-080,P2,C,A009,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-081,P2,C,A010,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-082,P2,C,A058,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-083,P2,C,A059,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-084,P2,C,A060,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-085,P2,C,A061,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-086,P2,C,A062,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-087,P2,C,A063,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-088,P2,C,A064,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-089,P2,C,A065,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-090,P2,C,A066,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-091,P2,C,A081,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-092,P2,C,A082,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-093,P2,C,A083,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-094,P2,C,A084,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-095,P2,C,A085,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-096,P2,C,A086,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-097,P2,C,A087,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-098,P2,C,A088,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-099,P2,C,A089,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-100,P2,C,A090,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-101,P2,C,A091,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-102,P2,C,A092,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-103,P2,C,A093,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-104,P2,C,A094,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-105,P2,C,A095,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-106,P2,C,A096,expiration_trigger,external_research,partial,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-107,P2,C,A097,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-108,P2,C,A098,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-109,P2,C,A099,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-110,P2,C,A100,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-111,P2,C,A101,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-112,P2,C,A147,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-113,P2,C,A152,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-114,P2,C,A153,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-115,P2,C,A154,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-116,P2,C,A156,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-117,P2,C,A157,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-118,P2,C,A158,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-119,P2,C,A159,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-120,P2,C,A160,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-121,P2,C,A162,expiration_trigger,external_research,complete,,Claude,verified,06a47c8,maintenance/review-triggers.csv; row resolves in scripts/tests/test_repository_content.py. The version basis comes from the Neon research and was not confirmed again
+GAP-007,P3,LOCAL,A013|A016|A146,parser_limit,tooling_limitation,local_context,,Claude,verified,09635fa,Extracted TypeScript blocks type-checked with tsc; missing names in partial blocks are expected
+GAP-010,P3,LOCAL,CORE,onboarding,desirable_improvement,local_context,,Claude,verified,06a47c8,knowledge/README.md; scripts/tests/test_repository_content.py
+GAP-041,P3,D,A149,url_verification,external_research,complete,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: read in the earlier audit; supported
+GAP-042,P3,D,A101,url_verification,external_research,complete,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: read in the earlier audit; supported
+GAP-043,P3,D,A146,url_verification,external_research,inconclusive,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: read in full on columbia.edu; supported
+GAP-044,P3,D,A044,url_verification,external_research,inconclusive,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: abstract read on arXiv; supported
+GAP-045,P3,D,A148,url_verification,external_research,inconclusive,,Claude,verified,06a47c8,results-20261221/coverage/url-checks.csv: abstract read on microsoft.com; row corrected
+GAP-046,P3,D,A033;A036,url_verification,external_research,inconclusive,,Claude,blocked,bb075ef,results-20261221/coverage/url-checks.csv: bibliographic record only; inconclusive. BLOCKED: no reachable copy shows the text. Owner: Pedro or a reader with access to the publication. Next test: compare the claim with the text
+GAP-047,P3,D,A056;A146,url_verification,external_research,inconclusive,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: read in full on lafayette.edu; supported
+GAP-048,P3,D,A041,url_verification,external_research,inconclusive,,Claude,verified,06a47c8,results-20261221/coverage/url-checks.csv: read; row corrected
+GAP-049,P3,D,A067,url_verification,external_research,complete,,Claude,verified,06a47c8,results-20261221/coverage/url-checks.csv: status page and November 2026 trip report read; article corrected
+GAP-050,P3,D,A134,url_verification,external_research,inconclusive,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: copy read on scispace.com; supported
+GAP-051,P3,D,A113,url_verification,external_research,inconclusive,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: abstract read on PubMed; supported
+GAP-052,P3,D,A057,url_verification,external_research,complete,propose_edit,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-053,P3,D,A070,url_verification,external_research,inconclusive,,Claude,verified,06a47c8,results-20261221/coverage/url-checks.csv: Oracle press release read; supported
+GAP-054,P3,D,A134,url_verification,external_research,inconclusive,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: copy read on stanford.edu; supported
+GAP-055,P3,D,A077,url_verification,external_research,complete,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: read in the earlier audit; supported
+GAP-056,P3,D,A030,url_verification,external_research,complete,propose_edit,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-057,P3,D,A040,url_verification,external_research,complete,propose_edit,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-058,P3,D,A094,url_verification,external_research,conflicting,propose_edit,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: redirect target read in the earlier audit; supported
+GAP-059,P3,D,A149,url_verification,external_research,complete,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: read in the earlier audit; supported
+GAP-060,P3,D,A118,url_verification,external_research,complete,,Claude,verified,06a47c8,results-20261221/coverage/url-checks.csv: read in the earlier audit; row corrected
+GAP-061,P3,D,A125,url_verification,external_research,complete,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: read in the earlier audit; supported
+GAP-062,P3,D,A104,url_verification,external_research,complete,,Claude,blocked,bb075ef,results-20261221/coverage/url-checks.csv: bibliographic record only; inconclusive. BLOCKED: no reachable copy shows the text. Owner: Pedro or a reader with access to the publication. Next test: compare the claim with the text
+GAP-063,P3,D,A076,url_verification,external_research,complete,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: read in the earlier audit; row corrected
+GAP-064,P3,D,A161,url_verification,external_research,complete,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: read in the earlier audit; supported
+GAP-065,P3,D,A012,url_verification,external_research,complete,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: read in the earlier audit; supported
+GAP-066,P3,D,A111,url_verification,external_research,complete,propose_edit,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; article corrected
+GAP-067,P3,D,A129,url_verification,external_research,complete,propose_edit,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-068,P3,D,A124,url_verification,external_research,complete,propose_edit,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-069,P3,D,A105,url_verification,external_research,complete,propose_edit,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-070,P3,D,A092;A114,url_verification,external_research,conflicting,,Claude,verified,bb075ef,results-20261221/coverage/url-checks.csv: read in the earlier audit; supported
+GAP-071,P3,D,A105,url_verification,external_research,complete,propose_edit,Claude,verified,06a47c8,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; row corrected

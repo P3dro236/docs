@@ -756,7 +756,7 @@
     },
     {
       "aliases": [],
-      "content_sha256": "b19209433209032c1f872cc16d416e359ff22ac577238254a9134faf45166a51",
+      "content_sha256": "d39336c32287b4a9083fccbfb8dff9291b3220b39b63df0f16e2224c0871bded",
       "covers": [],
       "depends_on": [],
       "id": "area.scripts",
@@ -11816,12 +11816,13 @@
       "aliases": [
         "changelog"
       ],
-      "content_sha256": "4120eccfe42f5aa203b59958d2a3da330f1eab478b83ae0a536f9a52d0ba7c95",
+      "content_sha256": "ff20d889f75ced78ed921bec438e3e8e0d5ee5d24a39ac2b76088418240847ef",
       "covers": [],
       "depends_on": [],
       "id": "root.changelog",
       "kind": "root",
       "links": [
+        "area.knowledge",
         "core.approvals",
         "core.constitution",
         "core.context-engineering",

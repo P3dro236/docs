@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from _common import as_string_list, parse_frontmatter  # noqa: E402
 
 KNOWLEDGE = ROOT / "knowledge"
+MAX_ARTICLE_BYTES = 24_000  # about 6,000 tokens; move long examples out instead of raising it
 
 
 def load_articles() -> dict[str, tuple[dict, str]]:
@@ -37,6 +38,12 @@ class KnowledgeIndex(unittest.TestCase):
     def test_partial_articles_are_marked(self):
         marked = set(re.findall(r"^- \[.*\]\((\S+?\.md)\) .*· partial$", self.text, re.M))
         self.assertEqual(marked, {p for p, (meta, _) in ARTICLES.items() if meta["status"] == "partial"})
+
+
+class ArticleSize(unittest.TestCase):
+    def test_articles_fit_the_reading_budget(self):
+        large = {p: size for p, (_, text) in ARTICLES.items() if (size := len(text.encode())) > MAX_ARTICLE_BYTES}
+        self.assertEqual(large, {})
 
 
 class Sources(unittest.TestCase):

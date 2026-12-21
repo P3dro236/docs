@@ -1,27 +1,27 @@
 gap,operation,target,audit,condition_or_findings,disposition,owner,status,commit,retest
-GAP-013,add_fragment,knowledge/ai/prompting.md,ACCEPTED,optional editorial note on host neutrality,pilot,Claude,open,,
-GAP-014,add_fragment,knowledge/architecture/pragmatic-architecture-and-boundaries.md,ACCEPTED,reword the Martin paraphrase (F-18) in the same commit,pilot,Claude,open,,
-GAP-015,add_fragment,knowledge/collaboration/multi-agent-handoff-and-isolation.md,BLOCKED,F-07,repair,Claude,open,,
-GAP-016,add_fragment,knowledge/engineering/clean-code-principles.md,BLOCKED,F-06,repair,Claude,open,,
-GAP-017,add_fragment,knowledge/operations/git-workflow-and-worktrees.md,BLOCKED,F-04,repair,Claude,open,,
-GAP-018,add_fragment,knowledge/quality/code-review.md,BLOCKED,F-05,repair,Claude,open,,
-GAP-019,add_fragment,knowledge/quality/regression-and-characterization-testing.md,ACCEPTED,none,pilot,Claude,open,,
-GAP-020,add_fragment,knowledge/quality/technical-debt-diagnosis.md,BLOCKED,F-03,repair,Claude,open,,
-GAP-021,add_fragment,knowledge/security/appsec-audit-vectors.md,BLOCKED,F-08,repair,Claude,open,,
-GAP-022,propose_edit,knowledge/ai/agents-and-harnesses.md,BLOCKED,F-03 (dependency),repair,Claude,open,,
-GAP-022,add_fragment,knowledge/ai/agents-and-harnesses.md,BLOCKED,F-03,repair,Claude,open,,
-GAP-028,propose_edit,knowledge/frontend/nextjs.md,ACCEPTED,apply together with GAP-028 fragment,runtime-test,Claude,open,,
-GAP-028,add_fragment,knowledge/frontend/nextjs.md,ACCEPTED,strip the two HTML comment header lines,runtime-test,Claude,open,,
-GAP-032,propose_edit,knowledge/platforms/desktop-electron-and-tauri.md,ACCEPTED,edit only; fragment is BLOCKED,runtime-test,Claude,open,,
-GAP-032,add_fragment,knowledge/platforms/desktop-electron-and-tauri.md,BLOCKED,F-01,repair,Claude,open,,
-GAP-038,propose_edit,knowledge/ai/rag-and-embeddings.md,BLOCKED,F-02 F-12,repair,Claude,open,,
-GAP-038,add_fragment,knowledge/ai/rag-and-embeddings.md,BLOCKED,F-02 F-13,repair,Claude,open,,
-GAP-052,propose_edit,knowledge/engineering/programming-paradigms.md,ACCEPTED,also update frontmatter sources (F-15); title date: first published 2014,pilot,Claude,open,,
-GAP-056,propose_edit,knowledge/data/caching-in-memory-and-key-value.md,ACCEPTED,also update frontmatter sources,pilot,Claude,open,,
-GAP-057,propose_edit,knowledge/data/query-access-and-n-plus-one.md,ACCEPTED,also update frontmatter sources,pilot,Claude,open,,
-GAP-058,propose_edit,knowledge/platforms/cli-and-automation.md,BLOCKED,F-11,repair,Claude,open,,
-GAP-066,propose_edit,knowledge/products/developer-tools-and-productivity.md,ACCEPTED,also update frontmatter sources; body palette claim needs a source (F-20),hold-F20,Claude,open,,
-GAP-067,propose_edit,knowledge/styles/saas-and-corporate.md,ACCEPTED,also update frontmatter sources,pilot,Claude,open,,
-GAP-068,propose_edit,knowledge/styles/brutalism-and-neo-brutalism.md,ACCEPTED,also update frontmatter sources,pilot,Claude,open,,
-GAP-069,propose_edit,knowledge/product/roadmap-and-launch.md,ACCEPTED,also update frontmatter sources,pilot,Claude,open,,
-GAP-071,propose_edit,knowledge/product/roadmap-and-launch.md,ACCEPTED,also update frontmatter sources,pilot,Claude,open,,
+GAP-013,add_fragment,knowledge/ai/prompting.md,ACCEPTED,optional editorial note on host neutrality,pilot,Claude,verified,0732983,Article re-read; validate and content tests
+GAP-014,add_fragment,knowledge/architecture/pragmatic-architecture-and-boundaries.md,ACCEPTED,reword the Martin paraphrase (F-18) in the same commit,pilot,Claude,verified,0732983,Article re-read; paraphrase of Martin reworded
+GAP-015,add_fragment,knowledge/collaboration/multi-agent-handoff-and-isolation.md,BLOCKED,F-07,repair,Claude,verified,0732983,Quotes compared with the opened sources
+GAP-016,add_fragment,knowledge/engineering/clean-code-principles.md,BLOCKED,F-06,repair,Claude,verified,0732983,results-20261221/logs/complexity.txt
+GAP-017,add_fragment,knowledge/operations/git-workflow-and-worktrees.md,BLOCKED,F-04,repair,Claude,blocked,0732983,"Text and workflow corrected and checked with actionlint. BLOCKED: the workflow never ran on GitHub, because that needs a disposable repository that Pedro has to authorize. Next test: run it there on a good and a bad pull request. The signature part is verified: results-20261221/logs/signed-commits.txt"
+GAP-018,add_fragment,knowledge/quality/code-review.md,BLOCKED,F-05,repair,Claude,blocked,0732983,"Text and workflow corrected and checked with actionlint. BLOCKED: the workflow never ran on GitHub, because that needs a disposable repository that Pedro has to authorize. Next test: run it there on a good and a bad pull request"
+GAP-019,add_fragment,knowledge/quality/regression-and-characterization-testing.md,ACCEPTED,none,pilot,Claude,verified,0732983,results-20261221/logs/testcontainers.txt
+GAP-020,add_fragment,knowledge/quality/technical-debt-diagnosis.md,BLOCKED,F-03,repair,Claude,verified,0732983,Formulas repaired; text integrity check passes; arithmetic checked by hand
+GAP-021,add_fragment,knowledge/security/appsec-audit-vectors.md,BLOCKED,F-08,repair,Claude,verified,0732983,results-20261221/logs/asvs-negative.txt
+GAP-022,propose_edit,knowledge/ai/agents-and-harnesses.md,BLOCKED,F-03 (dependency),repair,Claude,verified,0732983,Formulas repaired; text integrity check passes; break-even checked by hand; loop in results-20261221/logs/local-snippets-2.txt
+GAP-022,add_fragment,knowledge/ai/agents-and-harnesses.md,BLOCKED,F-03,repair,Claude,verified,0732983,Formulas repaired; text integrity check passes; break-even checked by hand; loop in results-20261221/logs/local-snippets-2.txt
+GAP-028,propose_edit,knowledge/frontend/nextjs.md,ACCEPTED,apply together with GAP-028 fragment,runtime-test,Claude,verified,7acdad8,results-20261221/logs/nextjs-cache.txt
+GAP-028,add_fragment,knowledge/frontend/nextjs.md,ACCEPTED,strip the two HTML comment header lines,runtime-test,Claude,verified,7acdad8,results-20261221/logs/nextjs-cache.txt
+GAP-032,propose_edit,knowledge/platforms/desktop-electron-and-tauri.md,ACCEPTED,edit only; fragment is BLOCKED,runtime-test,Claude,verified,7acdad8,results-20261221/logs/electron-preload.jsonl
+GAP-032,add_fragment,knowledge/platforms/desktop-electron-and-tauri.md,BLOCKED,F-01,repair,Claude,verified,7acdad8,results-20261221/logs/electron-preload.jsonl
+GAP-038,propose_edit,knowledge/ai/rag-and-embeddings.md,BLOCKED,F-02 F-12,repair,Claude,verified,88140f7,results-20261221/logs/rag-access.txt; results-20261221/logs/rag-ann.txt
+GAP-038,add_fragment,knowledge/ai/rag-and-embeddings.md,BLOCKED,F-02 F-13,repair,Claude,verified,88140f7,results-20261221/logs/rag-access.txt; results-20261221/logs/rag-ann.txt
+GAP-052,propose_edit,knowledge/engineering/programming-paradigms.md,ACCEPTED,also update frontmatter sources (F-15); title date: first published 2014,pilot,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-056,propose_edit,knowledge/data/caching-in-memory-and-key-value.md,ACCEPTED,also update frontmatter sources,pilot,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-057,propose_edit,knowledge/data/query-access-and-n-plus-one.md,ACCEPTED,also update frontmatter sources,pilot,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-058,propose_edit,knowledge/platforms/cli-and-automation.md,BLOCKED,F-11,repair,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: redirect target read in the earlier audit; supported
+GAP-066,propose_edit,knowledge/products/developer-tools-and-productivity.md,ACCEPTED,also update frontmatter sources; body palette claim needs a source (F-20),hold-F20,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; article corrected
+GAP-067,propose_edit,knowledge/styles/saas-and-corporate.md,ACCEPTED,also update frontmatter sources,pilot,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-068,propose_edit,knowledge/styles/brutalism-and-neo-brutalism.md,ACCEPTED,also update frontmatter sources,pilot,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-069,propose_edit,knowledge/product/roadmap-and-launch.md,ACCEPTED,also update frontmatter sources,pilot,Claude,verified,0732983,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; supported
+GAP-071,propose_edit,knowledge/product/roadmap-and-launch.md,ACCEPTED,also update frontmatter sources,pilot,Claude,verified,06a47c8,results-20261221/coverage/url-checks.csv: replacement read in the earlier audit; row corrected

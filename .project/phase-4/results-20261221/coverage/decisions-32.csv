@@ -1,0 +1,33 @@
+article_key,path,case,status,commits,evidence
+A001,knowledge/ai/agents-and-harnesses.md,"Compare identical workloads with and without routing, counting failed retries and quality regressions.",answered,0732983 b202b1a,logs/local-snippets-2.txt for the loop; break-even checked by hand
+A002,knowledge/ai/caching-quotas-and-token-cost.md,"Compute the cache break-even with eviction, writes and misses. Identify when to disable it.",answered,5499218 94be119,tests/decision_numbers.py
+A004,knowledge/ai/fine-tuning.md,Compare tuning against retrieval on a held-out task. Reject leakage under optimized execution.,answered,b202b1a 94be119,editorial rule; no training run
+A005,knowledge/ai/local-models-and-hardware-acceleration.md,Choose a local model for a constrained device. Include peak memory and fallback when context grows.,answered,5499218 94be119,tests/decision_numbers.py
+A006,knowledge/ai/model-evaluation-and-tracing.md,Show an evaluation where empty answers inflate success. Separate abstention from incorrect rejection.,answered,94be119,worked count; not run
+A008,knowledge/ai/rag-and-embeddings.md,Compare native ranked search with a pinned alternative using the same corpus and measured relevance.,answered,88140f7,logs/rag-access.txt; logs/rag-ann.txt. Relevance was measured on synthetic vectors only
+A011,knowledge/architecture/cqrs-event-sourcing-and-outbox.md,"Decide when a transaction suffices. Trace stale update, duplicate delivery and consumer deduplication.",sufficient before; notes added,b202b1a,judged sufficient before; ordering and conflict notes added
+A013,knowledge/architecture/domain-model-and-transaction-script.md,Choose transaction script or domain model as a second pricing invariant appears.,answered,09635fa 94be119,logs/local-snippets.txt
+A024,knowledge/backend/realtime-websockets-sse-and-mqtt.md,Compare SSE and WebSockets for reconnect and replay. Demonstrate lost-event handling.,answered,b202b1a 94be119,logs/local-snippets-2.txt
+A025,knowledge/backend/resilience-retries-and-rate-limits.md,Evaluate retry budget against Retry-After and duplicated side effects under timeout.,answered,5499218 94be119,decision table; not run
+A031,knowledge/data/concurrency-locks-and-idempotency.md,Show two interleaved requests sharing an idempotency key but differing in payload.,answered,09635fa 94be119,logs/decisions.txt
+A042,knowledge/data/retention-and-sync.md,Trace offline deletion and stale sync. Prevent resurrection and test retention expiry.,answered,09635fa 94be119,logs/local-snippets.txt for expiry; the offline deletion trace was not run
+A044,knowledge/data/transactions-and-isolation.md,Contrast two isolation levels with an interleaved invariant violation and retry policy.,answered,09635fa 94be119,logs/decisions.txt
+A052,knowledge/design/tokens-and-themes.md,Show theme token selection in light and dark modes including focus and disabled states.,answered,5499218 94be119,tests/decision_numbers.py
+A061,knowledge/frontend/nextjs.md,Distinguish immediate from eventual invalidation with an observable stale-read check.,answered,7acdad8,logs/nextjs-cache.txt
+A072,knowledge/languages/lua.md,Pin Lua runtime and show a portability failure with a reproducible negative case.,answered,09635fa 94be119,logs/decisions.txt
+A081,knowledge/operations/ci-cd-and-github-actions.md,"Verify deploy runner, artifact identity, limited permissions and failed promotion behavior.",answered,b202b1a 94be119,actionlint only; not run on GitHub
+A086,knowledge/operations/iac-terraform-and-ansible.md,Compare managed state and configuration drift handling after a partially applied change.,answered,b202b1a 94be119,logs/decisions.txt
+A091,knowledge/operations/rollback-and-deployment-safety.md,Distinguish application rollback from irreversible migration. Include failure of rollback itself.,answered,94be119,logs/decisions.txt
+A094,knowledge/platforms/cli-and-automation.md,"Test interruption, stdout vs stderr and nonzero exit on partial writes.",answered,0732983 94be119,logs/decisions.txt
+A097,knowledge/platforms/distributed-systems.md,Trace duplicate and out-of-order delivery across restart. Name the durability boundary.,answered,b202b1a 94be119,logs/decisions.txt
+A109,knowledge/products/consumer-and-social.md,Review retention versus immutable audit history. Test deletion and restricted access on synthetic records.,answered,09635fa,logs/local-snippets.txt
+A120,knowledge/quality/observability-and-logging.md,Use canary values in structured and free-text logs. Demonstrate output verification and failure conditions.,answered,09635fa,logs/local-snippets.txt
+A121,knowledge/quality/performance-testing.md,Show why throughput alone can hide tail latency and define a reproducible workload.,answered,94be119,tests/decision_numbers.py
+A146,knowledge/engineering/solid-and-modular-design.md,Use a small example where abstraction harms maintainability. Explain zero coupling denominator.,answered,5499218 0732983 94be119 06a47c8,worked example; not run
+A147,knowledge/operations/git-workflow-and-worktrees.md,Differentiate signature validity from trust in a signer with an isolated verification fixture.,answered,0732983 06a47c8,logs/signed-commits.txt
+A148,knowledge/quality/code-review.md,Separate review advice from automated blocking checks with a false-positive case.,answered,0732983 06a47c8,actionlint only; not run on GitHub
+A150,knowledge/quality/technical-debt-diagnosis.md,Prioritize two debts with units and sensitivity to uncertain incident rates.,answered,0732983 06a47c8,arithmetic checked by hand
+A151,knowledge/security/appsec-audit-vectors.md,Map controls to defensive tests and unchanged-state checks using synthetic data only.,answered,0732983 06a47c8,logs/asvs-negative.txt
+A152,knowledge/security/authentication-and-password-storage.md,Separate single-factor and MFA requirements by exact normative section and recovery assumptions.,answered,94be119,NIST section numbers; section 4.2 text not read
+A154,knowledge/security/backups-dr-and-incident-response.md,"Require an isolated restore target and verify business invariants, recovery time and data loss.",answered,b202b1a 94be119,logs/local-snippets-2.txt
+A160,knowledge/security/supply-chain-sbom-and-ssdf.md,Separate available fixes from reachability and exposure. Show a triage decision with uncertainty.,answered,94be119,decision table; not run

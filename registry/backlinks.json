@@ -864,6 +864,11 @@
       },
       {
         "relation": "link",
+        "source_id": "root.changelog",
+        "source_path": "CHANGELOG.md"
+      },
+      {
+        "relation": "link",
         "source_id": "root.readme",
         "source_path": "README.md"
       },

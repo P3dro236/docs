@@ -17,6 +17,19 @@ All notable changes to the `docs` shared engineering library are documented in t
 
 This project adheres to [Semantic Versioning](maintenance/versioning.md).
 
+## [Unreleased]
+
+### Added
+
+- 151 knowledge articles and extensions to the first 11, indexed in [knowledge/README.md](knowledge/README.md) with a quickstart and a glossary.
+- [Review triggers](maintenance/review-triggers.csv) for 135 volatile topics.
+- Checks for damaged text, duplicate covered topics, article size and source lists; content digests in the catalog; `audit.py --strict-release`.
+
+### Fixed
+
+- Worked examples in more than 60 articles, among them tenant isolation in hybrid retrieval, Next.js cache invalidation and Electron sandboxed preload.
+- Skills link the articles they need. They no longer say that existing articles are deferred.
+
 ## [0.1.0] - 2026-12-21
 
 ### Added

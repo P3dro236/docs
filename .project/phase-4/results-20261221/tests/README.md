@@ -18,3 +18,5 @@ Synthetic data only. Each fixture was run on 2026-12-21 and its output is in [..
 | `test_signed_commits.sh` | `bash test_signed_commits.sh`. Needs Git 2.34 or later and `ssh-keygen`. It isolates the global Git configuration and creates temporary keys. |
 | `extract.py` | Prints the fenced block that contains a marker: `extract.py ARTICLE LANGUAGE MARKER`. |
 | `electron-preload/` | Copy outside the repository. `npm i electron@VERSION esbuild mitt`, bundle with `npx esbuild src/preload.ts --bundle --format=cjs --platform=browser --external:electron --outfile=app/bundled.cjs`, then run `electron app/main.cjs` as a non-root user. Do not pass `--no-sandbox`. |
+| `install_idempotence.sh` | `bash install_idempotence.sh REPO_ROOT`. Installs each adapter twice into a temporary project. |
+| `build_coverage.py`, `rescore.py` | `python3 SCRIPT REPO_ROOT`. Rebuild the tables in [../coverage](../coverage/). |

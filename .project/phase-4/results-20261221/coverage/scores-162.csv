@@ -1,0 +1,163 @@
+article_key,path,before_RUSPC,before,after_RUSPC,after,raised,reason
+A001,knowledge/ai/agents-and-harnesses.md,2/3/4/4/3,75.0,3/4/4/4/3,88.75,RU,defect fixed and tested; decision case answered
+A002,knowledge/ai/caching-quotas-and-token-cost.md,2/3/4/4/3,75.0,2/4/4/4/3,81.25,U,"decision case answered; vendor multipliers still not confirmed, so rigor stays"
+A003,knowledge/ai/context-and-memory.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A004,knowledge/ai/fine-tuning.md,3/2/4/3/2,68.75,3/3/4/3/2,75.0,U,decision case answered
+A005,knowledge/ai/local-models-and-hardware-acceleration.md,2/3/4/4/3,75.0,3/4/4/4/3,88.75,RU,"memory formula in GiB, calculated; decision case answered"
+A006,knowledge/ai/model-evaluation-and-tracing.md,3/2/4/3/3,72.5,3/3/4/3/3,78.75,U,decision case answered
+A007,knowledge/ai/provider-adapters-routing-and-fallback.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A008,knowledge/ai/rag-and-embeddings.md,2/2/4/3/3,65.0,3/3/4/4/3,82.5,RUP,tenant and principal isolation tested with mutants; index use confirmed; decision case answered
+A009,knowledge/ai/structured-output-and-streaming.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A010,knowledge/ai/tools-and-mcp.md,4/4/4/4/4,100.0,4/4/4/4/4,100.0,,inherited
+A011,knowledge/architecture/cqrs-event-sourcing-and-outbox.md,3/2/4/4/3,76.25,3/2/4/4/3,76.25,,inherited
+A012,knowledge/architecture/ddd-and-bounded-contexts.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A013,knowledge/architecture/domain-model-and-transaction-script.md,2/3/4/4/3,75.0,3/4/4/4/3,88.75,RU,money overflow and double void fixed and tested; decision case answered
+A014,knowledge/architecture/event-driven-and-sagas.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A015,knowledge/architecture/hexagonal-and-onion.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A016,knowledge/architecture/microservices-serverless-and-plugins.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A017,knowledge/architecture/state-machines-and-data-oriented.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A018,knowledge/architecture/ui-presentation-architectures.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A019,knowledge/architecture/vertical-slice-and-packaging.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A020,knowledge/backend/error-contracts-validation-and-pagination.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A021,knowledge/backend/graphql.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A022,knowledge/backend/local-first-and-offline-first.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A023,knowledge/backend/queues-and-webhooks.md,3/4/4/3/3,85.0,3/4/4/3/3,85.0,,inherited
+A024,knowledge/backend/realtime-websockets-sse-and-mqtt.md,3/2/4/4/3,76.25,3/3/4/4/3,82.5,U,decision case answered; lost event reproduced and fixed
+A025,knowledge/backend/resilience-retries-and-rate-limits.md,3/2/4/3/3,72.5,3/3/4/3/3,78.75,U,decision case answered
+A026,knowledge/backend/rest-and-openapi.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A027,knowledge/backend/rpc-grpc-and-ipc.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A028,knowledge/backend/service-topologies-and-baas.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A029,knowledge/data/analytical-time-series-graph-and-vector.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A030,knowledge/data/caching-in-memory-and-key-value.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A031,knowledge/data/concurrency-locks-and-idempotency.md,2/3/4/4/3,75.0,3/4/4/4/3,88.75,RU,defect fixed and tested; decision case answered
+A032,knowledge/data/document-mongodb-and-firebase.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A033,knowledge/data/er-notations-and-schema-diagrams.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A034,knowledge/data/indexing.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A035,knowledge/data/migrations-and-seeds.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A036,knowledge/data/modeling-levels-and-dictionary.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A037,knowledge/data/mysql-and-sql-server.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A038,knowledge/data/object-storage-and-flat-files.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A039,knowledge/data/postgres.md,4/4/4/4/3,96.25,4/4/4/4/3,96.25,,inherited
+A040,knowledge/data/query-access-and-n-plus-one.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A041,knowledge/data/relational-normalization-and-constraints.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A042,knowledge/data/retention-and-sync.md,2/3/4/4/3,75.0,3/4/4/4/3,88.75,RU,defect fixed and tested; decision case answered
+A043,knowledge/data/sqlite-and-embedded.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A044,knowledge/data/transactions-and-isolation.md,2/3/4/4/3,75.0,3/4/4/4/3,88.75,RU,defect fixed and tested; decision case answered
+A045,knowledge/design/accessibility.md,4/4/4/4/4,100.0,4/4/4/4/4,100.0,,inherited
+A046,knowledge/design/color-and-branding.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A047,knowledge/design/motion-easing-and-transitions.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A048,knowledge/design/reduced-motion-scroll-and-gestures.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A049,knowledge/design/responsive-and-components.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A050,knowledge/design/spacing-density-and-grids.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A051,knowledge/design/svg-and-canvas.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A052,knowledge/design/tokens-and-themes.md,2/3/3/4/3,71.25,3/4/3/4/3,85.0,RU,contrast calculated for every token; decision case answered
+A053,knowledge/design/typography-and-hierarchy.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A054,knowledge/design/webgl-3d-and-gallery.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A055,knowledge/engineering/abstraction-heuristics-wet-aha-rule-of-three.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A056,knowledge/engineering/encapsulation-and-design-patterns.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A057,knowledge/engineering/programming-paradigms.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A058,knowledge/frontend/angular.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A059,knowledge/frontend/html-css-and-browser-platform.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A060,knowledge/frontend/localization.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A061,knowledge/frontend/nextjs.md,2/3/4/4/3,75.0,3/4/4/4/3,88.75,RU,cache behavior tested on a production build; decision case answered
+A062,knowledge/frontend/performance-and-bundling.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A063,knowledge/frontend/react.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A064,knowledge/frontend/rendering-and-routing.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A065,knowledge/frontend/state-and-forms.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A066,knowledge/frontend/vue-and-svelte.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A067,knowledge/languages/c-and-cpp.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A068,knowledge/languages/csharp.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A069,knowledge/languages/go.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A070,knowledge/languages/java-kotlin-and-scala.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A071,knowledge/languages/javascript.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A072,knowledge/languages/lua.md,2/3/4/3/3,71.25,3/4/4/3/3,85.0,RU,sandbox tested on three runtimes; decision case answered
+A073,knowledge/languages/php-and-ruby.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A074,knowledge/languages/python.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A075,knowledge/languages/r.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A076,knowledge/languages/rust.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A077,knowledge/languages/shell-and-powershell.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A078,knowledge/languages/sql.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A079,knowledge/languages/swift-and-dart.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A080,knowledge/languages/typescript.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A081,knowledge/operations/ci-cd-and-github-actions.md,3/2/4/3/3,72.5,3/3/4/3/3,78.75,U,"decision case answered; workflow checked with actionlint, not run"
+A082,knowledge/operations/cloud-and-cost-optimization.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A083,knowledge/operations/cloud-providers-aws-gcp-azure-vercel.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A084,knowledge/operations/docker-and-compose.md,3/3/4/3/3,78.75,3/3/4/3/3,78.75,,inherited
+A085,knowledge/operations/environments-and-promotion.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A086,knowledge/operations/iac-terraform-and-ansible.md,3/2/4/3/3,72.5,3/3/4/3/3,78.75,U,decision case answered; partial apply reproduced with OpenTofu
+A087,knowledge/operations/kubernetes.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A088,knowledge/operations/linux-vps-and-home-server.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A089,knowledge/operations/monitoring-and-health-checks.md,3/3/4/3/3,78.75,3/3/4/3/3,78.75,,inherited
+A090,knowledge/operations/reverse-proxies-caddy-nginx-traefik.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A091,knowledge/operations/rollback-and-deployment-safety.md,3/2/4/3/3,72.5,3/3/4/3/3,78.75,U,decision case answered; failed rollback tested
+A092,knowledge/platforms/audio-dsp-and-midi.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A093,knowledge/platforms/browser-extensions.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A094,knowledge/platforms/cli-and-automation.md,3/2/4/4/3,76.25,3/3/4/4/3,82.5,U,decision case answered; partial write and interruption tested
+A095,knowledge/platforms/cross-platform-mobile-flutter-and-rn.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A096,knowledge/platforms/desktop-electron-and-tauri.md,3/3/4/3/3,78.75,3/3/4/3/3,78.75,,inherited
+A097,knowledge/platforms/distributed-systems.md,2/3/4/4/3,75.0,3/4/4/4/3,88.75,RU,fencing upsert tested; durability boundary stated; decision case answered
+A098,knowledge/platforms/embedded-hardware-serial-and-usb.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A099,knowledge/platforms/games-godot-and-unity.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A100,knowledge/platforms/libraries-and-sdks.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A101,knowledge/platforms/mobile-android-and-ios.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A102,knowledge/product/adr-and-rfc.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A103,knowledge/product/discovery-feasibility-and-cost-risk.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A104,knowledge/product/prd-and-scope.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A105,knowledge/product/roadmap-and-launch.md,3/3/4/3/3,78.75,3/3/4/3/3,78.75,,inherited
+A106,knowledge/product/seo.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A107,knowledge/product/user-stories-and-acceptance.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A108,knowledge/products/ai-interface.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A109,knowledge/products/consumer-and-social.md,2/2/4/2/3,61.25,3/3/4/3/3,78.75,RUP,"evidence immutability, purge and restricted access tested on PostgreSQL"
+A110,knowledge/products/dashboards-and-management.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A111,knowledge/products/developer-tools-and-productivity.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A112,knowledge/products/ecommerce-and-finance.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A113,knowledge/products/education.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A114,knowledge/products/games-and-professional-audio.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A115,knowledge/products/landing-pages-and-portfolios.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A116,knowledge/quality/accessibility-testing.md,4/4/4/4/4,100.0,4/4/4/4/4,100.0,,inherited
+A117,knowledge/quality/contracts-and-end-to-end.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A118,knowledge/quality/coverage-and-mutation.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A119,knowledge/quality/debugging-and-profiling.md,3/3/4/3/3,78.75,3/3/4/3/3,78.75,,inherited
+A120,knowledge/quality/observability-and-logging.md,2/2/4/2/3,61.25,3/3/4/3/3,78.75,RUP,allowlist and redaction limits tested with canary values
+A121,knowledge/quality/performance-testing.md,2/3/4/4/3,75.0,2/4/4/4/3,81.25,U,"decision case answered; the recorded rigor defect was not identified, so rigor stays"
+A122,knowledge/quality/tdd-bdd-atdd-and-spec-driven.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A123,knowledge/styles/bento-and-glassmorphism.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A124,knowledge/styles/brutalism-and-neo-brutalism.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A125,knowledge/styles/developer-tools-and-industrial.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A126,knowledge/styles/minimalism-and-editorial.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A127,knowledge/styles/platform-design-languages.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A128,knowledge/styles/retro-futuristic-and-experimental.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A129,knowledge/styles/saas-and-corporate.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A130,knowledge/ux/cognitive-load-and-progressive-disclosure.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A131,knowledge/ux/gestalt.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A132,knowledge/ux/heuristics-usability-and-error-prevention.md,3/4/4/4/3,88.75,3/4/4/4/3,88.75,,inherited
+A133,knowledge/ux/information-architecture.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A134,knowledge/ux/interaction-laws-fitts-hick-jakob.md,3/3/4/4/3,82.5,3/3/4/4/3,82.5,,inherited
+A135,knowledge/ux/mental-models-personas-and-journeys.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A136,knowledge/ux/microcopy-and-deceptive-patterns.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A137,knowledge/ai/prompting.md,4/4/3/4/3,92.5,4/4/3/4/3,92.5,,inherited
+A138,knowledge/architecture/pragmatic-architecture-and-boundaries.md,3/3/3/4/3,78.75,3/4/3/4/3,85.0,U,decision case answered
+A139,knowledge/collaboration/conflict-resolution-and-escalation.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A140,knowledge/collaboration/integration-and-checkpoints.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A141,knowledge/collaboration/model-selection.md,3/3/4/3/3,78.75,3/3/4/3/3,78.75,,inherited
+A142,knowledge/collaboration/multi-agent-handoff-and-isolation.md,3/3/3/4/3,78.75,3/4/3/4/3,85.0,U,comparison restated with the quoted figures and their limits
+A143,knowledge/collaboration/task-graph-and-parallelism.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A144,knowledge/engineering/clean-code-principles.md,3/3/3/4/3,78.75,3/4/3/4/3,85.0,U,thresholds demonstrated with failing fixtures
+A145,knowledge/engineering/refactoring.md,3/4/3/4/4,88.75,3/4/3/4/4,88.75,,inherited
+A146,knowledge/engineering/solid-and-modular-design.md,3/3/3/4/2,75.0,3/4/3/4/2,81.25,U,decision case answered
+A147,knowledge/operations/git-workflow-and-worktrees.md,3/2/3/4/3,72.5,3/3/3/4/3,78.75,U,signature trust demonstrated with a fixture
+A148,knowledge/quality/code-review.md,3/2/3/4/3,72.5,3/3/3/4/3,78.75,U,advice and blocking checks separated with a false-positive case
+A149,knowledge/quality/regression-and-characterization-testing.md,3/4/3/4/3,85.0,3/4/3/4/3,85.0,,inherited
+A150,knowledge/quality/technical-debt-diagnosis.md,3/2/3/4/3,72.5,3/3/3/4/3,78.75,U,decision case answered
+A151,knowledge/security/appsec-audit-vectors.md,3/2/3/4/3,72.5,3/3/3/4/3,78.75,U,controls mapped to tests with seeded defects
+A152,knowledge/security/authentication-and-password-storage.md,3/3/4/2/3,75.0,3/4/4/2/3,81.25,U,"decision case answered; the recorded policy defect was not identified, so policy stays"
+A153,knowledge/security/authorization-and-access-control.md,3/3/4/3/3,78.75,3/3/4/3/3,78.75,,inherited
+A154,knowledge/security/backups-dr-and-incident-response.md,3/2/4/2/3,68.75,3/3/4/2/3,75.0,U,"decision case answered; the recorded policy defect was not identified, so policy stays"
+A155,knowledge/security/cis-and-masvs-baselines.md,4/4/4/4/3,96.25,4/4/4/4/3,96.25,,inherited
+A156,knowledge/security/container-and-network-hardening.md,3/3/4/3/3,78.75,3/3/4/3/3,78.75,,inherited
+A157,knowledge/security/privacy-lgpd-and-gdpr.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A158,knowledge/security/secrets-keys-and-tls.md,3/3/4/3/3,78.75,3/3/4/3/3,78.75,,inherited
+A159,knowledge/security/sessions-and-oauth.md,3/3/4/3/3,78.75,3/3/4/3/3,78.75,,inherited
+A160,knowledge/security/supply-chain-sbom-and-ssdf.md,3/2/4/3/3,72.5,3/3/4/3/3,78.75,U,decision case answered
+A161,knowledge/security/threat-modeling-and-secure-design.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
+A162,knowledge/security/web-input-output-and-cors.md,3/4/4/4/4,92.5,3/4/4/4/4,92.5,,inherited
