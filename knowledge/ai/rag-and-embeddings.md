@@ -10,7 +10,7 @@ covers: [knowledge.ai.rag, knowledge.ai.embeddings]
 tags: [ai, rag, embeddings, retrieval, search]
 depends_on: [core.security-policy, knowledge.ai.prompting, knowledge.data.columnar]
 related: [knowledge.ai.model-evaluation, knowledge.ai.fine-tuning, knowledge.data.postgres]
-sources: ["https://arxiv.org/abs/2005.11401", "https://www.anthropic.com/news/contextual-retrieval", "https://www.postgresql.org/about/news/pgvector-080-released-2952/", "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf"]
+sources: ["https://arxiv.org/abs/2005.11401", "https://www.anthropic.com/news/contextual-retrieval", "https://www.postgresql.org/about/news/pgvector-080-released-2952/", "https://github.com/pgvector/pgvector#iterative-index-scans", "https://www.postgresql.org/docs/17/textsearch-controls.html", "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf"]
 updated: 2026-12-21
 ---
 
@@ -30,10 +30,10 @@ Grounds language model answers in private, rapidly changing, or verifiable domai
 
 ### Production RAG Pipeline, Grounding, and ACL Isolation
 Split RAG into two decoupled, independently measurable pipelines:
-1. **Ingestion Pipeline**: Parse source cleanly (preserve Markdown headings, tables, and code blocks) -> attach rich metadata (`doc_id`, `tenant_id`, `acl_principals`, `source_url`, `updated_at`, `section_breadcrumb`) -> structure-aware chunking + contextual header -> compute lexical (`tsvector`/BM25) + dense embedding indexes -> handle **incremental updates and hard deletions** deterministically so stale or erased documents vanish immediately.
+1. **Ingestion Pipeline**: Parse source cleanly (preserve Markdown headings, tables, and code blocks) -> attach rich metadata (`doc_id`, `tenant_id`, `acl_principals`, `source_url`, `updated_at`, `section_breadcrumb`) -> structure-aware chunking + contextual header -> compute lexical (`tsvector`, or BM25 where an engine provides it) + dense embedding indexes -> handle **incremental updates and hard deletions** deterministically so stale or erased documents vanish immediately.
 2. **Query Pipeline**:
    - **Mandatory pre-filter ACL security invariant**: Enforce `tenant_id` and user/group **ACL filters inside the database/search query *before* chunks ever enter the LLM prompt**—never retrieve globally and ask the prompt to "ignore unauthorized docs" (OWASP `LLM02` Sensitive Information Disclosure)!
-   - **Hybrid Retrieval + Reranking**: Combine **BM25 lexical search** + **dense vector search** via **Reciprocal Rank Fusion (RRF)** (`score = sum(1 / (60 + rank_i))`), fetch top 20–50 candidates, then optionally score with a **cross-encoder reranker** to pass only the crisp top 5–8 chunks into generation.
+   - **Hybrid Retrieval + Reranking**: Combine **lexical search** (`ts_rank_cd` or BM25) + **dense vector search** via **Reciprocal Rank Fusion (RRF)** (`score = sum(1 / (60 + rank_i))`), fetch top 20–50 candidates, then optionally score with a **cross-encoder reranker** to pass only the crisp top 5–8 chunks into generation.
    - **Grounded Generation**: Require inline citation tags referencing supplied `doc_id`s and explicit **"insufficient evidence in provided sources"** abstention when retrieval returns no supporting passages.
 
 ### Embeddings, Structure-Aware Chunking, and Hybrid RRF Retrieval
@@ -41,33 +41,85 @@ Split RAG into two decoupled, independently measurable pipelines:
 - **Embedding lifecycle invariant**: Embedding vector spaces are **incompatible across models and dimensions**. Always store `(embedding_model_id, dimensions, chunker_version)` alongside vectors; upgrading an embedding model requires a background shadow re-index before switching queries (expand-contract!).
 - **Storage default**: Up to ~1M–5M chunks, run hybrid `tsvector` + `pgvector 0.8+` (`halfvec` + `HNSW` + `hnsw.iterative_scan = relaxed_order`) directly inside **PostgreSQL** ([Specialist Storage Engines](../data/analytical-time-series-graph-and-vector.md)) so ACL filtering, transactions, and GDPR/LGPD deletions stay 100% atomic!
 
-**Worked Example (unexecuted ACL-enforced hybrid RRF query in PostgreSQL + `pgvector 0.8`):**
+**Worked example: native PostgreSQL full-text search + `pgvector` with RRF.** Tested on PostgreSQL 17.8 with pgvector 0.8.1 on synthetic data. Assumed schema: `doc_chunks` has primary key `(tenant_id, id)`, a denormalized `acl_principals text[]`, and an HNSW expression index on `(embedding::halfvec(1536)) halfvec_cosine_ops`. `doc_acl(tenant_id, doc_id, principal_id)` is the authoritative grant table.
+
+Parameters: `$1` query text, `$2` tenant, `$3` query vector, `$4` the caller's user and group IDs. Resolve `$2` and `$4` from the authenticated session on the server. Never accept them from the client or from model output.
 
 ```sql
--- Unexecuted example — tenant-isolated hybrid BM25 + vector RRF retrieval in PostgreSQL
+BEGIN;
 SET LOCAL hnsw.iterative_scan = relaxed_order;
 
-WITH lexical AS (
-  SELECT id, ROW_NUMBER() OVER (ORDER BY ts_rank_cd(fts, websearch_to_tsquery('english', $1)) DESC) AS r_lex
+WITH lexical_top AS (
+  SELECT tenant_id, id,
+         ts_rank_cd(fts, websearch_to_tsquery('english', $1)) AS fts_score
   FROM doc_chunks
-  WHERE tenant_id = $2 AND fts @@ websearch_to_tsquery('english', $1)
+  WHERE tenant_id = $2
+    AND acl_principals && $4::text[]
+    AND fts @@ websearch_to_tsquery('english', $1)
+  ORDER BY fts_score DESC, id
+  LIMIT 30
+),
+lexical AS (
+  SELECT tenant_id, id,
+         ROW_NUMBER() OVER (ORDER BY fts_score DESC, id) AS r_lex
+  FROM lexical_top
+),
+semantic_top AS MATERIALIZED (
+  SELECT tenant_id, id,
+         embedding::halfvec(1536) <=> $3::halfvec(1536) AS vec_dist
+  FROM doc_chunks
+  WHERE tenant_id = $2
+    AND acl_principals && $4::text[]
+  ORDER BY embedding::halfvec(1536) <=> $3::halfvec(1536)
   LIMIT 30
 ),
 semantic AS (
-  SELECT id, ROW_NUMBER() OVER (ORDER BY embedding::halfvec(1536) <=> $3::halfvec(1536)) AS r_sem
-  FROM doc_chunks
-  WHERE tenant_id = $2
-  ORDER BY embedding::halfvec(1536) <=> $3::halfvec(1536)
-  LIMIT 30
+  SELECT tenant_id, id,
+         ROW_NUMBER() OVER (ORDER BY vec_dist + 0, id) AS r_sem
+  FROM semantic_top
+),
+fused AS (
+  SELECT tenant_id, id,
+         COALESCE(1.0 / (60 + l.r_lex), 0) + COALESCE(1.0 / (60 + s.r_sem), 0) AS rrf_score
+  FROM lexical l
+  FULL OUTER JOIN semantic s USING (tenant_id, id)
 )
-SELECT c.id, c.doc_id, c.section_breadcrumb, c.content,
-       COALESCE(1.0 / (60 + l.r_lex), 0) + COALESCE(1.0 / (60 + s.r_sem), 0) AS rrf_score
-FROM lexical l
-FULL OUTER JOIN semantic s ON l.id = s.id
-JOIN doc_chunks c ON c.id = COALESCE(l.id, s.id)
-ORDER BY rrf_score DESC
+SELECT c.tenant_id, c.id, c.doc_id, c.section_breadcrumb, c.content, f.rrf_score
+FROM fused f
+JOIN doc_chunks c ON c.tenant_id = f.tenant_id AND c.id = f.id
+WHERE c.tenant_id = $2
+  AND EXISTS (
+    SELECT 1 FROM doc_acl a
+    WHERE a.tenant_id = c.tenant_id
+      AND a.doc_id = c.doc_id
+      AND a.principal_id = ANY ($4::text[])
+  )
+ORDER BY f.rrf_score DESC, c.id
 LIMIT 8;
+COMMIT;
 ```
+
+Why each part is there:
+
+- **Authorization runs three times.** Both candidate queries filter on tenant and principal before their `LIMIT`, so unauthorized rows cannot crowd out authorized ones. The final read checks the authoritative `doc_acl`, so a revoked grant takes effect even when the denormalized array is stale. The opposite lag, a new grant missing from the array, only hides a row until the array is updated.
+- **Composite keys go through fusion.** Joining on `id` alone returns another tenant's row whenever IDs repeat across tenants.
+- **The vector query orders by distance only.** With `id` added to that `ORDER BY`, PostgreSQL either sorts every matching row or places an incremental sort above the index scan that trusts an order `relaxed_order` does not guarantee. The tie-break belongs in the outer `ROW_NUMBER`. It makes ranks repeatable within the 30 candidates, but does not decide which tied rows enter them.
+- **`vec_dist + 0` forces a real sort.** `relaxed_order` can return rows slightly out of order, and PostgreSQL 17 would otherwise trust the CTE's declared order ([pgvector, iterative index scans](https://github.com/pgvector/pgvector#iterative-index-scans)).
+- **HNSW is approximate.** An iterative scan stops at `hnsw.max_scan_tuples` (default 20,000), so a small tenant in a large shared index can get fewer rows than it is entitled to. In a 40,000-row synthetic test, a forced HNSW scan for a 21-row tenant missed more than half of its rows and was slower than the exact scan. Compare against an exact scan per tenant size. For small tenants, prefer an exact scan over the tenant's rows. Use partitions or partial indexes when large tenants need separate indexes.
+
+Add row-level security on both tables as a second barrier when the application role is not the table owner. It does not replace the explicit predicates, which keep the intent visible and testable.
+
+**Access tests to keep in CI**: repeated chunk IDs in two tenants; two principals in one tenant with different grants; a caller with no grants; a grant revoked in `doc_acl` while `acl_principals` is stale; and authorized rows compared with an exact scan. Check both candidate sets and the returned `content`, not only the final IDs. Remove one predicate at a time and confirm that a test fails.
+
+#### When native ranking is not enough
+
+`ts_rank_cd` is cover-density ranking. It has no corpus-wide term rarity (IDF) and no BM25 term-frequency saturation, so long documents that repeat a common term can outrank a short authoritative one. Start with it anyway: it needs no extra extension and works on managed PostgreSQL. Move to a BM25 engine only when `Recall@k` or `MRR` on your golden queries misses its target because of ranking.
+
+| Option | Choose it when | Cost of switching |
+|---|---|---|
+| Native `tsvector` + `ts_rank_cd` | Exact identifiers dominate and measured recall is adequate | None. Keep a GIN index on `fts` |
+| BM25 extension such as ParadeDB `pg_search` | Ranking quality is the measured problem and your provider allows the extension | New index and new lexical CTE. Fusion and authorization stay the same. Pin the version and test its syntax, because the index access method and operators have changed between releases |
+| Separate search engine | Search needs its own scaling or features | Sync pipeline, deletion lag, and a second place to enforce ACLs |
 
 ## Implementation Cost and Maintenance
 
@@ -77,7 +129,7 @@ LIMIT 8;
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
-- **Anti-patterns & recurring mistakes**: Skipping lexical BM25 on code/docs corpora; filtering tenant ACLs *after* top-k vector retrieval (leaks or returns 0 results!); ignoring `hnsw.iterative_scan` in `pgvector` under selective tenant filters; mixing vectors from two different embedding models in one column; leaving deleted/revoked documents inside the vector index; allowing retrieved text to hijack agent tools (indirect prompt injection—always delimit retrieved chunks as untrusted data!).
+- **Anti-patterns & recurring mistakes**: Skipping lexical search on code/docs corpora; filtering tenant ACLs *after* top-k vector retrieval (leaks or returns 0 results!); ignoring `hnsw.iterative_scan` in `pgvector` under selective tenant filters; mixing vectors from two different embedding models in one column; leaving deleted/revoked documents inside the vector index; allowing retrieved text to hijack agent tools (indirect prompt injection—always delimit retrieved chunks as untrusted data!).
 - **Multi-agent guidance**: Keep RAG retrieval behind a dedicated, ACL-enforced `search_knowledge` tool with deterministic source IDs rather than exposing raw vector DB credentials to agents.
 - **Compatible approaches**: Pair with [Specialist Storage Engines](../data/analytical-time-series-graph-and-vector.md), [Model Evaluation and Tracing](./model-evaluation-and-tracing.md), and [Privacy Engineering, GDPR, and LGPD](../security/privacy-lgpd-and-gdpr.md).
 
@@ -87,11 +139,9 @@ LIMIT 8;
 - **Migration path**: Direct prompt caching -> SQL full-text search -> PostgreSQL hybrid (`tsvector` + `pgvector` + contextual headers) -> add cross-encoder reranker -> dedicated vector engine only at multi-million scale.
 - **Validation checklist**:
   - [ ] Corpus size justifies RAG over simpler prefix-cached long context.
-  - [ ] Tenant and document ACL filters execute *inside* retrieval queries before LLM input.
-  - [ ] Retrieval combines lexical (BM25/`tsvector`) and semantic vectors via RRF with structure-aware chunks.
+  - [ ] Tenant and principal filters run before both candidate limits and again on the final read, with negative tests for each.
+  - [ ] Retrieval combines lexical (`tsvector` or BM25) and semantic vectors via RRF with structure-aware chunks.
   - [ ] Source updates and GDPR/LGPD deletions propagate cleanly to the chunk index; retrieval `Recall@k` is tracked in evals.
-
-> **Verification note (Stage 3C):** PostgreSQL `ts_rank_cd` computes **cover-density ranking**, not true BM25 (it lacks corpus-wide IDF weighting, term-frequency saturation, and average-document-length normalization). Always attach an explicit `ORDER BY` before `LIMIT` inside CTEs/windows and scope joins by tenant/document composite keys.
 
 ## Versioned Primary References
 
@@ -100,4 +150,6 @@ LIMIT 8;
 | https://arxiv.org/abs/2005.11401 | Patrick Lewis et al. | Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks, NeurIPS (2020) | 2026-12-21 | Foundational RAG separation of parametric weights from updatable non-parametric retrieval |
 | https://www.anthropic.com/news/contextual-retrieval | Anthropic | Introducing Contextual Retrieval (Sept 2024) | 2026-12-21 | Empirical retrieval failure reduction using contextual chunk headers, BM25 hybrid search, and reranking |
 | https://www.postgresql.org/about/news/pgvector-080-released-2952/ | pgvector Maintainers / PostgreSQL | pgvector 0.8.x Release & Documentation | 2026-12-21 | halfvec HNSW indexing and iterative_scan preventing selective ACL filter recall collapse |
+| https://github.com/pgvector/pgvector#iterative-index-scans | pgvector Maintainers | pgvector README, iterative index scans (0.8+) | 2026-12-21 | Approximate filtering, `relaxed_order`, `max_scan_tuples`, and re-sorting a materialized CTE with `distance + 0` |
+| https://www.postgresql.org/docs/17/textsearch-controls.html | PostgreSQL Global Development Group | PostgreSQL 17, section 12.3 | 2026-12-21 | `ts_rank_cd` computes cover-density ranking without global corpus information |
 | https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf | Gordon V. Cormack, Charles L. A. Clarke & Stefan Buettcher | Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods, SIGIR (2009) | 2026-12-21 | Parameter-light RRF rank aggregation formula (k=60) combining lexical and dense retrieval |

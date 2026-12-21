@@ -1,0 +1,14 @@
+distinct vectors: 40000 of 40000
+plan, distance only : ->  Index Scan using ann_hnsw on ann
+plan, distance + id : ->  Incremental Sort / Sort Key: ((embedding <=> '[1.4697266,0.15393066,-0.9213867,0.80859375,-0.1451416,1.4550781,1.6298828,2.5078125,-0.
+outer sort with 'd': ->  Incremental Sort
+outer sort with 'd + 0': ->  Sort
+tenant rows iterative recall@30 min_rows p50ms p95ms exact_p95ms
+1 19363 off 0.589 13 1.8 2.2 21.3
+1 19363 relaxed_order 0.871 30 2.1 2.7 21.3
+2 3557 off 0.117 0 2.0 2.3 5.9
+2 3557 relaxed_order 0.922 30 4.0 8.2 5.9
+3 1161 off 0.048 0 1.6 2.4 2.7
+3 1161 relaxed_order 0.919 30 8.7 12.7 2.7
+4 21 off 0.002 0 1.7 2.1 1.2
+4 21 relaxed_order 0.445 4 65.1 92.6 1.2

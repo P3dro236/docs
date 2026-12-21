@@ -1,0 +1,6 @@
+published query: PASS
+mutant [lexical without principal filter]: caught by ['alice lexical_top authorized', 'alice lexical_top complete']
+mutant [semantic without principal filter]: caught by ['alice semantic_top authorized', 'alice semantic_top complete']
+mutant [final read without authoritative ACL]: caught by ['revoked']
+mutant [joins by id only]: caught by ['alice final', 'alice snippets']
+PostgreSQL 17.8 (Debian 17.8-1.pgdg12+1) pgvector 0.8.1
