@@ -132,7 +132,55 @@ Agents may autonomously inspect, inventory, diagnose, plan, and add non-destruct
 | Owned local standards `SRC-018`, `SRC-023`, `SRC-037`, `SRC-038` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Consolidated on-demand triggers, negative exclusions, incremental tactics, and phase gates |
 | [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Bounded review loop, dead-code approval rule, and evidence standards |
 
+
+<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
+
+| URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+|---|---|---|---|---|
+| https://refactoring.com/catalog/ | Martin Fowler | Refactoring: Improving the Design of Existing Code (2nd ed., Addison-Wesley, 2018) | 2026-12-21 | Canonical catalog of behavior-preserving refactoring mechanics |
+| https://martinfowler.com/bliki/BranchByAbstraction.html | Martin Fowler / Paul Hammant | Branch by Abstraction (2014) | 2026-12-21 | Incremental mainline replacement without long-lived branches |
+| https://martinfowler.com/bliki/StranglerFigApplication.html | Martin Fowler | Strangler Fig Application (2004 / updated 2024) | 2026-12-21 | Incremental legacy replacement via routing facade |
+| https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055 | Michael C. Feathers | Working Effectively with Legacy Code (Prentice Hall, 2004) | 2026-12-21 | Seams, Sprout/Wrap patterns, and characterization testing |
+| https://ast-grep.github.io/ | ast-grep Maintainers | ast-grep Documentation (current) | 2026-12-21 | Tree-sitter AST structural search and rewrite rules for codemods |
+
 ## Phase 2 Research Gaps
 
 - Formal references to primary refactoring catalogs (Martin Fowler's *Refactoring*, Michael Feathers' *Working Effectively with Legacy Code* seam and characterization patterns) and large-scale migration patterns (Branch by Abstraction, Strangler Fig, Parallel Run) need primary-source verification in Phase 2.
 - Automated refactoring tooling comparisons (codemods, AST transforms, IDE structural refactors) remain to be documented in Phase 2.
+
+<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+
+### Primary Catalogs, Large-Scale Migration Patterns, and Automated Tooling
+
+- **Foundational catalogs**:
+  - Martin Fowler's *Refactoring* (2nd ed., 2018) codifies behavior-preserving micro-refactors (Extract Function, Replace Conditional with Polymorphism, Split Phase, Parameterize Function).
+  - Michael Feathers' *Working Effectively with Legacy Code* (2004) defines **seams** (places where behavior can be altered without editing call sites), Sprout/Wrap patterns, and **characterization tests** to lock down observed behavior before editing untested code.
+- **Large-scale migration patterns** (select by blast radius):
+  1. **Branch by Abstraction**: Introduce an interface seam on mainline, build the replacement incrementally behind it across small PRs, switch callers via flag/config, then remove legacy code—avoiding long-lived divergent Git branches.
+  2. **Strangler Fig**: Route incremental slices of endpoints/workflows through a facade from legacy modules to replacement modules until legacy usage hits zero.
+  3. **Parallel Run (Shadow Verification)**: Execute candidate logic alongside live logic with candidate side effects suppressed; cut over only after diff telemetry confirms zero unexplained discrepancies.
+- **Automated refactoring tooling comparison**:
+  - *IDE / LSP structural refactors (TypeScript LS, IntelliJ, Roslyn, rust-analyzer)*: First choice for type-aware symbol renames and extractions.
+  - *AST codemods (`ast-grep`, `ts-morph`, `jscodeshift`, `LibCST`, `go fix`)*: First choice for repeatable multi-file API migrations; commit the codemod rule with the diff.
+  - *Regex search-and-replace*: Acceptable only for literal strings; unsafe for scope-sensitive symbol renames.
+
+### Practical Implementation (Unexecuted `ast-grep` Structural Rewrite Rule)
+
+```yaml
+# migrate-legacy-logger.yml (unexecuted example)
+id: migrate-legacy-logger
+language: typescript
+rule:
+  pattern: legacyLog($MSG, $META)
+fix: logger.info($META, $MSG)
+```
+
+### Testing, Approvals, and Multi-Agent Guidance
+
+- **Commit separation invariant**: Keep pure structural commits (`refactor:`) strictly separate from functional changes (`feat:`/`fix:`) so reviewers can verify behavior preservation cleanly.
+- **Approval gate**: Per `core/approvals.md`, removing deprecated legacy paths or unused dependencies after cutover requires verified zero callers and explicit user approval.
+- **Validation checklist**:
+  - [ ] Characterization/regression tests exist and pass before refactoring begins.
+  - [ ] Refactoring diffs contain zero intentional behavior changes.
+  - [ ] AST codemod diffs pass full type-checking and test verification.
+

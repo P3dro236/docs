@@ -166,7 +166,54 @@ Avoid recurring implementation anti-patterns that degrade reliability or securit
 | Owned local standard `SRC-006` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Global engineering rules consolidated across harnesses |
 | [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Complexity indicators as review signals; explicit approval required for dead-code removal |
 
+
+<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
+
+| URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+|---|---|---|---|---|
+| https://www.sonarsource.com/docs/CognitiveComplexity.pdf | G. Ann Campbell / SonarSource | Cognitive Complexity: A New Way of Measuring Understandability (v1.7) | 2026-12-21 | Cognitive complexity scoring rules, nesting penalties, and contrast with cyclomatic complexity |
+| https://ieeexplore.ieee.org/document/1702388 | Thomas J. McCabe | A Complexity Measure, IEEE Trans. Software Engineering (1976) | 2026-12-21 | Original graph-theoretic definition of cyclomatic complexity |
+| https://kentcdodds.com/blog/aha-programming | Kent C. Dodds | AHA Programming (2020) | 2026-12-21 | Avoid Hasty Abstractions heuristic balancing DRY against premature coupling |
+| https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction | Sandi Metz | The Wrong Abstraction (2016) | 2026-12-21 | Cost analysis showing duplication is cheaper than an ill-fitting shared abstraction |
+
 ## Phase 2 Research Gaps
 
 - External primary literature and empirical studies on cyclomatic vs. cognitive complexity thresholds (for example, Sonar cognitive complexity specification, McCabe cyclomatic complexity, and AHA/WET/Rule-of-Three comparisons) are not yet verified against primary sources.
 - Language-specific static analysis rule mappings and operational cost benchmarks remain to be expanded in Phase 2.
+
+<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+
+### Cyclomatic vs. Cognitive Complexity: Verified Thresholds
+
+| Metric | Primary Specification | What It Measures | Recommended Operational Threshold |
+|---|---|---|---|
+| **Cyclomatic Complexity ($M$)** | McCabe (IEEE TSE, 1976): $M = E - N + 2P$ | Linearly independent control-flow paths (bounds minimum branch test count) | Warn > `10`; require split/justification > `15` (exempt generated parsers/dispatch tables) |
+| **Cognitive Complexity** | SonarSource (G. Ann Campbell, v1.7) | Human comprehension load: +1 per flow break, +1 per nesting level, +1 per boolean operator switch; 0 for flat guard clauses and flat `switch` | Target <= `10` in core domain logic; CI error ceiling `15` (Sonar default) |
+
+### DRY vs. WET / AHA / Rule of Three Synthesis
+
+- **Authoritative knowledge vs. accidental similarity**: Deduplicate *authoritative domain rules* (tax calculations, authorization policies, canonical validation schemas) immediately. Keep *coincidentally similar* code in separate features independent until three genuine call sites reveal a stable seam (`knowledge.engineering.aha`, `knowledge.engineering.wet`, `knowledge.engineering.rule-of-three`).
+- **Wrong-abstraction recovery**: When a shared helper accumulates caller-specific boolean flags (`render(x, isAdmin, isCompact, skipHeader)`), inline the abstraction back into callers and re-extract only the genuinely invariant core (Sandi Metz, *The Wrong Abstraction*).
+
+### Practical Implementation (Unexecuted Static Analysis Gate)
+
+```json
+{
+  "_unexecuted_example": "ESLint + SonarJS complexity and nesting guardrails",
+  "rules": {
+    "complexity": ["warn", 10],
+    "sonarjs/cognitive-complexity": ["error", 15],
+    "max-depth": ["warn", 3],
+    "max-params": ["warn", 4]
+  }
+}
+```
+
+### Multi-Agent Guidance and Validation Checklist
+
+- **Multi-agent guidance**: Coding agents frequently invent speculative base classes or single-use `utils/` wrappers. Require helpers to stay local to their module until >= 3 verified call sites justify extraction, and block diffs that increase cognitive complexity above the CI ceiling.
+- **Validation checklist**:
+  - [ ] Static cyclomatic and cognitive complexity checks run in CI.
+  - [ ] Guard clauses replace deeply nested `if/else` pyramids.
+  - [ ] No shared helper branches on caller-specific boolean mode flags.
+

@@ -152,7 +152,51 @@ Before declaring a change validated:
 | Owned local standards `SRC-016`, `SRC-022`, `SRC-024`, `SRC-038` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Characterization testing, 5 regression surfaces, regression checklist, and prohibited test anti-patterns |
 | [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Critical TDD, risk-based testing layers, coverage rationale, and evidence honesty |
 
+
+<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
+
+| URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+|---|---|---|---|---|
+| http://xunitpatterns.com/Test%20Double.html | Gerard Meszaros | xUnit Test Patterns: Refactoring Test Code (Addison-Wesley, 2007) | 2026-12-21 | Canonical definitions of Dummy, Stub, Spy, Mock, and Fake test doubles |
+| https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055 | Michael C. Feathers | Working Effectively with Legacy Code (Prentice Hall, 2004) | 2026-12-21 | Characterization testing workflow for legacy modules |
+| https://docs.pact.io/ | Pact Foundation | Pact Documentation (current) | 2026-12-21 | Consumer-driven contract testing between API consumers and providers |
+| https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html | Google Testing Blog | Flaky Tests at Google and How We Mitigate Them (2016) | 2026-12-21 | Root causes and isolation/quarantine mitigation for flaky tests |
+
 ## Phase 2 Research Gaps
 
 - Primary testing references (Michael Feathers on characterization testing, Meszaros's *xUnit Test Patterns* test double taxonomy, contract testing tools like Pact, and flaky-test isolation strategies) require primary-source verification in Phase 2.
 - Dedicated standalone articles for `tdd`, `bdd`, `contracts`, `end-to-end`, `coverage`, and `performance` testing remain queued for Phase 2 research.
+
+<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+
+### Test Double Taxonomy, Characterization Workflow, and Flaky-Test Discipline
+
+- **Meszaros *xUnit Test Patterns* taxonomy**:
+  - **Dummy**: Passed to satisfy a signature, never read.
+  - **Stub**: Returns deterministic canned responses to indirect inputs.
+  - **Spy**: Records indirect outputs (arguments, counts) for post-hoc verification.
+  - **Mock**: Verifies pre-programmed interaction expectations (use sparingly—over-mocking couples tests to private call sequences and breaks during refactoring).
+  - **Fake**: Working lightweight implementation (e.g., in-memory repository, ephemeral SQLite/Testcontainers database) preserving real behavioral semantics.
+- **Characterization testing (Feathers)**: For undocumented legacy logic, write a test with pinned inputs and a placeholder assertion, observe actual output, confirm with domain stakeholders whether behavior is intended or a known bug, and lock the characterization suite before modifying production code.
+- **Contract testing**: Combine consumer-driven contracts (Pact) or OpenAPI schema validation (`knowledge.quality.contracts`) with integration tests so API drift fails in seconds without fragile shared staging environments.
+- **Flaky-test isolation**: Inject deterministic clocks/PRNG seeds, bind ephemeral ports (`0`), isolate DB state per test (rolled-back transaction or unique schema), and replace fixed `sleep()` calls with bounded condition polling. Quarantine confirmed flakes immediately with a tracked fix issue—never mask real regressions behind blind CI retries.
+
+### Practical Implementation (Unexecuted Behavioral Fake vs. Brittle Mock)
+
+```typescript
+// Unexecuted example — behavioral Fake preserves contract across refactors
+class FakeOrderRepo implements OrderRepo {
+  private readonly store = new Map<string, Order>();
+  async save(order: Order): Promise<void> { this.store.set(order.id, structuredClone(order)); }
+  async findById(id: string): Promise<Order | null> { return this.store.get(id) ?? null; }
+}
+```
+
+### Multi-Agent Guidance and Validation Checklist
+
+- **Multi-agent guidance**: Per `core/quality-policy.md`, coding agents must never delete, weaken, or skip failing assertions to turn CI green. Every bug fix must add a minimal regression test verified failing before the fix and passing afterward.
+- **Validation checklist**:
+  - [ ] Unit tests assert observable outcomes rather than private call sequences.
+  - [ ] Integration tests exercise real SQL/HTTP serialization boundaries (not mocked ORMs).
+  - [ ] Zero fixed `sleep()` calls or shared mutable global state across parallel tests.
+

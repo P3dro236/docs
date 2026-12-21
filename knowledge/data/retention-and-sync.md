@@ -1,0 +1,89 @@
+---
+id: knowledge.data.retention
+title: "Data Retention Lifecycles, Archival, and Multi-Device / Multi-Store Synchronization"
+kind: knowledge
+domain: data
+status: active
+version: 0.1.0
+aliases: [retention, ttl, archival, data-sync, cdc, debezium, hlc, crdt]
+covers: [knowledge.data.retention, knowledge.data.sync]
+tags: [data, retention, sync, lifecycle, compliance]
+depends_on: [knowledge.data.relational, knowledge.security.privacy]
+related: [knowledge.data.postgres, knowledge.data.sqlite, knowledge.data.object-storage]
+sources: ["https://www.postgresql.org/docs/current/ddl-partitioning.html", "https://www.postgresql.org/docs/current/logical-replication.html", "https://debezium.io/documentation/reference/stable/"]
+updated: 2026-12-21
+---
+
+# Data Retention Lifecycles, Archival, and Multi-Device / Multi-Store Synchronization
+
+## Problem, Applicability, and Counterexamples
+
+Controls runaway storage/index bloat and statutory privacy risk by enforcing automated data expiration—and keeps derived stores, analytics warehouses, and offline clients consistently synchronized without brittle ad-hoc polling scripts.
+
+**When to use**: Any system storing logs, sessions, events, webhooks, user PII, search/vector indexes, or offline/multi-device client databases.
+
+**When to avoid / Counterexamples**:
+- Never implement multi-master bidirectional database-to-database active-active sync unless latency/regulatory locality genuinely demands it—conflict resolution across two live relational primaries is vastly harder than single-primary + read replicas or scoped client sync.
+
+## Mechanism and Worked Example
+
+### Retention Policies, TTL Partitioning, and Tiered Archival
+Every table in the Data Dictionary must declare an explicit lifecycle: **hot retention window**, **cold archive target** (e.g., compressed Parquet in Object Storage), and **hard deletion / legal-hold policy** (aligned with [Privacy Engineering, GDPR, and LGPD](../security/privacy-lgpd-and-gdpr.md) — confirm statutory fiscal/labor retention periods with legal counsel).
+- **Drop partitions instead of mass `DELETE`**: On high-volume append-only tables (`audit_events`, `telemetry`, `webhook_deliveries`), partition by month/week and expire old data with `DROP TABLE events_2025_11` (instant metadata operation, zero vacuum bloat, zero dead-tuple storms!).
+- **Batched deletes for non-partitioned tables**: Delete in bounded loops (`DELETE FROM sessions WHERE id IN (SELECT id FROM sessions WHERE expires_at < NOW() LIMIT 2000)`) with short pauses to keep replication lag and IOPS smooth.
+- **Hot -> Warm -> Cold tiering**: Export aged read-rarely history to immutable Parquet files in cheap object storage (`knowledge.data.object-storage`) before dropping from expensive NVMe OLTP storage.
+
+### Data Synchronization: CDC, Replication, and Offline Client Sync
+Select the sync mechanism by topology:
+1. **Server-to-Derived Store (Search, Vector, Analytics, Cache)**:
+   - **Transactional Outbox** (`knowledge.architecture.outbox`): App writes domain row + outbox event atomically; relay updates search/vector/analytics with at-least-once idempotent upserts. Simplest to operate.
+   - **Log-Based CDC (Change Data Capture — e.g., Debezium reading PostgreSQL logical replication WAL)**: Zero impact on app write path, captures all committed mutations in exact commit order, ideal when syncing dozens of tables into data lakes/warehouses. Watch out for **abandoned replication slots** filling primary disk with un-recycled WAL—always configure `max_slot_wal_keep_size` and alert on slot lag!
+2. **Client-to-Server / Offline-First Sync**:
+   - **Pull + Push Delta Protocol**: Assign a **server-generated monotonic sequence/cursor (`sync_seq`)** (never rely on raw client wall-clock timestamps—device clocks drift by minutes/years!). Clients pull changes `WHERE sync_seq > last_seen_seq` and push queued local mutations tagged with `op_id` (idempotent) + `base_version`.
+   - **Conflict Resolution**: Choose explicitly per entity—**Server-authoritative validation** (reject stale financial/inventory writes), **Field-level LWW with Hybrid Logical Clocks (HLC)** (profile settings), or **CRDTs** (Yjs / Automerge) for concurrent collaborative text/canvas editing.
+
+**Worked Example (unexecuted PostgreSQL retention partition drop + safe CDC WAL limit):**
+
+```sql
+-- Unexecuted example — O(1) instant retention expiration via declarative range partitions
+CREATE TABLE webhook_deliveries (
+  id BIGINT GENERATED ALWAYS AS IDENTITY,
+  received_at TIMESTAMPTZ NOT NULL,
+  payload JSONB NOT NULL,
+  PRIMARY KEY (id, received_at)
+) PARTITION BY RANGE (received_at);
+
+-- Monthly archival/expiration (after verified export to cold Parquet if required):
+-- ALTER TABLE webhook_deliveries DETACH PARTITION webhook_deliveries_2026_09 CONCURRENTLY;
+-- DROP TABLE webhook_deliveries_2026_09;
+```
+
+## Implementation Cost and Maintenance
+
+- **Setup & maintenance**: Low for batched TTL jobs and monthly range partitions (automated via `pg_partman` or scheduled cron); Medium–High for Debezium CDC pipelines and multi-device offline conflict resolution.
+- **Performance & scalability**: Dropping expired partitions keeps working-set indexes permanently inside RAM, sustaining flat query latency year after year.
+- **Testing strategy**: Test partition creation/detachment ahead of month rollovers, verify CDC consumer idempotency under replayed events, and test client sync under simulated clock skew (+2h/-2h) and duplicate offline pushes.
+
+## Risks, Anti-Patterns, and Compatible Approaches
+
+- **Anti-patterns & recurring mistakes**: Running `DELETE FROM logs WHERE created_at < NOW() - INTERVAL '90 days'` in a single massive transaction (locks table, spikes WAL, triggers autovacuum wraparound crisis); forgetting `max_slot_wal_keep_size` on PostgreSQL logical replication slots (fills disk -> primary DB crashes!); syncing offline edits using uncalibrated client `Date.now()` timestamps; forgetting to sync deletions (tombstones) so deleted records stay orphaned on clients or search indexes forever.
+- **Multi-agent guidance**: Require every agent creating log/event/session/outbox tables to include an explicit expiration index or partitioning plan and a documented deletion/tombstone strategy.
+- **Compatible approaches**: Pair with [Privacy Engineering, GDPR, and LGPD](../security/privacy-lgpd-and-gdpr.md), [Object Storage and Flat Files](./object-storage-and-flat-files.md), and [SQLite and Embedded Databases](./sqlite-and-embedded.md).
+
+## Simpler Alternatives and Migration Path
+
+- **Minimal default**: Batched indexed TTL cleanup cron for small tables + monthly range partitions for append-only event/log tables + Transactional Outbox for syncing derived indexes.
+- **Migration path**: Scheduled batched TTL cleanup -> declarative time partitioning + Parquet cold archival -> logical CDC (Debezium + `max_slot_wal_keep_size`) for enterprise analytics feeds.
+- **Validation checklist**:
+  - [ ] Every table has a documented retention TTL or explicit permanent/legal-hold classification.
+  - [ ] Append-only high-volume tables use time partitioning rather than massive unbounded `DELETE`s.
+  - [ ] PostgreSQL logical replication slots enforce `max_slot_wal_keep_size` and lag alerts.
+  - [ ] Client sync protocols use server monotonic cursors, idempotent operation IDs, and deletion tombstones.
+
+## Versioned Primary References
+
+| URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+|---|---|---|---|---|
+| https://www.postgresql.org/docs/current/ddl-partitioning.html | PostgreSQL Global Development Group | PostgreSQL 19 Documentation: Table Partitioning & DETACH CONCURRENTLY (Nov 2026) | 2026-12-21 | Range partitioning and non-blocking partition detachment for retention management |
+| https://www.postgresql.org/docs/current/logical-replication.html | PostgreSQL Global Development Group | PostgreSQL 19 Documentation: Logical Replication & max_slot_wal_keep_size | 2026-12-21 | WAL-based CDC streaming and protecting primary disk from stalled replication slots |
+| https://debezium.io/documentation/reference/stable/ | Debezium Community | Debezium Reference Documentation (current) | 2026-12-21 | Log-based Change Data Capture architecture and outbox event routing |

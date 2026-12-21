@@ -125,7 +125,55 @@ git worktree remove ../repo-wt-billing
 | [core/git-policy.md](../../core/git-policy.md) | `0.1.0` | 2026-12-21 | Canonical `docs` branching prefixes, `staging` integration, deploy-guarded push, and `main`/PR approval gates |
 | [core/memory-policy.md](../../core/memory-policy.md) | `0.1.0` | 2026-12-21 | Precedence order allowing explicit local or session overrides (e.g., no-push constraints) |
 
+
+<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
+
+| URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+|---|---|---|---|---|
+| https://www.conventionalcommits.org/en/v1.0.0/ | Conventional Commits Community | Conventional Commits Specification v1.0.0 | 2026-12-21 | Normative commit message grammar and SemVer correlation |
+| https://git-scm.com/docs/git-worktree | Git Project | Git Official Documentation: git-worktree (2.x) | 2026-12-21 | Linked worktree lifecycle, branch exclusivity, submodule caveats, and pruning |
+| https://semver.org/spec/v2.0.0.html | Tom Preston-Werner | Semantic Versioning 2.0.0 | 2026-12-21 | MAJOR.MINOR.PATCH compatibility contract paired with Conventional Commits |
+
 ## Phase 2 Research Gaps
 
 - Official primary specification references—**Conventional Commits 1.0.0** (`conventionalcommits.org`), official **Git `git-worktree` documentation** (including submodule caveats, bare-repo layouts, and lock/prune edge cases), and rebase-vs.-merge history trade-offs—require primary-source verification in Phase 2.
 - Automated semantic-release/changelog generation tooling and signed commit (`GPG`/`SSH`) verification workflows remain to be expanded in Phase 2.
+
+<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+
+### Conventional Commits 1.0.0 Normative Grammar & SemVer Correlation
+
+Per **Conventional Commits 1.0.0**:
+- Grammar: `<type>[optional (scope)][optional !]: <description>`, optional blank line + body, optional `Token: value` footers.
+- SemVer mapping: `fix:` -> `PATCH`; `feat:` -> `MINOR`; `!` before `:` or `BREAKING CHANGE:` footer -> `MAJOR`.
+- Enforcement: Validate commit headers in CI (`commitlint` or lightweight regex hook) so automated changelog/release tools (`git-cliff`, `release-please`) operate deterministically.
+
+### Git Worktrees: Caveats, Bare Layouts, and Maintenance
+
+Per official Git `git-worktree` documentation:
+- **Branch exclusivity**: Two linked worktrees cannot check out the same branch concurrently; create a unique task branch per worktree (`git worktree add -b feat/<task> ...`).
+- **Submodule caveat**: Linked worktrees in repositories with nested submodules have documented limitations around shared submodule metadata; verify `git submodule status` explicitly or use separate clones when submodules are actively modified.
+- **Bare-repo + sibling worktrees**: `git clone --bare <url> .bare` with sibling directories (`staging/`, `feat-a/`, `feat-b/`) cleanly isolates concurrent branches without a privileged primary directory.
+- **Pruning**: Always close tasks with `git worktree remove <path>` followed by `git worktree prune` so deleted directories do not leave orphaned branch locks in `.git/worktrees/`.
+
+### Practical Implementation (Unexecuted Worktree Lifecycle)
+
+```bash
+# Unexecuted example — create isolated task worktree from staging
+git fetch origin staging
+git worktree add -b feat/api-rate-limit ../wt-api-rate-limit origin/staging
+git worktree list --porcelain
+# After verified integration into staging:
+git worktree remove ../wt-api-rate-limit
+git worktree prune
+```
+
+### Multi-Agent Guidance, Approvals, and Validation Checklist
+
+- **Multi-agent guidance**: Give every parallel write agent its own branch and worktree; forbid running `git checkout` in a shared worktree or force-pushing shared branches.
+- **Approval gate**: Per `core/git-policy.md` and `core/approvals.md`, merging into `main`, opening/merging PRs, tagging production releases, or executing destructive resets (`git reset --hard`, `git clean -fd`) requires explicit user approval.
+- **Validation checklist**:
+  - [ ] All commits follow English Conventional Commits 1.0.0.
+  - [ ] Concurrent write agents operate on disjoint branches and worktrees.
+  - [ ] Completed worktrees are removed and pruned cleanly.
+

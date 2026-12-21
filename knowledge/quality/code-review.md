@@ -150,7 +150,45 @@ Every real finding must specify:
 | [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Reviewer/remediation/verifier triad, 3-attempt escalation, separate functional vs. visual verdicts |
 | [templates/FINDING.md](../../templates/FINDING.md) | `0.1.0` | 2026-12-21 | Canonical audit finding and risk-exception record format |
 
+
+<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
+
+| URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+|---|---|---|---|---|
+| https://google.github.io/eng-practices/review/ | Google | Engineering Practices: Code Review Developer Guide (current) | 2026-12-21 | Codebase health improvement criterion, Nit labeling, and turnaround norms |
+| https://dl.acm.org/doi/10.1145/2491411.2491444 | Peter C. Rigby & Christian Bird | Convergent Contemporary Software Peer Review Practices, ESEC/FSE (2013) | 2026-12-21 | Empirical findings favoring small, frequent peer reviews across OSS and Microsoft |
+| https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/ | Jason Cohen / SmartBear (Cisco Study) | Best Kept Secrets of Peer Code Review (2006 / updated) | 2026-12-21 | Empirical 200-400 LOC and 60-minute inspection ceilings for defect density |
+
 ## Phase 2 Research Gaps
 
 - Primary industry guides (Google Engineering Practices Code Review Developer Guide, empirical studies on optimal reviewable diff size and defect-detection rates) require primary-source verification in Phase 2.
 - Automated pre-review gate integrations (linting, SAST, dependency scanning, coverage diff tooling) remain to be expanded in Phase 2.
+
+<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+
+### Primary Industry Guides and Empirical Diff-Size Evidence
+
+- **Google Engineering Practices**: Approve changes that demonstrably improve overall codebase health even if imperfect; prefix optional suggestions with `Nit:`; target <= 1 business day review turnaround to prevent rebase drift and context-switching drag.
+- **Empirical defect-detection limits (SmartBear/Cisco study; Rigby & Bird, ESEC/FSE 2013)**:
+  - Defect-detection density drops steeply beyond **200–400 LOC** per review or **60 minutes** of continuous inspection.
+  - Reviewing faster than ~300–500 LOC/hour correlates with superficial rubber-stamping rather than bug discovery.
+  - Decompose large deliverables into stacked single-concern commits/PRs (contract/migration -> domain logic -> API wiring -> UI).
+
+### Practical Implementation (Unexecuted Severity-Tagged Review Protocol)
+
+```markdown
+<!-- Unexecuted review finding format -->
+- **[BLOCKING][Security]** `src/api/export.ts:48` — `tenantId` read from query parameter instead of verified session token (BOLA/IDOR; OWASP A01:2025 / API1:2023).
+- **[MAJOR][Reliability]** `src/api/export.ts:72` — Missing abort listener on client disconnect leaves DB cursor open until timeout.
+- **[NIT][Maintainability]** `src/api/export.ts:19` — Extract magic literal `5000` into `MAX_EXPORT_ROWS`.
+```
+
+### Automation Boundary, Multi-Agent Guidance, and Validation Checklist
+
+- **Automation boundary**: CI must enforce formatting, linting, static types, complexity gates, secret scanning, and automated tests *before* human or reviewer-agent inspection begins.
+- **Multi-agent guidance**: Enforce the **independence invariant**—run `role.code-reviewer` and `role.security-auditor` in a fresh context inspecting actual `git diff` and verification outputs rather than trusting an implementing agent's prose summary.
+- **Validation checklist**:
+  - [ ] Hand-written diff stays bounded (ideally <= 400 LOC excluding lockfiles/generated fixtures).
+  - [ ] Every blocking comment cites exact `file:line`, violated invariant/standard, and concrete fix.
+  - [ ] Automated CI gates passed prior to approval.
+
