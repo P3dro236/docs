@@ -5,11 +5,11 @@ kind: knowledge
 domain: design
 status: active
 version: 0.1.0
-aliases: [svg, vector-graphics, svgo, icon-sprites, canvas, 2d-canvas, offscreencanvas, hidpi]
+aliases: [svg, vector-graphics, svgo, icon-sprites, canvas, 2d-canvas, offscreencanvas, hidpi, knowledge.design.canvas]
 covers: [knowledge.design.svg, knowledge.design.canvas]
 tags: [design, svg, canvas, graphics, performance, security]
 depends_on: [core.design-policy, core.security-policy, knowledge.design.accessibility]
-related: [knowledge.design.webgl, knowledge.security.uploads, knowledge.design.color]
+related: [knowledge.design.webgl, knowledge.security.cors, knowledge.design.color]
 sources: ["https://www.w3.org/TR/SVG2/", "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas", "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"]
 updated: 2026-12-21
 ---

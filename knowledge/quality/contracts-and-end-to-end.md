@@ -5,10 +5,10 @@ kind: knowledge
 domain: quality
 status: active
 version: 0.1.0
-aliases: [contract-testing, pact, schema-conformance, e2e, end-to-end, playwright, playwright-1-65]
+aliases: [contract-testing, pact, schema-conformance, e2e, end-to-end, knowledge.quality.contracts--playwright, playwright-1-65, knowledge.quality.end-to-end]
 covers: [knowledge.quality.contracts, knowledge.quality.end-to-end]
 tags: [quality, contracts, end-to-end, testing, playwright, ci-cd]
-depends_on: [core.quality-policy, knowledge.quality.regression, knowledge.backend.openapi]
+depends_on: [core.quality-policy, knowledge.quality.regression, knowledge.backend.rest]
 related: [knowledge.quality.accessibility, knowledge.backend.rest, knowledge.operations.ci-cd]
 sources: ["https://playwright.dev/docs/release-notes", "https://playwright.dev/docs/best-practices", "https://docs.pact.io/", "https://github.com/oasdiff/oasdiff"]
 updated: 2026-12-21

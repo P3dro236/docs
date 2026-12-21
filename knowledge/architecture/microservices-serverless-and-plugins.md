@@ -5,7 +5,7 @@ kind: knowledge
 domain: architecture
 status: active
 version: 0.1.0
-aliases: [microservices, distributed-monolith, serverless, faas, plugin-based, microkernel, extensibility]
+aliases: [microservices, distributed-monolith, serverless, faas, plugin-based, microkernel, extensibility, knowledge.architecture.serverless, knowledge.architecture.plugin-based]
 covers: [knowledge.architecture.microservices, knowledge.architecture.serverless, knowledge.architecture.plugin-based]
 tags: [architecture, microservices, serverless, plugin-based, microkernel, scalability]
 depends_on: [knowledge.architecture.layered, knowledge.architecture.ddd, core.approvals]

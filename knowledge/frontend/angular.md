@@ -8,8 +8,8 @@ version: 0.1.0
 aliases: [angular, angular-21, angular-22, zoneless, angular-signals, signal-forms, angular-aria]
 covers: [knowledge.frontend.angular]
 tags: [frontend, angular, typescript, enterprise, signals]
-depends_on: [core.quality-policy, knowledge.languages.typescript, knowledge.frontend.state]
-related: [knowledge.frontend.forms, knowledge.frontend.routing, knowledge.design.accessibility]
+depends_on: [core.quality-policy, knowledge.languages.typescript, knowledge.frontend.forms]
+related: [knowledge.frontend.forms, knowledge.frontend.rendering, knowledge.design.accessibility]
 sources: ["https://blog.angular.dev/announcing-angular-v22-c52bb83a4664", "https://blog.angular.dev/announcing-angular-v21-57946c34f14b", "https://angular.dev/guide/zoneless"]
 updated: 2026-12-21
 ---

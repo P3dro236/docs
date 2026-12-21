@@ -9,7 +9,7 @@ aliases: [accessibility-testing, a11y-testing, axe-core, wcag-testing, screen-re
 covers: [knowledge.quality.accessibility]
 tags: [quality, accessibility, wcag-2-2, testing, playwright]
 depends_on: [core.design-policy, core.quality-policy, knowledge.design.accessibility]
-related: [knowledge.quality.end-to-end, knowledge.frontend.forms, knowledge.design.reduced-motion]
+related: [knowledge.quality.contracts, knowledge.frontend.forms, knowledge.design.reduced-motion]
 sources: ["https://www.w3.org/TR/WCAG22/", "https://github.com/dequelabs/axe-core", "https://playwright.dev/docs/accessibility-testing", "https://www.w3.org/WAI/test-evaluate/preliminary/"]
 updated: 2026-12-21
 ---

@@ -9,7 +9,7 @@ aliases: [accessibility, a11y, wcag, wcag-2-2, wcag-aa, focus-visible, target-si
 covers: [knowledge.design.accessibility]
 tags: [design, accessibility, wcag-2-2, inclusive-design, compliance]
 depends_on: [core.design-policy, knowledge.design.tokens]
-related: [knowledge.design.color, knowledge.design.reduced-motion, knowledge.design.components]
+related: [knowledge.design.color, knowledge.design.reduced-motion, knowledge.design.responsive]
 sources: ["https://www.w3.org/TR/WCAG22/", "https://www.w3.org/WAI/standards-guidelines/wcag/changelog/", "https://www.w3.org/WAI/ARIA/apg/"]
 updated: 2026-12-21
 ---

@@ -5,7 +5,7 @@ kind: knowledge
 domain: styles
 status: active
 version: 0.1.0
-aliases: [developer-tools-style, linear-inspired, devtools-ui, industrial, hardware-ui, instrumentation]
+aliases: [developer-tools-style, linear-inspired, devtools-ui, industrial, hardware-ui, instrumentation, knowledge.styles.industrial]
 covers: [knowledge.styles.developer-tools, knowledge.styles.industrial]
 tags: [styles, developer-tools, industrial, density, dark-mode, precision]
 depends_on: [core.design-policy, knowledge.design.spacing, knowledge.design.typography]

@@ -5,11 +5,11 @@ kind: knowledge
 domain: platforms
 status: active
 version: 0.1.0
-aliases: [flutter, flutter-3-47, impeller, react-native, react-native-0-89, expo, cross-platform-mobile]
+aliases: [knowledge.platforms.flutter--flutter, flutter-3-47, impeller, react-native, react-native-0-89, expo, cross-platform-mobile, knowledge.platforms.react-native]
 covers: [knowledge.platforms.flutter, knowledge.platforms.react-native]
 tags: [platforms, flutter, react-native, mobile, cross-platform]
 depends_on: [knowledge.platforms.mobile]
-related: [knowledge.languages.dart, knowledge.languages.typescript, knowledge.security.masvs]
+related: [knowledge.languages.swift, knowledge.languages.typescript, knowledge.security.cis]
 sources: ["https://flutter.dev/blog/whats-new-in-flutter-3-44", "https://reactnative.dev/blog/2026/12/09/react-native-0.89", "https://docs.expo.dev/workflow/continuous-native-generation/"]
 updated: 2026-12-21
 ---

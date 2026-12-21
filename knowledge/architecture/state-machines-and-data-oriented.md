@@ -5,11 +5,11 @@ kind: knowledge
 domain: architecture
 status: active
 version: 0.1.0
-aliases: [fsm, state-machines, statecharts, scxml, xstate, data-driven, data-oriented, dod, soa, ecs]
+aliases: [fsm, state-machines, statecharts, scxml, xstate, data-driven, data-oriented, dod, soa, ecs, knowledge.architecture.data-driven, knowledge.architecture.data-oriented]
 covers: [knowledge.architecture.state-machines, knowledge.architecture.data-driven, knowledge.architecture.data-oriented]
 tags: [architecture, state-machines, data-driven, data-oriented, performance]
-depends_on: [knowledge.engineering.complexity]
-related: [knowledge.architecture.mvc, knowledge.architecture.domain-model, knowledge.security.business-rules]
+depends_on: [knowledge.engineering.kiss]
+related: [knowledge.architecture.mvc, knowledge.architecture.domain-model, knowledge.security.authorization]
 sources: ["https://www.w3.org/TR/scxml/", "https://stately.ai/docs/xstate/v5", "https://www.dataorienteddesign.com/dodbook/", "https://en.wikipedia.org/wiki/Inner-platform_effect"]
 updated: 2026-12-21
 ---

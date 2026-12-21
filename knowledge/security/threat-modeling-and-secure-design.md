@@ -5,7 +5,7 @@ kind: knowledge
 domain: security
 status: active
 version: 0.1.0
-aliases: [threat-modeling, stride, secure-design, trust-boundaries, fail-closed, risk-management]
+aliases: [threat-modeling, stride, secure-design, trust-boundaries, fail-closed, risk-management, knowledge.security.secure-design, knowledge.security.trust-boundaries, knowledge.security.defaults, knowledge.security.risk]
 covers: [knowledge.security.threat-modeling, knowledge.security.secure-design, knowledge.security.trust-boundaries, knowledge.security.defaults, knowledge.security.risk]
 tags: [security, threat-modeling, secure-design, trust-boundaries, defaults, risk]
 depends_on: [core.security-policy]

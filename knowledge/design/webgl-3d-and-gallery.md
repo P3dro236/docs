@@ -5,7 +5,7 @@ kind: knowledge
 domain: design
 status: active
 version: 0.1.0
-aliases: [webgl, webgl2, webgpu, threejs, 3d, gltf, gallery, lightbox, responsive-images]
+aliases: [webgl, webgl2, webgpu, threejs, 3d, gltf, gallery, lightbox, responsive-images, knowledge.design.3d, knowledge.design.gallery]
 covers: [knowledge.design.webgl, knowledge.design.3d, knowledge.design.gallery]
 tags: [design, webgl, webgpu, 3d, gallery, media, performance]
 depends_on: [core.design-policy, knowledge.design.accessibility, knowledge.design.reduced-motion]

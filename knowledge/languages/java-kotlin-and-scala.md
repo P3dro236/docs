@@ -5,7 +5,7 @@ kind: knowledge
 domain: languages
 status: active
 version: 0.1.0
-aliases: [java, java-25-lts, java-27, jvm, kotlin, kotlin-2-5, kmp, scala, scala-3-9-lts]
+aliases: [java, java-25-lts, java-27, jvm, kotlin, kotlin-2-5, kmp, scala, scala-3-9-lts, knowledge.languages.kotlin, knowledge.languages.scala]
 covers: [knowledge.languages.java, knowledge.languages.kotlin, knowledge.languages.scala]
 tags: [languages, java, kotlin, scala, jvm, backend, android]
 depends_on: [core.quality-policy]

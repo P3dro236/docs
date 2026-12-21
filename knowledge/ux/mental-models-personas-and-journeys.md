@@ -5,11 +5,11 @@ kind: knowledge
 domain: ux
 status: active
 version: 0.1.0
-aliases: [mental-models, conceptual-model, personas, jtbd, user-journeys, journey-mapping, service-blueprint]
+aliases: [mental-models, knowledge.ux.mental-models--conceptual-model, personas, jtbd, user-journeys, journey-mapping, service-blueprint, knowledge.ux.personas, knowledge.ux.journeys]
 covers: [knowledge.ux.mental-models, knowledge.ux.personas, knowledge.ux.journeys]
 tags: [ux, mental-models, personas, journeys, discovery, research]
 depends_on: [core.design-policy]
-related: [knowledge.ux.information-architecture, knowledge.ux.usability, knowledge.ux.nielsen]
+related: [knowledge.ux.information-architecture, knowledge.ux.nielsen]
 sources: ["https://jnd.org/books/the-design-of-everyday-things-revised-and-expanded-edition/", "https://www.nngroup.com/articles/journey-mapping-101/", "https://www.nngroup.com/articles/persona/"]
 updated: 2026-12-21
 ---

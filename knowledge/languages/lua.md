@@ -9,7 +9,7 @@ aliases: [lua, lua-5-5, luajit, embedded-scripting, neovim, openresty, valkey-lu
 covers: [knowledge.languages.lua]
 tags: [languages, lua, embedded, scripting, games, redis]
 depends_on: [core.quality-policy, core.security-policy]
-related: [knowledge.languages.c, knowledge.backend.rate-limits, knowledge.architecture.plugin-based]
+related: [knowledge.languages.c, knowledge.backend.resilience, knowledge.architecture.microservices]
 sources: ["https://www.lua.org/versions.html", "https://www.lua.org/manual/5.5/", "https://luals.github.io/wiki/annotations/"]
 updated: 2026-12-21
 ---

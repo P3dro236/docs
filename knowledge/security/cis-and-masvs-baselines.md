@@ -5,7 +5,7 @@ kind: knowledge
 domain: security
 status: active
 version: 0.1.0
-aliases: [cis, cis-benchmarks, masvs, mastg, mobile-security, hardening-baselines]
+aliases: [cis, cis-benchmarks, masvs, mastg, mobile-security, hardening-baselines, knowledge.security.masvs]
 covers: [knowledge.security.cis, knowledge.security.masvs]
 tags: [security, cis, masvs, mobile, hardening]
 depends_on: [core.security-policy, knowledge.security.supply-chain]

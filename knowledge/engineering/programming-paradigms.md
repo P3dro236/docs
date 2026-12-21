@@ -5,11 +5,11 @@ kind: knowledge
 domain: engineering
 status: active
 version: 0.1.0
-aliases: [procedural, oop, object-oriented, functional, fp, declarative, imperative, paradigms, functional-core-imperative-shell]
+aliases: [procedural, oop, object-oriented, functional, fp, declarative, imperative, paradigms, functional-core-imperative-shell, knowledge.engineering.procedural, knowledge.engineering.oop, knowledge.engineering.declarative]
 covers: [knowledge.engineering.procedural, knowledge.engineering.oop, knowledge.engineering.functional, knowledge.engineering.declarative]
 tags: [engineering, procedural, oop, functional, declarative, paradigms]
 depends_on: [core.quality-policy, knowledge.engineering.solid, knowledge.engineering.kiss]
-related: [knowledge.engineering.encapsulation, knowledge.architecture.hexagonal, knowledge.languages.sql]
+related: [knowledge.engineering.design-patterns, knowledge.architecture.hexagonal, knowledge.languages.sql]
 sources: ["https://www.destroyallsoftware.com/talks/boundaries", "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html", "https://martinfowler.com/bliki/CollectionPipeline.html"]
 updated: 2026-12-21
 ---

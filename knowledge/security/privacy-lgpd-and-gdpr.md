@@ -5,7 +5,7 @@ kind: knowledge
 domain: security
 status: active
 version: 0.1.0
-aliases: [privacy, gdpr, lgpd, anpd, consent, deletion, rtbf, crypto-shredding, pii]
+aliases: [privacy, gdpr, lgpd, anpd, consent, deletion, rtbf, crypto-shredding, pii, knowledge.security.gdpr, knowledge.security.lgpd, knowledge.security.consent, knowledge.security.deletion]
 covers: [knowledge.security.privacy, knowledge.security.gdpr, knowledge.security.lgpd, knowledge.security.consent, knowledge.security.deletion]
 tags: [security, privacy, gdpr, lgpd, consent, deletion, compliance]
 depends_on: [core.security-policy, knowledge.security.secrets]

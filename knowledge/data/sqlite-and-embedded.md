@@ -5,11 +5,11 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [sqlite, sqlite3, wal, embedded-db, litestream, local-db]
+aliases: [sqlite, sqlite3, wal, embedded-db, litestream, local-db, knowledge.data.embedded]
 covers: [knowledge.data.sqlite, knowledge.data.embedded]
 tags: [data, sqlite, embedded, relational, local-first]
 depends_on: [knowledge.data.relational]
-related: [knowledge.data.postgres, knowledge.data.sync, knowledge.data.columnar]
+related: [knowledge.data.postgres, knowledge.data.retention, knowledge.data.columnar]
 sources: ["https://www.sqlite.org/changes.html", "https://www.sqlite.org/wal.html", "https://www.sqlite.org/stricttables.html", "https://litestream.io/how-it-works/"]
 updated: 2026-12-21
 ---

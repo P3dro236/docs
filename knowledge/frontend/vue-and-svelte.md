@@ -5,10 +5,10 @@ kind: knowledge
 domain: frontend
 status: active
 version: 0.1.0
-aliases: [vue, vue-3, vapor-mode, pinia, nuxt, svelte, svelte-5, runes, sveltekit]
+aliases: [vue, vue-3, vapor-mode, pinia, nuxt, svelte, svelte-5, runes, sveltekit, knowledge.frontend.svelte]
 covers: [knowledge.frontend.vue, knowledge.frontend.svelte]
 tags: [frontend, vue, svelte, sveltekit, reactivity, performance]
-depends_on: [core.quality-policy, knowledge.languages.typescript, knowledge.frontend.state]
+depends_on: [core.quality-policy, knowledge.languages.typescript, knowledge.frontend.forms]
 related: [knowledge.frontend.performance, knowledge.frontend.rendering, knowledge.frontend.forms]
 sources: ["https://vuejs.org/guide/introduction.html", "https://github.com/vuejs/core/releases", "https://svelte.dev/docs/svelte/overview", "https://svelte.dev/blog/whats-new-in-svelte-august-2026"]
 updated: 2026-12-21

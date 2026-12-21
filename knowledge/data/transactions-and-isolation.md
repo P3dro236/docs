@@ -5,7 +5,7 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [transactions, acid, isolation-levels, read-committed, repeatable-read, serializable, write-skew]
+aliases: [transactions, acid, isolation-levels, read-committed, repeatable-read, serializable, write-skew, knowledge.data.isolation]
 covers: [knowledge.data.transactions, knowledge.data.isolation]
 tags: [data, transactions, isolation, acid, consistency]
 depends_on: [knowledge.data.relational]

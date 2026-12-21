@@ -5,11 +5,11 @@ kind: knowledge
 domain: backend
 status: active
 version: 0.1.0
-aliases: [queues, job-queue, background-jobs, dlq, webhooks, standard-webhooks, hmac]
+aliases: [queues, job-queue, background-jobs, dlq, webhooks, standard-webhooks, hmac, knowledge.backend.webhooks]
 covers: [knowledge.backend.queues, knowledge.backend.webhooks]
 tags: [backend, queues, webhooks, async, security, reliability]
-depends_on: [core.security-policy, knowledge.data.concurrency, knowledge.architecture.outbox]
-related: [knowledge.backend.resilience, knowledge.security.input, knowledge.operations.monitoring]
+depends_on: [core.security-policy, knowledge.data.concurrency, knowledge.architecture.cqrs]
+related: [knowledge.backend.resilience, knowledge.security.cors, knowledge.operations.monitoring]
 sources: ["https://www.standardwebhooks.com/", "https://www.postgresql.org/docs/current/explicit-locking.html", "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html", "https://aws.amazon.com/builders-library/avoiding-insurmountable-queue-backlogs/"]
 updated: 2026-12-21
 ---

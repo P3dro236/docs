@@ -5,11 +5,11 @@ kind: knowledge
 domain: frontend
 status: active
 version: 0.1.0
-aliases: [frontend-state, server-state, tanstack-query, forms, form-validation, optimistic-ui, accessibility-forms]
+aliases: [frontend-state, server-state, tanstack-query, forms, form-validation, optimistic-ui, accessibility-forms, knowledge.frontend.state]
 covers: [knowledge.frontend.state, knowledge.frontend.forms]
 tags: [frontend, state, forms, ux, accessibility, validation]
-depends_on: [core.design-policy, knowledge.architecture.mvc, knowledge.ux.error-prevention]
-related: [knowledge.frontend.react, knowledge.backend.validation, knowledge.design.accessibility]
+depends_on: [core.design-policy, knowledge.architecture.mvc, knowledge.ux.nielsen]
+related: [knowledge.frontend.react, knowledge.backend.pagination, knowledge.design.accessibility]
 sources: ["https://tanstack.com/query/latest/docs/framework/react/overview", "https://www.w3.org/TR/WCAG22/#identify-input-purpose", "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms"]
 updated: 2026-12-21
 ---

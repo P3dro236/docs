@@ -5,10 +5,10 @@ kind: knowledge
 domain: architecture
 status: active
 version: 0.1.0
-aliases: [mvc, mvp, mvvm, mvi, flux, udf, unidirectional-data-flow, ui-architecture]
+aliases: [mvc, mvp, mvvm, mvi, flux, udf, unidirectional-data-flow, ui-architecture, knowledge.architecture.mvp, knowledge.architecture.mvvm, knowledge.architecture.mvi, knowledge.architecture.flux]
 covers: [knowledge.architecture.mvc, knowledge.architecture.mvp, knowledge.architecture.mvvm, knowledge.architecture.mvi, knowledge.architecture.flux]
 tags: [architecture, mvc, mvp, mvvm, mvi, flux, ui, frontend]
-depends_on: [knowledge.engineering.soc]
+depends_on: [knowledge.engineering.solid]
 related: [knowledge.architecture.state-machines, knowledge.architecture.hexagonal]
 sources: ["https://martinfowler.com/eaaDev/uiArchs.html", "https://developer.android.com/topic/architecture/ui-layer", "https://react.dev/learn/managing-state"]
 updated: 2026-12-21

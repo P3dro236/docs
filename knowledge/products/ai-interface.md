@@ -8,8 +8,8 @@ version: 0.1.0
 aliases: [ai-interface, ai-ux, chat-ui, copilot-ux, human-in-the-loop, streaming-ux, pair-guidebook]
 covers: [knowledge.products.ai-interface]
 tags: [products, ai-interface, ai, ux, streaming, trust]
-depends_on: [core.design-policy, core.approvals, knowledge.ai.agents, knowledge.ai.streaming]
-related: [knowledge.ux.mental-models, knowledge.ux.error-prevention, knowledge.ai.rag]
+depends_on: [core.design-policy, core.approvals, knowledge.ai.agents, knowledge.ai.structured-output]
+related: [knowledge.ux.mental-models, knowledge.ux.nielsen, knowledge.ai.rag]
 sources: ["https://pair.withgoogle.com/guidebook/", "https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/", "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/"]
 updated: 2026-12-21
 ---

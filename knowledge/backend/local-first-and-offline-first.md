@@ -5,7 +5,7 @@ kind: knowledge
 domain: backend
 status: active
 version: 0.1.0
-aliases: [local-first, offline-first, sync-engine, crdt, hlc, yjs, automerge, powersync, opfs]
+aliases: [local-first, offline-first, sync-engine, crdt, hlc, yjs, automerge, powersync, opfs, knowledge.backend.offline-first]
 covers: [knowledge.backend.local-first, knowledge.backend.offline-first]
 tags: [backend, local-first, offline-first, sync, crdt, sqlite]
 depends_on: [knowledge.data.sqlite, knowledge.data.retention]

@@ -9,7 +9,7 @@ aliases: [python, python-3-15, uv, ruff, pydantic, mypy, pyright, asyncio]
 covers: [knowledge.languages.python]
 tags: [languages, python, typing, ai, data, backend]
 depends_on: [core.quality-policy, core.security-policy]
-related: [knowledge.ai.model-evaluation, knowledge.data.object-storage, knowledge.backend.validation]
+related: [knowledge.ai.model-evaluation, knowledge.data.object-storage, knowledge.backend.pagination]
 sources: ["https://www.python.org/downloads/latest/python3.15/", "https://docs.astral.sh/uv/", "https://docs.astral.sh/ruff/"]
 updated: 2026-12-21
 ---

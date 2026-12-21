@@ -5,7 +5,7 @@ kind: knowledge
 domain: security
 status: active
 version: 0.1.0
-aliases: [cors, xss, sqli, ssrf, csp, input-validation, output-encoding, file-uploads]
+aliases: [cors, xss, sqli, ssrf, csp, input-validation, output-encoding, file-uploads, knowledge.security.input, knowledge.security.output, knowledge.security.uploads]
 covers: [knowledge.security.cors, knowledge.security.input, knowledge.security.output, knowledge.security.uploads]
 tags: [security, cors, input, output, uploads, web-security]
 depends_on: [core.security-policy, knowledge.security.owasp-top-10]

@@ -5,7 +5,7 @@ kind: knowledge
 domain: styles
 status: active
 version: 0.1.0
-aliases: [brutalism, web-brutalism, neo-brutalism, neubrutalism, hard-shadows, high-contrast-ui]
+aliases: [brutalism, web-brutalism, neo-brutalism, neubrutalism, hard-shadows, high-contrast-ui, knowledge.styles.neo-brutalism]
 covers: [knowledge.styles.brutalism, knowledge.styles.neo-brutalism]
 tags: [styles, brutalism, neo-brutalism, editorial, branding]
 depends_on: [core.design-policy, knowledge.design.accessibility, knowledge.design.color]

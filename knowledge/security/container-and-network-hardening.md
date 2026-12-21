@@ -5,7 +5,7 @@ kind: knowledge
 domain: security
 status: active
 version: 0.1.0
-aliases: [container-security, docker-security, network-segmentation, zero-trust, egress-filtering]
+aliases: [container-security, docker-security, network-segmentation, zero-trust, egress-filtering, knowledge.security.network]
 covers: [knowledge.security.containers, knowledge.security.network]
 tags: [security, containers, network, zero-trust, hardening]
 depends_on: [core.security-policy, knowledge.security.secrets]

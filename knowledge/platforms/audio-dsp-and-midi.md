@@ -5,11 +5,11 @@ kind: knowledge
 domain: platforms
 status: active
 version: 0.1.0
-aliases: [audio, real-time-audio, dsp, clap, vst3, juce, midi, midi-2, ump, sysex]
+aliases: [audio, real-time-audio, dsp, clap, vst3, juce, midi, midi-2, ump, sysex, knowledge.platforms.dsp, knowledge.platforms.midi]
 covers: [knowledge.platforms.audio, knowledge.platforms.dsp, knowledge.platforms.midi]
 tags: [platforms, audio, dsp, midi, real-time, music]
-depends_on: [core.quality-policy, knowledge.architecture.data-oriented]
-related: [knowledge.languages.cpp, knowledge.languages.rust, knowledge.platforms.usb, knowledge.platforms.desktop]
+depends_on: [core.quality-policy, knowledge.architecture.state-machines]
+related: [knowledge.languages.c, knowledge.languages.rust, knowledge.platforms.embedded, knowledge.platforms.desktop]
 sources: ["https://www.rossbencina.com/code/real-time-audio-programming-101-time-waits-for-nothing", "https://cleveraudio.org/", "https://midi.org/midi-2-0", "https://www.w3.org/TR/webaudio-1.1/"]
 updated: 2026-12-21
 ---

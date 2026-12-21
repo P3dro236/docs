@@ -8,7 +8,7 @@ version: 0.1.0
 aliases: [react, react-19, react-compiler, rsc, use-effect, hooks, jsx]
 covers: [knowledge.frontend.react]
 tags: [frontend, react, typescript, ui, performance]
-depends_on: [core.quality-policy, knowledge.languages.typescript, knowledge.frontend.state]
+depends_on: [core.quality-policy, knowledge.languages.typescript, knowledge.frontend.forms]
 related: [knowledge.frontend.nextjs, knowledge.frontend.rendering, knowledge.frontend.forms]
 sources: ["https://react.dev/blog/2025/10/07/react-compiler-1", "https://react.dev/learn/you-might-not-need-an-effect", "https://react.dev/reference/rules"]
 updated: 2026-12-21

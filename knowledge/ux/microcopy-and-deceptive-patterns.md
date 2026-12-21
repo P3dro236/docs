@@ -5,11 +5,11 @@ kind: knowledge
 domain: ux
 status: active
 version: 0.1.0
-aliases: [microcopy, ux-writing, error-messages, empty-states, dark-patterns, deceptive-patterns, dsa-art-25]
+aliases: [microcopy, ux-writing, error-messages, empty-states, dark-patterns, deceptive-patterns, dsa-art-25, knowledge.ux.dark-patterns]
 covers: [knowledge.ux.microcopy, knowledge.ux.dark-patterns]
 tags: [ux, microcopy, dark-patterns, ethics, compliance, copywriting]
 depends_on: [core.design-policy, knowledge.security.privacy]
-related: [knowledge.ux.nielsen, knowledge.ux.error-prevention, knowledge.security.consent]
+related: [knowledge.ux.nielsen, knowledge.security.privacy]
 sources: ["https://eur-lex.europa.eu/eli/reg/2022/2065/oj", "https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-032022-deceptive-design-patterns-social-media_en", "https://www.ftc.gov/reports/bringing-dark-patterns-light", "https://www.nngroup.com/articles/error-message-guidelines/"]
 updated: 2026-12-21
 ---

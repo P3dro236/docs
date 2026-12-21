@@ -5,10 +5,10 @@ kind: knowledge
 domain: ai
 status: active
 version: 0.1.0
-aliases: [prompt-caching, kv-cache, semantic-cache, ai-quotas, token-cost, llm-finops]
+aliases: [prompt-caching, kv-cache, semantic-cache, ai-quotas, token-cost, llm-finops, knowledge.ai.quotas, knowledge.ai.token-cost]
 covers: [knowledge.ai.caching, knowledge.ai.quotas, knowledge.ai.token-cost]
 tags: [ai, caching, quotas, token-cost, cost-optimization]
-depends_on: [core.approvals, knowledge.ai.prompting, knowledge.operations.cost-optimization]
+depends_on: [core.approvals, knowledge.ai.prompting, knowledge.operations.cloud]
 related: [knowledge.ai.context, knowledge.ai.fallback, knowledge.data.caching]
 sources: ["https://platform.claude.com/docs/en/build-with-claude/prompt-caching", "https://aistudio.google.com/docs/caching", "https://platform.openai.com/docs/guides/prompt-caching", "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/"]
 updated: 2026-12-21

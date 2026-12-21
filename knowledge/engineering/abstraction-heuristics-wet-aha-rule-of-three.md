@@ -5,11 +5,11 @@ kind: knowledge
 domain: engineering
 status: active
 version: 0.1.0
-aliases: [wet, write-everything-twice, rule-of-three, aha, avoid-hasty-abstractions, wrong-abstraction]
+aliases: [wet, write-everything-twice, rule-of-three, aha, avoid-hasty-abstractions, wrong-abstraction, knowledge.engineering.wet, knowledge.engineering.rule-of-three]
 covers: [knowledge.engineering.wet, knowledge.engineering.rule-of-three, knowledge.engineering.aha]
 tags: [engineering, aha, wet, rule-of-three, abstraction, maintainability]
-depends_on: [core.quality-policy, knowledge.engineering.dry, knowledge.engineering.refactoring]
-related: [knowledge.engineering.coupling, knowledge.engineering.design-patterns, knowledge.architecture.vertical-slice]
+depends_on: [core.quality-policy, knowledge.engineering.kiss, knowledge.engineering.refactoring]
+related: [knowledge.engineering.solid, knowledge.engineering.design-patterns, knowledge.architecture.vertical-slice]
 sources: ["https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction", "https://kentcdodds.com/blog/aha-programming", "https://refactoring.com/"]
 updated: 2026-12-21
 ---

@@ -5,11 +5,11 @@ kind: knowledge
 domain: products
 status: active
 version: 0.1.0
-aliases: [ecommerce, checkout-ux, baymard, pci-dss, finance, fintech, ledger-ui, banking-ux]
+aliases: [ecommerce, checkout-ux, baymard, pci-dss, finance, fintech, ledger-ui, banking-ux, knowledge.products.finance]
 covers: [knowledge.products.ecommerce, knowledge.products.finance]
 tags: [products, ecommerce, finance, checkout, security, compliance]
 depends_on: [core.design-policy, core.security-policy, knowledge.frontend.forms, knowledge.data.concurrency]
-related: [knowledge.ux.dark-patterns, knowledge.ux.error-prevention, knowledge.security.authentication]
+related: [knowledge.ux.microcopy, knowledge.ux.nielsen, knowledge.security.authentication]
 sources: ["https://baymard.com/research-articles/current-state-of-checkout-ux", "https://baymard.com/blog/checkout-page-design-examples", "https://www.pcisecuritystandards.org/document_library/"]
 updated: 2026-12-21
 ---

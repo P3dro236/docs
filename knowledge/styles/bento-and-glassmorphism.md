@@ -5,10 +5,10 @@ kind: knowledge
 domain: styles
 status: active
 version: 0.1.0
-aliases: [bento, bento-grid, glassmorphism, frosted-glass, backdrop-filter, prefers-reduced-transparency]
+aliases: [bento, bento-grid, glassmorphism, frosted-glass, backdrop-filter, prefers-reduced-transparency, knowledge.styles.glassmorphism]
 covers: [knowledge.styles.bento, knowledge.styles.glassmorphism]
 tags: [styles, bento, glassmorphism, layout, css, accessibility]
-depends_on: [core.design-policy, knowledge.design.grids, knowledge.design.accessibility]
+depends_on: [core.design-policy, knowledge.design.spacing, knowledge.design.accessibility]
 related: [knowledge.styles.apple-inspired, knowledge.design.tokens, knowledge.design.responsive]
 sources: ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter", "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency", "https://www.w3.org/TR/WCAG22/#focus-order"]
 updated: 2026-12-21

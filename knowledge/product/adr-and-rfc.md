@@ -5,7 +5,7 @@ kind: knowledge
 domain: product
 status: active
 version: 0.1.0
-aliases: [adr, madr, madr-4, architecture-decision-record, rfc, design-doc, technical-proposal]
+aliases: [adr, madr, madr-4, architecture-decision-record, rfc, design-doc, technical-proposal, knowledge.product.rfc]
 covers: [knowledge.product.adr, knowledge.product.rfc]
 tags: [product, adr, rfc, architecture, governance, documentation]
 depends_on: [core.approvals]

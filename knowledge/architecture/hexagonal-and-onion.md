@@ -5,10 +5,10 @@ kind: knowledge
 domain: architecture
 status: active
 version: 0.1.0
-aliases: [hexagonal, ports-and-adapters, onion-architecture, clean-boundaries, dependency-inversion]
+aliases: [hexagonal, ports-and-adapters, onion-architecture, clean-boundaries, knowledge.architecture.hexagonal--dependency-inversion, knowledge.architecture.ports-and-adapters-alias, knowledge.architecture.onion]
 covers: [knowledge.architecture.hexagonal, knowledge.architecture.ports-and-adapters-alias, knowledge.architecture.onion]
 tags: [architecture, hexagonal, ports-and-adapters, onion, boundaries]
-depends_on: [knowledge.architecture.layered, knowledge.engineering.dependency-inversion]
+depends_on: [knowledge.architecture.layered, knowledge.engineering.solid]
 related: [knowledge.architecture.vertical-slice, knowledge.architecture.ddd, knowledge.data.orm]
 sources: ["https://alistair.cockburn.us/hexagonal-architecture/", "https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/", "https://www.oreilly.com/library/view/fundamentals-of-software/9781098175504/", "https://github.com/sverweij/dependency-cruiser"]
 updated: 2026-12-21

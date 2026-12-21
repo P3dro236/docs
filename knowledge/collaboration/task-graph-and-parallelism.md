@@ -5,11 +5,11 @@ kind: knowledge
 domain: collaboration
 status: active
 version: 0.1.0
-aliases: [task-graph, dag, parallelism, file-ownership, multi-agent-scheduling]
+aliases: [task-graph, dag, parallelism, knowledge.collaboration.task-graph--file-ownership, multi-agent-scheduling, knowledge.collaboration.parallelism, knowledge.collaboration.ownership]
 covers: [knowledge.collaboration.task-graph, knowledge.collaboration.parallelism, knowledge.collaboration.ownership]
 tags: [collaboration, task-graph, parallelism, ownership, multi-agent]
 depends_on: [core.orchestration-policy, knowledge.collaboration.handoff]
-related: [knowledge.collaboration.integration, knowledge.operations.worktrees]
+related: [knowledge.collaboration.integration, knowledge.operations.git]
 sources: ["https://www.anthropic.com/engineering/building-effective-agents", "https://git-scm.com/docs/git-worktree", "https://en.wikipedia.org/wiki/Critical_path_method"]
 updated: 2026-12-21
 ---

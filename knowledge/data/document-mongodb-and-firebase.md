@@ -5,7 +5,7 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [document-db, nosql, mongodb, firebase, firestore, bson]
+aliases: [document-db, nosql, mongodb, firebase, firestore, bson, knowledge.data.mongodb, knowledge.data.firebase]
 covers: [knowledge.data.document, knowledge.data.mongodb, knowledge.data.firebase]
 tags: [data, document, mongodb, firebase, nosql]
 depends_on: [knowledge.data.relational]

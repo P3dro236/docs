@@ -5,7 +5,7 @@ kind: knowledge
 domain: platforms
 status: active
 version: 0.1.0
-aliases: [embedded, rtos, zephyr, freertos, embassy, hardware, hil, serial, uart, cobs, usb, hid, webusb]
+aliases: [embedded, rtos, zephyr, freertos, embassy, hardware, hil, serial, uart, cobs, usb, hid, webusb, knowledge.platforms.hardware, knowledge.platforms.serial, knowledge.platforms.usb]
 covers: [knowledge.platforms.embedded, knowledge.platforms.hardware, knowledge.platforms.serial, knowledge.platforms.usb]
 tags: [platforms, embedded, hardware, serial, usb, firmware]
 depends_on: [core.security-policy, knowledge.architecture.state-machines]

@@ -5,11 +5,11 @@ kind: knowledge
 domain: products
 status: active
 version: 0.1.0
-aliases: [consumer-apps, consumer-ux, social-platforms, feeds, moderation, trust-and-safety, notifications]
+aliases: [consumer-apps, consumer-ux, social-platforms, feeds, moderation, trust-and-safety, notifications, knowledge.products.social]
 covers: [knowledge.products.consumer, knowledge.products.social]
 tags: [products, consumer, social, mobile-first, privacy, safety]
-depends_on: [core.design-policy, core.security-policy, knowledge.security.privacy, knowledge.ux.dark-patterns]
-related: [knowledge.platforms.mobile, knowledge.backend.pagination, knowledge.backend.rate-limits]
+depends_on: [core.design-policy, core.security-policy, knowledge.security.privacy, knowledge.ux.microcopy]
+related: [knowledge.platforms.mobile, knowledge.backend.pagination, knowledge.backend.resilience]
 sources: ["https://eur-lex.europa.eu/eli/reg/2022/2065/oj", "https://www.nngroup.com/articles/mobile-app-onboarding/", "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"]
 updated: 2026-12-21
 ---

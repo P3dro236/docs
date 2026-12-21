@@ -5,11 +5,11 @@ kind: knowledge
 domain: ux
 status: active
 version: 0.1.0
-aliases: [cognitive-load, working-memory, chunking, progressive-disclosure, staged-disclosure, defaults]
+aliases: [cognitive-load, working-memory, knowledge.ux.cognitive-load--chunking, progressive-disclosure, staged-disclosure, defaults, knowledge.ux.progressive-disclosure]
 covers: [knowledge.ux.cognitive-load, knowledge.ux.progressive-disclosure]
 tags: [ux, cognitive-load, progressive-disclosure, usability, forms]
 depends_on: [core.design-policy, knowledge.ux.gestalt]
-related: [knowledge.ux.hick, knowledge.ux.information-architecture, knowledge.design.density]
+related: [knowledge.ux.fitts, knowledge.ux.information-architecture, knowledge.design.spacing]
 sources: ["https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1202_4", "https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/magical-number-4-in-shortterm-memory-a-reconsideration-of-mental-storage-capacity/44023F1147D4A1D44BDC0AD226838496", "https://www.nngroup.com/articles/progressive-disclosure/"]
 updated: 2026-12-21
 ---

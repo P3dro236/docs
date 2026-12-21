@@ -5,11 +5,11 @@ kind: knowledge
 domain: product
 status: active
 version: 0.1.0
-aliases: [prd, product-requirements, scope, non-goals, scope-creep, mvp-scoping]
+aliases: [prd, product-requirements, scope, non-goals, scope-creep, mvp-scoping, knowledge.product.scope]
 covers: [knowledge.product.prd, knowledge.product.scope]
 tags: [product, prd, scope, planning, governance]
 depends_on: [core.approvals, core.grill-me-policy]
-related: [knowledge.product.user-stories, knowledge.product.discovery, knowledge.product.rfc]
+related: [knowledge.product.user-stories, knowledge.product.discovery, knowledge.product.adr]
 sources: ["https://www.svpg.com/inspired-how-to-create-tech-products-customers-love/", "https://basecamp.com/shapeup", "https://www.amazon.com/Working-Backwards-Insights-Stories-Secrets/dp/1250267595"]
 updated: 2026-12-21
 ---

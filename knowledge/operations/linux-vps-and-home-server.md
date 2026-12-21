@@ -5,11 +5,11 @@ kind: knowledge
 domain: operations
 status: active
 version: 0.1.0
-aliases: [linux, systemd, ubuntu-26-04, debian-13, vps, home-server, self-hosting, tailscale, wireguard]
+aliases: [linux, systemd, ubuntu-26-04, debian-13, vps, home-server, self-hosting, tailscale, wireguard, knowledge.operations.vps, knowledge.operations.home-server]
 covers: [knowledge.operations.linux, knowledge.operations.vps, knowledge.operations.home-server]
 tags: [operations, linux, vps, home-server, self-hosted, infrastructure]
 depends_on: [core.security-policy, knowledge.security.containers]
-related: [knowledge.operations.docker, knowledge.operations.caddy, knowledge.operations.ansible, knowledge.security.backups]
+related: [knowledge.operations.docker, knowledge.operations.caddy, knowledge.operations.terraform, knowledge.security.backups]
 sources: ["https://ubuntu.com/about/release-cycle", "https://www.debian.org/releases/trixie/", "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html", "https://www.wireguard.com/"]
 updated: 2026-12-21
 ---

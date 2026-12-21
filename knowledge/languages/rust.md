@@ -9,7 +9,7 @@ aliases: [rust, rust-2024, cargo, borrow-checker, memory-safety, clippy, tokio]
 covers: [knowledge.languages.rust]
 tags: [languages, rust, systems, security, performance]
 depends_on: [core.quality-policy, core.security-policy]
-related: [knowledge.languages.c, knowledge.languages.go, knowledge.architecture.data-oriented]
+related: [knowledge.languages.c, knowledge.languages.go, knowledge.architecture.state-machines]
 sources: ["https://blog.rust-lang.org/releases/", "https://doc.rust-lang.org/edition-guide/rust-2024/", "https://rust-lang.github.io/api-guidelines/", "https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps"]
 updated: 2026-12-21
 ---

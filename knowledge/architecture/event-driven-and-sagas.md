@@ -5,7 +5,7 @@ kind: knowledge
 domain: architecture
 status: active
 version: 0.1.0
-aliases: [eda, event-driven, cloudevents, asyncapi, saga, choreography, orchestration, compensating-transaction]
+aliases: [eda, event-driven, cloudevents, asyncapi, saga, choreography, orchestration, compensating-transaction, knowledge.architecture.saga]
 covers: [knowledge.architecture.event-driven, knowledge.architecture.saga]
 tags: [architecture, event-driven, saga, messaging, distributed-systems]
 depends_on: [knowledge.architecture.cqrs, knowledge.data.concurrency]

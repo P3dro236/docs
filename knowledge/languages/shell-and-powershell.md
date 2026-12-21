@@ -5,7 +5,7 @@ kind: knowledge
 domain: languages
 status: active
 version: 0.1.0
-aliases: [shell, bash, posix-sh, shellcheck, powershell, pwsh, powershell-7-6-lts, automation]
+aliases: [shell, bash, posix-sh, shellcheck, powershell, pwsh, powershell-7-6-lts, automation, knowledge.languages.powershell]
 covers: [knowledge.languages.shell, knowledge.languages.powershell]
 tags: [languages, shell, bash, powershell, operations, scripting]
 depends_on: [core.quality-policy, core.security-policy]

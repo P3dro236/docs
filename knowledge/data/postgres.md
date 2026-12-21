@@ -9,7 +9,7 @@ aliases: [postgres, postgresql, pg, pgbouncer, mvcc, autovacuum, rls, jsonb]
 covers: [knowledge.data.postgres]
 tags: [data, postgres, relational, sql, oltp]
 depends_on: [knowledge.data.relational, knowledge.data.transactions]
-related: [knowledge.data.indexing, knowledge.data.migrations, knowledge.data.vector, knowledge.security.backups]
+related: [knowledge.data.indexing, knowledge.data.migrations, knowledge.data.columnar, knowledge.security.backups]
 sources: ["https://www.postgresql.org/about/news/postgresql-19-released-3449/", "https://www.postgresql.org/docs/current/mvcc.html", "https://www.postgresql.org/docs/current/ddl-rowsecurity.html", "https://www.pgbouncer.org/features.html"]
 updated: 2026-12-21
 ---

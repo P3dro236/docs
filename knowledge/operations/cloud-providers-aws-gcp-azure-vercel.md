@@ -5,11 +5,11 @@ kind: knowledge
 domain: operations
 status: active
 version: 0.1.0
-aliases: [aws, gcp, google-cloud, azure, vercel, cloud-providers, paas]
+aliases: [aws, gcp, google-cloud, azure, vercel, cloud-providers, paas, knowledge.operations.gcp, knowledge.operations.azure, knowledge.operations.vercel]
 covers: [knowledge.operations.aws, knowledge.operations.gcp, knowledge.operations.azure, knowledge.operations.vercel]
 tags: [operations, aws, gcp, azure, vercel, cloud]
 depends_on: [core.approvals, knowledge.operations.cloud]
-related: [knowledge.operations.terraform, knowledge.operations.cost-optimization, knowledge.operations.ci-cd]
+related: [knowledge.operations.terraform, knowledge.operations.cloud, knowledge.operations.ci-cd]
 sources: ["https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html", "https://cloud.google.com/run/docs/overview/what-is-cloud-run", "https://learn.microsoft.com/en-us/azure/container-apps/overview", "https://vercel.com/docs/oidc"]
 updated: 2026-12-21
 ---

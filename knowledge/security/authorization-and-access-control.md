@@ -5,7 +5,7 @@ kind: knowledge
 domain: security
 status: active
 version: 0.1.0
-aliases: [authz, access-control, rbac, abac, rebac, bola, idor, least-privilege, business-rules]
+aliases: [authz, access-control, rbac, abac, rebac, bola, idor, least-privilege, business-rules, knowledge.security.rbac, knowledge.security.abac, knowledge.security.least-privilege, knowledge.security.business-rules]
 covers: [knowledge.security.authorization, knowledge.security.rbac, knowledge.security.abac, knowledge.security.least-privilege, knowledge.security.business-rules]
 tags: [security, authorization, rbac, abac, least-privilege, business-rules]
 depends_on: [core.security-policy, knowledge.security.authentication]

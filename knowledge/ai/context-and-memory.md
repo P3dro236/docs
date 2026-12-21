@@ -5,7 +5,7 @@ kind: knowledge
 domain: ai
 status: active
 version: 0.1.0
-aliases: [context-engineering, context-rot, compaction, ai-memory, episodic-memory, semantic-memory]
+aliases: [knowledge.ai.context--context-engineering, context-rot, compaction, ai-memory, episodic-memory, semantic-memory, knowledge.ai.memory]
 covers: [knowledge.ai.context, knowledge.ai.memory]
 tags: [ai, context, memory, agents, reliability]
 depends_on: [core.context-engineering, core.memory-policy, knowledge.ai.prompting]

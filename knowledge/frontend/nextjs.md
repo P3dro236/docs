@@ -9,7 +9,7 @@ aliases: [nextjs, next-16, app-router, server-actions, turbopack, opennext, cach
 covers: [knowledge.frontend.nextjs]
 tags: [frontend, nextjs, react, ssr, full-stack, security]
 depends_on: [core.security-policy, knowledge.frontend.react, knowledge.frontend.rendering]
-related: [knowledge.operations.vercel, knowledge.security.authorization, knowledge.frontend.performance]
+related: [knowledge.operations.aws, knowledge.security.authorization, knowledge.frontend.performance]
 sources: ["https://nextjs.org/blog", "https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026", "https://nextjs.org/blog/july-2026-security-release", "https://nextjs.org/docs/app/guides/data-security"]
 updated: 2026-12-21
 ---

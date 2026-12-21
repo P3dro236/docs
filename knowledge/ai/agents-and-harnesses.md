@@ -5,7 +5,7 @@ kind: knowledge
 domain: ai
 status: active
 version: 0.1.0
-aliases: [ai-agents, agentic-workflows, agent-harness, sandboxing, excessive-agency]
+aliases: [ai-agents, agentic-workflows, agent-harness, sandboxing, excessive-agency, knowledge.ai.harnesses]
 covers: [knowledge.ai.agents, knowledge.ai.harnesses]
 tags: [ai, agents, harnesses, orchestration, security]
 depends_on: [core.approvals, core.security-policy, knowledge.ai.prompting]

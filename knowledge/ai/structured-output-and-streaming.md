@@ -5,11 +5,11 @@ kind: knowledge
 domain: ai
 status: active
 version: 0.1.0
-aliases: [structured-output, json-schema, constrained-decoding, streaming, ttft, sse-llm]
+aliases: [structured-output, json-schema, constrained-decoding, streaming, ttft, sse-llm, knowledge.ai.streaming]
 covers: [knowledge.ai.structured-output, knowledge.ai.streaming]
 tags: [ai, structured-output, streaming, json-schema, latency]
 depends_on: [knowledge.ai.prompting]
-related: [knowledge.ai.provider-adapters, knowledge.ai.caching, knowledge.operations.caddy]
+related: [knowledge.ai.fallback, knowledge.ai.caching, knowledge.operations.caddy]
 sources: ["https://platform.openai.com/docs/guides/structured-outputs", "https://docs.anthropic.com/en/docs/build-with-claude/structured-outputs", "https://ai.google.dev/gemini-api/docs/structured-output", "https://html.spec.whatwg.org/multipage/server-sent-events.html"]
 updated: 2026-12-21
 ---

@@ -5,11 +5,11 @@ kind: knowledge
 domain: architecture
 status: active
 version: 0.1.0
-aliases: [vertical-slice, vsa, package-by-layer, package-by-feature, screaming-architecture]
+aliases: [vertical-slice, vsa, package-by-layer, package-by-feature, screaming-architecture, knowledge.architecture.package-by-layer]
 covers: [knowledge.architecture.vertical-slice, knowledge.architecture.package-by-layer]
 tags: [architecture, vertical-slice, package-by-layer, modularity]
-depends_on: [knowledge.architecture.layered, knowledge.engineering.cohesion]
-related: [knowledge.architecture.hexagonal, knowledge.architecture.cqrs, knowledge.collaboration.ownership]
+depends_on: [knowledge.architecture.layered, knowledge.engineering.solid]
+related: [knowledge.architecture.hexagonal, knowledge.architecture.cqrs, knowledge.collaboration.task-graph]
 sources: ["https://www.jimmybogard.com/vertical-slice-architecture/", "https://www.oreilly.com/library/view/fundamentals-of-software/9781098175504/", "https://blog.cleancoder.com/uncle-bob/2011/09/30/Screaming-Architecture.html"]
 updated: 2026-12-21
 ---

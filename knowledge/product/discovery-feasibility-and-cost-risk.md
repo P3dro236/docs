@@ -5,11 +5,11 @@ kind: knowledge
 domain: product
 status: active
 version: 0.1.0
-aliases: [discovery, product-discovery, opportunity-solution-tree, feasibility, technical-spike, cost-risk, tco, reversibility]
+aliases: [knowledge.product.discovery--discovery, product-discovery, opportunity-solution-tree, feasibility, technical-spike, cost-risk, tco, reversibility, knowledge.product.feasibility, knowledge.product.cost-risk]
 covers: [knowledge.product.discovery, knowledge.product.feasibility, knowledge.product.cost-risk]
 tags: [product, discovery, feasibility, cost-risk, strategy, planning]
 depends_on: [core.approvals, core.grill-me-policy]
-related: [knowledge.product.prd, knowledge.product.adr, knowledge.operations.cost-optimization]
+related: [knowledge.product.prd, knowledge.product.adr, knowledge.operations.cloud]
 sources: ["https://www.producttalk.org/2021/05/continuous-discovery-habits/", "https://www.svpg.com/four-big-risks/", "https://hbr.org/2007/09/performing-a-project-premortem"]
 updated: 2026-12-21
 ---

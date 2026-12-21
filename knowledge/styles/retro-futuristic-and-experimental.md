@@ -5,11 +5,11 @@ kind: knowledge
 domain: styles
 status: active
 version: 0.1.0
-aliases: [retro, retro-ui, pixel-art, futuristic, sci-fi-hud, cyberpunk-ui, experimental, art-direction]
+aliases: [retro, retro-ui, pixel-art, futuristic, sci-fi-hud, cyberpunk-ui, experimental, art-direction, knowledge.styles.futuristic, knowledge.styles.experimental]
 covers: [knowledge.styles.retro, knowledge.styles.futuristic, knowledge.styles.experimental]
 tags: [styles, retro, futuristic, experimental, creative, branding]
 depends_on: [core.design-policy, knowledge.design.accessibility, knowledge.design.reduced-motion]
-related: [knowledge.design.webgl, knowledge.styles.industrial, knowledge.styles.brutalism]
+related: [knowledge.design.webgl, knowledge.styles.developer-tools, knowledge.styles.brutalism]
 sources: ["https://www.w3.org/TR/WCAG22/#three-flashes-or-below-threshold", "https://web.dev/articles/vitals", "https://www.nngroup.com/articles/aesthetic-usability-effect/"]
 updated: 2026-12-21
 ---

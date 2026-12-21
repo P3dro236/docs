@@ -5,11 +5,11 @@ kind: knowledge
 domain: backend
 status: active
 version: 0.1.0
-aliases: [rest, http-api, rfc-9110, openapi, openapi-3-2, api-versioning, rfc-9745, sunset]
+aliases: [rest, http-api, rfc-9110, openapi, openapi-3-2, api-versioning, rfc-9745, sunset, knowledge.backend.openapi, knowledge.backend.api-versioning]
 covers: [knowledge.backend.rest, knowledge.backend.openapi, knowledge.backend.api-versioning]
 tags: [backend, rest, openapi, api-versioning, http, contracts]
 depends_on: [core.security-policy, knowledge.security.cors, knowledge.security.authorization]
-related: [knowledge.backend.error-contracts, knowledge.backend.rpc, knowledge.data.concurrency]
+related: [knowledge.backend.pagination, knowledge.backend.rpc, knowledge.data.concurrency]
 sources: ["https://datatracker.ietf.org/doc/html/rfc9110", "https://swagger.io/specification/v3.2/", "https://www.rfc-editor.org/info/rfc9745/", "https://datatracker.ietf.org/doc/html/rfc8594"]
 updated: 2026-12-21
 ---

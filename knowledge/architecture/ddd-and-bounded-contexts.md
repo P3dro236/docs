@@ -5,7 +5,7 @@ kind: knowledge
 domain: architecture
 status: active
 version: 0.1.0
-aliases: [ddd, domain-driven-design, ubiquitous-language, bounded-contexts, context-mapping, anti-corruption-layer]
+aliases: [ddd, domain-driven-design, ubiquitous-language, bounded-contexts, context-mapping, anti-corruption-layer, knowledge.architecture.bounded-contexts]
 covers: [knowledge.architecture.ddd, knowledge.architecture.bounded-contexts]
 tags: [architecture, ddd, bounded-contexts, domain-modeling, boundaries]
 depends_on: [knowledge.architecture.layered]

@@ -5,11 +5,11 @@ kind: knowledge
 domain: operations
 status: active
 version: 0.1.0
-aliases: [docker, dockerfile, buildkit, docker-compose, compose-v5, containers]
+aliases: [knowledge.operations.docker--docker, dockerfile, buildkit, docker-compose, compose-v5, containers, knowledge.operations.compose]
 covers: [knowledge.operations.docker, knowledge.operations.compose]
 tags: [operations, docker, compose, containers, reproducible-infra]
 depends_on: [core.security-policy, knowledge.security.containers]
-related: [knowledge.operations.kubernetes, knowledge.operations.vps, knowledge.operations.ci-cd]
+related: [knowledge.operations.kubernetes, knowledge.operations.linux, knowledge.operations.ci-cd]
 sources: ["https://docs.docker.com/build/building/best-practices/", "https://github.com/docker/compose/releases", "https://compose-spec.io/"]
 updated: 2026-12-21
 ---

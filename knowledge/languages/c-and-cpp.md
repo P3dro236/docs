@@ -5,11 +5,11 @@ kind: knowledge
 domain: languages
 status: active
 version: 0.1.0
-aliases: [c, c23, cpp, c-plus-plus, cpp23, cpp26, raii, sanitizers, cmake]
+aliases: [c, c23, cpp, c-plus-plus, cpp23, cpp26, raii, sanitizers, cmake, knowledge.languages.cpp]
 covers: [knowledge.languages.c, knowledge.languages.cpp]
 tags: [languages, c, cpp, systems, embedded, dsp, security]
 depends_on: [core.quality-policy, core.security-policy]
-related: [knowledge.languages.rust, knowledge.architecture.data-oriented, knowledge.security.threat-modeling]
+related: [knowledge.languages.rust, knowledge.architecture.state-machines, knowledge.security.threat-modeling]
 sources: ["https://isocpp.org/std/status", "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines", "https://www.open-std.org/jtc1/sc22/wg14/", "https://clang.llvm.org/docs/AddressSanitizer.html"]
 updated: 2026-12-21
 ---

@@ -5,10 +5,10 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [raw-sql, sqlc, query-builder, kysely, drizzle, orm, n-plus-one, dataloader]
+aliases: [raw-sql, sqlc, query-builder, kysely, drizzle, orm, n-plus-one, knowledge.data.orm--dataloader, knowledge.data.raw-sql, knowledge.data.query-builder, knowledge.data.n-plus-one]
 covers: [knowledge.data.raw-sql, knowledge.data.query-builder, knowledge.data.orm, knowledge.data.n-plus-one]
 tags: [data, raw-sql, query-builder, orm, n-plus-one, performance]
-depends_on: [knowledge.data.relational, knowledge.security.input]
+depends_on: [knowledge.data.relational, knowledge.security.cors]
 related: [knowledge.data.indexing, knowledge.data.transactions]
 sources: ["https://sqlc.dev/docs/", "https://kysely.dev/docs/intro", "https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html", "https://use-the-index-luke.com/sql/join"]
 updated: 2026-12-21

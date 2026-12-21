@@ -5,7 +5,7 @@ kind: knowledge
 domain: frontend
 status: active
 version: 0.1.0
-aliases: [frontend-performance, core-web-vitals, lcp, inp, cls, bundling, vite, vite-8, rolldown, code-splitting]
+aliases: [frontend-performance, core-web-vitals, lcp, inp, cls, bundling, vite, vite-8, rolldown, code-splitting, knowledge.frontend.bundling]
 covers: [knowledge.frontend.performance, knowledge.frontend.bundling]
 tags: [frontend, performance, bundling, core-web-vitals, vite, rolldown]
 depends_on: [core.quality-policy, knowledge.frontend.html]

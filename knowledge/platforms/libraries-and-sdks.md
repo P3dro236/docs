@@ -5,10 +5,10 @@ kind: knowledge
 domain: platforms
 status: active
 version: 0.1.0
-aliases: [libraries, packages, semver, api-compatibility, tree-shaking, sdk, client-sdk]
+aliases: [libraries, packages, knowledge.platforms.libraries--semver, api-compatibility, tree-shaking, sdk, client-sdk, knowledge.platforms.sdk]
 covers: [knowledge.platforms.libraries, knowledge.platforms.sdk]
 tags: [platforms, libraries, sdk, semver, packaging, contracts]
-depends_on: [core.quality-policy, knowledge.operations.conventional-commits, knowledge.backend.openapi]
+depends_on: [core.quality-policy, knowledge.operations.git, knowledge.backend.rest]
 related: [knowledge.languages.typescript, knowledge.backend.resilience, knowledge.security.supply-chain]
 sources: ["https://semver.org/spec/v2.0.0.html", "https://nodejs.org/api/packages.html#package-entry-points", "https://docs.pypi.org/trusted-publishers/", "https://publint.dev/"]
 updated: 2026-12-21

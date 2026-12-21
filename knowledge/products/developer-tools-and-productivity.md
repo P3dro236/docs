@@ -5,11 +5,11 @@ kind: knowledge
 domain: products
 status: active
 version: 0.1.0
-aliases: [developer-tools-product, devtool-ux, command-palette, productivity-apps, undo-redo, quick-capture]
+aliases: [developer-tools-product, devtool-ux, command-palette, productivity-apps, undo-redo, quick-capture, knowledge.products.productivity]
 covers: [knowledge.products.developer-tools, knowledge.products.productivity]
 tags: [products, developer-tools, productivity, keyboard-first, local-first]
 depends_on: [core.design-policy, knowledge.styles.developer-tools, knowledge.ux.fitts]
-related: [knowledge.platforms.cli, knowledge.backend.local-first, knowledge.ux.error-prevention]
+related: [knowledge.platforms.cli, knowledge.backend.local-first, knowledge.ux.nielsen]
 sources: ["https://www.inkandswitch.com/local-first/", "https://www.nngroup.com/articles/command-palettes/", "https://clig.dev/"]
 updated: 2026-12-21
 ---

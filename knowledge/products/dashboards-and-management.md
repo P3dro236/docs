@@ -5,7 +5,7 @@ kind: knowledge
 domain: products
 status: active
 version: 0.1.0
-aliases: [dashboards, analytics-ui, kpi-cards, data-viz, management, admin-panel, backoffice, bulk-actions]
+aliases: [dashboards, analytics-ui, kpi-cards, data-viz, management, admin-panel, backoffice, bulk-actions, knowledge.products.management]
 covers: [knowledge.products.dashboards, knowledge.products.management]
 tags: [products, dashboards, management, b2b, tables, density]
 depends_on: [core.design-policy, knowledge.design.spacing, knowledge.ux.information-architecture]

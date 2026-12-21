@@ -5,11 +5,11 @@ kind: knowledge
 domain: backend
 status: active
 version: 0.1.0
-aliases: [websockets, rfc-6455, sse, server-sent-events, eventsource, mqtt, mqtt-5, realtime]
+aliases: [websockets, rfc-6455, sse, server-sent-events, eventsource, mqtt, mqtt-5, realtime, knowledge.backend.sse, knowledge.backend.mqtt]
 covers: [knowledge.backend.websockets, knowledge.backend.sse, knowledge.backend.mqtt]
 tags: [backend, websockets, sse, mqtt, realtime, streaming]
 depends_on: [core.security-policy, knowledge.security.sessions, knowledge.operations.caddy]
-related: [knowledge.ai.streaming, knowledge.backend.queues, knowledge.backend.resilience]
+related: [knowledge.ai.structured-output, knowledge.backend.queues, knowledge.backend.resilience]
 sources: ["https://datatracker.ietf.org/doc/html/rfc6455", "https://html.spec.whatwg.org/multipage/server-sent-events.html", "https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html", "https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html"]
 updated: 2026-12-21
 ---

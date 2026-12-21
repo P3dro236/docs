@@ -5,7 +5,7 @@ kind: knowledge
 domain: frontend
 status: active
 version: 0.1.0
-aliases: [rendering, ssr, ssg, isr, spa, islands, hydration, routing, navigation-api]
+aliases: [rendering, ssr, ssg, isr, spa, islands, hydration, knowledge.frontend.rendering--routing, navigation-api, knowledge.frontend.routing]
 covers: [knowledge.frontend.rendering, knowledge.frontend.routing]
 tags: [frontend, rendering, routing, ssr, spa, performance]
 depends_on: [core.design-policy, knowledge.frontend.html, knowledge.ux.information-architecture]

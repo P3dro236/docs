@@ -5,7 +5,7 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [conceptual-model, logical-model, physical-model, data-dictionary, data-modeling, three-schema]
+aliases: [conceptual-model, logical-model, physical-model, data-dictionary, data-modeling, three-schema, knowledge.data.logical-model, knowledge.data.physical-model, knowledge.data.dictionary]
 covers: [knowledge.data.conceptual-model, knowledge.data.logical-model, knowledge.data.physical-model, knowledge.data.dictionary]
 tags: [data, conceptual-model, logical-model, physical-model, dictionary, modeling]
 depends_on: [core.quality-policy]

@@ -5,7 +5,7 @@ kind: knowledge
 domain: frontend
 status: active
 version: 0.1.0
-aliases: [html, semantic-html, css, cascade-layers, browser, crp, speculation-rules, web-platform]
+aliases: [html, semantic-html, css, cascade-layers, browser, crp, speculation-rules, web-platform, knowledge.frontend.css, knowledge.frontend.browser]
 covers: [knowledge.frontend.html, knowledge.frontend.css, knowledge.frontend.browser]
 tags: [frontend, html, css, browser, web-platform, accessibility]
 depends_on: [core.design-policy, core.security-policy, knowledge.design.accessibility]

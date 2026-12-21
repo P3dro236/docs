@@ -5,11 +5,11 @@ kind: knowledge
 domain: backend
 status: active
 version: 0.1.0
-aliases: [rpc, json-rpc, trpc, connectrpc, grpc, protobuf, ipc, unix-domain-sockets, named-pipes]
+aliases: [rpc, json-rpc, trpc, connectrpc, grpc, protobuf, ipc, unix-domain-sockets, named-pipes, knowledge.backend.grpc, knowledge.backend.ipc]
 covers: [knowledge.backend.rpc, knowledge.backend.grpc, knowledge.backend.ipc]
 tags: [backend, rpc, grpc, ipc, protocols, performance]
 depends_on: [core.security-policy, knowledge.backend.rest]
-related: [knowledge.architecture.microservices, knowledge.ai.mcp, knowledge.backend.resilience]
+related: [knowledge.architecture.microservices, knowledge.ai.tools, knowledge.backend.resilience]
 sources: ["https://grpc.io/docs/what-is-grpc/core-concepts/", "https://protobuf.dev/programming-guides/proto3/", "https://www.jsonrpc.org/specification", "https://connectrpc.com/docs/introduction/"]
 updated: 2026-12-21
 ---

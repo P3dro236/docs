@@ -5,7 +5,7 @@ kind: knowledge
 domain: security
 status: active
 version: 0.1.0
-aliases: [backups, 3-2-1-1-0, disaster-recovery, dr, rpo, rto, incident-response, nist-800-61]
+aliases: [backups, 3-2-1-1-0, disaster-recovery, dr, rpo, rto, incident-response, nist-800-61, knowledge.security.disaster-recovery, knowledge.security.incident-response]
 covers: [knowledge.security.backups, knowledge.security.disaster-recovery, knowledge.security.incident-response]
 tags: [security, backups, disaster-recovery, incident-response, resilience]
 depends_on: [core.security-policy, knowledge.security.secrets]
