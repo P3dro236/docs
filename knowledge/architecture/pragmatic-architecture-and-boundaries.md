@@ -140,7 +140,63 @@ src/
 | Owned diagnostic guide `SRC-021` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Coupling, layer-violation, and pragmatism-filter criteria |
 | [core/approvals.md](../../core/approvals.md) | `0.1.0` | 2026-12-21 | Explicit user approval required for architecture or public-contract changes |
 
+
+<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
+
+| URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+|---|---|---|---|---|
+| https://martinfowler.com/bliki/MonolithFirst.html | Martin Fowler | MonolithFirst (2015, enduring guidance) | 2026-12-21 | Empirical rationale for starting with a modular monolith before distributed extraction |
+| https://martinfowler.com/eaaCatalog/ | Martin Fowler | Patterns of Enterprise Application Architecture (Addison-Wesley, 2002) | 2026-12-21 | Foundational layered, domain model, and transaction script patterns |
+| https://www.archunit.org/userguide/html/000_Index.html | ArchUnit Maintainers | ArchUnit User Guide (1.x) | 2026-12-21 | Automated JVM architectural fitness tests for layers and slices |
+| https://github.com/sverweij/dependency-cruiser | Sander Verweij / dependency-cruiser | dependency-cruiser Documentation (current) | 2026-12-21 | Static dependency graph validation for JS/TS module and layer isolation |
+| https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/ | Mark Richards & Neal Ford | Fundamentals of Software Architecture (O'Reilly, 2020; 2nd ed. 2025) | 2026-12-21 | Architectural characteristics, modularity trade-offs, and fitness functions |
+
 ## Phase 2 Research Gaps
 
 - Dedicated deep-dive comparisons with failure modes, operational cost, and enforcement tooling (such as ArchUnit, NetArchTest, dependency-cruiser, ESLint boundary rules) for `modular-monolith`, `clean`, `hexagonal`, `vertical-slice`, and `microservices` remain to be authored in Phase 2.
 - Primary architectural literature references (Robert C. Martin's *Clean Architecture*, Richards & Ford's *Fundamentals of Software Architecture*, Fowler's *Patterns of Enterprise Application Architecture*) require versioned citation verification in Phase 2.
+
+<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+
+### Objective Decision Matrix, Failure Modes, and Automated Enforcement
+
+| Architectural Style | Objective Fit Criteria | Dominant Failure Mode | Operational & Scaling Profile | Automated Boundary Tooling |
+|---|---|---|---|---|
+| **Monolith** | 1–8 engineers, single release cadence, domain still stabilizing | Unchecked cross-module imports ("big ball of mud") | Lowest ops cost; scales via vertical sizing + stateless horizontal replicas | Import lint rules, peer review |
+| **Layered** | Uniform CRUD/business rules where horizontal reuse is stable | Pass-through sinkhole layers; shotgun surgery across 4+ folders per feature | Low ops cost; slower parallel delivery as team grows | `dependency-cruiser`, ArchUnit, NetArchTest |
+| **Feature-Based** | Product teams owning end-to-end vertical user journeys | Duplicated domain invariants or unguarded sibling-feature imports | Low ops cost; strong locality of change | ESLint `boundaries` / `import/no-restricted-paths` |
+| **Modular Monolith** | Growing multi-domain system needing strong isolation without network-split overhead | Direct cross-module SQL joins/writes bypassing module public facades | Low–Medium ops; preserves single-DB ACID transactions and sub-ms calls | Spring Modulith, ArchUnit, `dependency-cruiser`, separate DB schemas |
+| **Clean / Hexagonal** | High-complexity core domain needing framework/storage independence | Premature interface/DTO explosion for trivial CRUD endpoints | Medium authoring cost; fast pure unit tests and durable domain core | ArchUnit, NetArchTest, Go `internal/` packages |
+
+### Practical Implementation (Unexecuted Automated Architecture Fitness Rule)
+
+```javascript
+// .dependency-cruiser.cjs (unexecuted example — enforces modular monolith + clean inward dependency)
+module.exports = {
+  forbidden: [
+    {
+      name: "no-cross-module-internals",
+      severity: "error",
+      from: { path: "^src/modules/([^/]+)/" },
+      to: { path: "^src/modules/([^/]+)/internal/", pathNot: "^src/modules/$1/" }
+    },
+    {
+      name: "domain-never-imports-infrastructure",
+      severity: "error",
+      from: { path: "^src/modules/[^/]+/domain/" },
+      to: { path: "^src/(infra|http|db|adapters)/" }
+    }
+  ]
+};
+```
+
+### Testing, Multi-Agent Guidance, and Migration Path
+
+- **Testing strategy**: Run architecture fitness checks (`dependency-cruiser`, ArchUnit, NetArchTest, or Go `internal/` visibility) as blocking CI steps so boundary violations fail before merge.
+- **Multi-agent guidance**: Assign each parallel agent ownership of one bounded module (`src/modules/<domain>/`) after freezing its public facade contract; block cross-module `internal/` imports in automated checks.
+- **Migration rule**: Enforce in-process module boundaries and data ownership inside the monolith *before* considering extraction to `knowledge.architecture.microservices` (see also `knowledge.architecture.hexagonal`, `knowledge.architecture.vertical-slice`). Extracting an un-modularized monolith creates a distributed monolith with network latency and partial failures.
+- **Validation checklist**:
+  - [ ] Every module exposes an explicit public entrypoint and hides internal storage/helpers.
+  - [ ] Dependency-direction fitness rules run automatically in CI.
+  - [ ] No module reads or writes another module's private database tables directly.
+

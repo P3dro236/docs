@@ -122,6 +122,53 @@ Because separate sessions and AI harnesses do not share private conversation mem
 | [core/orchestration-policy.md](../../core/orchestration-policy.md) | `0.1.0` | 2026-12-21 | DAG ownership, no duplicate contests, 3-attempt escalation, and single-worker honest fallback |
 | [core/memory-policy.md](../../core/memory-policy.md) | `0.1.0` | 2026-12-21 | Three-store separation, portable `.agents/` checkpoints, and Git reconciliation before editing |
 
+
+<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
+
+| URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+|---|---|---|---|---|
+| https://www.anthropic.com/engineering/building-effective-agents | Anthropic Engineering | Building Effective Agents (Dec 2024) | 2026-12-21 | Orchestrator-worker, sectioning, and evaluator-optimizer delegation patterns |
+| https://git-scm.com/docs/git-worktree | Git Project | Git Official Documentation: git-worktree (2.x) | 2026-12-21 | Filesystem and branch isolation primitives for concurrent workers |
+| https://en.wikipedia.org/wiki/Amdahl%27s_law | Gene Amdahl (AFIPS, 1967) | Amdahl's Law | 2026-12-21 | Upper bound on parallel speedup given serial integration overhead |
+
 ## Phase 2 Research Gaps
 
 - Deep standalone references for `task-graph` scheduling, `ownership`, `integration`, `model-selection`, `parallelism`, `checkpoints`, `conflict-resolution`, and `escalation` remain queued for Phase 2 research and empirical multi-agent coordination analysis.
+
+<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+
+### Companion Standalone References
+
+All coordination sub-disciplines deferred in Phase 1 now have dedicated standalone knowledge articles:
+- **Scheduling, concurrency, and write ownership**: [Task Graphs, Safe Parallelism, and File Ownership](./task-graph-and-parallelism.md) (`knowledge.collaboration.task-graph`, `knowledge.collaboration.parallelism`, `knowledge.collaboration.ownership`).
+- **Staged merging and durable context state**: [Integration Gates and Durable Checkpoints](./integration-and-checkpoints.md) (`knowledge.collaboration.integration`, `knowledge.collaboration.checkpoints`).
+- **Dispute arbitration and human escalation**: [Technical Conflict Resolution and Escalation](./conflict-resolution-and-escalation.md) (`knowledge.collaboration.conflict-resolution`, `knowledge.collaboration.escalation`).
+- **Capability-tiered routing**: [Model Selection for Multi-Agent Engineering Workflows](./model-selection.md) (`knowledge.collaboration.model-selection`).
+
+### Objective Parallelism Criteria & Structured Handoff Contract
+
+Multi-agent delegation is bounded by Amdahl's Law plus serialization/review overhead:
+- **Delegate in parallel only when**: (1) shared interface contracts are already frozen, (2) file write sets (`owned_paths`) are strictly disjoint, (3) every subtask carries an executable verification command, and (4) each subtask has enough scoped work (>= 15–30 min equivalent) to amortize worktree creation and integration review.
+- **Execute serially when**: diagnosing an unknown root cause, refactoring shared core types/schemas, or applying localized single-file fixes.
+
+```yaml
+# handoff-packet.yaml (unexecuted example)
+task_id: T-042
+from_role: role.architect
+to_role: role.backend
+branch: feat/cursor-pagination
+worktree_path: ../wt-cursor-pagination
+owned_paths: ["src/api/pagination.ts", "tests/api/pagination.test.ts"]
+read_only_contracts: ["openapi/v1.yaml"]
+verification_commands: ["npm test -- tests/api/pagination.test.ts", "npm run typecheck"]
+open_risks: ["Composite index required on (created_at DESC, id DESC)"]
+```
+
+### Validation Checklist & Evidence Note
+
+- **Validation checklist**:
+  - [ ] Every delegated task specifies exact `owned_paths`, read-only contracts, and runnable verification commands.
+  - [ ] Shared lockfiles, indexes, and changelogs are owned exclusively by the final integration step.
+  - [ ] Handoffs carry concrete file paths, Git SHAs, and command results rather than narrative summaries.
+- **Evidence note**: Observed multi-agent speedup depends heavily on codebase modularity and model generation; measure end-to-end wall-clock time (including conflict resolution and rework) locally before exceeding 2–4 concurrent write branches.
+

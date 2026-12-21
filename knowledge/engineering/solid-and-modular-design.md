@@ -149,7 +149,58 @@ export async function isInvoiceOverdue(
 | Owned local standard `SRC-006` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Global engineering rules: cohesion, coupling, composition |
 | Owned diagnostic guide `SRC-021` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Architectural diagnosis dimensions for coupling, SRP, and testability |
 
+
+<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
+
+| URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+|---|---|---|---|---|
+| https://dl.acm.org/doi/10.1145/361598.361623 | David L. Parnas | On the Criteria To Be Used in Decomposing Systems into Modules, CACM (1972) | 2026-12-21 | Information hiding around volatile design decisions |
+| https://ieeexplore.ieee.org/document/5388187 | W. P. Stevens, G. J. Myers, L. L. Constantine | Structured Design, IBM Systems Journal (1974) | 2026-12-21 | Canonical module cohesion and coupling taxonomy |
+| https://dl.acm.org/doi/10.1145/197320.197383 | Barbara H. Liskov & Jeannette M. Wing | A Behavioral Notion of Subtyping, ACM TOPLAS (1994) | 2026-12-21 | Formal specification of Liskov Substitution Principle invariants |
+| https://www.informit.com/store/clean-architecture-a-craftsmans-guide-to-software-structure-9780134494166 | Robert C. Martin | Clean Architecture (Prentice Hall, 2017) | 2026-12-21 | SOLID principles and quantitative package coupling/instability metrics (Ca, Ce, I) |
+
 ## Phase 2 Research Gaps
 
 - Primary foundational citations (Robert C. Martin's SOLID papers, Barbara Liskov's behavioral subtyping definition, Parnas on modular decomposition, and Stevens/Myers/Constantine on cohesion and coupling) require formal verification in Phase 2.
 - Quantitative static metrics (afferent/efferent coupling, instability, LCOM) and language-specific DI container edge cases remain to be added in Phase 2.
+
+<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+
+### Foundational Literature and Quantitative Modularity Metrics
+
+- **Information hiding (Parnas, 1972)**: Decompose modules around *design decisions likely to change* (storage schemas, external protocols, vendor SDKs), not chronological execution steps.
+- **Cohesion & coupling (Stevens, Myers, Constantine, 1974)**: Target functional cohesion and data/stamp coupling; eliminate common coupling (shared mutable global state) and content coupling (reaching into another module's internals).
+- **Behavioral subtyping (Liskov & Wing, 1994)**: Subtype $S$ satisfies LSP only when every property provable about supertype $T$ holds for $S$—subtypes cannot strengthen preconditions, weaken postconditions, or throw unadvertised `NotImplemented` errors.
+- **Static package metrics (Robert C. Martin)**:
+  - **Afferent Coupling ($C_a$)**: Incoming external dependents on a module.
+  - **Efferent Coupling ($C_e$)**: Outgoing dependencies from a module.
+  - **Instability ($I = C_e / (C_a + C_e)$)**: Stable core modules ($I 	o 0$) must not depend on volatile outer adapters ($I 	o 1$).
+  - **LCOM4**: Connected components in a class's method-field graph; `LCOM4 > 1` signals unrelated responsibilities bundled together.
+
+### Practical Implementation (Unexecuted Explicit Composition Root vs. Reflection DI)
+
+```typescript
+// Explicit constructor injection at a single composition root (unexecuted example)
+export interface Clock { now(): Date; }
+export interface InvoiceRepo { save(inv: Invoice): Promise<void>; }
+
+export class BillingService {
+  constructor(private readonly repo: InvoiceRepo, private readonly clock: Clock) {}
+  async issue(amountCents: number): Promise<Invoice> {
+    if (!Number.isInteger(amountCents) || amountCents <= 0) throw new Error("Invalid amount");
+    const inv = { id: crypto.randomUUID(), amountCents, issuedAt: this.clock.now() };
+    await this.repo.save(inv);
+    return inv;
+  }
+}
+```
+
+### DI Container Edge Cases, Testing, and Validation Checklist
+
+- **DI container pitfalls**: Reflection/decorator DI frameworks (Spring, NestJS, Autofac) can introduce **captive dependencies** (a singleton capturing a request-scoped DB transaction or user context), hide circular dependency graphs until startup, and obscure static dead-code analysis. Default to plain constructor wiring at one composition root until object-graph size genuinely justifies a container.
+- **Testing impact**: Injecting narrow ports (`Clock`, `InvoiceRepo`) enables fast deterministic unit tests using in-memory fakes without global monkey-patching.
+- **Validation checklist**:
+  - [ ] No subtype weakens postconditions or breaks base-type behavioral contracts.
+  - [ ] Core domain modules contain zero imports from HTTP, ORM, or vendor SDK packages.
+  - [ ] Singleton services never retain request-scoped or mutable per-user state.
+

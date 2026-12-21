@@ -111,7 +111,42 @@ If either answer is **no**, discard the finding from the refactoring plan rather
 | Owned phase gate guide `SRC-038` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Phase 2 architectural diagnosis criteria separating real debt from personal preference |
 | [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Scope boundary for logging unrelated debt and approval gate for dead-code removal |
 
+
+<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
+
+| URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+|---|---|---|---|---|
+| https://wiki.c2.com/?WardExplainsDebtMetaphor | Ward Cunningham | The WyCash Portfolio Management System, OOPSLA (1992) | 2026-12-21 | Original financial metaphor for technical debt |
+| https://martinfowler.com/bliki/TechnicalDebtQuadrant.html | Martin Fowler | Technical Debt Quadrant (2009) | 2026-12-21 | 2x2 classification of reckless/prudent and deliberate/inadvertent debt |
+| https://docs.sonarsource.com/sonarqube-server/latest/user-guide/code-metrics/metrics-definition/ | SonarSource | SonarQube Metrics Definition / SQALE Model (current) | 2026-12-21 | SQALE technical debt remediation cost and maintainability rating definitions |
+| https://pragprog.com/titles/atcrime2/your-code-as-a-crime-scene-second-edition/ | Adam Tornhill | Your Code as a Crime Scene (2nd ed., Pragmatic Bookshelf, 2024) | 2026-12-21 | Hotspot prioritization combining Git change frequency with complexity |
+
 ## Phase 2 Research Gaps
 
 - Primary technical-debt frameworks (Ward Cunningham's original metaphor, Martin Fowler's Technical Debt Quadrant, SQALE / SonarQube remediation estimation models, and change-hotspot vs. complexity churn analysis such as Adam Tornhill's behavioral code analysis) require primary-source verification in Phase 2.
 - Quantitative prioritization matrices balancing change frequency, incident rate, and remediation cost remain to be added in Phase 2.
+
+<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+
+### Foundational Debt Models and Churn-Weighted Hotspot Prioritization
+
+- **Ward Cunningham (OOPSLA 1992)**: Coined technical debt as shipping an initial partial understanding of a domain to learn faster, paying ongoing "interest" on changes until refactored—explicitly distinguishing deliberate learning trade-offs from sloppy unreviewed code.
+- **Martin Fowler's Technical Debt Quadrant (2009)**: Classifies debt across **Prudent vs. Reckless** and **Deliberate vs. Inadvertent** axes. Only Prudent debt belongs in normal product delivery; Reckless-Deliberate shortcuts ("skip tests/design") compound interest immediately.
+- **SQALE / SonarQube remediation model**: Estimates remediation principal by summing static-rule fix times to compute a Debt Ratio. Limitation: static issue counts ignore change frequency and miss cross-module architectural coupling.
+- **Behavioral hotspot analysis (Adam Tornhill, *Your Code as a Crime Scene*, 2nd ed. 2024)**: Prioritize payback by **Complexity × Git Change Frequency (Churn) × Defect Concentration**. Complex code that never changes carries minimal interest; complex code edited every sprint with frequent incidents delivers the highest refactoring ROI.
+
+### Practical Implementation (Unexecuted Git Churn Hotspot Query)
+
+```bash
+# Unexecuted example — rank most-frequently edited source files over the last 180 days
+git log --since="180 days ago" --name-only --pretty=format: -- src/   | grep -v '^$' | sort | uniq -c | sort -rn | head -n 20
+```
+
+### Multi-Agent Guidance and Validation Checklist
+
+- **Multi-agent guidance**: Instruct agents diagnosing debt to intersect Git churn with complexity and incident logs rather than proposing unrequested rewrites of stable, low-churn legacy files.
+- **Validation checklist**:
+  - [ ] Debt backlog is ranked by active churn + defect risk, not raw linter warning count.
+  - [ ] Every deliberate shortcut is tracked with an explicit payback condition.
+  - [ ] Stable low-churn files remain untouched unless blocking a security or dependency upgrade.
+

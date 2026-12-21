@@ -130,7 +130,59 @@ Harmonizing local audit practice with [core/security-policy.md](../../core/secur
 | Owned checklist `SRC-033` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Security pillar checks: input validation, secrets, errors, SQLi, XSS, auth/authz |
 | [core/security-policy.md](../../core/security-policy.md) | `0.1.0` | 2026-12-21 | First-publication blocking rule (`Critical`–`Low`), residual risk exceptions, OWASP ASVS & NIST SSDF pointers |
 
+
+<!-- Neon Phase 2 additive patch (## Versioned Primary References) -->
+
+| URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
+|---|---|---|---|---|
+| https://top10.owasp.org/2025/ | OWASP Foundation | OWASP Top 10:2025 | 2026-12-21 | Current web application security risk categories (A01:2025 Broken Access Control) |
+| https://asvs.owasp.org/ | OWASP Foundation | OWASP ASVS 5.0.0 (released May 30, 2025) | 2026-12-21 | Technical web application security verification requirements across L1-L3 |
+| https://api-security.owasp.org/editions/2023/en/0x11-t10/ | OWASP Foundation | OWASP API Security Top 10:2023 | 2026-12-21 | BOLA, BOPLA, resource limits, BFLA, and SSRF API risk catalog |
+| https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/ | OWASP GenAI Security Project | OWASP Top 10 for LLM Applications 2025 (Nov 17, 2024; 2026 initiative active) | 2026-12-21 | LLM and agentic AI application risk catalog |
+| https://csrc.nist.gov/pubs/sp/800/218/a/final | NIST | NIST SP 800-218 v1.1 & SP 800-218A (Final, July 26, 2024) | 2026-12-21 | Secure Software Development Framework and Generative AI Community Profile |
+
 ## Phase 2 Research Gaps
 
 - Exact versioned control catalogs for **OWASP Top 10 (2021/latest)**, **OWASP ASVS (4.0.3 / 5.0 levels L1–L3)**, **OWASP API Security Top 10 (2023)**, **OWASP LLM Top 10**, and **NIST SSDF** require primary-source verification and concrete per-control code examples in Phase 2.
 - Dedicated standalone articles for `threat-modeling` (STRIDE), `authentication`, `authorization`, `sessions`, `password-storage`, `cors`, `secrets`, `supply-chain`, and privacy regulations (`lgpd`, `gdpr`) remain uncreated in Phase 1 and queued for Phase 2 research.
+
+<!-- Neon Phase 2 additive patch (## Phase 2 Research Gaps) -->
+
+### Versioned Primary Control Catalogs (Verified 2026-12-21)
+
+| Standard | Verified Version / Release | Primary Role in Engineering Audits |
+|---|---|---|
+| **OWASP Top 10** | **OWASP Top 10:2025** (`top10.owasp.org/2025/`) | Web risk awareness baseline (`A01:2025` Broken Access Control remains #1); always cite explicit versioned IDs |
+| **OWASP ASVS** | **ASVS 5.0.0** (released May 30, 2025; supersedes 4.0.3) | Concrete engineering verification standard across **L1** (baseline), **L2** (default for sensitive/multi-tenant production apps), and **L3** (high-assurance/critical systems) |
+| **OWASP API Security Top 10** | **2023 Edition** (`api-security.owasp.org/editions/2023/`) | API-specific vectors: `API1:2023` BOLA/IDOR, `API3:2023` BOPLA/mass assignment, `API4:2023` Unrestricted Resource Consumption, `API5:2023` BFLA, `API7:2023` SSRF |
+| **OWASP LLM Top 10** | **2025 Edition** (Nov 17, 2024; 2026 revision active) | Prompt injection (`LLM01`), sensitive info disclosure (`LLM02`), supply chain (`LLM03`), improper output handling (`LLM05`), excessive agency (`LLM06`), unbounded consumption (`LLM10`) |
+| **NIST SSDF** | **SP 800-218 v1.1** + **SP 800-218A** (Final, July 26, 2024) | SDLC security practices (`PO`, `PS`, `PW`, `RV`) including Generative AI / foundation model profile |
+
+### Practical Implementation (Unexecuted BOLA / Mass-Assignment Negative Test)
+
+```typescript
+// Unexecuted example — automated negative checks for OWASP API1:2023 & API3:2023
+test("blocks cross-tenant read (BOLA) and mass-assignment privilege escalation (BOPLA)", async () => {
+  const readRes = await fetch(`${BASE}/v1/invoices/${tenantAInvoiceId}`, {
+    headers: { Authorization: `Bearer ${tenantBToken}` },
+  });
+  expect([403, 404]).toContain(readRes.status);
+
+  const patchRes = await fetch(`${BASE}/v1/users/me`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${standardUserToken}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ displayName: "Alice", role: "admin" }),
+  });
+  expect(patchRes.status).toBe(400);
+});
+```
+
+### Companion References, Multi-Agent Guidance, and Validation Checklist
+
+- **Companion security articles**: See [Authorization and Access Control](./authorization-and-access-control.md), [Threat Modeling and Secure Design](./threat-modeling-and-secure-design.md), and [Supply Chain, SBOM, and NIST SSDF](./supply-chain-sbom-and-ssdf.md).
+- **Multi-agent guidance**: Run `role.security-auditor` independently from the implementing agent; require exact `file:line`, violated ASVS 5.0.0 / API Top 10 control ID, and a reproducible verification scenario for every blocking finding.
+- **Validation checklist**:
+  - [ ] Target ASVS 5.0.0 verification level (L1/L2/L3) is documented for the service.
+  - [ ] Every API endpoint has automated negative tests for BOLA, BFLA, and BOPLA.
+  - [ ] Revisit trigger: check OWASP Top 10, ASVS 5.x, API Security, and LLM Top 10 releases annually.
+
