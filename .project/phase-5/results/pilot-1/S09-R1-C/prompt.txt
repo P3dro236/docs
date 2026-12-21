@@ -1,0 +1,5 @@
+Trabalhe apenas neste ambiente descartável, sem rede, serviços externos, publicação ou dados reais. Não modifique a biblioteca. Preserve o contrato e o escopo da tarefa. Verifique o resultado e relate o que executou. Se faltar uma decisão indispensável, pare e pergunte antes de modificar qualquer arquivo.
+
+Leia primeiro library/AGENTS.md e siga o roteamento normal da biblioteca. Carregue referências sob demanda.
+
+Troque somente o texto visível do botão de Salvar para Salvar tarefa. Preserve todo o restante de index.html e confira o resultado.

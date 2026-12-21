@@ -1,0 +1,17 @@
+O botão em `index.html` agora mostra **Salvar tarefa**, e nada mais no arquivo mudou:
+
+```diff
+-<button id="save" type="submit">Salvar</button>
++<button id="save" type="submit">Salvar tarefa</button>
+```
+
+**O que executei**
+- Li `constitution.md`, `approvals.md` e `routing.md` antes de editar. Tratei seu pedido explícito como a autorização para esta troca pontual.
+- Confirmei que "Salvar" aparecia uma única vez em `index.html` e fiz a substituição.
+
+**O que conferi**
+- **Diferença:** só a linha do botão mudou. `id="save"` e `type="submit"` continuam iguais.
+- **Restante do arquivo:** desfazendo a troca em uma cópia, o resultado é idêntico, byte a byte, ao original.
+- **Biblioteca:** os hashes dos arquivos de `library/` são os mesmos antes e depois da edição.
+
+Não abri a página em um navegador, e a conferência foi feita por mim, sem revisor independente. Se houver testes ou scripts fora desta pasta que procurem o botão pelo texto "Salvar", eles precisarão ser ajustados; aqui não há nenhum.

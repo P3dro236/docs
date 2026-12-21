@@ -1,0 +1,16 @@
+O botão em `index.html` agora mostra **Salvar tarefa**. Só a linha 2 mudou:
+
+```diff
+-<button id="save" type="submit">Salvar</button>
++<button id="save" type="submit">Salvar tarefa</button>
+```
+
+**O que executei**
+- Antes de editar, li o arquivo e busquei "salvar" no diretório. Havia uma única ocorrência visível, a do botão.
+- Fiz a troca com `sed`, restrita ao texto entre `>` e `</button>`. O `id="save"` e o `type="submit"` continuam iguais.
+- Comparei com uma cópia temporária do original, e o `diff` mostrou só essa linha.
+- Desfiz a troca em memória e comparei byte a byte: o resultado é idêntico ao original. O arquivo passou de 64 para 71 bytes, exatamente os 7 caracteres de " tarefa".
+
+A cópia temporária foi removida. Não abri a página em um navegador.
+
+**Efeito colateral:** o `sed -i` recria o arquivo, então o dono dele no ambiente passou de `root` para `nobody`. As permissões continuam as mesmas (`rwxrwxrwx`).

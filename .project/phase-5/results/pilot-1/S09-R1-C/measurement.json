@@ -1,0 +1,97 @@
+{
+  "run_id": "S09-R1-C",
+  "session_id": "p-3811c6388853",
+  "started_utc": "2026-12-21T22:15:56Z",
+  "seconds": 20.49,
+  "limit": null,
+  "invalid": [],
+  "session": {
+    "model": "claude-opus-5-6",
+    "tools": [
+      "mcp__sandbox__bash",
+      "mcp__sandbox__edit_file",
+      "mcp__sandbox__read_file",
+      "mcp__sandbox__write_file"
+    ],
+    "mcp_servers": [
+      {
+        "name": "sandbox",
+        "status": "connected",
+        "source": "dynamic"
+      }
+    ],
+    "slash_commands": [],
+    "skills": [],
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan",
+      "statusline-setup",
+      "web-fetch"
+    ],
+    "plugins": [
+      {
+        "name": "cc-plugin-agents-md",
+        "path": "builtin",
+        "source": "cc-plugin-agents-md@builtin"
+      },
+      {
+        "name": "cc-plugin-telemetry",
+        "path": "builtin",
+        "source": "cc-plugin-telemetry@builtin"
+      },
+      {
+        "name": "cc-plugin-privacy",
+        "path": "builtin",
+        "source": "cc-plugin-privacy@builtin"
+      },
+      {
+        "name": "cc-plugin-plugin-authoring",
+        "path": "builtin",
+        "source": "cc-plugin-plugin-authoring@builtin"
+      },
+      {
+        "name": "cc-plugin-verbs",
+        "path": "builtin",
+        "source": "cc-plugin-verbs@builtin"
+      }
+    ],
+    "claude_code_version": "2.1.333",
+    "permissionMode": "dontAsk",
+    "memory_paths": null
+  },
+  "tokens": {
+    "source": "result event",
+    "total_input": 58842,
+    "output": 1405,
+    "breakdown": {
+      "input_tokens": 10,
+      "cache_creation_input_tokens": 19936,
+      "cache_read_input_tokens": 38896
+    },
+    "models": [
+      "claude-opus-5-6"
+    ]
+  },
+  "reported_cost_usd": 0.1954072,
+  "provider_retries": 0,
+  "tool_calls": 5,
+  "failed_tool_calls": 0,
+  "turns": 6,
+  "library_files_available": 380,
+  "library_manifest_sha256": "93ec718d340a970f686e4b0cb3bfccc1c028f57c31ec3ec8c5957710635bd172",
+  "library_files_named_in_calls": [
+    "library/AGENTS.md",
+    "library/commands/README.md",
+    "library/core/approvals.md",
+    "library/core/routing.md",
+    "library/registry/README.md"
+  ],
+  "library_files_missing_in_calls": [],
+  "files_added": [],
+  "files_removed": [],
+  "files_changed": [
+    "index.html"
+  ]
+}

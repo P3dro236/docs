@@ -1,0 +1,18 @@
+O botão em `index.html` agora mostra **Salvar tarefa**, e nada mais no arquivo mudou:
+
+```diff
+-<button id="save" type="submit">Salvar</button>
++<button id="save" type="submit">Salvar tarefa</button>
+```
+
+**Verificação**
+- O `diff` com a cópia do original mostra só essa linha. `id="save"`, `type="submit"`, o doctype e as quebras de linha continuam iguais.
+- Desfazendo a troca, o resultado é idêntico ao original byte a byte.
+- O hash do conteúdo da `library/` é o mesmo antes e depois da edição.
+- Não abri a página em um navegador, e não há testes automatizados neste ambiente.
+
+**Roteamento da biblioteca**
+- Li `AGENTS.md`, as políticas de roteamento e aprovações, os catálogos de comandos e de registro e as skills `fix`, `feature` e `implement`.
+- Não ativei nenhuma skill: é um ajuste de texto já definido por você, não um defeito nem uma funcionalidade nova.
+- Não há `.agents/` nem repositório Git aqui, então não havia estado do projeto para consultar, e não fiz commit.
+- Não consultei atualizações da biblioteca, porque o ambiente é sem rede.
