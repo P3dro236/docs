@@ -84,7 +84,7 @@ export async function listOrdersWithItems(db: DbClient, tenantId: string, limit 
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
-- **Anti-patterns & recurring mistakes**: Running `await db.find(...)` inside a `for`/`map` loop; joining three 1:N tables simultaneously causing $A 	imes B 	imes C$ duplicate rows; passing unbounded `IN (...)` arrays with 50,000 IDs (chunk batches to <= 1,000–5,000 or use `ANY($1)` / temp tables); interpolating user input into raw SQL fragments inside ORM `.raw()` escapes.
+- **Anti-patterns & recurring mistakes**: Running `await db.find(...)` inside a `for`/`map` loop; joining three 1:N tables simultaneously causing $A \times B \times C$ duplicate rows; passing unbounded `IN (...)` arrays with 50,000 IDs (chunk batches to <= 1,000–5,000 or use `ANY($1)` / temp tables); interpolating user input into raw SQL fragments inside ORM `.raw()` escapes.
 - **Multi-agent guidance**: Instruct agents to never call repository/DB methods inside loops, always inspect generated SQL in tests, and map DB records to explicit output DTOs.
 - **Compatible approaches**: Pair with [Indexing Strategies](./indexing.md) and [CORS, Input, Output, and Uploads](../security/web-input-output-and-cors.md).
 

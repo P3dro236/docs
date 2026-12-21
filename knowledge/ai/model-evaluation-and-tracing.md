@@ -49,13 +49,18 @@ Instrument every AI workflow using vendor-neutral **OpenTelemetry Semantic Conve
 ```python
 # Unexecuted example — deterministic eval scorer paired with OTel GenAI span tagging
 def score_rag_case(case: dict, actual: dict, latency_ms: float) -> dict:
-    valid_citations = set(actual.get("citations", [])).issubset(set(case["retrieved_doc_ids"]))
+    citations = actual.get("citations", [])
+    valid_citations = set(citations).issubset(set(case["retrieved_doc_ids"]))
     abstained = actual.get("answer_status") == "insufficient_evidence"
     expected_abstain = case["expect_abstention"]
-    passed = valid_citations and (abstained == expected_abstain) and (latency_ms <= case["max_ms"])
+    has_answer = bool(str(actual.get("answer", "")).strip())
+    has_citation = len(citations) > 0
+    content_ok = expected_abstain or (has_answer and has_citation)
+    passed = content_ok and valid_citations and (abstained == expected_abstain) and (latency_ms <= case["max_ms"])
     return {
         "case_id": case["id"],
         "passed": passed,
+        "content_ok": content_ok,
         "valid_citations": valid_citations,
         "abstention_ok": abstained == expected_abstain,
         "latency_ms": round(latency_ms, 1),
@@ -83,6 +88,8 @@ def score_rag_case(case: dict, actual: dict, latency_ms: float) -> dict:
   - [ ] Deterministic assertions run before any LLM judge; LLM judges are calibrated against human labels.
   - [ ] Traces follow OpenTelemetry GenAI conventions (`invoke_agent` / `chat` / `execute_tool`) with `prompt_version` tagging.
   - [ ] Raw prompt/completion content capture is off by default or strictly PII-redacted with bounded retention.
+
+> **Verification note (Stage 3C):** Evaluation harnesses must explicitly assert a **non-empty response** and **at least one valid citation** whenever `expect_abstention` is `False`; otherwise empty `{}` outputs satisfy vacuous subset checks and silently pass.
 
 ## Versioned Primary References
 

@@ -33,7 +33,7 @@ Proves *who* a caller is across web, mobile, and API trust boundaries without ex
 
 ### Authentication Architecture and NIST SP 800-63B-4
 Follow **NIST SP 800-63B-4** (Final, July 31, 2025) and **OWASP ASVS 5.0.0** (May 30, 2025):
-- **Password length & hygiene**: Require minimum 8 characters when paired with MFA (minimum 15 characters for single-factor passwords where feasible), accept passphrases up to at least 64 characters and all printable Unicode (normalize consistently with NFKC/NFC), drop arbitrary complexity rules and periodic forced rotation, and reject passwords matching breached-credential lists.
+- **Password length & hygiene**: Require minimum 8 characters when paired with MFA (minimum 15 characters **mandatory** for single-factor password-only authentication under NIST SP 800-63B-4), accept passphrases up to at least 64 characters and all printable Unicode (normalize consistently with NFKC/NFC), drop arbitrary complexity rules and periodic forced rotation, and reject passwords matching breached-credential lists.
 - **Anti-enumeration**: Return uniform generic errors and consistent response timing across login, registration, and password-reset endpoints so attackers cannot harvest valid accounts.
 
 ### Password Storage and Memory-Hard Hashing
@@ -113,6 +113,8 @@ export async function verifyAndMaybeRehash(
   - [ ] Password policy aligns with NIST SP 800-63B-4 (min 8 w/ MFA or 15 single-factor, >= 64 max, breached-list check, no forced rotation).
   - [ ] Federated accounts keyed by `(issuer, sub)` with verified-email linking guard.
   - [ ] Login, OTP, and recovery endpoints enforce rate limits and anti-enumeration.
+
+> **Verification note (Stage 3C — NIST SP 800-63B-4):** Under NIST SP 800-63B-4, single-factor (password-only) authentication **SHALL** require at least **15 characters** (shorter >= 8 char passwords are permitted only when paired with MFA). Email links/codes are **not** NIST-compliant out-of-band (OOB) authenticators; distinguish account recovery flows from authenticator verification.
 
 ## Versioned Primary References
 

@@ -56,7 +56,7 @@ permissions:
 steps:
   - name: Generate CycloneDX SBOM
     run: syft dir:. -o cyclonedx-json=sbom.cdx.json
-  - name: Gate on reachable high/critical fixed CVEs
+  - name: Gate on high/critical CVEs with known upstream fixes (does NOT measure reachability; hides unfixed/unknown-state CVEs)
     run: grype sbom:sbom.cdx.json --fail-on high --only-fixed
 ```
 

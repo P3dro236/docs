@@ -141,6 +141,8 @@ export async function isInvoiceOverdue(
   3. Introduce narrow, consumer-defined ports (ISP) only at external I/O boundaries.
   4. Replace deep inheritance with composed helper collaborators as classes evolve.
 
+> **Verification note (Stage 3C):** Instability metric $I = C_e / (C_a + C_e)$ is undefined (division by zero) for isolated packages where $C_a + C_e = 0$; handle that case explicitly in static-analysis tooling.
+
 ## Versioned Primary References
 
 | Reference | Version / Edition | Date Checked | Notes |

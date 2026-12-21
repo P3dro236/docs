@@ -77,17 +77,11 @@ export function handleInvoiceStream(req: HttpReq, res: HttpRes, bus: EventBus, t
   });
   const lastEventId = req.headers["last-event-id"];
   const send = (id: string, event: string, data: unknown) => {
-    res.write(`id: ${id}
-event: ${event}
-data: ${JSON.stringify(data)}
-
-`);
+    res.write(`id: ${id}\nevent: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
   };
   if (typeof lastEventId === "string") bus.replaySince(tenantId, lastEventId, send);
   const unsubscribe = bus.subscribe(tenantId, send);
-  const heartbeat = setInterval(() => res.write(": keepalive
-
-"), 20_000);
+  const heartbeat = setInterval(() => res.write(": keepalive\n\n"), 20_000);
   req.on("close", () => {
     clearInterval(heartbeat);
     unsubscribe();

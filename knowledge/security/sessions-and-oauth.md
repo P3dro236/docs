@@ -35,7 +35,7 @@ Maintains authenticated caller state safely across browsers, native clients, and
 
 ### OAuth 2.0 and OIDC Flows per RFC 9700 (BCP 240)
 Per **RFC 9700** (January 2025, OAuth 2.0 Security Best Current Practice):
-- **Mandatory PKCE (`S256`)**: Use Authorization Code Flow + PKCE (`S256`) for *all* clients (public and confidential) to prevent authorization-code interception and injection.
+- **Mandatory PKCE (`S256`)**: Use Authorization Code Flow + PKCE (`S256`) for *all* clients as defense-in-depth policy (note: **RFC 9700 §2.1.1** specifies PKCE as **MUST** for public clients and **RECOMMENDED** for confidential clients) to prevent authorization-code interception and injection.
 - **Deprecated grants**: Never implement **Implicit Grant** (`response_type=token`) or **Resource Owner Password Credentials (ROPC)** grant.
 - **Exact redirect URI validation**: Perform exact string comparison against pre-registered redirect URIs (no wildcards or open redirectors).
 - **Mix-up defense & refresh token hygiene**: Clients using multiple authorization servers must prevent mix-up attacks (via `iss` parameter / RFC 9207). For public clients, rotate refresh tokens on every use and revoke the entire token family immediately on reuse detection; prefer a **Backend-for-Frontend (BFF)** so browsers hold only `HttpOnly` session cookies while OAuth tokens stay server-side.

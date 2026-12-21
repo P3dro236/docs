@@ -124,6 +124,8 @@ Agents may autonomously inspect, inventory, diagnose, plan, and add non-destruct
 - **Simpler default**: For small, well-tested modules (single file with existing high-confidence unit tests), apply focused local cleanup (rename, guard clauses, extract function) followed by standard test execution and independent code review without creating multi-document refactoring artifacts.
 - **Migration path**: Escalate from local cleanup to the full 8-phase protocol whenever test coverage is weak, multiple modules share contracts, or user-visible flows and persisted data could regress silently.
 
+> **Verification note (Stage 3C):** Automated codemods that reorder function arguments can alter observable behavior if argument expressions have side effects; verify purity or preserve evaluation order via temporaries before applying.
+
 ## Versioned Primary References
 
 | Reference | Version / Edition | Date Checked | Notes |

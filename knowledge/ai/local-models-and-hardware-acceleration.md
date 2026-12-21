@@ -44,7 +44,7 @@ Executes ubiquitously without GPU driver dependencies via AVX-512/AMX (x86), ARM
 ### GPU Inference, VRAM Budgeting, and High-Throughput Serving (vLLM)
 Discrete GPUs provide 5x–30x higher memory bandwidth (300–3,000+ GB/s) and tensor-core prefill acceleration:
 - **VRAM budgeting invariant**: Size GPU memory explicitly *before* deployment:
-  $$	ext{VRAM}_{	ext{GB}} pprox rac{	ext{Params} 	imes 	ext{Bits/Weight}}{8 	imes 1024^3} + 	ext{KV\_Cache}(	ext{ctx\_len}, 	ext{batch}, 	ext{GQA}) + 	ext{Runtime\_Buffer (1.2–2.0 GB)}$$
+  $$\text{VRAM}_{\text{GB}} pprox rac{\text{Params} \times \text{Bits/Weight}}{8 \times 1024^3} + \text{KV\_Cache}(\text{ctx\_len}, \text{batch}, \text{GQA}) + \text{Runtime\_Buffer (1.2–2.0 GB)}$$
   Example: An 8B dense model at 4-bit (~4.5–5.0 GB weights) fits cleanly inside an **8 GB VRAM** GPU (e.g., RTX 3060 Ti) at moderate context (4k–8k tokens, single stream); spilling layers over PCIe into system RAM collapses decode throughput abruptly!
 - **Multi-user server serving**: Use **vLLM** (`v0.35.0`, Dec 8, 2026; PyTorch Foundation; CUDA 13.x / ROCm 10.1 / CPU / Ascend) or SGLang with **PagedAttention** (eliminates KV-cache fragmentation), **continuous batching**, and prefix caching to serve dozens of concurrent users cleanly on one GPU pool.
 

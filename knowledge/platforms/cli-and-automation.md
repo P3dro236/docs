@@ -67,8 +67,7 @@ func main() {
 		return
 	}
 	fmt.Fprintln(os.Stderr, "Validation finished.")
-	fmt.Printf("OK (%d items checked)
-", result["checked"])
+	fmt.Printf("OK (%d items checked)\n", result["checked"])
 }
 ```
 

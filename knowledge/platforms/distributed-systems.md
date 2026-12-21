@@ -89,6 +89,8 @@ WHERE resource_id = $1 AND fencing_token < $3;
   - [ ] Local timeouts use monotonic clocks; cross-node ordering uses logical/HLC clocks or monotonic fencing tokens.
   - [ ] Safety invariants are verified under simulated network partitions, packet duplication, clock skew, and process pauses.
 
+> **Verification note (Stage 3C):** A conditional `UPDATE ... WHERE resource_id = $1 AND fencing_token < $3` returning `0` rows is ambiguous: it occurs both for a **stale fencing token** and when `resource_id` **does not yet exist**. Handle initial creation explicitly (e.g., `INSERT ... ON CONFLICT` or `SELECT`-then-`UPDATE` inside a transaction).
+
 ## Versioned Primary References
 
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
