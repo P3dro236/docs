@@ -73,6 +73,7 @@ def _audit_coverage_csv(
     coverage_path: Path,
     indexed_ids: dict[str, str],
     findings: list[AuditFinding],
+    strict_release: bool = False,
 ) -> dict[str, int]:
     """Check coverage CSV rows against files and indexed IDs in root."""
     stats = {"total_rows": 0, "covered_files_found": 0, "missing_files": 0, "unassessed": 0}
@@ -106,6 +107,17 @@ def _audit_coverage_csv(
                     )
                 )
 
+            if strict_release and status == "partial":
+                findings.append(
+                    AuditFinding(
+                        category="release",
+                        rule="audit.coverage_partial",
+                        location=f"{coverage_path.name}:row {row_num}",
+                        evidence=f"id={cid}, status='{status}', gap='{(row.get('gap') or '').strip()}'",
+                        message=f"Coverage row '{cid}' is still partial.",
+                    )
+                )
+
             if not file_exists and not id_indexed:
                 stats["missing_files"] += 1
                 findings.append(
@@ -126,6 +138,7 @@ def run_audit(
     *,
     root: Path,
     coverage_csv: Path | None = None,
+    strict_release: bool = False,
 ) -> tuple[int, dict[str, Any]]:
     """Run library audit and return (exit_code, payload)."""
     if coverage_csv is not None and not coverage_csv.is_file():
@@ -174,6 +187,17 @@ def run_audit(
             else:
                 indexed_ids[cid] = rel_posix
                 status_by_id[cid] = status
+
+        if strict_release and status == "partial":
+            findings.append(
+                AuditFinding(
+                    category="release",
+                    rule="audit.partial_status",
+                    location=f"{rel_posix}:{fm.field_lines.get('status', 1)}",
+                    evidence=f"status: {status}",
+                    message="File still has status 'partial'; a release needs it completed or accepted.",
+                )
+            )
 
         if status == "draft" and not rel_posix.startswith("templates/"):
             findings.append(
@@ -244,7 +268,7 @@ def run_audit(
 
     coverage_stats: dict[str, int] | None = None
     if coverage_csv is not None:
-        coverage_stats = _audit_coverage_csv(root, coverage_csv, indexed_ids, findings)
+        coverage_stats = _audit_coverage_csv(root, coverage_csv, indexed_ids, findings, strict_release)
 
     exit_code = EXIT_OK if not findings else EXIT_FAIL
     payload: dict[str, Any] = {
@@ -274,6 +298,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Optional path to a COVERAGE.csv file to audit against the library.",
     )
     parser.add_argument(
+        "--strict-release",
+        action="store_true",
+        help="Also fail on status 'partial' in files and coverage rows.",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Emit machine-readable JSON summary.",
@@ -287,7 +316,7 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_BLOCKED
 
     cov_path = Path(args.coverage).resolve(strict=False) if args.coverage else None
-    code, payload = run_audit(root=root, coverage_csv=cov_path)
+    code, payload = run_audit(root=root, coverage_csv=cov_path, strict_release=args.strict_release)
 
     if code == EXIT_BLOCKED:
         lines = [f"BLOCKED: {payload.get('error')}"]

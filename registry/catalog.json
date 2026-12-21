@@ -3,6 +3,8 @@
   "entries": [
     {
       "aliases": [],
+      "content_sha256": "0cf465b8b2f1b78160c5df4b8ce214f4817eef6a0a32e714f7da292963eb18be",
+      "covers": [],
       "depends_on": [
         "area.adapters"
       ],
@@ -24,6 +26,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "79a52ef4ca42e7fc02a51516658ce6cee5c82f39bc52b3e9a9d9b15e16dee424",
+      "covers": [],
       "depends_on": [
         "area.adapters"
       ],
@@ -45,6 +49,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "ef74827d5981d13dea6ac2709b3499e116959c3664459394f30d83670108b522",
+      "covers": [],
       "depends_on": [
         "area.adapters"
       ],
@@ -66,6 +72,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "9dc8e306ee517aa9751877a294d492c2ef955279be1cbe6ae5d5c4dec899367e",
+      "covers": [],
       "depends_on": [
         "area.adapters"
       ],
@@ -87,6 +95,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "a77f0d5cc42f0829901442939545dde757449fc9e89e8a1c7edaaa07d94a5975",
+      "covers": [],
       "depends_on": [
         "area.adapters"
       ],
@@ -108,6 +118,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "8ba579b8068f803f8309ab6e0013c8c674efecd11c9924e50c35190559cc6497",
+      "covers": [],
       "depends_on": [
         "area.adapters"
       ],
@@ -129,6 +141,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "fbed868cad7641e6aa166efed7c589874932f6cb85ff494365260d8c5c56d4f2",
+      "covers": [],
       "depends_on": [
         "area.adapters"
       ],
@@ -150,6 +164,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "1e4222ad4e9c94b25f3a7db374d1f213dfba4e8ece8625c5b844008af3ef83d8",
+      "covers": [],
       "depends_on": [
         "area.adapters"
       ],
@@ -171,6 +187,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "ec0e44330e9f68e0f3a3e9ea34d2240d1bd927742f7a2d3ccc818741a4b17b24",
+      "covers": [],
       "depends_on": [],
       "id": "area.adapters",
       "kind": "area",
@@ -199,6 +217,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "eca6ed2384b0cde96b68fdc85a1b8fed8d0f442843f909ecedc9fda3f44ef36f",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -249,6 +269,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "9c5771c4ce953418281cae57a29c6aae0e0d9b584487f18100523b6f9a2adb7a",
+      "covers": [],
       "depends_on": [
         "area.agents",
         "area.core"
@@ -321,6 +343,8 @@
         "core",
         "core-policies"
       ],
+      "content_sha256": "f3ff3ffafc3cc4b29be88353ace7dfb9bc850708442518f91a3133454df75abc",
+      "covers": [],
       "depends_on": [],
       "id": "area.core",
       "kind": "area",
@@ -370,6 +394,8 @@
         "integrations",
         "optional-tools"
       ],
+      "content_sha256": "2986aac4e2a175e7f646ad0159aaa33bd4d52af79a31b27bf880b0d940afa3e6",
+      "covers": [],
       "depends_on": [],
       "id": "area.integrations",
       "kind": "area",
@@ -406,6 +432,8 @@
         "knowledge-base",
         "reference-library"
       ],
+      "content_sha256": "4780d0fff9f97b135bf8e08ac926d11b790427b1b62326eba74208be44daabe0",
+      "covers": [],
       "depends_on": [
         "core.context-engineering",
         "template.knowledge"
@@ -614,6 +642,8 @@
         "library-maintenance",
         "maintenance"
       ],
+      "content_sha256": "532cc097e1df350a653ba94242765697bf1954880584d771feb072dffe074622",
+      "covers": [],
       "depends_on": [],
       "id": "area.maintenance",
       "kind": "area",
@@ -647,6 +677,8 @@
         "harness-prompts",
         "prompts"
       ],
+      "content_sha256": "8b65bf62f77af3225aebbcaa49c97a38477c39b965a8d0c533d3d216f577ac48",
+      "covers": [],
       "depends_on": [],
       "id": "area.prompts",
       "kind": "area",
@@ -680,6 +712,8 @@
         "control-registry",
         "registry"
       ],
+      "content_sha256": "8eb2f3fed67fcb713172b72e0b7b2c762f8ced103a0b60690aa65770426859e6",
+      "covers": [],
       "depends_on": [],
       "id": "area.registry",
       "kind": "area",
@@ -722,6 +756,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "70751006a20b1aef6e6d2066b3c4cc1c36ad7ae712a99a888959bf9e90f42b2f",
+      "covers": [],
       "depends_on": [],
       "id": "area.scripts",
       "kind": "area",
@@ -743,6 +779,8 @@
         "skill-catalog",
         "skills-area"
       ],
+      "content_sha256": "f5ba28c390992492da20ba64592546bb08e26b03c20baf16c85dc080e5a467df",
+      "covers": [],
       "depends_on": [
         "area.agents",
         "area.core"
@@ -834,6 +872,8 @@
         "project-templates",
         "templates"
       ],
+      "content_sha256": "5c079bac6343fff59970b4bdb5d8e7322cf4b9f922ddbd1b548f66b7dd7a03a4",
+      "covers": [],
       "depends_on": [],
       "id": "area.templates",
       "kind": "area",
@@ -886,6 +926,8 @@
         "third-party-vendor",
         "vendor-area"
       ],
+      "content_sha256": "d48921dd1c8b09a06223c9cd8b05d9ee1e4010c727758ae95a1e26d6797ae9cc",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "core.design-policy",
@@ -922,6 +964,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "cb6b8017b5f561be8516f2dee66b0c5422ccea711081fd70ac59e03de937fdfe",
+      "covers": [],
       "depends_on": [
         "area.agents",
         "area.commands",
@@ -977,6 +1021,8 @@
       "aliases": [
         "/architect"
       ],
+      "content_sha256": "e581c21a1b235bc5050ffe5e376004a807e7a370b3caedcefe2f1c78bc99bccd",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.architect"
@@ -1015,6 +1061,8 @@
       "aliases": [
         "/audit"
       ],
+      "content_sha256": "37c467caa98297e54cc017c466e0ccce96825a71e625f536faf51f9a8ee46728",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.qa"
@@ -1066,6 +1114,8 @@
       "aliases": [
         "/checkpoint"
       ],
+      "content_sha256": "dc69f5a1598a9f6a5c130cb3cbd34ee8da82779bf12dc35c558c51891126d96d",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.tech-lead"
@@ -1100,6 +1150,8 @@
       "aliases": [
         "/debug"
       ],
+      "content_sha256": "5be346277904cad880fdc73a50d3e4b10cfe05db03e6095d42d42ae1b3937f7a",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.qa"
@@ -1134,6 +1186,8 @@
       "aliases": [
         "/design"
       ],
+      "content_sha256": "f0e86d724ddba329ebd53e9bc5c52ec9964c290baa282e6c9218399fbbce8d5b",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.ux-designer"
@@ -1168,6 +1222,8 @@
       "aliases": [
         "/docs"
       ],
+      "content_sha256": "526717f6d7e220777a6ea96831e519723d04fd36e7b1ce96428532a040b7d739",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.maintainer"
@@ -1202,6 +1258,8 @@
       "aliases": [
         "/doctor"
       ],
+      "content_sha256": "0db76be854105c312d514c5dc89219ed2a6873dba5c0369d844bb6d5cb103ac5",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.maintainer"
@@ -1232,6 +1290,8 @@
       "aliases": [
         "/feature"
       ],
+      "content_sha256": "a192d150de602ff1da99d189a46a3a5167817f10fa0658d5b983001964c52ae7",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.product-manager"
@@ -1272,6 +1332,8 @@
       "aliases": [
         "/fix"
       ],
+      "content_sha256": "3e7bb260547bfccbbc3e2e72c7a77b3615182432bd641310ba1476f9c0129467",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.remediation"
@@ -1313,6 +1375,8 @@
       "aliases": [
         "/grill-me"
       ],
+      "content_sha256": "c02cda0bf9ea652c2005c0ddd59a8e7cd04a414ab5e7170a36e8867db824f885",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.product-manager"
@@ -1347,6 +1411,8 @@
       "aliases": [
         "/handoff"
       ],
+      "content_sha256": "7605bf4edcc5026781b26747449aae4cc6531b4ff52fc79787dcc6b970f92661",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.tech-lead"
@@ -1381,6 +1447,8 @@
       "aliases": [
         "/help"
       ],
+      "content_sha256": "97c608c8ea67420954bb5826e181b420e951594587dd42ee350abbad528d8e1a",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.maintainer"
@@ -1412,6 +1480,8 @@
       "aliases": [
         "/implement"
       ],
+      "content_sha256": "0a07555f246ddd71a8e294585c25593dbc6118158126291f3815972b40aa1644",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.tech-lead"
@@ -1460,6 +1530,8 @@
       "aliases": [
         "/improve"
       ],
+      "content_sha256": "a400f69a63e8c9d451bfc88411cb026b774e8f6774c5518a81d95380d2f7a113",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.maintainer"
@@ -1501,6 +1573,8 @@
         "/init-project",
         "/initi-project"
       ],
+      "content_sha256": "ca5761bb2cc5139f7a29d4a4218287de57b06396dd4a3bed9e3152b530803392",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.tech-lead"
@@ -1540,6 +1614,8 @@
       "aliases": [
         "/learn"
       ],
+      "content_sha256": "5509614f7d5132d91364bfa4747fe4cf946a74b078d3d964a6d193dda190dcd6",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.maintainer"
@@ -1571,6 +1647,8 @@
       "aliases": [
         "/plan"
       ],
+      "content_sha256": "d65b77738a280f0cea861ca2633b69334c4b793632e5b3cc29c25b80203640b1",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.tech-lead"
@@ -1609,6 +1687,8 @@
       "aliases": [
         "/polish"
       ],
+      "content_sha256": "c33ce02db2428cef0984c567d6c69abace689746424ede74f781759f61ddbfa9",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.visual-reviewer"
@@ -1646,6 +1726,8 @@
       "aliases": [
         "/prototype"
       ],
+      "content_sha256": "fb71615d356bd974ccfe3162c7f3c35c65536db7af104058bf6e30484f2f7d2b",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.ux-designer"
@@ -1680,6 +1762,8 @@
       "aliases": [
         "/refactor"
       ],
+      "content_sha256": "90c3de1f3c71fb249be424dab981d5c55d2b41f106eb32c41c461e58ef4ac345",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.architect"
@@ -1719,6 +1803,8 @@
       "aliases": [
         "/release"
       ],
+      "content_sha256": "feab8b46c24863221a86800d4de06fe107cfce54707bc6108ca0626db182fc5a",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.operations"
@@ -1758,6 +1844,8 @@
       "aliases": [
         "/resume"
       ],
+      "content_sha256": "3d09d19a85e0827256ca6b6a92d9223c045890d48a67ff7b3f9ca6aa54bcdc39",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.tech-lead"
@@ -1792,6 +1880,8 @@
       "aliases": [
         "/review"
       ],
+      "content_sha256": "4688e5d0a2a8062bb0ea9a14dd0e83526ae4afa529d849516ac785b3b1821574",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.code-reviewer"
@@ -1827,6 +1917,8 @@
       "aliases": [
         "/security"
       ],
+      "content_sha256": "661342720ca3d393ca48f7c76f7288242086509ce3022e2397521491f2584867",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.security-auditor"
@@ -1868,6 +1960,8 @@
       "aliases": [
         "/status"
       ],
+      "content_sha256": "799b372f5c31e54901c07b2a14ab8b2088d0151d4ba5efdf08580795c5550f47",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.tech-lead"
@@ -1899,6 +1993,8 @@
       "aliases": [
         "/test"
       ],
+      "content_sha256": "bd8987212ca8d2d8b4b9f6cbd69df0508552feda410fd020c7c62f8f9ed542eb",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.qa"
@@ -1940,6 +2036,8 @@
       "aliases": [
         "/unslop"
       ],
+      "content_sha256": "4370cbea71cc15774968813b54086f146893b034fcb35c4b029b94fb5efb8b71",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.visual-reviewer"
@@ -1980,6 +2078,8 @@
       "aliases": [
         "/update"
       ],
+      "content_sha256": "e789c3d3c6a97f2b7cac5735bd6ef0de8f6672219258f7c65699cc50e98e10d5",
+      "covers": [],
       "depends_on": [
         "area.core",
         "role.maintainer"
@@ -2012,6 +2112,8 @@
         "approvals-control",
         "gates-control"
       ],
+      "content_sha256": "8b8af5e530468ebc324aef923f9c1773e15105cae95ffada7581793b238cdc88",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution"
@@ -2053,6 +2155,8 @@
         "changelog-control",
         "migration-control"
       ],
+      "content_sha256": "6bfc25d576d5810460e5949461e37575865cd80a4901f7e20aaca59989858ea8",
+      "covers": [],
       "depends_on": [
         "maintenance.migration-and-deprecation",
         "maintenance.versioning"
@@ -2085,6 +2189,8 @@
       "aliases": [
         "routing-control"
       ],
+      "content_sha256": "21c2621d15b983931578fd2cc2609f4a83bb8e2a074ddee85a796277bf2454a8",
+      "covers": [],
       "depends_on": [
         "core.context-engineering",
         "core.memory-policy",
@@ -2123,6 +2229,8 @@
         "install-harness-control",
         "installer-control"
       ],
+      "content_sha256": "d34f8eceb47924eab037ad1476deb56abd54f7acce42b5aaecbb37a410a64b13",
+      "covers": [],
       "depends_on": [
         "core.memory-policy",
         "core.routing",
@@ -2159,6 +2267,8 @@
       "aliases": [
         "language-control"
       ],
+      "content_sha256": "510c623e2b7b67c09da0c6bcbe12cec8f22acbc4da7fd14d72163726dbd19a3c",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "core.language"
@@ -2197,6 +2307,8 @@
         "provenance-control",
         "vendor-control"
       ],
+      "content_sha256": "2d56c2bb183126f5cf2420a4987e68bfc7e6cbf0c22ae7b7b6440c8d217bb00b",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "maintenance.migration-and-deprecation"
@@ -2234,6 +2346,8 @@
         "unslop-control",
         "unslop-wrapper-control"
       ],
+      "content_sha256": "282693929fe46f8d93c105448c3a9f972a4a6cc8800615a444c8568b0ff41d6f",
+      "covers": [],
       "depends_on": [
         "control.provenance",
         "core.design-policy"
@@ -2269,6 +2383,8 @@
         "pinning-control",
         "versioning-control"
       ],
+      "content_sha256": "1547b0d820dc235ea4a6b308c31b88d828556ffd1e739bcc52371b8ff455375a",
+      "covers": [],
       "depends_on": [
         "maintenance.update-procedure",
         "maintenance.versioning"
@@ -2305,6 +2421,8 @@
         "approvals",
         "authorization"
       ],
+      "content_sha256": "b342635c670d5a5b2c1b9819cbc0eb9bb235ccb46c8de67cdc81e6fb4e4b37d2",
+      "covers": [],
       "depends_on": [
         "core.constitution"
       ],
@@ -2336,6 +2454,8 @@
         "operating-rules",
         "project-constitution"
       ],
+      "content_sha256": "2d242f64159d8aa7a6dcbc0699a9f459da3f8d0f1af873d0bb933792b43e6632",
+      "covers": [],
       "depends_on": [],
       "id": "core.constitution",
       "kind": "policy",
@@ -2370,6 +2490,8 @@
         "context-engineering",
         "retrieval-policy"
       ],
+      "content_sha256": "06f3247ab032dd1d9118daff326e4e41d004f5734df628b71d30d19902a34bea",
+      "covers": [],
       "depends_on": [
         "core.constitution"
       ],
@@ -2408,6 +2530,8 @@
         "ux-policy",
         "visual-review"
       ],
+      "content_sha256": "263e924816768c6512faf81dadc180260dac7dcedef4883277435492f3de75e6",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -2443,6 +2567,8 @@
         "commits",
         "git-policy"
       ],
+      "content_sha256": "d10df01b8e3a71b6642c42e1d4085e559d3245d3b92b84719ca950a8163ab8ad",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -2477,6 +2603,8 @@
         "grill-me",
         "interview-protocol"
       ],
+      "content_sha256": "792c3be10c4cacef152b2e79808a580f5ba296397fa99fc3b271747e572970f0",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -2514,6 +2642,8 @@
         "language",
         "localization-policy"
       ],
+      "content_sha256": "c850392c24a90601b1a62ce229f004fb91c9d29c315e8979e1ef71e71f671b1f",
+      "covers": [],
       "depends_on": [
         "core.constitution"
       ],
@@ -2548,6 +2678,8 @@
         "overrides",
         "session-continuity"
       ],
+      "content_sha256": "6ee63c67ef1ce5c1ab6f117035a4a97e70227ffa3eb54ac1de507d4b5a263005",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution"
@@ -2587,6 +2719,8 @@
         "orchestration-policy",
         "scheduler"
       ],
+      "content_sha256": "30eb3b7d5a079d482f06f5a4c3331c18b0715081316b494ff7212aa8a017429f",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -2627,6 +2761,8 @@
         "quality-policy",
         "testing-policy"
       ],
+      "content_sha256": "3e8379bc261111bd780acfd117207bdc4729f7bd972b7cea60609b5b1586ce57",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution"
@@ -2664,6 +2800,8 @@
         "intent-resolution",
         "routing"
       ],
+      "content_sha256": "7155a37ba00ee3f4ce5bacf4cfbafd9ec19bf040fec17c22c36e9d81fd7c5a68",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "core.context-engineering"
@@ -2703,6 +2841,8 @@
         "risk-exceptions",
         "security-policy"
       ],
+      "content_sha256": "57137909ca8ddf6ad2d5328586e9bf29306968706f3bea82a0558ce110a3d77b",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -2739,6 +2879,8 @@
         "continuous-integration",
         "deployment-guard"
       ],
+      "content_sha256": "b416fb12f9f8d8f69e890c156c7a55d63f5c6b93351b61c90f6f8541bc8b8274",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.git-policy",
@@ -2776,6 +2918,8 @@
         "github",
         "github-integration"
       ],
+      "content_sha256": "429d504b29224b4d2f5e12842f06a828a24d3d0e96437cd30c1b69b9261b654c",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.git-policy",
@@ -2812,6 +2956,8 @@
         "playwright",
         "sentry"
       ],
+      "content_sha256": "02e4089046ed852d440b9cb973f72e6ae2dacbd710189ddf4b08539e49d3fc4f",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -2848,6 +2994,8 @@
         "obsidian",
         "obsidian-integration"
       ],
+      "content_sha256": "546886074afd1cb8b7e49160984814577e4821b49d900c9e95d7463bd68ac730",
+      "covers": [],
       "depends_on": [
         "core.context-engineering",
         "core.memory-policy"
@@ -2883,6 +3031,11 @@
         "excessive-agency",
         "knowledge.ai.harnesses",
         "sandboxing"
+      ],
+      "content_sha256": "ab7ce3dc420bdd526c991efd6b08db2805724ce9070f568af0f26f5fffd27df3",
+      "covers": [
+        "knowledge.ai.agents",
+        "knowledge.ai.harnesses"
       ],
       "depends_on": [
         "core.approvals",
@@ -2930,6 +3083,12 @@
         "semantic-cache",
         "token-cost"
       ],
+      "content_sha256": "6c6fdd946e496cdac1a0cc3cf93e2bc501e2a08f33950a81133cb357cdb68fcd",
+      "covers": [
+        "knowledge.ai.caching",
+        "knowledge.ai.quotas",
+        "knowledge.ai.token-cost"
+      ],
       "depends_on": [
         "core.approvals",
         "knowledge.ai.prompting",
@@ -2968,6 +3127,11 @@
         "knowledge.ai.context--context-engineering",
         "knowledge.ai.memory",
         "semantic-memory"
+      ],
+      "content_sha256": "86b05d67b3b226518459f50785ff9640b9c92446511bec0013dd159616756daa",
+      "covers": [
+        "knowledge.ai.context",
+        "knowledge.ai.memory"
       ],
       "depends_on": [
         "core.context-engineering",
@@ -3011,6 +3175,12 @@
         "model-routing",
         "provider-adapters"
       ],
+      "content_sha256": "4348024bbc4f77414051bc128aef0b9197661036d379bccd99e0ca24d8046d92",
+      "covers": [
+        "knowledge.ai.fallback",
+        "knowledge.ai.provider-adapters",
+        "knowledge.ai.routing"
+      ],
       "depends_on": [
         "knowledge.ai.model-evaluation",
         "knowledge.ai.prompting"
@@ -3048,6 +3218,10 @@
         "model-adaptation",
         "qlora",
         "sft"
+      ],
+      "content_sha256": "ce2e05cd3e5e91c30b4689fcfc0242f1b0c81d4a5acc3417856946dfa5cd64ac",
+      "covers": [
+        "knowledge.ai.fine-tuning"
       ],
       "depends_on": [
         "knowledge.ai.model-evaluation",
@@ -3094,6 +3268,13 @@
         "safetensors",
         "vllm"
       ],
+      "content_sha256": "ff725482da86a9ed72218e59407c6143907ad54a831e1ced36ced21d28e308db",
+      "covers": [
+        "knowledge.ai.cpu",
+        "knowledge.ai.gpu",
+        "knowledge.ai.local-models",
+        "knowledge.ai.npu"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.ai.fallback"
@@ -3134,6 +3315,11 @@
         "model-evaluation",
         "otel-genai"
       ],
+      "content_sha256": "565da8b552a46638d0bb7dbba282c9eb8ccceb541383447bac6e1d22e4f3db72",
+      "covers": [
+        "knowledge.ai.model-evaluation",
+        "knowledge.ai.tracing"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.ai.prompting",
@@ -3169,6 +3355,10 @@
         "prompt-design",
         "prompt-engineering",
         "prompting"
+      ],
+      "content_sha256": "b80c530c34a0647420e0b16e843a86c6414ebb88f7f251da23739a0ad8a73209",
+      "covers": [
+        "knowledge.ai.prompting"
       ],
       "depends_on": [
         "core.constitution",
@@ -3210,6 +3400,11 @@
         "retrieval-augmented-generation",
         "rrf"
       ],
+      "content_sha256": "69b1d31d7e2e91fbce89e88efb723222a7faa240edaecf2ecc077418938b0abf",
+      "covers": [
+        "knowledge.ai.embeddings",
+        "knowledge.ai.rag"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.ai.prompting",
@@ -3249,6 +3444,11 @@
         "structured-output",
         "ttft"
       ],
+      "content_sha256": "87da559feb8b855aa0624e9d7bd94e02eea2137bff3143040be919b4425fe91a",
+      "covers": [
+        "knowledge.ai.streaming",
+        "knowledge.ai.structured-output"
+      ],
       "depends_on": [
         "knowledge.ai.prompting"
       ],
@@ -3285,6 +3485,11 @@
         "model-context-protocol",
         "tool-calling",
         "tool-poisoning"
+      ],
+      "content_sha256": "549e5a8588e42cb6c91fb8861bf54e92e8fad43cc94c3ab4a35aea2e5b8694eb",
+      "covers": [
+        "knowledge.ai.mcp",
+        "knowledge.ai.tools"
       ],
       "depends_on": [
         "core.security-policy",
@@ -3326,6 +3531,12 @@
         "transactional-outbox",
         "upcasting"
       ],
+      "content_sha256": "5d16c51e01c546137fe5533dcb2a33b90d457e439c3b7aefacb8def716acb748",
+      "covers": [
+        "knowledge.architecture.cqrs",
+        "knowledge.architecture.event-sourcing",
+        "knowledge.architecture.outbox"
+      ],
       "depends_on": [
         "knowledge.architecture.ddd",
         "knowledge.data.transactions"
@@ -3366,6 +3577,11 @@
         "knowledge.architecture.bounded-contexts",
         "ubiquitous-language"
       ],
+      "content_sha256": "f5f4043cbd96be397eeae715a8d6fba306fbbb147c5b262b744c7bfcb13ff4cc",
+      "covers": [
+        "knowledge.architecture.bounded-contexts",
+        "knowledge.architecture.ddd"
+      ],
       "depends_on": [
         "knowledge.architecture.layered"
       ],
@@ -3401,6 +3617,11 @@
         "knowledge.architecture.transaction-script",
         "transaction-script",
         "value-objects"
+      ],
+      "content_sha256": "5ac89d7e596c8037ee7a6ce458c62598aa964ef6959ab1616539053e8ccd3158",
+      "covers": [
+        "knowledge.architecture.domain-model",
+        "knowledge.architecture.transaction-script"
       ],
       "depends_on": [
         "knowledge.architecture.ddd",
@@ -3443,6 +3664,11 @@
         "orchestration",
         "saga"
       ],
+      "content_sha256": "bdacdbae5d5be0e783339ef867ba7e38357be58141b11aa52fd240033674f229",
+      "covers": [
+        "knowledge.architecture.event-driven",
+        "knowledge.architecture.saga"
+      ],
       "depends_on": [
         "knowledge.architecture.cqrs",
         "knowledge.data.concurrency"
@@ -3481,6 +3707,12 @@
         "knowledge.architecture.ports-and-adapters-alias",
         "onion-architecture",
         "ports-and-adapters"
+      ],
+      "content_sha256": "390e2a77da264985c072060d0f3788dd7d101c9b4e8a3a246c954816399f75f4",
+      "covers": [
+        "knowledge.architecture.hexagonal",
+        "knowledge.architecture.onion",
+        "knowledge.architecture.ports-and-adapters-alias"
       ],
       "depends_on": [
         "knowledge.architecture.layered",
@@ -3527,6 +3759,14 @@
         "monolith",
         "pragmatic-architecture"
       ],
+      "content_sha256": "b7a796f6a76cf62c590c0fc711fe0f9214fbbb80fab3d061d830cc155e05f1d1",
+      "covers": [
+        "knowledge.architecture.clean",
+        "knowledge.architecture.feature-based",
+        "knowledge.architecture.layered",
+        "knowledge.architecture.modular-monolith",
+        "knowledge.architecture.monolith"
+      ],
       "depends_on": [
         "core.approvals",
         "core.constitution"
@@ -3572,6 +3812,12 @@
         "microservices",
         "plugin-based",
         "serverless"
+      ],
+      "content_sha256": "bdb1cd3a85fbbdd98b059f14f7ee0f69af69dae4f28186646b27f02514b5627d",
+      "covers": [
+        "knowledge.architecture.microservices",
+        "knowledge.architecture.plugin-based",
+        "knowledge.architecture.serverless"
       ],
       "depends_on": [
         "core.approvals",
@@ -3620,6 +3866,14 @@
         "ui-architecture",
         "unidirectional-data-flow"
       ],
+      "content_sha256": "7569b997ce6407242624ee032c92bb23deadf0a5d5f9c1b8a74958e5442cd88d",
+      "covers": [
+        "knowledge.architecture.flux",
+        "knowledge.architecture.mvc",
+        "knowledge.architecture.mvi",
+        "knowledge.architecture.mvp",
+        "knowledge.architecture.mvvm"
+      ],
       "depends_on": [
         "knowledge.engineering.solid"
       ],
@@ -3662,6 +3916,12 @@
         "statecharts",
         "xstate"
       ],
+      "content_sha256": "a5110c3bec065adf40674525fe70bcf3072369f2363798fdb167e78b19f492d2",
+      "covers": [
+        "knowledge.architecture.data-driven",
+        "knowledge.architecture.data-oriented",
+        "knowledge.architecture.state-machines"
+      ],
       "depends_on": [
         "knowledge.engineering.kiss"
       ],
@@ -3697,6 +3957,11 @@
         "screaming-architecture",
         "vertical-slice",
         "vsa"
+      ],
+      "content_sha256": "37db85dfcd5e989286280eb3f8e767abc47fbac517ee140b5403eaf3cf9d9d4b",
+      "covers": [
+        "knowledge.architecture.package-by-layer",
+        "knowledge.architecture.vertical-slice"
       ],
       "depends_on": [
         "knowledge.architecture.layered",
@@ -3735,6 +4000,10 @@
         "graphql-2026",
         "oneof-input",
         "persisted-queries"
+      ],
+      "content_sha256": "8d382f8f7b485414052ba224653905480f34309d84f89752dbd8dee10698bfe9",
+      "covers": [
+        "knowledge.backend.graphql"
       ],
       "depends_on": [
         "core.security-policy",
@@ -3778,6 +4047,11 @@
         "sync-engine",
         "yjs"
       ],
+      "content_sha256": "20312faeb14837e895f1fd423b013aa7a16c92e4806400499cdda86f47370be4",
+      "covers": [
+        "knowledge.backend.local-first",
+        "knowledge.backend.offline-first"
+      ],
       "depends_on": [
         "knowledge.data.retention",
         "knowledge.data.sqlite"
@@ -3818,6 +4092,12 @@
         "pocketbase",
         "serverless-backends",
         "supabase"
+      ],
+      "content_sha256": "177d3b6d28f5170677dcd89f5841cbda77f70b359f58e53f28e582ec7c7fd30c",
+      "covers": [
+        "knowledge.backend.baas",
+        "knowledge.backend.modular-services",
+        "knowledge.backend.serverless-backends"
       ],
       "depends_on": [
         "core.security-policy",
@@ -3861,6 +4141,12 @@
         "rfc-9457",
         "validation"
       ],
+      "content_sha256": "0072effcc7ad8c0d9f71ffdb40e777662169be0e0bdb822f6d8af55c2d46a2c2",
+      "covers": [
+        "knowledge.backend.error-contracts",
+        "knowledge.backend.pagination",
+        "knowledge.backend.validation"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.backend.rest",
@@ -3900,6 +4186,11 @@
         "queues",
         "standard-webhooks",
         "webhooks"
+      ],
+      "content_sha256": "dc91cd62c1b9cf73bf7c53ef90e1d7645f6db8c9635e8a62627eb0f103c478de",
+      "covers": [
+        "knowledge.backend.queues",
+        "knowledge.backend.webhooks"
       ],
       "depends_on": [
         "core.security-policy",
@@ -3947,6 +4238,12 @@
         "timeouts",
         "token-bucket"
       ],
+      "content_sha256": "b7a21e619c949c760c952fc4e067300e8c6c4c77ea6d0f1d6670882bfe2b1bf6",
+      "covers": [
+        "knowledge.backend.rate-limits",
+        "knowledge.backend.resilience",
+        "knowledge.backend.retries"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.backend.rest",
@@ -3989,6 +4286,12 @@
         "rfc-9110",
         "rfc-9745",
         "sunset"
+      ],
+      "content_sha256": "046e18c67ed39d277a4f887f6709858f63ec6a0439bf42059afe2d7c6369a615",
+      "covers": [
+        "knowledge.backend.api-versioning",
+        "knowledge.backend.openapi",
+        "knowledge.backend.rest"
       ],
       "depends_on": [
         "core.security-policy",
@@ -4036,6 +4339,12 @@
         "trpc",
         "unix-domain-sockets"
       ],
+      "content_sha256": "8ae7059a7ee85dce18f29d9b5fe57fc85c8b4405cd587ac1f557f9716b5b2af9",
+      "covers": [
+        "knowledge.backend.grpc",
+        "knowledge.backend.ipc",
+        "knowledge.backend.rpc"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.backend.rest"
@@ -4078,6 +4387,12 @@
         "sse",
         "websockets"
       ],
+      "content_sha256": "a0e231fd3ee65bda690d2ae7ae89caea602c80013d530893ffa5df81f0d4adc7",
+      "covers": [
+        "knowledge.backend.mqtt",
+        "knowledge.backend.sse",
+        "knowledge.backend.websockets"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.operations.caddy",
@@ -4117,6 +4432,11 @@
         "knowledge.collaboration.conflict-resolution--approval-gates",
         "knowledge.collaboration.escalation"
       ],
+      "content_sha256": "8a80873b946ca33deb570b18b553acf3dc49e6676488365b7bc06d6f7877c678",
+      "covers": [
+        "knowledge.collaboration.conflict-resolution",
+        "knowledge.collaboration.escalation"
+      ],
       "depends_on": [
         "core.approvals",
         "core.orchestration-policy"
@@ -4149,6 +4469,12 @@
         "knowledge.collaboration.delegation",
         "knowledge.collaboration.isolation",
         "workspace-isolation"
+      ],
+      "content_sha256": "3a49dd39ec7a2c73a3bde2fb095b8c68454ce275a51b99776ec9392730a7bcb8",
+      "covers": [
+        "knowledge.collaboration.delegation",
+        "knowledge.collaboration.handoff",
+        "knowledge.collaboration.isolation"
       ],
       "depends_on": [
         "core.constitution",
@@ -4202,6 +4528,11 @@
         "knowledge.collaboration.checkpoints",
         "staged-merge"
       ],
+      "content_sha256": "548bde91128d13384f7bbadbfa54fdbe0ac86813c6a814e86cb442e5e618ca88",
+      "covers": [
+        "knowledge.collaboration.checkpoints",
+        "knowledge.collaboration.integration"
+      ],
       "depends_on": [
         "core.orchestration-policy",
         "knowledge.collaboration.task-graph"
@@ -4233,6 +4564,10 @@
         "agent-model-routing",
         "model-selection",
         "model-tiering"
+      ],
+      "content_sha256": "04b2c9ef89d07e7ec8ae3babb7cbf32c59b1266b0733a4401cc0e41791a4413c",
+      "covers": [
+        "knowledge.collaboration.model-selection"
       ],
       "depends_on": [
         "core.orchestration-policy"
@@ -4268,6 +4603,12 @@
         "multi-agent-scheduling",
         "parallelism",
         "task-graph"
+      ],
+      "content_sha256": "6ba64c4ae736b7abddf002e3fa65585dce48dfb581654ab460ef18841c6fa6f1",
+      "covers": [
+        "knowledge.collaboration.ownership",
+        "knowledge.collaboration.parallelism",
+        "knowledge.collaboration.task-graph"
       ],
       "depends_on": [
         "core.orchestration-policy",
@@ -4309,6 +4650,12 @@
         "stampede",
         "valkey"
       ],
+      "content_sha256": "178928dba1acf853d0e05a32d805e32ef7c9917b3149d0537777169394d54c24",
+      "covers": [
+        "knowledge.data.caching",
+        "knowledge.data.in-memory",
+        "knowledge.data.key-value"
+      ],
       "depends_on": [
         "knowledge.data.relational"
       ],
@@ -4348,6 +4695,14 @@
         "mermaid-er",
         "schema-diagrams",
         "uml-data"
+      ],
+      "content_sha256": "f45bfa50403d4c7c16224f3887c0a5b7cc1236f66b6424659264b9bed091a79d",
+      "covers": [
+        "knowledge.data.chen",
+        "knowledge.data.crow-foot",
+        "knowledge.data.dbml",
+        "knowledge.data.mermaid",
+        "knowledge.data.uml"
       ],
       "depends_on": [
         "knowledge.data.conceptual-model"
@@ -4394,6 +4749,13 @@
         "timescaledb",
         "vector-db"
       ],
+      "content_sha256": "95b1a05311fba944cc31e4eee4b2b444451dcadc03d210acdcf061f7a94950b4",
+      "covers": [
+        "knowledge.data.columnar",
+        "knowledge.data.graph",
+        "knowledge.data.time-series",
+        "knowledge.data.vector"
+      ],
       "depends_on": [
         "knowledge.data.postgres",
         "knowledge.data.relational"
@@ -4434,6 +4796,13 @@
         "logical-model",
         "physical-model",
         "three-schema"
+      ],
+      "content_sha256": "dda8cb1ac9efa987e7cbaa98af1a819345407a8aafb9b52ba0cea2b325fe98a4",
+      "covers": [
+        "knowledge.data.conceptual-model",
+        "knowledge.data.dictionary",
+        "knowledge.data.logical-model",
+        "knowledge.data.physical-model"
       ],
       "depends_on": [
         "core.quality-policy"
@@ -4477,6 +4846,12 @@
         "pcc",
         "pessimistic-locking"
       ],
+      "content_sha256": "e8d79ca81eec5268cea33d1a785aaff571b9642e8f3eb5d460f60db5b053f697",
+      "covers": [
+        "knowledge.data.concurrency",
+        "knowledge.data.idempotency",
+        "knowledge.data.locks"
+      ],
       "depends_on": [
         "knowledge.data.transactions"
       ],
@@ -4512,6 +4887,12 @@
         "knowledge.data.mongodb",
         "mongodb",
         "nosql"
+      ],
+      "content_sha256": "776c2f881bad9505af6843e4c20eaf5b88e6dc078e5bad4e7919fb5f03edadfd",
+      "covers": [
+        "knowledge.data.document",
+        "knowledge.data.firebase",
+        "knowledge.data.mongodb"
       ],
       "depends_on": [
         "knowledge.data.relational"
@@ -4550,6 +4931,10 @@
         "indexing",
         "partial-index"
       ],
+      "content_sha256": "2405b74c06ea5f61a39f1426f91ae119d0a92c49a715f9508be0630190b32767",
+      "covers": [
+        "knowledge.data.indexing"
+      ],
       "depends_on": [
         "knowledge.data.relational"
       ],
@@ -4584,6 +4969,11 @@
         "migrations",
         "seeds",
         "zero-downtime-ddl"
+      ],
+      "content_sha256": "5ac611db2999e9008b5af181203eb131291041dc8584e5684bf5f8378522f587",
+      "covers": [
+        "knowledge.data.migrations",
+        "knowledge.data.seeds"
       ],
       "depends_on": [
         "core.approvals",
@@ -4621,6 +5011,11 @@
         "mysql",
         "sql-server",
         "tsql"
+      ],
+      "content_sha256": "4f70d8cb65010d9579ec91f7864020224bbf44597215da7eb2c72738e86c0397",
+      "covers": [
+        "knowledge.data.mysql",
+        "knowledge.data.sql-server"
       ],
       "depends_on": [
         "knowledge.data.relational"
@@ -4663,6 +5058,11 @@
         "presigned-urls",
         "r2",
         "s3"
+      ],
+      "content_sha256": "493397d886fdd2957aa052320be0f8eb0b68122348ca2b2b06c3daa7a563f2a6",
+      "covers": [
+        "knowledge.data.flat-files",
+        "knowledge.data.object-storage"
       ],
       "depends_on": [
         "core.security-policy",
@@ -4708,6 +5108,13 @@
         "raw-sql",
         "sqlc"
       ],
+      "content_sha256": "7df94b0b0510cddee1a1c9a22b7cdf2222d30a9785dff596165b6bb20362239c",
+      "covers": [
+        "knowledge.data.n-plus-one",
+        "knowledge.data.orm",
+        "knowledge.data.query-builder",
+        "knowledge.data.raw-sql"
+      ],
       "depends_on": [
         "knowledge.data.relational",
         "knowledge.security.cors"
@@ -4745,6 +5152,10 @@
         "postgres",
         "postgresql",
         "rls"
+      ],
+      "content_sha256": "c573d9d8678106e94eb3acec6c5a25d0b4e6e9dd7411a6462e863b86a4cc1155",
+      "covers": [
+        "knowledge.data.postgres"
       ],
       "depends_on": [
         "knowledge.data.relational",
@@ -4791,6 +5202,13 @@
         "rdbms",
         "relational"
       ],
+      "content_sha256": "d2e380a807eab4c9b04a76ee375452f019d618d4f96981cbeee614cb89c723e2",
+      "covers": [
+        "knowledge.data.constraints",
+        "knowledge.data.denormalization",
+        "knowledge.data.normalization",
+        "knowledge.data.relational"
+      ],
       "depends_on": [
         "knowledge.data.conceptual-model"
       ],
@@ -4833,6 +5251,11 @@
         "retention",
         "ttl"
       ],
+      "content_sha256": "199f4f86820feccb4223c628d64eec5afdfe853f3b2764b99fdfd6ff296217f6",
+      "covers": [
+        "knowledge.data.retention",
+        "knowledge.data.sync"
+      ],
       "depends_on": [
         "knowledge.data.relational",
         "knowledge.security.privacy"
@@ -4871,6 +5294,11 @@
         "sqlite3",
         "wal"
       ],
+      "content_sha256": "b77d4c91a3a6fc57fa76a753f4171094c0d6505354d6b63db758ceffe0e2216a",
+      "covers": [
+        "knowledge.data.embedded",
+        "knowledge.data.sqlite"
+      ],
       "depends_on": [
         "knowledge.data.relational"
       ],
@@ -4908,6 +5336,11 @@
         "transactions",
         "write-skew"
       ],
+      "content_sha256": "1d7de999968b45fb0526ce6b876dacc24675a0768a7b803f2f02a3d16847b680",
+      "covers": [
+        "knowledge.data.isolation",
+        "knowledge.data.transactions"
+      ],
       "depends_on": [
         "knowledge.data.relational"
       ],
@@ -4944,6 +5377,10 @@
         "wcag",
         "wcag-2-2",
         "wcag-aa"
+      ],
+      "content_sha256": "80745633f74eb8c801722d4d261b376343a666e2f53d5f02d9d11c1ae5ae5422",
+      "covers": [
+        "knowledge.design.accessibility"
       ],
       "depends_on": [
         "core.design-policy",
@@ -4983,6 +5420,11 @@
         "palette",
         "visual-identity"
       ],
+      "content_sha256": "4e8b747d5046916259beb06282e6abe606de701819110d379b20872783880955",
+      "covers": [
+        "knowledge.design.branding",
+        "knowledge.design.color"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.design.tokens"
@@ -5021,6 +5463,12 @@
         "springs",
         "transitions",
         "view-transitions"
+      ],
+      "content_sha256": "a711acf61e33c03fe831fa7c7faaa7f978cd93b7f27049b908b1eabb066e4e46",
+      "covers": [
+        "knowledge.design.easing",
+        "knowledge.design.motion",
+        "knowledge.design.transitions"
       ],
       "depends_on": [
         "core.design-policy",
@@ -5063,6 +5511,12 @@
         "scroll-snap",
         "touch-action"
       ],
+      "content_sha256": "1241d49acd25eb21104f62b6a1fe7f52f5a5a82d327905265d09b654b7b59f55",
+      "covers": [
+        "knowledge.design.gestures",
+        "knowledge.design.reduced-motion",
+        "knowledge.design.scroll"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.design.accessibility",
@@ -5102,6 +5556,11 @@
         "knowledge.design.responsive--composition",
         "mobile-first",
         "responsive"
+      ],
+      "content_sha256": "169e7a9504c9af757c0bd94b19a9cdbb76a3f39796a2a6349982dad95335dd8f",
+      "covers": [
+        "knowledge.design.components",
+        "knowledge.design.responsive"
       ],
       "depends_on": [
         "core.design-policy",
@@ -5144,6 +5603,12 @@
         "subgrid",
         "whitespace"
       ],
+      "content_sha256": "a91b02d11c2c04d3ebec081efaf076777a425a559c8f24afc27334c06373512c",
+      "covers": [
+        "knowledge.design.density",
+        "knowledge.design.grids",
+        "knowledge.design.spacing"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.design.tokens"
@@ -5182,6 +5647,11 @@
         "svg",
         "svgo",
         "vector-graphics"
+      ],
+      "content_sha256": "a4d539f0cad223e5800fe34ecc743f91404bc231246844e9982d4a330a25168a",
+      "covers": [
+        "knowledge.design.canvas",
+        "knowledge.design.svg"
       ],
       "depends_on": [
         "core.design-policy",
@@ -5225,6 +5695,11 @@
         "style-dictionary",
         "themes"
       ],
+      "content_sha256": "2c26e23d6e9ce99e56796a18575872ba20db88cdfebd8c0c29fb7cd096c03a1a",
+      "covers": [
+        "knowledge.design.themes",
+        "knowledge.design.tokens"
+      ],
       "depends_on": [
         "core.design-policy"
       ],
@@ -5261,6 +5736,11 @@
         "typography",
         "variable-fonts",
         "visual-hierarchy"
+      ],
+      "content_sha256": "517df28ba00bfea89d2c713448536d882c06457492764605eab742827e1804ae",
+      "covers": [
+        "knowledge.design.hierarchy",
+        "knowledge.design.typography"
       ],
       "depends_on": [
         "core.design-policy",
@@ -5302,6 +5782,12 @@
         "webgl",
         "webgl2",
         "webgpu"
+      ],
+      "content_sha256": "c01bf8686a117fc11cdc6161ad875f445aad74933b256c74b653ca49b6978394",
+      "covers": [
+        "knowledge.design.3d",
+        "knowledge.design.gallery",
+        "knowledge.design.webgl"
       ],
       "depends_on": [
         "core.design-policy",
@@ -5345,6 +5831,12 @@
         "write-everything-twice",
         "wrong-abstraction"
       ],
+      "content_sha256": "e0518e24ec8d9f72c00128b9ed7e644fd4c39b3043317fda030c9a2627b4e2b6",
+      "covers": [
+        "knowledge.engineering.aha",
+        "knowledge.engineering.rule-of-three",
+        "knowledge.engineering.wet"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.engineering.kiss",
@@ -5387,6 +5879,11 @@
         "law-of-demeter",
         "strategy",
         "tell-dont-ask"
+      ],
+      "content_sha256": "da5dc0bbd6af70cdf4c5e8bbdcbbc5eee6bce2d4e9168dd233aeff88a07a320e",
+      "covers": [
+        "knowledge.engineering.design-patterns",
+        "knowledge.engineering.encapsulation"
       ],
       "depends_on": [
         "core.quality-policy",
@@ -5434,6 +5931,13 @@
         "paradigms",
         "procedural"
       ],
+      "content_sha256": "d9aebf6345718b325468e4868dc414bef9e855f847fb5f22e020f713b17331d5",
+      "covers": [
+        "knowledge.engineering.declarative",
+        "knowledge.engineering.functional",
+        "knowledge.engineering.oop",
+        "knowledge.engineering.procedural"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.engineering.kiss",
@@ -5478,6 +5982,14 @@
         "knowledge.engineering.yagni",
         "yagni"
       ],
+      "content_sha256": "f4e41c14da6917331d05d2e9196d62f8a923164d9cc8fec446b274f51e9dbbf6",
+      "covers": [
+        "knowledge.engineering.anti-patterns",
+        "knowledge.engineering.complexity",
+        "knowledge.engineering.dry",
+        "knowledge.engineering.kiss",
+        "knowledge.engineering.yagni"
+      ],
       "depends_on": [
         "core.constitution",
         "core.quality-policy"
@@ -5519,6 +6031,10 @@
         "functional-preservation",
         "refactoring",
         "safe-refactoring"
+      ],
+      "content_sha256": "7858cdccb9c11285465b46b59ea565b215619b99e7e7d5906535c72d48fd2e72",
+      "covers": [
+        "knowledge.engineering.refactoring"
       ],
       "depends_on": [
         "core.approvals",
@@ -5570,6 +6086,15 @@
         "soc",
         "solid"
       ],
+      "content_sha256": "3bdcbfeadd28f896c2d34794ba548e16749dbe7c9268889d55349ebcff05da0e",
+      "covers": [
+        "knowledge.engineering.cohesion",
+        "knowledge.engineering.composition",
+        "knowledge.engineering.coupling",
+        "knowledge.engineering.dependency-inversion",
+        "knowledge.engineering.soc",
+        "knowledge.engineering.solid"
+      ],
       "depends_on": [
         "core.constitution",
         "core.quality-policy"
@@ -5614,6 +6139,10 @@
         "signal-forms",
         "zoneless"
       ],
+      "content_sha256": "dd04d673e2d536122502fc0e65b7eea1c0a23a96570fb80c37acfcbc03dc0cde",
+      "covers": [
+        "knowledge.frontend.angular"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.frontend.forms",
@@ -5653,6 +6182,11 @@
         "optimistic-ui",
         "server-state",
         "tanstack-query"
+      ],
+      "content_sha256": "6c2b72b3f932b42e5170811b6f1958deff388194f338984b90c1dec99616b81b",
+      "covers": [
+        "knowledge.frontend.forms",
+        "knowledge.frontend.state"
       ],
       "depends_on": [
         "core.design-policy",
@@ -5698,6 +6232,12 @@
         "speculation-rules",
         "web-platform"
       ],
+      "content_sha256": "07c5e02cc1b4afcaec176d25477a69dd89d3f3b7fcdaf4d3fde934185b01f61c",
+      "covers": [
+        "knowledge.frontend.browser",
+        "knowledge.frontend.css",
+        "knowledge.frontend.html"
+      ],
       "depends_on": [
         "core.design-policy",
         "core.security-policy",
@@ -5740,6 +6280,10 @@
         "localization",
         "rtl"
       ],
+      "content_sha256": "6f2d04a5519cccd6575db02d6c22e31dbff434e51e9868040791e26c33245170",
+      "covers": [
+        "knowledge.frontend.localization"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.frontend.html"
@@ -5777,6 +6321,10 @@
         "opennext",
         "server-actions",
         "turbopack"
+      ],
+      "content_sha256": "40b820d659e7bc530da725c29305c8d293d62df24babb2c972a595d3c6618ed3",
+      "covers": [
+        "knowledge.frontend.nextjs"
       ],
       "depends_on": [
         "core.security-policy",
@@ -5823,6 +6371,11 @@
         "vite",
         "vite-8"
       ],
+      "content_sha256": "9b4f992450adc6d7184ed911836b1c284ea1968448aba191b705a2f656632de9",
+      "covers": [
+        "knowledge.frontend.bundling",
+        "knowledge.frontend.performance"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.frontend.html"
@@ -5862,6 +6415,10 @@
         "react-compiler",
         "rsc",
         "use-effect"
+      ],
+      "content_sha256": "61647d2441c65a4ad3deea6929a34bee864b35a0ba212f2bf85894ddda4422c4",
+      "covers": [
+        "knowledge.frontend.react"
       ],
       "depends_on": [
         "core.quality-policy",
@@ -5907,6 +6464,11 @@
         "ssg",
         "ssr"
       ],
+      "content_sha256": "2a77255c021c9dfc5fe7977582421fd3191760e11c2ab6e27f897a4d080a03cd",
+      "covers": [
+        "knowledge.frontend.rendering",
+        "knowledge.frontend.routing"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.frontend.html",
@@ -5949,6 +6511,11 @@
         "vapor-mode",
         "vue",
         "vue-3"
+      ],
+      "content_sha256": "a518e73794c15246eea581acae0f2c1869e77769fb2872c3ae40267fb705b1f5",
+      "covers": [
+        "knowledge.frontend.svelte",
+        "knowledge.frontend.vue"
       ],
       "depends_on": [
         "core.quality-policy",
@@ -5993,6 +6560,11 @@
         "raii",
         "sanitizers"
       ],
+      "content_sha256": "347da35f721748104e9c11b8af23ebe77a0527cf857ed42768cfcc5234efb04f",
+      "covers": [
+        "knowledge.languages.c",
+        "knowledge.languages.cpp"
+      ],
       "depends_on": [
         "core.quality-policy",
         "core.security-policy"
@@ -6034,6 +6606,10 @@
         "dotnet-11",
         "native-aot"
       ],
+      "content_sha256": "c1fa7f9700311648d147d7c09a456193a9de16cfdde5539d107b824d4f36d410",
+      "covers": [
+        "knowledge.languages.csharp"
+      ],
       "depends_on": [
         "core.quality-policy"
       ],
@@ -6072,6 +6648,10 @@
         "go-1-27",
         "golang",
         "goroutines"
+      ],
+      "content_sha256": "b87b6339979150734d416869d435ca77de14ec67974025c141c4bb06ec4a5392",
+      "covers": [
+        "knowledge.languages.go"
       ],
       "depends_on": [
         "core.quality-policy"
@@ -6120,6 +6700,12 @@
         "scala",
         "scala-3-9-lts"
       ],
+      "content_sha256": "29338065d054a2daa13914c1f415d31f2f0f384cea832f96a3448f8070259167",
+      "covers": [
+        "knowledge.languages.java",
+        "knowledge.languages.kotlin",
+        "knowledge.languages.scala"
+      ],
       "depends_on": [
         "core.quality-policy"
       ],
@@ -6162,6 +6748,10 @@
         "nodejs",
         "temporal"
       ],
+      "content_sha256": "faba66857f3c3382e35465c63e87f15f7d4312f42e2594cc1baf98e5b5795cf5",
+      "covers": [
+        "knowledge.languages.javascript"
+      ],
       "depends_on": [
         "core.quality-policy",
         "core.security-policy"
@@ -6203,6 +6793,10 @@
         "neovim",
         "openresty",
         "valkey-lua"
+      ],
+      "content_sha256": "c0608ac67bfa761001c21c87ba604c7a188397c8400c9aa9a73236620ffeb4a5",
+      "covers": [
+        "knowledge.languages.lua"
       ],
       "depends_on": [
         "core.quality-policy",
@@ -6248,6 +6842,11 @@
         "symfony",
         "yjit"
       ],
+      "content_sha256": "d65bd2a261fb18c1f403830443467987a7f7360f40c1607405d1d24038a73561",
+      "covers": [
+        "knowledge.languages.php",
+        "knowledge.languages.ruby"
+      ],
       "depends_on": [
         "core.quality-policy",
         "core.security-policy"
@@ -6291,6 +6890,10 @@
         "ruff",
         "uv"
       ],
+      "content_sha256": "542489b95f3503bd441445eb513edb8ea9bcdc241874b83d513ed5613510f404",
+      "covers": [
+        "knowledge.languages.python"
+      ],
       "depends_on": [
         "core.quality-policy",
         "core.security-policy"
@@ -6332,6 +6935,10 @@
         "statistics",
         "tidyverse"
       ],
+      "content_sha256": "308fa877b1614c79beacb3f2a12f8135282d4cdbf3ec2196585ab8723c01ab13",
+      "covers": [
+        "knowledge.languages.r"
+      ],
       "depends_on": [
         "core.quality-policy"
       ],
@@ -6370,6 +6977,10 @@
         "rust",
         "rust-2024",
         "tokio"
+      ],
+      "content_sha256": "08a4495d48da6a332781f2f02155f3f29e6153b2228753203795e4dc3cce18c7",
+      "covers": [
+        "knowledge.languages.rust"
       ],
       "depends_on": [
         "core.quality-policy",
@@ -6413,6 +7024,11 @@
         "shell",
         "shellcheck"
       ],
+      "content_sha256": "0e66bc85dd07816aa661c69ec8d6629cac0463b184801fd426779083bd6b387a",
+      "covers": [
+        "knowledge.languages.powershell",
+        "knowledge.languages.shell"
+      ],
       "depends_on": [
         "core.quality-policy",
         "core.security-policy"
@@ -6451,6 +7067,10 @@
         "sql",
         "sql-2023",
         "window-functions"
+      ],
+      "content_sha256": "bc5c6c0b11a5b68d398bf71096a98cfdc24a37fdb110383946dbbf3fb6ee1a94",
+      "covers": [
+        "knowledge.languages.sql"
       ],
       "depends_on": [
         "core.security-policy",
@@ -6493,6 +7113,11 @@
         "swift-6-3",
         "swiftui"
       ],
+      "content_sha256": "14bf6318f46e14976c73b0dec5bca0e11d8955b3a8eb76e06f489483e270db8f",
+      "covers": [
+        "knowledge.languages.dart",
+        "knowledge.languages.swift"
+      ],
       "depends_on": [
         "core.quality-policy"
       ],
@@ -6529,6 +7154,10 @@
         "tsc",
         "tsgo",
         "typescript"
+      ],
+      "content_sha256": "61ca6dff6bc65d3ef944b720544d5465b018e7a9bd3660cd6cf0f8db50f59148",
+      "covers": [
+        "knowledge.languages.typescript"
       ],
       "depends_on": [
         "core.quality-policy"
@@ -6571,6 +7200,13 @@
         "paas",
         "vercel"
       ],
+      "content_sha256": "ca81c9235c854f0428a64e366d26c6c3b07d4f6e78e57c787a5939386b5914a8",
+      "covers": [
+        "knowledge.operations.aws",
+        "knowledge.operations.azure",
+        "knowledge.operations.gcp",
+        "knowledge.operations.vercel"
+      ],
       "depends_on": [
         "core.approvals",
         "knowledge.operations.cloud"
@@ -6612,6 +7248,12 @@
         "tls-termination",
         "traefik"
       ],
+      "content_sha256": "10cf37be44f8faef3a87936145c82c2fda9a19c6520b795d5de70c22755e3c2b",
+      "covers": [
+        "knowledge.operations.caddy",
+        "knowledge.operations.nginx",
+        "knowledge.operations.traefik"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.security.secrets"
@@ -6650,6 +7292,11 @@
         "knowledge.operations.github-actions",
         "oidc-deploy",
         "pipelines"
+      ],
+      "content_sha256": "30c3bc830eb105703ed73c029b3570fca493d9916077149054e2f6b72406aed5",
+      "covers": [
+        "knowledge.operations.ci-cd",
+        "knowledge.operations.github-actions"
       ],
       "depends_on": [
         "core.approvals",
@@ -6692,6 +7339,11 @@
         "knowledge.operations.cost-optimization",
         "right-sizing"
       ],
+      "content_sha256": "25af7c4817e40c334b23b38d317a6a20f31941777a53a5ce91373286bb4746e8",
+      "covers": [
+        "knowledge.operations.cloud",
+        "knowledge.operations.cost-optimization"
+      ],
       "depends_on": [
         "core.approvals"
       ],
@@ -6729,6 +7381,11 @@
         "knowledge.operations.compose",
         "knowledge.operations.docker--docker"
       ],
+      "content_sha256": "93118e616a7e74ff8c8071a6cdf46ba1df9a3ea3987fa3f8bf72efd1893aa687",
+      "covers": [
+        "knowledge.operations.compose",
+        "knowledge.operations.docker"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.security.containers"
@@ -6765,6 +7422,12 @@
         "knowledge.operations.conventional-commits",
         "knowledge.operations.worktrees",
         "worktrees"
+      ],
+      "content_sha256": "f94e868145e086610db783d61faaf660485094c9f6d47937603d8e08d51107ba",
+      "covers": [
+        "knowledge.operations.conventional-commits",
+        "knowledge.operations.git",
+        "knowledge.operations.worktrees"
       ],
       "depends_on": [
         "core.approvals",
@@ -6815,6 +7478,10 @@
         "kubernetes",
         "pdb"
       ],
+      "content_sha256": "2e0224c7d874fdb4603ad66e4f2c11047883eef2b12452cfcda4c1c19821a53b",
+      "covers": [
+        "knowledge.operations.kubernetes"
+      ],
       "depends_on": [
         "knowledge.operations.docker",
         "knowledge.security.containers"
@@ -6856,6 +7523,12 @@
         "ubuntu-26-04",
         "vps",
         "wireguard"
+      ],
+      "content_sha256": "ac1e5e43601cee381c31a5004e411d51328cc78b6ec526b72b323d3b0a39287b",
+      "covers": [
+        "knowledge.operations.home-server",
+        "knowledge.operations.linux",
+        "knowledge.operations.vps"
       ],
       "depends_on": [
         "core.security-policy",
@@ -6899,6 +7572,11 @@
         "readiness",
         "slo"
       ],
+      "content_sha256": "4ad77e8f993ca237aad9a35c82104d09bd99e43427ad72264e51c6eb01f3827b",
+      "covers": [
+        "knowledge.operations.health-checks",
+        "knowledge.operations.monitoring"
+      ],
       "depends_on": [
         "core.quality-policy"
       ],
@@ -6933,6 +7611,10 @@
         "feature-flags",
         "knowledge.operations.rollback--rollback",
         "rolling-deploy"
+      ],
+      "content_sha256": "98e830c0a9de326624cbfba06d2215227e5e17aae0909896deaf98d0e9c35ba3",
+      "covers": [
+        "knowledge.operations.rollback"
       ],
       "depends_on": [
         "core.approvals",
@@ -6979,6 +7661,14 @@
         "testing",
         "twelve-factor"
       ],
+      "content_sha256": "122ab020abd7b3d8e68fd07973d0ae6a3609fcc5ac1a1eb2900eb112ec7a4a8e",
+      "covers": [
+        "knowledge.operations.development",
+        "knowledge.operations.preview",
+        "knowledge.operations.production",
+        "knowledge.operations.staging",
+        "knowledge.operations.testing"
+      ],
       "depends_on": [
         "core.approvals",
         "core.security-policy",
@@ -7020,6 +7710,11 @@
         "opentofu",
         "reproducible-infra",
         "terraform"
+      ],
+      "content_sha256": "cfc8e40c002a527d1ae9216fbb68e9e821b28dc8e84ac5c9343f2c12a7b12903",
+      "covers": [
+        "knowledge.operations.ansible",
+        "knowledge.operations.terraform"
       ],
       "depends_on": [
         "core.approvals",
@@ -7064,6 +7759,12 @@
         "ump",
         "vst3"
       ],
+      "content_sha256": "04f05871a61d4a8187d0610a40f76b33a326ac17d5d67bde5b20be25653cca72",
+      "covers": [
+        "knowledge.platforms.audio",
+        "knowledge.platforms.dsp",
+        "knowledge.platforms.midi"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.architecture.state-machines"
@@ -7105,6 +7806,10 @@
         "mv3",
         "webextensions"
       ],
+      "content_sha256": "16c025fe402b7e932064d9b64cd14519a615daf1348e01b2623b149626ea9136",
+      "covers": [
+        "knowledge.platforms.browser-extensions"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.languages.typescript",
@@ -7143,6 +7848,11 @@
         "knowledge.platforms.cli--automation",
         "knowledge.platforms.cli--playwright",
         "stdout-stderr"
+      ],
+      "content_sha256": "d35e9b88c82d2ef0574be9fcad3c18d97bdf7fd8125ec3f031c849eb5ef2c6a6",
+      "covers": [
+        "knowledge.platforms.automation",
+        "knowledge.platforms.cli"
       ],
       "depends_on": [
         "core.quality-policy",
@@ -7187,6 +7897,12 @@
         "tauri",
         "tauri-2"
       ],
+      "content_sha256": "2b39544c6c5ae8a11f24ac54b96ceac528d18effb36e235a386f46b22f69a680",
+      "covers": [
+        "knowledge.platforms.desktop",
+        "knowledge.platforms.electron",
+        "knowledge.platforms.tauri"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.backend.rpc"
@@ -7230,6 +7946,10 @@
         "pacelc",
         "raft",
         "split-brain"
+      ],
+      "content_sha256": "395fc039c4198dac20fcaaa31beaab6389b6f7cc809d51866256e39fed4e734f",
+      "covers": [
+        "knowledge.platforms.distributed-systems"
       ],
       "depends_on": [
         "knowledge.architecture.event-driven",
@@ -7280,6 +8000,13 @@
         "webusb",
         "zephyr"
       ],
+      "content_sha256": "87688c868181f93e8b338d2d63bfb2da6bc7972f27d2f6b62a5b9612d024ca4e",
+      "covers": [
+        "knowledge.platforms.embedded",
+        "knowledge.platforms.hardware",
+        "knowledge.platforms.serial",
+        "knowledge.platforms.usb"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.architecture.state-machines"
@@ -7322,6 +8049,11 @@
         "react-native",
         "react-native-0-89"
       ],
+      "content_sha256": "9051f8eb92937f06e83adc11b11cfff71d2627c4a1eb19940a7d60d52544830a",
+      "covers": [
+        "knowledge.platforms.flutter",
+        "knowledge.platforms.react-native"
+      ],
       "depends_on": [
         "knowledge.platforms.mobile"
       ],
@@ -7362,6 +8094,12 @@
         "unity",
         "unity-6"
       ],
+      "content_sha256": "6fa7ca1dd6686fab1e2fc33a479fc00072de0fb7645e1bfffcc1492433deff91",
+      "covers": [
+        "knowledge.platforms.games",
+        "knowledge.platforms.godot",
+        "knowledge.platforms.unity"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.architecture.state-machines"
@@ -7401,6 +8139,11 @@
         "packages",
         "sdk",
         "tree-shaking"
+      ],
+      "content_sha256": "5069160546b0b980137845945ad1b82445b62e4e1a8a7ef18a3f50aba4c251aa",
+      "covers": [
+        "knowledge.platforms.libraries",
+        "knowledge.platforms.sdk"
       ],
       "depends_on": [
         "core.quality-policy",
@@ -7446,6 +8189,12 @@
         "mobile",
         "xcode"
       ],
+      "content_sha256": "435739113bcaa96de2cdd6010636a234497974a4e824c821f2bc796684862f9b",
+      "covers": [
+        "knowledge.platforms.android",
+        "knowledge.platforms.ios",
+        "knowledge.platforms.mobile"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.architecture.mvc",
@@ -7488,6 +8237,11 @@
         "rfc",
         "technical-proposal"
       ],
+      "content_sha256": "3ae6da55249d3ad953240610f60092320f395e61394f224d2445e93fabd46b8a",
+      "covers": [
+        "knowledge.product.adr",
+        "knowledge.product.rfc"
+      ],
       "depends_on": [
         "core.approvals"
       ],
@@ -7529,6 +8283,12 @@
         "tco",
         "technical-spike"
       ],
+      "content_sha256": "a72201cd94d178959f4af14ca79686ede944336cc82e727ce61abadc57cda4e2",
+      "covers": [
+        "knowledge.product.cost-risk",
+        "knowledge.product.discovery",
+        "knowledge.product.feasibility"
+      ],
       "depends_on": [
         "core.approvals",
         "core.grill-me-policy"
@@ -7567,6 +8327,11 @@
         "product-requirements",
         "scope",
         "scope-creep"
+      ],
+      "content_sha256": "9fac7cadfd58c9a1e4e110f1668467509eec99ae560375d67eb96087fb1d5c27",
+      "covers": [
+        "knowledge.product.prd",
+        "knowledge.product.scope"
       ],
       "depends_on": [
         "core.approvals",
@@ -7607,6 +8372,11 @@
         "now-next-later",
         "progressive-rollout",
         "roadmap"
+      ],
+      "content_sha256": "6abc3ca24edcdff2cd3a020ac8b38258b56729eb5de847d8af6c0421583c87f7",
+      "covers": [
+        "knowledge.product.launch",
+        "knowledge.product.roadmap"
       ],
       "depends_on": [
         "core.approvals",
@@ -7649,6 +8419,10 @@
         "sitemap",
         "structured-data"
       ],
+      "content_sha256": "2fabcf2b21a9e916ac8dc2522979755e589e4e77280ffca70c3ec9ebc13ade03",
+      "covers": [
+        "knowledge.product.seo"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.frontend.html",
@@ -7689,6 +8463,11 @@
         "user-stories",
         "vertical-slicing"
       ],
+      "content_sha256": "683987ad5fb7d7bdbde794d4cdd1dcaf663f035f6530ffae0295b0ba9fd1fbed",
+      "covers": [
+        "knowledge.product.acceptance",
+        "knowledge.product.user-stories"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.product.prd"
@@ -7727,6 +8506,10 @@
         "human-in-the-loop",
         "pair-guidebook",
         "streaming-ux"
+      ],
+      "content_sha256": "311098ef852efd6bd3a2baf769ad7f94f2ef38e54fa3943895e062b561484040",
+      "covers": [
+        "knowledge.products.ai-interface"
       ],
       "depends_on": [
         "core.approvals",
@@ -7772,6 +8555,11 @@
         "social-platforms",
         "trust-and-safety"
       ],
+      "content_sha256": "17afee6fdf643d852cc7671f2f2cd9e3aaaa7b4c626359e7dd100dd29d3ba220",
+      "covers": [
+        "knowledge.products.consumer",
+        "knowledge.products.social"
+      ],
       "depends_on": [
         "core.design-policy",
         "core.security-policy",
@@ -7815,6 +8603,11 @@
         "kpi-cards",
         "management"
       ],
+      "content_sha256": "57e4e1a7ae2b69ab8d007a768986fd30a009f0a3a6e80857090ed9c0ee357dea",
+      "covers": [
+        "knowledge.products.dashboards",
+        "knowledge.products.management"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.design.spacing",
@@ -7854,6 +8647,11 @@
         "productivity-apps",
         "quick-capture",
         "undo-redo"
+      ],
+      "content_sha256": "872ea3baf72f3d4f92588a9207a0d59669c6c55f9f33424304e378838ab0bd55",
+      "covers": [
+        "knowledge.products.developer-tools",
+        "knowledge.products.productivity"
       ],
       "depends_on": [
         "core.design-policy",
@@ -7896,6 +8694,11 @@
         "knowledge.products.finance",
         "ledger-ui",
         "pci-dss"
+      ],
+      "content_sha256": "b41772ec318fb72bd8fa09cc8196df9e3e0ccf45714cabe759819149ac6d49f8",
+      "covers": [
+        "knowledge.products.ecommerce",
+        "knowledge.products.finance"
       ],
       "depends_on": [
         "core.design-policy",
@@ -7941,6 +8744,10 @@
         "lms",
         "spaced-repetition"
       ],
+      "content_sha256": "e1df05b8525288a04e2a463dd9b95e809d4a62a400cdfb50518fd0bde75cefd0",
+      "covers": [
+        "knowledge.products.education"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.design.accessibility",
@@ -7982,6 +8789,11 @@
         "pro-audio",
         "professional-audio"
       ],
+      "content_sha256": "71484e351a0ff36b807e1304245ebfdd15af1fd7c88a7d82705cf3aba1ed905d",
+      "covers": [
+        "knowledge.products.games",
+        "knowledge.products.professional-audio"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.platforms.audio",
@@ -8021,6 +8833,11 @@
         "marketing-site",
         "personal-site",
         "portfolio"
+      ],
+      "content_sha256": "da4e241a9ee87c9164e7bd28738935c9434a0a8d72256e6b9fb74488058a9d69",
+      "covers": [
+        "knowledge.products.landing-page",
+        "knowledge.products.portfolio"
       ],
       "depends_on": [
         "core.design-policy",
@@ -8062,6 +8879,10 @@
         "screen-reader-testing",
         "wcag-testing"
       ],
+      "content_sha256": "22dbb18a0d958ba9c2520799b3cda2cc1b758f4001b3f3eb7f7b661cc4987bf0",
+      "covers": [
+        "knowledge.quality.accessibility"
+      ],
       "depends_on": [
         "core.design-policy",
         "core.quality-policy",
@@ -8096,6 +8917,10 @@
         "code-review",
         "four-pillar-review",
         "independent-code-review"
+      ],
+      "content_sha256": "a9918985933f7074805a1791eb957821cb37f1ec05efd4fc4584b0e392bd8afe",
+      "covers": [
+        "knowledge.quality.code-review"
       ],
       "depends_on": [
         "core.approvals",
@@ -8150,6 +8975,11 @@
         "playwright-1-65",
         "schema-conformance"
       ],
+      "content_sha256": "4b215e0434601a46e431d63aaceb57249995c9880a9cf76bf2224cae9eea2d00",
+      "covers": [
+        "knowledge.quality.contracts",
+        "knowledge.quality.end-to-end"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.backend.rest",
@@ -8189,6 +9019,10 @@
         "mutation-testing",
         "stryker"
       ],
+      "content_sha256": "82b1ddfb0fb8a69508aee47cd66a9ab274beaaa66eb7482e1abad8a1cfe5c53a",
+      "covers": [
+        "knowledge.quality.coverage"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.quality.regression"
@@ -8221,6 +9055,10 @@
         "architectural-diagnosis",
         "debt-diagnosis",
         "technical-debt"
+      ],
+      "content_sha256": "b2e385363e69045726421861d10a580d503bd312d28edf80ff80d9f02dc528f4",
+      "covers": [
+        "knowledge.quality.debt"
       ],
       "depends_on": [
         "core.constitution",
@@ -8269,6 +9107,11 @@
         "profiling",
         "root-cause-analysis"
       ],
+      "content_sha256": "6db7fca41217fda2e08e4458118b55c1844d35949f69a870343b69c1703d8b52",
+      "covers": [
+        "knowledge.quality.debugging",
+        "knowledge.quality.profiling"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.quality.observability"
@@ -8310,6 +9153,11 @@
         "structured-logging",
         "w3c-trace-context"
       ],
+      "content_sha256": "a33a41088db94d913f3f20ff21be9094a2051cf133139be98f009618d39d6407",
+      "covers": [
+        "knowledge.quality.logging",
+        "knowledge.quality.observability"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.operations.monitoring"
@@ -8348,6 +9196,10 @@
         "soak-testing",
         "stress-testing"
       ],
+      "content_sha256": "dd9dd190411c0e6cd196b6e6d385e535bbfdddd9eaca97ed3674b427aaa476c2",
+      "covers": [
+        "knowledge.quality.performance"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.operations.monitoring"
@@ -8385,6 +9237,12 @@
         "knowledge.quality.unit",
         "regression-testing",
         "unit-testing"
+      ],
+      "content_sha256": "9cdae8e9a8c92d2bbcb7343f497782f86921b455f56aae9123902b218576eff1",
+      "covers": [
+        "knowledge.quality.integration",
+        "knowledge.quality.regression",
+        "knowledge.quality.unit"
       ],
       "depends_on": [
         "core.constitution",
@@ -8432,6 +9290,13 @@
         "tdd",
         "test-driven-development"
       ],
+      "content_sha256": "d4fb4c2e2f955719085452364005d62cb6fc168a31134e48bc1a3365c7d62f88",
+      "covers": [
+        "knowledge.quality.atdd",
+        "knowledge.quality.bdd",
+        "knowledge.quality.specification-driven",
+        "knowledge.quality.tdd"
+      ],
       "depends_on": [
         "core.quality-policy",
         "knowledge.quality.regression"
@@ -8475,6 +9340,13 @@
         "passkeys",
         "passwords",
         "webauthn"
+      ],
+      "content_sha256": "4b351b6c213a52d305525e1f4a1e5f601ffbfd46fa6fb1d1d13db7cfaaefdb7d",
+      "covers": [
+        "knowledge.security.authentication",
+        "knowledge.security.identity",
+        "knowledge.security.mfa",
+        "knowledge.security.password-storage"
       ],
       "depends_on": [
         "core.security-policy",
@@ -8521,6 +9393,14 @@
         "rbac",
         "rebac"
       ],
+      "content_sha256": "8e91065cd3ae866aaa6784ba8d4ff7c2b37e3cd06c8664be1764a04fb17c86ec",
+      "covers": [
+        "knowledge.security.abac",
+        "knowledge.security.authorization",
+        "knowledge.security.business-rules",
+        "knowledge.security.least-privilege",
+        "knowledge.security.rbac"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.security.authentication"
@@ -8561,6 +9441,12 @@
         "rpo",
         "rto"
       ],
+      "content_sha256": "25bb4afe235afac8a69c564b01b0d7a8bdbd73326198b93e95d39582c9092259",
+      "covers": [
+        "knowledge.security.backups",
+        "knowledge.security.disaster-recovery",
+        "knowledge.security.incident-response"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.security.secrets"
@@ -8596,6 +9482,11 @@
         "masvs",
         "mobile-security"
       ],
+      "content_sha256": "2bc400a47dcc865410d0d03f1e337256e939f2a85f6e450608de0552d058ac44",
+      "covers": [
+        "knowledge.security.cis",
+        "knowledge.security.masvs"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.security.supply-chain"
@@ -8630,6 +9521,11 @@
         "knowledge.security.network",
         "network-segmentation",
         "zero-trust"
+      ],
+      "content_sha256": "62d4a5bf4bfa51dcd1812d9cc9ae1e2591979b42cf96aece39d124f274fe8c8a",
+      "covers": [
+        "knowledge.security.containers",
+        "knowledge.security.network"
       ],
       "depends_on": [
         "core.security-policy",
@@ -8671,6 +9567,13 @@
         "ssrf",
         "xss"
       ],
+      "content_sha256": "4eeb40616a41378ca3664fab06f0e362a72d2da56e9268e6aad2b1d32168c563",
+      "covers": [
+        "knowledge.security.cors",
+        "knowledge.security.input",
+        "knowledge.security.output",
+        "knowledge.security.uploads"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.security.owasp-top-10"
@@ -8705,6 +9608,12 @@
         "knowledge.security.api-security",
         "knowledge.security.asvs",
         "owasp-top-10"
+      ],
+      "content_sha256": "088893ecb4fd02d218606491d774e707bc7bda02b66d8383293ce84acc8d0da0",
+      "covers": [
+        "knowledge.security.api-security",
+        "knowledge.security.asvs",
+        "knowledge.security.owasp-top-10"
       ],
       "depends_on": [
         "core.constitution",
@@ -8761,6 +9670,14 @@
         "privacy",
         "rtbf"
       ],
+      "content_sha256": "82bdd113fbcc23250ee3edee72a181529e8a0f97f0f73dbbae3527afcfdb39b6",
+      "covers": [
+        "knowledge.security.consent",
+        "knowledge.security.deletion",
+        "knowledge.security.gdpr",
+        "knowledge.security.lgpd",
+        "knowledge.security.privacy"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.security.secrets"
@@ -8803,6 +9720,13 @@
         "secure-storage",
         "tls"
       ],
+      "content_sha256": "53844776a2853078d79d0b3b4c0300948a5272a6eb25e116228c90e3d7b9ef9c",
+      "covers": [
+        "knowledge.security.keys",
+        "knowledge.security.secrets",
+        "knowledge.security.storage",
+        "knowledge.security.tls"
+      ],
       "depends_on": [
         "core.security-policy"
       ],
@@ -8841,6 +9765,11 @@
         "pkce",
         "rfc-9700",
         "sessions"
+      ],
+      "content_sha256": "dbc631f0ebf5d480b0a8472e72b7e5308ac0dae556b90ae1692dd5f5d8806a17",
+      "covers": [
+        "knowledge.security.oauth",
+        "knowledge.security.sessions"
       ],
       "depends_on": [
         "core.security-policy",
@@ -8881,6 +9810,12 @@
         "supply-chain",
         "vex"
       ],
+      "content_sha256": "002b9fd00a27bcdec1548238f6ee360914981bb5d12c8b6b9d9f66ead36cbcd0",
+      "covers": [
+        "knowledge.security.nist-ssdf",
+        "knowledge.security.sbom",
+        "knowledge.security.supply-chain"
+      ],
       "depends_on": [
         "core.security-policy",
         "knowledge.security.threat-modeling"
@@ -8920,6 +9855,14 @@
         "threat-modeling",
         "trust-boundaries"
       ],
+      "content_sha256": "99015a7835e4ab568869fce281496bc1710806c3cd2bf2eb532e8ee8b51c4084",
+      "covers": [
+        "knowledge.security.defaults",
+        "knowledge.security.risk",
+        "knowledge.security.secure-design",
+        "knowledge.security.threat-modeling",
+        "knowledge.security.trust-boundaries"
+      ],
       "depends_on": [
         "core.security-policy"
       ],
@@ -8956,6 +9899,12 @@
         "m3-expressive",
         "material-3",
         "platform-styles"
+      ],
+      "content_sha256": "9e2f3ef72965cb44c8557ee976db16a1dae71ae769425d993b26c828b285d9cc",
+      "covers": [
+        "knowledge.styles.apple-inspired",
+        "knowledge.styles.fluent",
+        "knowledge.styles.material"
       ],
       "depends_on": [
         "core.design-policy",
@@ -8995,6 +9944,11 @@
         "glassmorphism",
         "knowledge.styles.glassmorphism",
         "prefers-reduced-transparency"
+      ],
+      "content_sha256": "5bf63b96b16cf172504986193e5813040a933c92029a5e14cc09cbeb2825e6be",
+      "covers": [
+        "knowledge.styles.bento",
+        "knowledge.styles.glassmorphism"
       ],
       "depends_on": [
         "core.design-policy",
@@ -9036,6 +9990,11 @@
         "neubrutalism",
         "web-brutalism"
       ],
+      "content_sha256": "7f66250705a69284471e5bf1224e8f888eaa72b33c1337904c9702372ef157d6",
+      "covers": [
+        "knowledge.styles.brutalism",
+        "knowledge.styles.neo-brutalism"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.design.accessibility",
@@ -9075,6 +10034,11 @@
         "instrumentation",
         "knowledge.styles.industrial",
         "linear-inspired"
+      ],
+      "content_sha256": "4f18c1279f2c8dc1faa0837c4b2ceeda39b88a978ca906ed633825cb1e225c46",
+      "covers": [
+        "knowledge.styles.developer-tools",
+        "knowledge.styles.industrial"
       ],
       "depends_on": [
         "core.design-policy",
@@ -9116,6 +10080,11 @@
         "minimalism",
         "minimalist-ui",
         "typography-led"
+      ],
+      "content_sha256": "0328ef87a1b15042fa94a7c7d57e143b04fe667c2a280e361568133b02ea7147",
+      "covers": [
+        "knowledge.styles.editorial",
+        "knowledge.styles.minimalism"
       ],
       "depends_on": [
         "core.design-policy",
@@ -9159,6 +10128,12 @@
         "retro-ui",
         "sci-fi-hud"
       ],
+      "content_sha256": "73090472be118339bd6d77d6bb1dac4146f33d3de5051a9f14c8df0225728271",
+      "covers": [
+        "knowledge.styles.experimental",
+        "knowledge.styles.futuristic",
+        "knowledge.styles.retro"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.design.accessibility",
@@ -9198,6 +10173,11 @@
         "knowledge.styles.corporate",
         "saas",
         "saas-ui"
+      ],
+      "content_sha256": "0316fdf4a2055edfb3b1a6a9e72f113b413669fba4fed7d0bf98149803af9d73",
+      "covers": [
+        "knowledge.styles.corporate",
+        "knowledge.styles.saas"
       ],
       "depends_on": [
         "core.design-policy",
@@ -9239,6 +10219,11 @@
         "staged-disclosure",
         "working-memory"
       ],
+      "content_sha256": "5edb45da21aa00fa4ffa68c48a6ac149e7ff4d43969aaa35ad101c4b623c6fc3",
+      "covers": [
+        "knowledge.ux.cognitive-load",
+        "knowledge.ux.progressive-disclosure"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.ux.gestalt"
@@ -9279,6 +10264,12 @@
         "knowledge.ux.jakob",
         "ux-laws"
       ],
+      "content_sha256": "62ad70b75ffaf9aef7aa21099936e231c56fdf3de0615d07340b334af9466437",
+      "covers": [
+        "knowledge.ux.fitts",
+        "knowledge.ux.hick",
+        "knowledge.ux.jakob"
+      ],
       "depends_on": [
         "core.design-policy",
         "knowledge.design.accessibility"
@@ -9316,6 +10307,10 @@
         "proximity",
         "similarity",
         "visual-grouping"
+      ],
+      "content_sha256": "79aee228c175cca83fc0d4a68aba330e2c13c140f2539f2e4c9d86875aa284a1",
+      "covers": [
+        "knowledge.ux.gestalt"
       ],
       "depends_on": [
         "core.design-policy",
@@ -9356,6 +10351,10 @@
         "taxonomy",
         "tree-testing"
       ],
+      "content_sha256": "a2039a63f33f48b8ad8f5819ab1ad92873d5e1801a5253521c837c4f5b112b7a",
+      "covers": [
+        "knowledge.ux.information-architecture"
+      ],
       "depends_on": [
         "core.design-policy"
       ],
@@ -9394,6 +10393,12 @@
         "service-blueprint",
         "user-journeys"
       ],
+      "content_sha256": "5c06b9bbb0fc111f25193cd17ecd1c4e5dbebe0712b59d7c80de2d411206e541",
+      "covers": [
+        "knowledge.ux.journeys",
+        "knowledge.ux.mental-models",
+        "knowledge.ux.personas"
+      ],
       "depends_on": [
         "core.design-policy"
       ],
@@ -9430,6 +10435,11 @@
         "knowledge.ux.dark-patterns",
         "microcopy",
         "ux-writing"
+      ],
+      "content_sha256": "c269767e8ccee8dd9ab9a69d679e6815dce1e8c214894afa7bb820419e87dc65",
+      "covers": [
+        "knowledge.ux.dark-patterns",
+        "knowledge.ux.microcopy"
       ],
       "depends_on": [
         "core.design-policy",
@@ -9471,6 +10481,12 @@
         "usability",
         "usability-testing"
       ],
+      "content_sha256": "06fc6608ad827b7c58889c794adc3e4991bd1289424d8cac869a59acfc946d0e",
+      "covers": [
+        "knowledge.ux.error-prevention",
+        "knowledge.ux.nielsen",
+        "knowledge.ux.usability"
+      ],
       "depends_on": [
         "core.design-policy",
         "core.quality-policy"
@@ -9505,6 +10521,8 @@
         "improve-policy",
         "migration"
       ],
+      "content_sha256": "8df41079ef7af89e8fbd289b40be34380a191ef86b372e6fd3d731ed39d5bea4",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -9543,6 +10561,8 @@
         "rollback",
         "update-procedure"
       ],
+      "content_sha256": "16e5ad2aff44e771f6ff23671127fe415572f8a3fe50b70a1e6a00987a361ede",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "core.git-policy",
@@ -9577,6 +10597,8 @@
         "validation-checklist",
         "verification-gates"
       ],
+      "content_sha256": "0c046ca542d2af8c9d154926e58f374ef18563b611e893249d379b78ba436aa6",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "core.quality-policy",
@@ -9613,6 +10635,8 @@
         "semver",
         "versioning"
       ],
+      "content_sha256": "25cb1218a1fe561980b967c9be68500b7be6290355f251a3deaf12bd4ac86fe3",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "core.git-policy",
@@ -9648,6 +10672,8 @@
         "install-harness",
         "setup-prompt"
       ],
+      "content_sha256": "54b23dcdab18a9e8e84743d72445f2d2b1af09943ea1b60438163eba914a60b0",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "core.memory-policy",
@@ -9689,6 +10715,8 @@
         "recovery-prompt",
         "resume-prompt"
       ],
+      "content_sha256": "2b4c2b09d819e4078387380b31cd6de6cbbff656a9bbfe25d37407f931b7c1a5",
+      "covers": [],
       "depends_on": [
         "core.context-engineering",
         "core.git-policy",
@@ -9723,6 +10751,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "0930298435716c74d30de45a26137cc61f60b5961fca824fb8b436a07720122d",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -9770,6 +10800,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "2f70c0c9f3c59501f55ab796d56ac24f8635b777999fe8dc693a74e9586627bc",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -9812,6 +10844,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "08badf0c271e731fc68199de4f1e06dfcd7a1438f93e3c2a0e24cb77f736d00c",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -9867,6 +10901,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "834e871036abee1494871a0b7f3bb9deb0cab875285afaf1bbe950decc49104f",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -9920,6 +10956,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "e458e22bd673462132770d14c1e180f3325e783a6e063b3f70b519b5ccf1466f",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -9972,6 +11010,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "7b90363af018f57d389ba11cda92c5efd77b80a5b379b795b0a214835d445784",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10010,6 +11050,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "6502b2eab1e5bc6763b39b394f01953b45e85d87483af36702833c7005079dd9",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10058,6 +11100,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "336728f5de8d95bdde01f175c29e32a3c72ab3b8421297496e60ddd8e1b3cae5",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10111,6 +11155,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "00411909f7a5c4059ca42249635d93c728372c00f49db1d8b627ed634375dd00",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10165,6 +11211,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "36937596a2f9e8ec03976b71828f9d70d15a9f590b78c191136fa58a0a4795f3",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10210,6 +11258,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "64816108b6c3b6508fcf1acc9741501dde3b3c04fb50f055383a80dfcc2dd35f",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10261,6 +11311,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "72d3bfa20bc5cd061b49fa5e8819a09f9c4656cabdcb3300ca994375cbfa20ca",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10306,6 +11358,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "d66baf2bee5be1e9c493ca3147af85a93b202ec87909ca7b9f587fb0b2fba429",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10362,6 +11416,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "19c2682616ba421a9c7dd5b10817df80090f8b8814df21863f3eadab60633fe0",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10408,6 +11464,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "48e13cf575e41911f060871cbc03b69664d1ad41d5530765be31b6b78f107c11",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10457,6 +11515,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "44434be55743bfeb421005e4a0d38140c2994029a03f932fc02ec4ff5fe5a9fe",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10500,6 +11560,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "161f75c01e6d6a33643b629cb7555c59cc09d7fcf4b5f5c733701faac2150cb4",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10564,6 +11626,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "4e6f8d69344b1e815bf39e10fa1155f0a9051148c2af4a71866a6e2fdfc4a56a",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10608,6 +11672,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "19cb4bcdd458248e62a696cfea916589ac1c3e47150b762f9d7ecf9fd04db651",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10650,6 +11716,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "7ec9bce589aad4cd894f0fb501e87dd893fb89595039a3ef62adb5da2ebf17d3",
+      "covers": [],
       "depends_on": [
         "area.core"
       ],
@@ -10697,6 +11765,8 @@
         "agents-bootstrap",
         "bootstrap"
       ],
+      "content_sha256": "871e7de370d1d811797d7673f457b9a455d9db5ba14b199985991561f1a73bca",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -10743,6 +11813,8 @@
       "aliases": [
         "changelog"
       ],
+      "content_sha256": "4120eccfe42f5aa203b59958d2a3da330f1eab478b83ae0a536f9a52d0ba7c95",
+      "covers": [],
       "depends_on": [],
       "id": "root.changelog",
       "kind": "root",
@@ -10792,6 +11864,8 @@
         "docs-home",
         "readme"
       ],
+      "content_sha256": "6e29e139807e8173bf76f8521342fe75799385d6b9a8c91aa7e2cdf6c760a000",
+      "covers": [],
       "depends_on": [],
       "id": "root.readme",
       "kind": "root",
@@ -10844,6 +11918,8 @@
         "architecture-selection",
         "skill-architect"
       ],
+      "content_sha256": "8a63b2ead9c728714b4cb33d0983a993b50b7116b95c5aa94258b21875a82e6a",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -10887,6 +11963,8 @@
         "multi-domain-audit",
         "skill-audit"
       ],
+      "content_sha256": "5dfa822bf9648647f92df95eb4a012b4bfc66794e502cf2771dd7706928ff760",
+      "covers": [],
       "depends_on": [
         "core.design-policy",
         "core.quality-policy",
@@ -10940,6 +12018,8 @@
         "restore-verification",
         "skill-backup-check"
       ],
+      "content_sha256": "ed67aca49adeeb520dbbe203e4a6a767d9fdaa0372a0663779bb0594950ee6c0",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.security-policy",
@@ -10983,6 +12063,8 @@
         "session-checkpoint",
         "skill-checkpoint"
       ],
+      "content_sha256": "845fb90eeb80c4df735a5a83b89e115da9e56d137c89e2a548d12e89b5386abc",
+      "covers": [],
       "depends_on": [
         "core.context-engineering",
         "core.git-policy",
@@ -11026,6 +12108,8 @@
         "drift-reconciliation",
         "skill-context-recovery"
       ],
+      "content_sha256": "c885607eaee184dc2d8835f9ad1a51e770b4d7ff70c61383c82f431151f94f94",
+      "covers": [],
       "depends_on": [
         "core.git-policy",
         "core.memory-policy",
@@ -11068,6 +12152,8 @@
         "contract-freeze",
         "skill-contract-design"
       ],
+      "content_sha256": "ac5e0053e48b70878bbffdefb1484c7ae375bbb98d4512ad0dfc4e87a9478c0f",
+      "covers": [],
       "depends_on": [
         "core.orchestration-policy",
         "core.quality-policy",
@@ -11108,6 +12194,8 @@
         "operating-cost-model",
         "skill-cost-estimate"
       ],
+      "content_sha256": "bc2f8422bacb3e33629a35759085ecafeac12be6abaea3ac52d6f7eacdf9767f",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.grill-me-policy",
@@ -11145,6 +12233,8 @@
         "entity-integrity-design",
         "skill-data-model"
       ],
+      "content_sha256": "761d43a15b6470c555bb69cb34283ed3e8eeb7e3a3b9aa162c55777588fe7f6e",
+      "covers": [],
       "depends_on": [
         "core.quality-policy",
         "core.security-policy",
@@ -11184,6 +12274,8 @@
         "root-cause-isolation",
         "skill-debug"
       ],
+      "content_sha256": "45007fe9477986e1e946bd7d1b25cefc6cf981f74fc70eaf506f7a791d3ab942",
+      "covers": [],
       "depends_on": [
         "core.orchestration-policy",
         "core.quality-policy",
@@ -11222,6 +12314,8 @@
         "skill-design",
         "ux-direction-design"
       ],
+      "content_sha256": "98da9c10aeaf7f1050fb46d5882ba23b47916cdf6b952d8304a1176b490a3444",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.design-policy",
@@ -11265,6 +12359,8 @@
         "skill-design-system",
         "tokens-and-states"
       ],
+      "content_sha256": "81ced23e33fe722daa13d99881cd129478c123e6c7561c802b6e9dd1a8f46b40",
+      "covers": [],
       "depends_on": [
         "core.design-policy",
         "core.quality-policy",
@@ -11306,6 +12402,8 @@
         "skill-dispute-resolution",
         "technical-arbitration"
       ],
+      "content_sha256": "48a6e600005785d82a4d35a00d26bf6f2b9485abe2d42dc5093bb60a7bdc8b7c",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.memory-policy",
@@ -11348,6 +12446,8 @@
         "docs-reconciliation",
         "skill-docs"
       ],
+      "content_sha256": "c2eacd5839a9862091c25fb128bc4fe27f908f57e2eb42a164c3ec8a17f7878b",
+      "covers": [],
       "depends_on": [
         "core.language",
         "core.memory-policy",
@@ -11391,6 +12491,8 @@
         "health-diagnostics",
         "skill-doctor"
       ],
+      "content_sha256": "bfa560b639cbd59308d996aaeb90d94d9fef56eb152dd728c45b443fab794470",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "maintenance.validation-checklist",
@@ -11434,6 +12536,8 @@
         "feature-delta-scoping",
         "skill-feature"
       ],
+      "content_sha256": "bd924dbdc0a6a964b4deb188155ca78e393dcc2a9aca56f3dd954de762198f75",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.grill-me-policy",
@@ -11484,6 +12588,8 @@
         "skill-file-ownership",
         "write-path-partitioning"
       ],
+      "content_sha256": "467fc07c40308bf0528df314a6a71dd93975a2f83f0cd635d3e68dc2c3e35a66",
+      "covers": [],
       "depends_on": [
         "core.git-policy",
         "core.orchestration-policy",
@@ -11523,6 +12629,8 @@
         "defect-triage",
         "skill-finding-triage"
       ],
+      "content_sha256": "0239b67ce198e5a4cb854aa00cefccd4e34e485f30da85accd3d8cfdc6091277",
+      "covers": [],
       "depends_on": [
         "core.quality-policy",
         "core.security-policy",
@@ -11566,6 +12674,8 @@
         "bug-correction",
         "skill-fix"
       ],
+      "content_sha256": "19ef12200e1ee2dff367ac03b8624c3593465dc9dde405b900c651afa3a98c2e",
+      "covers": [],
       "depends_on": [
         "core.git-policy",
         "core.quality-policy",
@@ -11609,6 +12719,8 @@
         "coverage-mapping",
         "skill-gap-analysis"
       ],
+      "content_sha256": "adb4e30f9ace4c748b6c5b01f54646b85b5dbcc4d75cb74ab8f651a50a3773d4",
+      "covers": [],
       "depends_on": [
         "core.context-engineering",
         "maintenance.validation-checklist",
@@ -11648,6 +12760,8 @@
         "adaptive-interview",
         "skill-grill-me"
       ],
+      "content_sha256": "5abd5984eaa6bb523dcb7bb587c3f560709a47434fd3da6ddb3421da8e2cd786",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.grill-me-policy",
@@ -11694,6 +12808,8 @@
         "cross-tool-handoff",
         "skill-handoff"
       ],
+      "content_sha256": "15b1330a870d3b57c311320a553ca5ab3634df66b60263dc73650a9b8bda086f",
+      "covers": [],
       "depends_on": [
         "core.git-policy",
         "core.memory-policy",
@@ -11741,6 +12857,8 @@
         "command-help",
         "skill-help"
       ],
+      "content_sha256": "9fb476544cc38db3b8166680706bb255c64938e9207ac2da678724a3a08c4a32",
+      "covers": [],
       "depends_on": [
         "area.commands",
         "core.language",
@@ -11780,6 +12898,8 @@
         "blast-radius-analysis",
         "skill-impact-analysis"
       ],
+      "content_sha256": "c8dcc57ea006de3bd74dc9bf459a4334ea46eb03c4d7b3e8993a35287bf37c0b",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -11818,6 +12938,8 @@
         "plan-execution",
         "skill-implement"
       ],
+      "content_sha256": "12d4dc0e888a8bdfc8e658bdf21c306a39693a97eeadcdedbc37a1f26fc1e2ac",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -11872,6 +12994,8 @@
         "import-gate",
         "skill-import-validation"
       ],
+      "content_sha256": "96cff014e69696a482b8be01d18bd64df6493dfd965b1a479f87ce9f9f15c2da",
+      "covers": [],
       "depends_on": [
         "area.vendor",
         "core.language",
@@ -11915,6 +13039,8 @@
         "library-improvement",
         "skill-improve"
       ],
+      "content_sha256": "a3cd27c2920930865730c489d2831457cdd264e6ca8a3957800c6135c0386b71",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.memory-policy",
@@ -11966,6 +13092,8 @@
         "independent-verification",
         "skill-independent-recheck"
       ],
+      "content_sha256": "328ab106db65d66cb17e2ae8b9a7e1f7d663f8b935b086d9038a079773c5fbe8",
+      "covers": [],
       "depends_on": [
         "core.orchestration-policy",
         "core.quality-policy",
@@ -12010,6 +13138,8 @@
         "project-initialization",
         "skill-init"
       ],
+      "content_sha256": "d64fd3c6c66cb6b450b9665c1a25dc124ee44b07dd8e24fb1dc694e352d6ff73",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "core.git-policy",
@@ -12058,6 +13188,8 @@
         "harness-discovery",
         "skill-install-discovery"
       ],
+      "content_sha256": "47f352e5dcd63f936ccc70a785a38f86f3b3e20558631d00b705f77d72f3cc97",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "core.routing",
@@ -12098,6 +13230,8 @@
         "contract-integration",
         "skill-integration"
       ],
+      "content_sha256": "9f464cf67344ed624126dcf75bce142f9a77ad4ed636fe60f9602441fd1f199a",
+      "covers": [],
       "depends_on": [
         "core.git-policy",
         "core.orchestration-policy",
@@ -12143,6 +13277,8 @@
         "lesson-capture",
         "skill-learn"
       ],
+      "content_sha256": "4b81e607118c83789717ad17568bfa371df6bde9a71e3a236eb901c239cb82f9",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.language",
@@ -12183,6 +13319,8 @@
         "schema-migration-plan",
         "skill-migration-plan"
       ],
+      "content_sha256": "c569e8c50a164c104837f4d77b746a4eeeebd472f3f332d6d313bd783bced859",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.security-policy",
@@ -12224,6 +13362,8 @@
         "skill-model-routing",
         "worker-model-assignment"
       ],
+      "content_sha256": "2af430e0faac6c0ff71cd869a175ada649b6fcae9770cb6b0f9c507003c2dacc",
+      "covers": [],
       "depends_on": [
         "core.context-engineering",
         "core.orchestration-policy",
@@ -12262,6 +13402,8 @@
         "delivery-planning",
         "skill-plan"
       ],
+      "content_sha256": "ee234ca193a97cde3cba18b1d8b6b3bc792f600b9503ec41770007237d4252ba",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -12311,6 +13453,8 @@
         "plan-challenge",
         "skill-plan-critique"
       ],
+      "content_sha256": "a6a7b7d821d8900f8235bc9d9bc525412cb998f2c569073036209995f286f86b",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "core.grill-me-policy",
@@ -12353,6 +13497,8 @@
         "final-visual-signoff",
         "skill-polish"
       ],
+      "content_sha256": "65a36a8a7d85673ba5fea69a76179fb2f5f3696b7e9492e94650ed9e93b03b73",
+      "covers": [],
       "depends_on": [
         "core.design-policy",
         "core.quality-policy",
@@ -12397,6 +13543,8 @@
         "prompt-rewriter",
         "skill-prompt-engineering"
       ],
+      "content_sha256": "4cb6bb4121fdf9ea0f31b59e1dfe12a649e83bf56dfcef466483fb726b637f03",
+      "covers": [],
       "depends_on": [
         "core.constitution",
         "core.language",
@@ -12435,6 +13583,8 @@
         "skill-prototype",
         "switchable-prototype"
       ],
+      "content_sha256": "0d9cfd530a01a5ad779492155ff7364f49ba17ce82447dbf2f370e103961c2d8",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.design-policy",
@@ -12474,6 +13624,8 @@
         "ai-provider-selection",
         "skill-provider-selection"
       ],
+      "content_sha256": "76bb511b271a23b1f7d476cd17697242f695a44072920ccc6d5d406b81c406a8",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.grill-me-policy",
@@ -12516,6 +13668,8 @@
         "question-triage",
         "skill-question-filter"
       ],
+      "content_sha256": "d4a8ebf2171853768151441dc2b2b83db5e661b1ca74fc707986596e18a2a96b",
+      "covers": [],
       "depends_on": [
         "core.grill-me-policy",
         "role.product-manager"
@@ -12553,6 +13707,8 @@
         "safe-refactoring-procedure",
         "skill-refactor"
       ],
+      "content_sha256": "0df42c078b04ccee8debb4dddcfe58f6d15ed429b85415482724b3d056cc5824",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.constitution",
@@ -12604,6 +13760,8 @@
         "release-candidate-packaging",
         "skill-release"
       ],
+      "content_sha256": "1c1e5b1e8eea6f3399af33adb1efb953bae16e342782a5d69e6e4f042dd435a2",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.git-policy",
@@ -12652,6 +13810,8 @@
         "finding-remediation",
         "skill-remediation"
       ],
+      "content_sha256": "1d26dffd13d03cae4a343fcb2353d9d19ccbeed71a92df529922908405cdf9d1",
+      "covers": [],
       "depends_on": [
         "core.git-policy",
         "core.quality-policy",
@@ -12699,6 +13859,8 @@
         "session-resume",
         "skill-resume"
       ],
+      "content_sha256": "faed8da2e297d74e11005ece92de05fa41504f29ad7015d18cd123103cbb6f60",
+      "covers": [],
       "depends_on": [
         "core.git-policy",
         "core.memory-policy",
@@ -12739,6 +13901,8 @@
         "dry-boundary-review",
         "skill-reuse-review"
       ],
+      "content_sha256": "487a26a573c8d6bb2158df9a8209cf3e10103e7418e2efdc3eefff87dbf5c967",
+      "covers": [],
       "depends_on": [
         "core.quality-policy",
         "role.code-reviewer"
@@ -12776,6 +13940,8 @@
         "code-review-procedure",
         "skill-review"
       ],
+      "content_sha256": "b6d1860a49bd6d45fb7701a248fae42a14e15c5ecdac03554d63607cfb1cd693",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.git-policy",
@@ -12827,6 +13993,8 @@
         "release-reversal-plan",
         "skill-rollback-plan"
       ],
+      "content_sha256": "a80b3cdc129a7a4893df7278e6116b5f8b6d5ccdeed200e57d725f0d5ed7852b",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.git-policy",
@@ -12868,6 +14036,8 @@
         "settled-question-filter",
         "skill-scope-filter"
       ],
+      "content_sha256": "e7030bb3f079756c3cf7fac52637478fb657ae7bdbf63e53577637b186e61773",
+      "covers": [],
       "depends_on": [
         "core.grill-me-policy",
         "core.memory-policy",
@@ -12908,6 +14078,8 @@
         "security-readiness",
         "skill-security"
       ],
+      "content_sha256": "e87183205d5086c92d6f55bacc8c4d7e4776fcd37dd7a0650a8559508b226a21",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.security-policy",
@@ -12957,6 +14129,8 @@
         "provenance-and-license-review",
         "skill-source-review"
       ],
+      "content_sha256": "1248c82924a645e2dc12485892f62bce217e89420ca46a67e10a506c77c3fe7b",
+      "covers": [],
       "depends_on": [
         "area.vendor",
         "core.constitution",
@@ -12999,6 +14173,8 @@
         "skill-status",
         "verified-status-report"
       ],
+      "content_sha256": "82fd40836280472b4ce18bfbf62d9fc1843e00d2cc094ffe6520c9c05e676e13",
+      "covers": [],
       "depends_on": [
         "core.git-policy",
         "core.memory-policy",
@@ -13039,6 +14215,8 @@
         "dag-task-decomposition",
         "skill-task-split"
       ],
+      "content_sha256": "ea273c3d50110a68515a8559e91e08f0f2b69c3af00d38cc36bcd0acf94183e4",
+      "covers": [],
       "depends_on": [
         "core.orchestration-policy",
         "role.tech-lead",
@@ -13080,6 +14258,8 @@
         "risk-based-testing",
         "skill-test"
       ],
+      "content_sha256": "d2bed8c4a5b7424c0159a3706650441a7dcd06ced636e531b81c322596103753",
+      "covers": [],
       "depends_on": [
         "core.quality-policy",
         "role.qa"
@@ -13123,6 +14303,8 @@
         "ui-slop-review",
         "unslop-wrapper"
       ],
+      "content_sha256": "36af1ea88363f6c3b3544033c2c2223767856a23c788745c1f101730d8c6f127",
+      "covers": [],
       "depends_on": [
         "core.design-policy",
         "core.quality-policy",
@@ -13169,6 +14351,8 @@
         "code-simplification",
         "skill-unslop-code"
       ],
+      "content_sha256": "8bb1785c6b66bb82e4996486cd092168f66609c9e4f46fd6ab9d4039dacd5268",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "core.quality-policy",
@@ -13209,6 +14393,8 @@
         "library-update-procedure",
         "skill-update"
       ],
+      "content_sha256": "f5414f6dd5bd729846b142d37f81246f30aa4d6153e72840d6dd28bb22c72ecd",
+      "covers": [],
       "depends_on": [
         "core.approvals",
         "maintenance.update-procedure",
@@ -13249,6 +14435,8 @@
         "skill-ux-audit",
         "usability-and-a11y-audit"
       ],
+      "content_sha256": "a931ae35a6a0e71c63ab036d5bd8a5a0ee7c0874d3acc53de220f9fd1345763e",
+      "covers": [],
       "depends_on": [
         "core.design-policy",
         "core.quality-policy",
@@ -13291,6 +14479,8 @@
         "adr-template",
         "decision-record-template"
       ],
+      "content_sha256": "0846dcf85175b7f6af884879af53321fed9f46873723c13217bea34d54054255",
+      "covers": [],
       "depends_on": [],
       "id": "template.adr",
       "kind": "template",
@@ -13317,6 +14507,8 @@
         "checkpoint-template",
         "handoff-template"
       ],
+      "content_sha256": "e5eee4bbc86e1116e48f0831089d3107124669bbc1a32a03d56d84f43c48a7c0",
+      "covers": [],
       "depends_on": [],
       "id": "template.checkpoint",
       "kind": "template",
@@ -13345,6 +14537,8 @@
         "defect-template",
         "finding-template"
       ],
+      "content_sha256": "2db106577c0ee636524e06661c643f015037daf4b9c6e669ad9b1dabdb7a3277",
+      "covers": [],
       "depends_on": [],
       "id": "template.finding",
       "kind": "template",
@@ -13373,6 +14567,8 @@
         "grill-me-template",
         "interview-template"
       ],
+      "content_sha256": "3be653c0c745ff8b23b47f88260109db1fb180ee4df11d2f00510ada6b3963a9",
+      "covers": [],
       "depends_on": [],
       "id": "template.interview",
       "kind": "template",
@@ -13399,6 +14595,8 @@
         "knowledge-template",
         "reference-template"
       ],
+      "content_sha256": "2a1cded3931d9d9342ab625b3f8c378590d80ec444ade9321fc17298a14ce172",
+      "covers": [],
       "depends_on": [],
       "id": "template.knowledge",
       "kind": "template",
@@ -13424,6 +14622,8 @@
         "exception-template",
         "override-template"
       ],
+      "content_sha256": "86f4ccf7ce090a93f13f62a3e7cb5d248740a8c78e6102f12e59d2195301f9cc",
+      "covers": [],
       "depends_on": [],
       "id": "template.override",
       "kind": "template",
@@ -13451,6 +14651,8 @@
         "delivery-plan-template",
         "plan-template"
       ],
+      "content_sha256": "79f40d626f9710cea091199014386aaf6a819743b59bfecc24d7b3e4901b25a5",
+      "covers": [],
       "depends_on": [],
       "id": "template.plan",
       "kind": "template",
@@ -13479,6 +14681,8 @@
         "local-constitution-template",
         "project-constitution-template"
       ],
+      "content_sha256": "c479492f72c70ee83b531099ad5063723ab003ac18dea49b0022429c2b9e9ef2",
+      "covers": [],
       "depends_on": [],
       "id": "template.project-constitution",
       "kind": "template",
@@ -13507,6 +14711,8 @@
         "agent-role-template",
         "role-template"
       ],
+      "content_sha256": "c8298f61ce8557ae9d9e4e50d9248605ac5fcb12bbfed8b10cb65fcfb64049ed",
+      "covers": [],
       "depends_on": [],
       "id": "template.role",
       "kind": "template",
@@ -13531,6 +14737,8 @@
       "aliases": [
         "skill-template"
       ],
+      "content_sha256": "6573e330840cf5122a46aa0f2ffc04c9cda092a07d72da8cd046e80b6a8dfab9",
+      "covers": [],
       "depends_on": [],
       "id": "template.skill",
       "kind": "template",
@@ -13558,6 +14766,8 @@
         "source-template",
         "vendor-source-template"
       ],
+      "content_sha256": "d5b5eb5ea4e115623625969d8d1aac795907bb06ea309620fdd88be08bad30fd",
+      "covers": [],
       "depends_on": [],
       "id": "template.source",
       "kind": "template",
@@ -13583,6 +14793,8 @@
       "aliases": [
         "start-here-template"
       ],
+      "content_sha256": "cde055da852a5959f52a9555b2a119b4195716ba59583f8a719fcf01c379b23b",
+      "covers": [],
       "depends_on": [],
       "id": "template.start-here",
       "kind": "template",
@@ -13609,6 +14821,8 @@
         "task-card-template",
         "task-template"
       ],
+      "content_sha256": "4838a5e1476dbf5813dbfa8b925156b98462f55640958b08c7c95a3734401dd7",
+      "covers": [],
       "depends_on": [],
       "id": "template.task",
       "kind": "template",
@@ -13635,6 +14849,8 @@
       "aliases": [
         "workflow-template"
       ],
+      "content_sha256": "b0152151942cf081689bb7c9a791559ed4a9a7a2c94dbcee7b7a81b8bc349171",
+      "covers": [],
       "depends_on": [],
       "id": "template.workflow",
       "kind": "template",
@@ -13661,6 +14877,8 @@
         "unslop-source",
         "vendor-unslop"
       ],
+      "content_sha256": "fd8e38ecc4c149614cfdac9db031163635b5a6e67863461dc16e6f4cdc83a773",
+      "covers": [],
       "depends_on": [
         "area.vendor",
         "core.design-policy"
@@ -13691,6 +14909,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "885c9546d1f90758b0c428ab7ebf39f9f7313145ce0db2c213c764a5a3e44cdf",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.audit",
@@ -13746,6 +14966,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "94bc1860bb313781b396c0c94004f76cb4a331b1e730c92fd24a6f45b99dc96a",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.debug",
@@ -13793,6 +15015,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "5323fadfb4dad8c43c306c73a5cb23da8272ccf7c0957ffa5e03c53f118566aa",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.checkpoint",
@@ -13836,6 +15060,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "676c9039559f937b3909814709774fd08b839f5035d1e11324f1b64e55546ecc",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.init",
@@ -13884,6 +15110,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "bfaf813a5957b4768f1c617aaafbb173bbb89e9d3796e78789f77d5b4b71a4e0",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.audit",
@@ -13933,6 +15161,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "722d69a156ffa8cd2dcd9741353e40f3eb6907398e2682b7dfa111f3392a7e3c",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.doctor",
@@ -13971,6 +15201,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "15b938cfd0e5d32ceb57f6faf65774e3e83a780d1d5160adebaeaff59ea733ee",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.docs",
@@ -14017,6 +15249,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "4a24d004d025c1bba5aa7b97c0623483ed40b34adcffee4e88c10becea1b86a1",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.test",
@@ -14061,6 +15295,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "ffb13baad28d885a1bd304fba7cbd8fb2eebfdeff95d60d8916c24375b1e316d",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.feature",
@@ -14120,6 +15356,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "21347410b74af7f3a195a196e496a1b20c47147ce3e3cea9fc72997bd3ba030a",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.architect",
@@ -14195,6 +15433,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "ed62903c28d0d7f6959fd37b439e58089eaece9608866a913148d5cd50b30c9a",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.implement",
@@ -14245,6 +15485,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "7867fa6dd6947c1f88569b0109a2d4ec87657d3c17f76575a453675814818194",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.refactor",
@@ -14293,6 +15535,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "c176bd8a4dd6f63d86b29df90ea94486349ad7d7284b02e746e9d0a336402c96",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.docs",
@@ -14333,6 +15577,8 @@
     },
     {
       "aliases": [],
+      "content_sha256": "cc1d9a417f0491934af88883577eaeb90524b3a4b78dd6ca63948efa9d510be5",
+      "covers": [],
       "depends_on": [
         "area.core",
         "command.design",

@@ -38,6 +38,7 @@ from _common import (
     read_utf8_text,
     require_dir,
     resolve_within,
+    sha256_text,
     strip_link_fragment,
 )
 
@@ -89,6 +90,7 @@ def build_index_data(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
     path_to_id: dict[str, str] = {}
     id_to_path: dict[str, str] = {}
     raw_links_by_source: dict[str, list[str]] = {}
+    covers_owner: dict[str, str] = {}
 
     for md_path in md_files:
         rel_posix = md_path.relative_to(root).as_posix()
@@ -126,6 +128,18 @@ def build_index_data(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
         )
         related = sorted(set(as_string_list(fm.data.get("related"))))
 
+        covers = sorted(set(as_string_list(fm.data.get("covers"))))
+        for topic in covers:
+            owner = covers_owner.setdefault(topic, cid)
+            if owner != cid:
+                warnings.append(
+                    {
+                        "file": rel_posix,
+                        "rule": "covers.duplicate",
+                        "message": f"Topic '{topic}' is covered by both {owner} and {cid}",
+                    }
+                )
+
         # Collect relative markdown links
         md_link_targets: set[str] = set()
         for link in extract_markdown_links(fm.body, start_line=fm.body_start_line):
@@ -153,11 +167,24 @@ def build_index_data(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
             "tags": tags,
             "depends_on": depends_on,
             "related": related,
+            "covers": covers,
+            # read_utf8_text() normalizes line endings, so CRLF checkouts hash the same.
+            "content_sha256": sha256_text(text),
         }
         for optional_key in ("host", "owner", "verification_status"):
             if fm.data.get(optional_key):
                 entry[optional_key] = str(fm.data[optional_key]).strip()
         entries.append(entry)
+
+    for topic, owner in sorted(covers_owner.items()):
+        if topic in id_to_path and topic != owner:
+            warnings.append(
+                {
+                    "file": id_to_path[owner],
+                    "rule": "covers.duplicate",
+                    "message": f"Topic '{topic}' covered by {owner} is the canonical id of {id_to_path[topic]}",
+                }
+            )
 
     # Sort deterministically by (id, path)
     entries.sort(key=lambda item: (item["id"], item["path"]))
@@ -212,6 +239,20 @@ def build_index_data(root: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
                 unique_rows.append(row)
         unique_rows.sort(key=lambda r: (r["relation"], r["source_id"], r["source_path"]))
         sorted_backlinks[target_id] = unique_rows
+
+    # A covered topic resolves to its article even when it is not repeated under aliases.
+    for topic, owner in sorted(covers_owner.items()):
+        if topic == owner:
+            continue
+        current = aliases_map.setdefault(topic, {"id": owner, "path": id_to_path[owner]})
+        if current["id"] != owner:
+            warnings.append(
+                {
+                    "file": id_to_path[owner],
+                    "rule": "alias.duplicate",
+                    "message": f"Topic '{topic}' covered by {owner} is an alias of {current['id']}",
+                }
+            )
 
     sorted_aliases = {k: aliases_map[k] for k in sorted(aliases_map.keys())}
 
