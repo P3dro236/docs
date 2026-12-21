@@ -1,0 +1,11 @@
+<!-- docs:managed:start -->
+<!-- docs:adapter: generic | docs:source-version: {{VERSION}} | docs:content-sha256: {{SHA256}} -->
+## Engineering Documentation Library (`docs`)
+
+- Library root: `{{DOCS_ROOT}}`
+- Entry bootstrap: read `{{DOCS_ROOT}}/AGENTS.md` and `{{DOCS_ROOT}}/core/routing.md` before non-trivial tasks.
+- Precedence: local `.agents/` overrides take precedence over personal preferences and shared `docs` defaults.
+- Session start: honor project pins (`.agents/docs-pin.json` or `.docs-pin`) before checking for compatible updates; preserve dirty or offline clones.
+- Commands: invoke workflows in plain language (for example, `"Run the docs project initialization workflow"`, `"Run the docs help guide"`, `"Run the docs environment check"`). Aliases `/init-project` and `/initi-project` map to `commands/init.md`.
+- Verification: in a single-session harness, never claim independent review; note honestly when a separate reviewer session is required.
+<!-- docs:managed:end -->

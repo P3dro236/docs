@@ -1,0 +1,11 @@
+<!-- docs:managed:start -->
+<!-- docs:adapter: antigravity | docs:source-version: {{VERSION}} | docs:content-sha256: {{SHA256}} -->
+## Engineering Documentation Library (`docs`)
+
+- Library root: `{{DOCS_ROOT}}`
+- Entry bootstrap: read `{{DOCS_ROOT}}/AGENTS.md` and `{{DOCS_ROOT}}/core/routing.md` before non-trivial engineering work.
+- Precedence: project overrides in `.agents/` take precedence over personal preferences and shared `docs` defaults.
+- Session start: check pinned release (`.agents/docs-pin.json` or `.docs-pin`) before checking for compatible updates; never overwrite dirty or offline clones.
+- Commands: map `/init-project` (alias `/initi-project`) or plain text `"Run the docs project initialization workflow"` to `commands/init.md`. Use plain language for any command not natively bound.
+- Independence: use a separate subagent or fresh reviewer session for independent code, security, or visual review; never claim independent review in a single session.
+<!-- docs:managed:end -->

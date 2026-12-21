@@ -1,0 +1,15 @@
+---
+description: Thin entry point to the docs engineering library
+alwaysApply: true
+---
+<!-- docs:managed:start -->
+<!-- docs:adapter: cursor | docs:source-version: {{VERSION}} | docs:content-sha256: {{SHA256}} -->
+## Engineering Documentation Library (`docs`)
+
+- Library root: `{{DOCS_ROOT}}`
+- Entry bootstrap: read `{{DOCS_ROOT}}/AGENTS.md` and `{{DOCS_ROOT}}/core/routing.md` before non-trivial tasks.
+- Precedence: local `.agents/` overrides take precedence over personal preferences and shared `docs` defaults.
+- Session start: check project pins (`.agents/docs-pin.json` or `.docs-pin`) before checking for compatible updates; preserve dirty or offline clones.
+- Commands: invoke `/init-project` (alias `/initi-project`) or plain text `"Run the docs project initialization workflow"`. Use ordinary language for any command not bound as a slash prompt.
+- Verification: never claim independent review in the same session that authored the changes.
+<!-- docs:managed:end -->

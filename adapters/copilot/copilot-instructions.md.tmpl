@@ -1,0 +1,11 @@
+<!-- docs:managed:start -->
+<!-- docs:adapter: copilot | docs:source-version: {{VERSION}} | docs:content-sha256: {{SHA256}} -->
+## Engineering Documentation Library (`docs`)
+
+- Library root: `{{DOCS_ROOT}}`
+- Entry bootstrap: read `{{DOCS_ROOT}}/AGENTS.md` and `{{DOCS_ROOT}}/core/routing.md` before non-trivial tasks.
+- Precedence: local `.agents/` overrides take precedence over personal preferences and shared `docs` defaults.
+- Session start: honor project pins (`.agents/docs-pin.json` or `.docs-pin`) before checking for compatible updates; preserve dirty or offline clones.
+- Commands: built-in Copilot slash commands may collide; use plain language such as `"Run the docs project initialization workflow"` or `/init-project` (alias `/initi-project`).
+- Verification: never claim independent review within a single chat session; state single-session limitations explicitly.
+<!-- docs:managed:end -->
