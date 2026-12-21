@@ -1,0 +1,22 @@
+# Local Phase 0 planning packet (keep outside committed library)
+docs-phase-0/
+
+# Private local Phase 1 work storage (raw inventories, local paths, tests)
+.phase1-work/
+
+# Local host/agent workspace hooks & state (never commit to shared docs clone)
+.agents/
+
+# Local environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
