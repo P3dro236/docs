@@ -1,0 +1,9 @@
+{
+  "series": null, "operator": null, "grader": null,
+  "benchmark_commit": null, "library_commit": "64553f904dc38c00c2c98e0bcc6802e2bd6fe625",
+  "model_revision": null, "harness_version": null, "reasoning": null, "seed_support": null,
+  "system_and_tools": null, "context_limit": null, "cache_policy": null,
+  "environment": null, "sandbox_controls": null, "telemetry_source": null,
+  "seconds_limit": 900, "tool_limit": 40, "grading_hash": null,
+  "start_utc": null, "changes_from_protocol": []
+}

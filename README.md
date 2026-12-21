@@ -28,7 +28,8 @@ For resuming work in a fresh session or handing off across agents, see [prompts/
 
 ## Key Entry Points
 
-- [Claude handoff — start here](.project/phase-4/CLAUDE-HANDOFF.md) — Repair backlog, raw deliveries, tests and coordination rules.
+- [Phase 5 — agent benchmark](.project/phase-5/README.md) — Current work, pilot and execution guide.
+- [Phase 4 retest](.project/phase-4/RETEST-RESULTS.md) — Historical results and unresolved release checks.
 - [Phase 4 review](.project/phase-4/README.md) — Work queue, audit evidence, offline dashboard, and staging snapshot.
 
 - [AGENTS.md](AGENTS.md) — Thin always-loaded bootstrap instructions for harnesses.

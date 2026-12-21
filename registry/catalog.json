@@ -11870,7 +11870,7 @@
         "docs-home",
         "readme"
       ],
-      "content_sha256": "6e29e139807e8173bf76f8521342fe75799385d6b9a8c91aa7e2cdf6c760a000",
+      "content_sha256": "ffe2d393c4c4abf77d4221a5ba773519da77285b68cb5bc8c91196801b79d9c4",
       "covers": [],
       "depends_on": [],
       "id": "root.readme",
