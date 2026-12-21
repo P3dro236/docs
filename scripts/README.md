@@ -40,7 +40,7 @@ The `docs` library never requires Python at runtime: every workflow and installa
 |---|---|---|---|
 | [install.py](install.py) | `helper.install` | Merge managed adapter blocks without overwriting user instructions; prints manual Markdown fallback | Yes (`--dry-run` supported) |
 | [index.py](index.py) | `helper.index` | Parse YAML frontmatter, derive forward/reverse links, resolve `covers` topics, record a content digest per entry, emit deterministic `registry/` files | Yes (`--dry-run` supported) |
-| [validate.py](validate.py) | `helper.validate` | Validate frontmatter keys, unique IDs, relative links, contracts, vendor notices, `depends_on` cycles, secrets/paths, English prose, control characters, and LaTeX commands damaged by escape decoding | No |
+| [validate.py](validate.py) | `helper.validate` | Validate frontmatter keys, unique IDs, relative links, contracts, vendor notices, `depends_on` cycles, secrets/paths, English prose, control characters, broken code spans, and LaTeX commands damaged by escape decoding | No |
 | [duplicates.py](duplicates.py) | `helper.duplicates` | Group identical normalized SHA-256 hashes and suggest overlapping topics via Jaccard similarity (never deletes) | No |
 | [graph.py](graph.py) | `helper.graph` | Derive topic dependency/link graph (Mermaid and JSON) and list unreachable notes from root entrypoints | No |
 | [audit.py](audit.py) | `helper.audit` | Check coverage CSV gaps, stale references, conflicting frontmatter/status, and missing vendor notices with evidence; `--strict-release` also fails on `partial` | No |

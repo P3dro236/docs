@@ -67,6 +67,15 @@ def score_rag_case(case: dict, actual: dict, latency_ms: float) -> dict:
     }
 ```
 
+**Decision: report abstention separately.** Suppose 80 of 100 cases are answerable and a broken model returns an empty string for every case. A scorer that only checks "no invalid citation" gives it 100%. Report the four outcomes, never one average:
+
+| | Answered and correct | Answered and wrong | Abstained |
+|---|---|---|---|
+| Answerable (80) | Correct | Wrong answer | **False abstention** |
+| Not answerable (20) | (not possible) | **Unsupported answer** | Correct abstention |
+
+That model scores 0 of 80 correct, 80 of 80 false abstentions, and 20 of 20 correct abstentions, so it fails. Set a separate limit for false abstentions (usefulness) and unsupported answers (safety): tightening one usually worsens the other. The scorer above returns `content_ok` and `abstention_ok` separately so that a report can build this table.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Low for a JSONL golden suite + pytest/vitest runner + OTel GenAI metadata spans; Medium for continuous online error sampling and human-calibrated LLM judge pipelines.

@@ -66,18 +66,35 @@ Per `core/design-policy.md`, every production UI must support **System default +
 ```
 
 ```css
-/* tokens.css (unexecuted example — system + explicit user light/dark + forced-colors safe) */
+/* tokens.css (contrast calculated — system + explicit user light/dark + forced-colors safe) */
 :root {
   color-scheme: light dark;
   --surface-canvas: light-dark(oklch(0.985 0.002 250), oklch(0.16 0.006 250));
   --surface-raised: light-dark(oklch(1 0 0), oklch(0.20 0.007 250));
   --text-primary:   light-dark(oklch(0.18 0.01 250), oklch(0.94 0.005 250));
   --text-muted:     light-dark(oklch(0.46 0.01 250), oklch(0.72 0.008 250));
-  --border-subtle:  light-dark(oklch(0.88 0.005 250), oklch(0.30 0.008 250));
+  --border-subtle:  light-dark(oklch(0.88 0.005 250), oklch(0.30 0.008 250)); /* decorative only */
+  --border-control: light-dark(oklch(0.60 0.01 250), oklch(0.58 0.01 250));
+  --focus-ring:     light-dark(oklch(0.50 0.15 255), oklch(0.75 0.12 250));
+  --text-disabled:  light-dark(oklch(0.62 0.008 250), oklch(0.55 0.008 250));
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"]  { color-scheme: dark; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; } /* outlines survive forced-colors */
 ```
+
+**Focus and disabled states need their own tokens.** Contrast calculated against `--surface-canvas` and `--surface-raised`:
+
+| Token | Light | Dark | Requirement |
+|---|---|---|---|
+| `--text-primary` | 18.0 / 18.8 | 16.3 / 15.2 | 4.5 for text |
+| `--text-muted` | 6.8 / 7.1 | 7.8 / 7.3 | 4.5 for text |
+| `--focus-ring` | 5.8 / 6.1 | 8.8 / 8.2 | 3 for the focus indicator |
+| `--border-control` | 3.8 / 3.9 | 4.5 / 4.2 | 3 when the border identifies the control |
+| `--border-subtle` | 1.4 / 1.4 | 1.4 / 1.3 | None: decorative only |
+| `--text-disabled` | 3.5 / 3.6 | 4.0 / 3.7 | WCAG exempts disabled controls; stay readable anyway |
+
+`--border-subtle` fails as the only boundary of an input, so do not use it there. Do not make a disabled state with `opacity`: it changes the contrast in a way no token test sees, and it fades the focus ring if the control stays focusable. State the reason for the disabled control in text, not only by color.
 
 ## Implementation Cost and Maintenance
 

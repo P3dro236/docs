@@ -92,6 +92,18 @@ redis.call("PSETEX", KEYS[1], math.ceil((new_tat - now) + burst), new_tat)
 return {1, 0} -- Allowed
 ```
 
+**Decision: a mutating request timed out.** A timeout says nothing about whether the server applied the change.
+
+| Situation | Action |
+|---|---|
+| No idempotency key, or the server ignores it | Do not retry. Read the state (`GET` by client reference), then decide. |
+| Key supported, time and budget left | Retry with the **same** key and an identical body. A new key is a new charge. |
+| `Retry-After` is longer than the remaining deadline | Do not wait and do not retry early. Return a pending state, or queue the work with its key. |
+| Retry budget spent | Fail now. The dependency is down for everyone; more attempts prolong it. |
+| Server returns `409` for the key | The first attempt is still running. Back off with the same key. |
+
+Test it with a stub that applies the effect and then drops the response: after the retry there must be one effect.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Low (centralized HTTP client wrapper + Valkey/Redis atomic GCRA middleware + proxy edge limits); prevents catastrophic incidents and billing spikes at pennies/month.

@@ -116,6 +116,12 @@ export async function isInvoiceOverdue(
 }
 ```
 
+### When an Abstraction Makes Maintenance Worse
+
+An application loads orders in one place. A change adds `IOrderFetcher`, `OrderFetcherFactory`, and `OrderFetcherAdapter` around one ten-line query. There is still one implementation, and tests still need a database to check the query. A new column now requires edits in four files instead of one, and "go to definition" ends at an interface. Remove the layers until one of these is true: a second implementation exists, the domain must be tested without I/O, or two teams release each side separately.
+
+Metrics do not decide this. Instability is `Ce / (Ca + Ce)`. An isolated package has `Ca + Ce = 0`, so the value is undefined, not `0`: treating it as "maximally stable" hides code that nobody uses. Report it as "isolated" and ask whether it is an entry point or dead. After the change above, the `Ca` of the interface package rises and the metric looks *better* while the code is harder to change.
+
 ## Implementation Cost and Maintenance
 
 - **Initial setup cost**: Low to moderate—introducing narrow function-parameter dependencies or constructor injection requires minimal boilerplate when restricted to real volatility seams.

@@ -756,7 +756,7 @@
     },
     {
       "aliases": [],
-      "content_sha256": "70751006a20b1aef6e6d2066b3c4cc1c36ad7ae712a99a888959bf9e90f42b2f",
+      "content_sha256": "80e6d7ed99f3e8a7b0abfb2e96200c9894cc1379895ea495d327c3f328c657cf",
       "covers": [],
       "depends_on": [],
       "id": "area.scripts",
@@ -3083,7 +3083,7 @@
         "semantic-cache",
         "token-cost"
       ],
-      "content_sha256": "6c6fdd946e496cdac1a0cc3cf93e2bc501e2a08f33950a81133cb357cdb68fcd",
+      "content_sha256": "dac741a088e73ce939efd00482007a9e7290be201c19abefa3a2eaa96dad0c46",
       "covers": [
         "knowledge.ai.caching",
         "knowledge.ai.quotas",
@@ -3219,7 +3219,7 @@
         "qlora",
         "sft"
       ],
-      "content_sha256": "a65f4c19436a90092822080a4d0650f7f533f431b70d107032c9b9c7fb09e45a",
+      "content_sha256": "7b5ef43a3a6dabf6dd1cc736412d08fdf1ccfcf735779607fbb31fa6670f32bf",
       "covers": [
         "knowledge.ai.fine-tuning"
       ],
@@ -3268,7 +3268,7 @@
         "safetensors",
         "vllm"
       ],
-      "content_sha256": "ff725482da86a9ed72218e59407c6143907ad54a831e1ced36ced21d28e308db",
+      "content_sha256": "20bd4b2316e514aaec8571868d58ee19dfb016cca26363c11797ae21cd7f5a7c",
       "covers": [
         "knowledge.ai.cpu",
         "knowledge.ai.gpu",
@@ -3315,7 +3315,7 @@
         "model-evaluation",
         "otel-genai"
       ],
-      "content_sha256": "565da8b552a46638d0bb7dbba282c9eb8ccceb541383447bac6e1d22e4f3db72",
+      "content_sha256": "c6a2bdbfd2887390097ec3f11b24ee78c6b7d9c30afe8dedddefa7b8893e6c37",
       "covers": [
         "knowledge.ai.model-evaluation",
         "knowledge.ai.tracing"
@@ -3618,7 +3618,7 @@
         "transaction-script",
         "value-objects"
       ],
-      "content_sha256": "11cb2a758429ba3ae0f8e659491197aa91760980171e7a23414df43fd8dcc16a",
+      "content_sha256": "77fa861006d87b7ea699a4cf47ea060887cd1c57dc4a3d63912e58419c30fb4a",
       "covers": [
         "knowledge.architecture.domain-model",
         "knowledge.architecture.transaction-script"
@@ -4238,7 +4238,7 @@
         "timeouts",
         "token-bucket"
       ],
-      "content_sha256": "b7a21e619c949c760c952fc4e067300e8c6c4c77ea6d0f1d6670882bfe2b1bf6",
+      "content_sha256": "b2b63c713b1b801398c9286ddea6d46566ea8309fa1d6459a132cb3b16a09804",
       "covers": [
         "knowledge.backend.rate-limits",
         "knowledge.backend.resilience",
@@ -4387,7 +4387,7 @@
         "sse",
         "websockets"
       ],
-      "content_sha256": "60f35b9618a3ad076762611e437ead513e2e60616e0db595344bffe325e84a16",
+      "content_sha256": "f613b89ac5562d7d9184607d66c5353ea76dc4338b1823da697ff376af6bb5a2",
       "covers": [
         "knowledge.backend.mqtt",
         "knowledge.backend.sse",
@@ -4846,7 +4846,7 @@
         "pcc",
         "pessimistic-locking"
       ],
-      "content_sha256": "5145b867001ca0d39d2c11a04a9c9ec2642f7320d5905018fd93de8409791b27",
+      "content_sha256": "41b4e92e0013d44bff10c3bf04cc2f93997ad76a69396994996060d2b2873948",
       "covers": [
         "knowledge.data.concurrency",
         "knowledge.data.idempotency",
@@ -5251,7 +5251,7 @@
         "retention",
         "ttl"
       ],
-      "content_sha256": "3dcdba8ada2cc0fb5f2e3e6fa1570c923dd9d8e64bdb5f64a7d9f4ab1fd713f6",
+      "content_sha256": "4ff6fc2ae45a5e44ed15b4ca6f2026f9366fb8b010f90c81b85b065de4f143df",
       "covers": [
         "knowledge.data.retention",
         "knowledge.data.sync"
@@ -5336,7 +5336,7 @@
         "transactions",
         "write-skew"
       ],
-      "content_sha256": "e683dca767f6cae1bbe8b22ae4c4b46309c696a7d0812f6daec384d5d8c42dca",
+      "content_sha256": "622a5af0502d69050f12acb3c034a7004b5aac783091aca4f3d5e3e2e94312f8",
       "covers": [
         "knowledge.data.isolation",
         "knowledge.data.transactions"
@@ -5695,7 +5695,7 @@
         "style-dictionary",
         "themes"
       ],
-      "content_sha256": "2c26e23d6e9ce99e56796a18575872ba20db88cdfebd8c0c29fb7cd096c03a1a",
+      "content_sha256": "f64048f7fd60b7a3fe91c8e4c00ec256f2764bcc60056ec2bb993aad75cf2b92",
       "covers": [
         "knowledge.design.themes",
         "knowledge.design.tokens"
@@ -6086,7 +6086,7 @@
         "soc",
         "solid"
       ],
-      "content_sha256": "b5ebcfd3f9d3c2bfdaceef4ea75f7a229c62c0304319fc9833a8212b4c1d3d84",
+      "content_sha256": "d3c87440bcb0131eb383ab6ea01a8c56645afc9e3496b6cffbb63a5c7074acd1",
       "covers": [
         "knowledge.engineering.cohesion",
         "knowledge.engineering.composition",
@@ -6794,7 +6794,7 @@
         "openresty",
         "valkey-lua"
       ],
-      "content_sha256": "01aa0c00c7cebda91056c4af05c478582674813c1eedaa1d9f67ad9cc1773fb4",
+      "content_sha256": "7e0fa927722fa08fd937690f352e7ea7e07bf9395aecace2b7f6e95891d90a22",
       "covers": [
         "knowledge.languages.lua"
       ],
@@ -7293,7 +7293,7 @@
         "oidc-deploy",
         "pipelines"
       ],
-      "content_sha256": "c3630c53b8ca8370c32471c63182e257ddc3cf3d9d133f662021c72cb36b9665",
+      "content_sha256": "e9f0760963f0b9a30164d701d80eaf8c077f653f04167a0d6f0f2bfc4ad0ce86",
       "covers": [
         "knowledge.operations.ci-cd",
         "knowledge.operations.github-actions"
@@ -7612,7 +7612,7 @@
         "knowledge.operations.rollback--rollback",
         "rolling-deploy"
       ],
-      "content_sha256": "98e830c0a9de326624cbfba06d2215227e5e17aae0909896deaf98d0e9c35ba3",
+      "content_sha256": "c7f30bb0f552e026e669730e913a4852cd62d47b87726a35500e9cf71712b198",
       "covers": [
         "knowledge.operations.rollback"
       ],
@@ -7711,7 +7711,7 @@
         "reproducible-infra",
         "terraform"
       ],
-      "content_sha256": "ca3fe9c63fff89b095ba1aa1183f0d19b33623f7b6d951c6db485cca219bc351",
+      "content_sha256": "d36f86320aa248ca19bf021ba6d1c7acbbd82741e2627b03d098e68d1a3de144",
       "covers": [
         "knowledge.operations.ansible",
         "knowledge.operations.terraform"
@@ -7849,7 +7849,7 @@
         "knowledge.platforms.cli--playwright",
         "stdout-stderr"
       ],
-      "content_sha256": "2bc2859289a3d33255e385d18eeb0a325af688968c98335bb054eaaa3e901d64",
+      "content_sha256": "8ea856464c4b84566b577e8f02e07fd4b8a673e7b556a8f2713166d9eac11b19",
       "covers": [
         "knowledge.platforms.automation",
         "knowledge.platforms.cli"
@@ -7947,7 +7947,7 @@
         "raft",
         "split-brain"
       ],
-      "content_sha256": "cf63d6770891b44ec49a75b455aed53c5affc67406e509083f51472c7343ab9d",
+      "content_sha256": "e9eb9f567aeebddc146a1a68f97521b7faea6a7ae528f4e44e6b6536363bae19",
       "covers": [
         "knowledge.platforms.distributed-systems"
       ],
@@ -9197,7 +9197,7 @@
         "soak-testing",
         "stress-testing"
       ],
-      "content_sha256": "dd9dd190411c0e6cd196b6e6d385e535bbfdddd9eaca97ed3674b427aaa476c2",
+      "content_sha256": "250767ed93b69f2a76def26fbcdb821730c8ecd1ea1e79b3f0377d749685f6b5",
       "covers": [
         "knowledge.quality.performance"
       ],
@@ -9342,7 +9342,7 @@
         "passwords",
         "webauthn"
       ],
-      "content_sha256": "4b351b6c213a52d305525e1f4a1e5f601ffbfd46fa6fb1d1d13db7cfaaefdb7d",
+      "content_sha256": "18b2ce5d32d7f7ab820f08b77dab5e52ea7b5fff9e2efd94194eb1414df43554",
       "covers": [
         "knowledge.security.authentication",
         "knowledge.security.identity",
@@ -9442,7 +9442,7 @@
         "rpo",
         "rto"
       ],
-      "content_sha256": "b0300878ac6b24634f2ee2722d760b7a5a082c160160942c935e23a9c98d2dfa",
+      "content_sha256": "e28effe73c380f15c1964a65d3454b777c59f023e1c7f5ae6c18a6acd9dd7cdd",
       "covers": [
         "knowledge.security.backups",
         "knowledge.security.disaster-recovery",
@@ -9812,7 +9812,7 @@
         "supply-chain",
         "vex"
       ],
-      "content_sha256": "002b9fd00a27bcdec1548238f6ee360914981bb5d12c8b6b9d9f66ead36cbcd0",
+      "content_sha256": "06a5dfc5de79b44995da3bf7f4ea92dbc3831b550364027b7b69701f07effd8d",
       "covers": [
         "knowledge.security.nist-ssdf",
         "knowledge.security.sbom",
@@ -14653,7 +14653,7 @@
         "delivery-plan-template",
         "plan-template"
       ],
-      "content_sha256": "79f40d626f9710cea091199014386aaf6a819743b59bfecc24d7b3e4901b25a5",
+      "content_sha256": "daf27d78edc46c97e7e34d6208d3776f42ebcad04e3c1973fd7d748fa1355e45",
       "covers": [],
       "depends_on": [],
       "id": "template.plan",

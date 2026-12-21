@@ -42,7 +42,7 @@ Embeds a tiny (~300 KB), ultra-fast, cleanly sandboxable scripting engine inside
    - Enforce **instruction-count hooks** (`lua_sethook` with `LUA_MASKCOUNT`) and a custom C **memory allocator ceiling** (`lua_newstate` allocator cap) to stop infinite `while true do end` and memory-bomb user scripts deterministically!
 3. **Valkey/Redis Lua determinism**: Keep embedded Redis/Valkey Lua scripts short (< 1 ms, blocks single-threaded shard!), deterministic (pass `now_ms` in `ARGV`—never call non-deterministic random/clock writes), and pass all touched keys strictly via `KEYS[]` (cluster hash-slot compatibility).
 
-**Worked Example (text-only loader with an instruction quota, run on Lua 5.4.6; the calls are unchanged in the 5.5 manual):**
+**Worked Example (text-only loader with an instruction quota, run on Lua 5.4 and 5.5):**
 
 ```lua
 -- Run this in a dedicated Lua state. It limits capabilities and VM instructions, NOT memory or time in C functions.
@@ -69,6 +69,18 @@ end
 ```
 
 What this example does not cover: `..` in a loop still doubles memory with few instructions (25 iterations reach 32 MB), and the count hook does not fire inside C functions such as pattern matching. A host that accepts untrusted scripts also needs the allocator cap from `lua_newstate`, and a killable process with an OS memory limit and wall-clock timeout as the outer boundary. The hook is per coroutine, so do not expose `coroutine` without installing it in each one. Do not expose `pcall` either: a script can catch the quota error and keep running.
+
+**Portability check.** "Lua" in a host is often 5.1 semantics. Results on Lua 5.4, Lua 5.5, and LuaJIT 2.1:
+
+| Source | Lua 5.4 | Lua 5.5 | LuaJIT 2.1 |
+|---|---|---|---|
+| `return 7 // 2` | `3` | `3` | Syntax error |
+| `local x <const> = 1` | Works | Works | Syntax error |
+| `global x; x = 1` | Syntax error | Works | Syntax error |
+| `tostring(4 / 2)` | `2.0` | `2.0` | `2` |
+| `table.unpack` | Present | Present | `nil` (use `unpack`) |
+
+The fourth row is the dangerous one, because it does not fail: a key built from a division differs between hosts. For code that must run on both, use `math.floor(a / b)`, format numbers explicitly, set `std = "luajit"` in `.luacheckrc`, and run the tests on the real host interpreter, not on the `lua` command of the developer's machine.
 
 ## Implementation Cost and Maintenance
 

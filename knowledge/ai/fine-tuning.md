@@ -72,6 +72,8 @@ def validate_sft_split(train_path: str, test_path: str) -> dict:
     return {"train_unique": len(train_h), "test_unique": len(test_h), "leakage": 0}
 ```
 
+**Decision: did tuning beat retrieval?** Freeze the best prompt-plus-retrieval system first, then run both on the same held-out cases, split by customer or document so near-duplicates stay on one side. Compare them case by case, not by two percentages. Example with 200 cases: retrieval passes 168 and tuning passes 176. If tuning fixes 14 cases and breaks 6, the exact McNemar test gives p = 0.12: the 4-point gain is not evidence. If it fixes 24 and breaks 6, p = 0.001. Before the run, write down the smallest gain worth the cost of retraining, hosting, and a rollback path. Prefer retrieval when the facts change more often than you can retrain, or when answers need citations.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Medium–High (dataset curation, cleaning, versioning, training runs, regression evals, and serving either via provider fine-tune endpoints—which often carry higher per-token/hosting floors—or self-hosted GPU clusters).

@@ -275,12 +275,11 @@ def scan_text_integrity(raw: str) -> list[tuple[int, str, str]]:
             findings.append((line_no, "text.control_char", "Carriage return outside a CRLF line ending."))
 
     # Blank out code while keeping offsets, so shell variables and tabs in code are ignored.
-    masked = re.sub(
-        r"^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1[`~]*[ \t]*$|`+[^`\n]*`+",
-        lambda m: re.sub(r"[^\n]", " ", m.group()),
-        text,
-        flags=re.DOTALL | re.MULTILINE,
-    )
+    def blank(match: re.Match[str]) -> str:
+        return re.sub(r"[^\n]", " ", match.group())
+
+    prose = re.sub(r"^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1[`~]*[ \t]*$", blank, text, flags=re.DOTALL | re.MULTILINE)
+    masked = re.sub(r"`+[^`\n]*`+", blank, prose)
     for match in _MATH_SPAN_RE.finditer(masked):
         body = match.group()
         line_no = masked.count("\n", 0, match.start()) + 1
@@ -288,6 +287,13 @@ def scan_text_integrity(raw: str) -> list[tuple[int, str, str]]:
             findings.append((line_no, "text.math_escape", "Tab inside a math expression; a LaTeX command probably lost its backslash."))
         if len(re.findall(r"\\left(?![a-z])", body)) != len(re.findall(r"\\right(?![a-z])", body)):
             findings.append((line_no, "text.math_escape", "Unbalanced \\left and \\right in a math expression."))
+
+    # A decoded ``\\n\\n`` inside a code span ends the paragraph and leaves one unpaired backtick on each side.
+    line_no = 1
+    for paragraph in re.split(r"(\n[ \t]*\n)", prose):
+        if "`" in re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", "", paragraph, flags=re.DOTALL):
+            findings.append((line_no, "text.code_span", "Unpaired backtick in this paragraph; a code span probably contains a decoded line break."))
+        line_no += paragraph.count("\n")
     return findings
 
 

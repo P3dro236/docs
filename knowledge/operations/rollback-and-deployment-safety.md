@@ -43,23 +43,39 @@ Caps the blast radius and Mean Time to Recovery (MTTR) of defective releases fro
 3. **Decouple deploy from release via Feature Flags**: Hide risky new features behind kill-switch flags evaluated at runtime so disabling a broken feature takes 1 second without even redeploying containers—and schedule flag cleanup tickets so stale flags do not turn into dead-code debt.
 4. **Automated Post-Deploy Smoke Gate + Explicit Rollback Trigger**: Immediately after cutover, run a read-only synthetic smoke suite (`/readyz`, critical auth/read endpoints) and monitor 5xx rate + p99 latency for 5–15 minutes. Define objective auto-rollback or immediate-rollback criteria beforehand (e.g., `5xx > 1%` for 2 min, crash-looping container, or failed smoke check)—do not debate root cause while users see errors; **rollback first, diagnose in staging second**!
 
-**Worked Example (unexecuted single-VPS Blue-Green / Digest Rollback script outline):**
+**Worked Example (single-VPS digest deploy and rollback script):**
 
 ```bash
-# Unexecuted example — atomic pinned-digest deploy with automatic health-gate rollback
+# Tested with stubbed docker and curl: success, failed release, failed rollback, missing digest file.
+# Exit codes: 0 new version live, 1 rolled back, 2 ROLLBACK FAILED (page someone).
 set -euo pipefail
-PREV_DIGEST="$(cat /srv/app/CURRENT_DIGEST)"
-NEW_DIGEST="$1"
+COMPOSE=(docker compose -f compose.yaml -f compose.prod.yaml)
+healthy() { curl -fsS --max-time 5 http://127.0.0.1:3000/readyz >/dev/null; }
+start() { API_IMAGE="ghcr.io/org/api@$1" "${COMPOSE[@]}" up -d --wait --wait-timeout 60 api && healthy; }
 
-export API_IMAGE="ghcr.io/org/api@${NEW_DIGEST}"
-if ! docker compose -f compose.yaml -f compose.prod.yaml up -d --wait --wait-timeout 60 api || ! curl -fsS --max-time 5 http://127.0.0.1:3000/readyz >/dev/null; then
-  echo "Health gate failed — rolling back to ${PREV_DIGEST}"
-  export API_IMAGE="ghcr.io/org/api@${PREV_DIGEST}"
-  docker compose -f compose.yaml -f compose.prod.yaml up -d --wait api
-  exit 1
+NEW_DIGEST="${1:?usage: deploy.sh sha256:...}"
+PREV_DIGEST="$(cat /srv/app/CURRENT_DIGEST)" # fails on the first deploy, which has nothing to roll back to
+
+if start "$NEW_DIGEST"; then
+  echo "$NEW_DIGEST" > /srv/app/CURRENT_DIGEST.tmp
+  mv /srv/app/CURRENT_DIGEST.tmp /srv/app/CURRENT_DIGEST # never leaves a half-written digest
+  exit 0
 fi
-echo "${NEW_DIGEST}" > /srv/app/CURRENT_DIGEST
+echo "Health gate failed: rolling back to ${PREV_DIGEST}" >&2
+if start "$PREV_DIGEST"; then exit 1; fi
+echo "ROLLBACK FAILED: service is down, manual action needed" >&2
+exit 2
 ```
+
+**Decision: can this release be rolled back?** Decide before the deploy, because the answer depends on the migration, not on the script.
+
+| Migration in the release | Old code still runs? | If the release fails |
+|---|---|---|
+| Adds a nullable column, table, or index | Yes | Restore the previous digest. Leave the schema as it is. |
+| New code writes values that old code cannot read (new status, new format) | Until the first such row | Release a reader first, then the writer. Otherwise fix forward. |
+| Drops or renames something, or rewrites data in place | No | Restoring the image does not help. Fix forward, or restore a backup and **lose the writes since then**. |
+
+For the last row, take and verify a backup right before, name the person who accepts the data loss, and run it only after the previous version is retired. When the rollback itself fails (image removed, expired registry login, changed configuration), stop automating: page a person, serve a maintenance page, and keep the logs and the failed container. Repeated automatic attempts destroy evidence. Check in every deploy that the previous image can still be pulled.
 
 ## Implementation Cost and Maintenance
 
@@ -83,7 +99,7 @@ echo "${NEW_DIGEST}" > /srv/app/CURRENT_DIGEST
   - [ ] Objective health-gate and rollback triggers are defined before deploy starts.
   - [ ] Rollback procedure has been rehearsed in `staging`.
 
-> **Verification note (Stage 3C):** Under `set -e`, a failing `docker compose up` exits with code `1` **before** a subsequent `if ! health_check; then rollback; fi` line executes. Guard both rollout and health check inside the same `if` (or register an `ERR`/`EXIT` trap) so partial startup failures trigger rollback.
+> **Note:** Under `set -e`, a failing command ends the script before a later `if` can roll back. The script calls `start` only inside `if`, where `set -e` does not apply, and `start` joins its two checks with `&&` for the same reason.
 
 ## Versioned Primary References
 

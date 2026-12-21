@@ -70,6 +70,24 @@ CREATE TABLE idempotency_keys (
 -- WHERE id IN ($1, $2) ORDER BY id ASC FOR UPDATE;
 ```
 
+**Two requests, one key, different payloads.** Claim the key as the first statement of the transaction that applies the effect:
+
+```sql
+INSERT INTO idempotency_keys (tenant_id, key, request_hash, status)
+VALUES ($1, $2, $3, 'completed')
+ON CONFLICT (tenant_id, key) DO NOTHING
+RETURNING key;
+```
+
+| Time | Request A: pay 100, key K | Request B: pay 900, key K |
+|---|---|---|
+| 1 | Inserts K with hash(100): one row | |
+| 2 | Applies the charge | Insert of K **waits** on A's uncommitted row |
+| 3 | Stores the response, commits | Insert returns no row |
+| 4 | | Reads K, finds hash(100), its own is hash(900): `422`, no charge |
+
+If A rolls back at step 3, B's insert succeeds and B is charged, which is correct because A had no effect. If B carried the same hash, it would return A's stored response. Without the hash check, B would receive "success" for an amount that was never charged. Tested on PostgreSQL 17 with two connections, for commit and rollback.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Very low for atomic conditional SQL and OCC `version` columns; Low–Medium for full idempotency-key middleware + retention cleanup job.

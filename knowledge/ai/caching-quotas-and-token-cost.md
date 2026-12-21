@@ -71,6 +71,15 @@ export function shouldEnablePaidPrefixCache(opts: {
 }
 ```
 
+**When to disable paid-write caching.** The number of calls per window ignores evictions and prefix changes. Measure the hit share instead: `h = cache_read_tokens / (cache_read_tokens + cache_write_tokens)` for the cacheable prefix. With an uncached price of 1, write price `w`, and read price `r`, the average prefix price is `h*r + (1-h)*w`, so caching pays only when `h > (w - 1) / (w - r)`.
+
+| Schedule | Break-even hit share | Prefix price at h = 10% / 50% / 90% |
+|---|---|---|
+| 5-minute TTL (`w` 1.25, `r` 0.1) | 21.7% | 1.14 / 0.68 / 0.22 |
+| 1-hour TTL (`w` 2.0, `r` 0.1) | 52.6% | 1.81 / 1.05 / 0.29 |
+
+Measure `h` for each prompt template over a week. Disable paid writes where it stays below break-even, first checking whether a timestamp, request ID, or unstable tool order is changing the prefix. This compares price only; caching can still be worth paying for when time to first token matters.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Very low (prefix ordering + `max_output_tokens` + usage logging take hours and routinely slash monthly AI spend 40%–80%).

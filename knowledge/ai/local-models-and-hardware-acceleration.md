@@ -71,6 +71,17 @@ PREFERRED_EPS = [
 # session = ort.InferenceSession("model.onnx", providers=PREFERRED_EPS)
 ```
 
+**Decision: does it still fit when the context grows?** KV-cache bytes per token are `2 * layers * kv_heads * head_dim * bytes_per_value`. For an 8B model with 32 layers, 8 KV heads, head size 128, and 16-bit values, that is 128 KiB per token and per concurrent stream. On an 8 GB device with 7.5 GiB usable, 4.9 bits per weight, and a 1 GiB runtime buffer (calculated, not measured):
+
+| Context | Weights | KV cache | Buffer | Total | Fits 7.5 GiB |
+|---:|---:|---:|---:|---:|---|
+| 4,096 | 4.58 | 0.5 | 1.0 | 6.1 | Yes |
+| 8,192 | 4.58 | 1.0 | 1.0 | 6.6 | Yes |
+| 16,384 | 4.58 | 2.0 | 1.0 | 7.6 | No |
+| 32,768 | 4.58 | 4.0 | 1.0 | 9.6 | No |
+
+The limit is about 15,700 tokens for **one** stream, and two streams halve it. Set the server's context limit below that value and choose the fallback in advance, in this order: trim or summarize old turns, quantize the KV cache to 8 bits (about half the memory; re-run the quality evaluation), use a smaller model, or send the request to a remote provider **if the data may leave the device**. Do not let the operating system decide by swapping. Read the four parameters from the model's configuration file, and confirm the peak with the real runtime.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Low for single-user local runtimes (`llama.cpp`, `ONNX Runtime`); High for self-hosted production GPU clusters (driver/CUDA/ROCm upgrades, autoscaling cold-start delays for multi-GB weights, thermal/power budgets, and 24/7 GPU utilization economics).

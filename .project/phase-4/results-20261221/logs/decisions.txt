@@ -1,0 +1,46 @@
+# decisions.sh
+PASS idempotency key: B waits; after A commits, B sees the other hash
+PASS idempotency key: B waits; after A rolls back, B owns the key
+PASS write skew under REPEATABLE READ: 0 aborted, 0 on call
+PASS write skew under SERIALIZABLE: 1 aborted, 1 on call
+PASS inbox: crash before commit, redelivery, duplicate, late older message -> ['crash', 1, 'skipped', 0]
+PASS lua 5.4/5.5/LuaJIT: return 7 // 2 -> 3 3 error
+PASS lua 5.4/5.5/LuaJIT: local x <const> = 1 return x -> 1 1 error
+PASS lua 5.4/5.5/LuaJIT: global x; x = 1 return x -> error 1 error
+PASS lua 5.4/5.5/LuaJIT: return tostring(4 / 2) -> 2.0 2.0 2
+PASS lua 5.4/5.5/LuaJIT: return table.unpack ~= nil -> True True False
+PASS cli: json on stdout
+PASS cli: a failed write exits 1
+PASS cli: a failed write in text mode exits 1
+PASS deploy: success records the digest
+PASS deploy: a failed release restores v2 and exits 1
+PASS deploy: a failed rollback exits 2 and says so
+PASS deploy: without a recorded digest nothing is started
+     # terraform_data.a:
+     # terraform_data.b: (tainted)
+       # terraform_data.b is tainted, so it must be replaced
+       # terraform_data.c will be created
+     Plan: 2 to add, 0 to change, 1 to destroy.
+PASS tofu: the next plan replaces the tainted resource, creates the third, leaves the first
+# decision_numbers.py
+5m 0.2173913043478261 [1.135, 1.02, 0.675, 0.215]
+1h 0.5263157894736842 [1.81, 1.62, 1.05, 0.29]
+KV/token 131072 weights 4.580593667924404
+4096 0.5 6.080593667924404
+8192 1.0 6.580593667924404
+16384 2.0 7.580593667924404
+32768 4.0 9.580593667924404
+max ctx on 7.5 15723.776672363281
+0.11531829833984375 0.001430906355381012
+closed 5600 0.10000000000000142 0.10000000000000142 4.100000000000001
+open 6000 0.10000000000000142 3.800000000000008 4.100000000000005 630
+primary [(18.01, 18.8, False), (16.28, 15.18, False)]
+muted [(6.82, 7.12, False), (7.83, 7.3, False)]
+border [(1.37, 1.43, False), (1.42, 1.33, False)]
+focus [(5.8, 6.06, True), (8.77, 8.18, False)]
+control [(3.78, 3.94, False), (4.54, 4.23, False)]
+disabled [(3.49, 3.64, False), (4.0, 3.73, False)]
+action [(5.8, 6.06, True), (7.3, 6.81, False)]
+on [(1.04, 1.0, False), (1.0, 1.07, False)]
+on action [6.06, 7.3]
+NEW focus [(5.81, 6.07, False), (8.77, 8.18, False)]

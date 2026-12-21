@@ -92,6 +92,18 @@ export async function verifyAndMaybeRehash(
 }
 ```
 
+**Which rule applies, by section of NIST SP 800-63B-4:**
+
+| Situation | Requirement | Section |
+|---|---|---|
+| Password is the only factor | At least 15 characters | 3.1.1.2 |
+| Password is one of two factors | At least 8 characters | 3.1.1.2 |
+| Any login that claims AAL2 | Offer at least one phishing-resistant option | 2.2.2 |
+| Code or link sent by email | SHALL NOT be used for out-of-band authentication | 3.1.3.1 |
+| Lost authenticator | Follow the account recovery procedures; an emailed code there is recovery, not a second factor | 4.2 |
+
+Consequence: "password plus emailed code" is single-factor login, so the 15-character rule applies. If the same mailbox also resets the password, whoever controls the mailbox controls the account. Recovery must therefore be as strong as login: require a saved recovery code or a second registered authenticator for accounts with MFA, notify every registered address, and delay sensitive changes after a recovery. The last sentence is this library's recommendation; read section 4.2 for the exact normative conditions.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Low–Medium using audited Argon2id + WebAuthn libraries (`@simplewebauthn/server`, `go-webauthn`, `py_webauthn`); High if implementing custom SAML/OIDC IdP servers.

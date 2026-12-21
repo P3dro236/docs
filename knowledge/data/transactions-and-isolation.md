@@ -73,6 +73,17 @@ export async function withSerializableTx<T>(pool: PgPool, fn: (tx: PgClient) => 
 
 If the connection drops while `COMMIT` is in flight, the outcome is unknown: the transaction may have committed. The loop above does not retry that case, because retrying is only safe when `fn` is idempotent (for example, guarded by an idempotency key).
 
+**One interleaving, two levels.** Rule: at least one doctor stays on call. Alice and Bob are both on call and both leave.
+
+| Step | T1 (Alice) | T2 (Bob) | `REPEATABLE READ` | `SERIALIZABLE` |
+|---|---|---|---|---|
+| 1 | Counts on-call: 2 | Counts on-call: 2 | Allowed | Allowed |
+| 2 | Sets Alice off | Sets Bob off | Different rows, no conflict | Allowed so far |
+| 3 | Commits | Commits | **Both commit: nobody on call** | One fails with `40001` |
+| 4 | | Retry counts 1 | (never happens) | Refuses to leave |
+
+Tested on PostgreSQL 17 at both levels. For one known invariant, a narrower option is to lock what all writers share, for example `SELECT ... FROM shifts WHERE id = $1 FOR UPDATE` on the parent row: it works under `READ COMMITTED` and makes writers wait instead of retry. Locking only the row that each doctor changes would not help, because the rows differ.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Low for `READ COMMITTED` + atomic SQL updates; Medium for `REPEATABLE READ`/`SERIALIZABLE` because every caller MUST wrap the transaction in an idempotent retry loop (zero external side effects inside the retryable closure!).

@@ -42,9 +42,7 @@ Upgrades an HTTP connection (`101 Switching Protocols`) to a full-duplex framed 
 ### Server-Sent Events (SSE): Unidirectional HTTP Streaming
 Defined by the **WHATWG HTML Living Standard**: streams UTF-8 `text/event-stream` lines (`id:`, `event:`, `data:`, `retry:`) over plain HTTP/2 (multiplexes multiple streams over a single TCP connection, eliminating the legacy HTTP/1.1 6-connection-per-origin browser cap!).
 - **Built-in resilience**: Browser `EventSource` automatically reconnects and sends **`Last-Event-ID`** so servers can replay missed events from a bounded short-lived ring buffer/log without client glue code.
-- **Reverse-proxy & timeout checklist**: Set `Content-Type: text/event-stream`, `Cache-Control: no-cache, no-transform`, disable edge buffering (`flush_interval -1` in Caddy / `X-Accel-Buffering: no` in Nginx, see [Reverse Proxies](../operations/reverse-proxies-caddy-nginx-traefik.md)), send periodic comment heartbeats (`: keepalive
-
-` every 15–25s) to prevent idle proxy timeouts, and honor `req.on('close')` to free upstream resources/subscriptions immediately!
+- **Reverse-proxy & timeout checklist**: Set `Content-Type: text/event-stream`, `Cache-Control: no-cache, no-transform`, disable edge buffering (`flush_interval -1` in Caddy / `X-Accel-Buffering: no` in Nginx, see [Reverse Proxies](../operations/reverse-proxies-caddy-nginx-traefik.md)), send periodic comment heartbeats (a `: keepalive` comment line followed by a blank line, every 15–25s) to prevent idle proxy timeouts, and honor `req.on('close')` to free upstream resources/subscriptions immediately!
 - **Auth caveat**: Native browser `EventSource` cannot set custom `Authorization` headers (uses cookies naturally on same-origin); when bearer headers or `POST` bodies (like LLM prompts) are required, consume SSE via standard `fetch()` `ReadableStream` parsing.
 
 ### MQTT 5.0: Lightweight Pub/Sub for Constrained & IoT Devices
@@ -97,7 +95,9 @@ export async function handleInvoiceStream(req: HttpReq, res: HttpRes, bus: Event
   const lastEventId = req.headers["last-event-id"];
   try {
     if (typeof lastEventId === "string") {
-      await bus.replaySince(tenantId, lastEventId, (id, event, data) => { replayed.add(id); send(id, event, data); });
+      const complete = await bus.replaySince(tenantId, lastEventId, (id, event, data) => { replayed.add(id); send(id, event, data); });
+      // The buffer no longer holds that ID: events are missing. Tell the client to reload its data.
+      if (!complete) res.write("event: resync\ndata: {}\n\n");
     }
   } catch {
     return cleanup(); // the browser reconnects with the same Last-Event-ID
@@ -106,6 +106,8 @@ export async function handleInvoiceStream(req: HttpReq, res: HttpRes, bus: Event
   pending = null;
 }
 ```
+
+**Decision: who detects a lost event?** `Last-Event-ID` only reports where the client stopped. If the client returns after the replay buffer has dropped that ID, continuing silently from "now" loses events. The server must detect the gap and say so, as `resync` does above; the client then loads the current state over HTTP and continues. WebSocket has neither reconnection nor replay: add a sequence number to each message, send the last one seen after reconnecting, and apply the same rule. Redis Pub/Sub and `LISTEN/NOTIFY` keep no history, so replay needs a stream, a table, or a log. Prefer SSE when only the server sends events, and WebSocket when the client also sends often.
 
 ## Implementation Cost and Maintenance
 

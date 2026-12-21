@@ -60,6 +60,16 @@ CREATE TABLE webhook_deliveries (
 -- DROP TABLE webhook_deliveries_2026_09;
 ```
 
+**Offline deletion without resurrection.** Phone P holds note 7 at version 3 and goes offline. The note is then deleted on the server.
+
+| P returns after | Server holds | Result |
+|---|---|---|
+| 5 days, with a pending edit of note 7 | Tombstone at version 4 | `base_version` 3 is older than 4: reject the edit, send the deletion |
+| 5 days, without edits | Tombstone | The delta includes the tombstone, and P deletes its copy |
+| 100 days, tombstones purged after 90 | Nothing | The server cannot tell "deleted" from "never seen". Do not accept P's copy |
+
+The last row needs a rule. Store the oldest cursor that the tombstones still cover. When a client's cursor is older, refuse the delta (`410 Gone` or a `resync_required` code): the client discards its synced rows, downloads a new snapshot, and offers its unsent edits to the user for review. An update for an unknown ID must never become an insert. Set the tombstone period longer than the longest supported offline time, and keep only the ID, version, and deletion time in it, so a privacy deletion still removes the content at once.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Low for batched TTL jobs and monthly range partitions (automated via `pg_partman` or scheduled cron); Medium–High for Debezium CDC pipelines and multi-device offline conflict resolution.

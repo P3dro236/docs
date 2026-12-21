@@ -66,6 +66,17 @@ psql "$ISOLATED_DRILL_DB_URL" -v ON_ERROR_STOP=1 -c "
 "
 ```
 
+**What a drill must prove.** Row counts pass on a backup that is stale or internally inconsistent. Record four results for each drill:
+
+| Question | Evidence |
+|---|---|
+| Is the target isolated? | Host and database name checked against an allowlist before `--clean`; production credentials absent from the job |
+| How much data was lost (RPO)? | Backup time minus the newest business record |
+| How long did it take (RTO)? | From "decision to restore" to "application smoke test passes", not only the `pg_restore` time |
+| Is the data correct? | Business invariants, such as `SELECT entry_id FROM ledger_lines GROUP BY entry_id HAVING sum(amount_cents) <> 0` returning no row |
+
+If a drill misses a target, open an incident-grade ticket or change the promise. Do not keep an RTO that no drill has met.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Low for managed automated PITR + encrypted cross-account Object-Lock copy + monthly restore script; High for multi-region warm/active-active failover.

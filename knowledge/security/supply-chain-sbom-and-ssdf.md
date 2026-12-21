@@ -60,6 +60,18 @@ steps:
     run: grype sbom:sbom.cdx.json --fail-on high --only-fixed
 ```
 
+**Triage with incomplete information.** "A fix exists", "our code reaches it", and "an attacker reaches our code" are three different questions. The gate above answers only the first.
+
+| Fix | Reachable | Exposed to untrusted input | Decision |
+|---|---|---|---|
+| Yes | Yes or **unknown** | Yes | Upgrade now; block the release |
+| Yes | Yes or unknown | No | Upgrade in the normal cycle, with a date |
+| Yes | No, with evidence | Any | Record VEX `not_affected` with the justification; upgrade when convenient |
+| **No** | Yes or unknown | Yes | Do not wait for a fix: disable the feature, filter the input, isolate the process, or replace the component |
+| No | No, with evidence | Any | Record it and check again when the advisory changes |
+
+Treat *unknown* as reachable. An exception needs an owner, a compensating control, and an expiry date of at most 30 days for exposed components, and CI should fail when it expires. Example: a critical flaw without a fix in an image parser that receives user uploads never appears with `--only-fixed`. Run a second, non-blocking report without that flag and review it each week. Active exploitation (the CISA KEV catalog) moves any row up.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Low for frozen lockfiles, SHA-pinned CI actions, and CycloneDX SBOM + Grype/Trivy checks; Medium–High for org-wide SLSA Build L2/L3 attestation verification policies.

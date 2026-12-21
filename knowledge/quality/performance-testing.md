@@ -83,6 +83,15 @@ export default function () {
 }
 ```
 
+**Why the average hides the stall.** Simulation of a service that takes 100 ms and freezes once for 4 seconds in a 60-second test:
+
+| Load model | Requests | p50 | p99 | Maximum | Slower than 1 s |
+|---|---:|---:|---:|---:|---:|
+| Closed: 10 users, each waits for its answer | 5,600 | 100 ms | **100 ms** | 4.1 s | 10 |
+| Open: 100 requests per second, always | 6,000 | 100 ms | **3.8 s** | 4.1 s | 630 |
+
+Both averaged about 100 requests per second. In the closed test the ten users stopped sending during the freeze, so the requests that real users would have sent are missing from the data. To make a run reproducible, record with the result: commit and image digest, instance sizes, dataset size and seed, arrival rate and duration, warm-up excluded from the statistics, request mix, and generator CPU. Repeat it three times and compare the spread before calling a 5% change real.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Low for open-source **Grafana k6** scripts committed in Git alongside APIs; Medium to maintain realistic-volume anonymized/synthetic staging datasets and isolated load-test infra.

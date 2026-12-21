@@ -47,7 +47,7 @@ Unattended automation fails silently unless built with five operational guardrai
 **Worked Example (unexecuted POSIX-clean CLI flag + TTY/NO_COLOR/JSON contract in Go):**
 
 ```go
-// Unexecuted example — clean stdout/stderr separation, NO_COLOR, and JSON mode
+// Tested — clean stdout/stderr separation, NO_COLOR, and JSON mode
 package main
 
 import (
@@ -63,13 +63,24 @@ func main() {
 
 	result := map[string]any{"status": "ok", "checked": 42}
 	if *asJSON {
-		_ = json.NewEncoder(os.Stdout).Encode(result)
+		if err := json.NewEncoder(os.Stdout).Encode(result); err != nil {
+			fmt.Fprintln(os.Stderr, "write output:", err) // disk full or closed file: never exit 0 on truncated JSON
+			os.Exit(1)
+		}
 		return
 	}
 	fmt.Fprintln(os.Stderr, "Validation finished.")
-	fmt.Printf("OK (%d items checked)\n", result["checked"])
+	if _, err := fmt.Printf("OK (%d items checked)\n", result["checked"]); err != nil {
+		fmt.Fprintln(os.Stderr, "write output:", err)
+		os.Exit(1)
+	}
 }
 ```
+
+**Partial writes and interruption.** Three rules, checked by the tests in parentheses:
+1. A failed write to `stdout` is a failure. Buffered output can fail only at the final flush or close, so check that error and exit non-zero (`mycli --json > /dev/full` must not return `0`).
+2. For `--output FILE`, write to a temporary file in the same directory, flush, `fsync`, close, then rename. On an error or signal, delete the temporary file (`kill -INT` during a large export must leave the old file intact).
+3. A closed pipe is normal when the reader has seen enough. Stop quietly without a stack trace (`mycli export | head -1`). Go exits by `SIGPIPE` on `stdout` by default; Python and Node.js need explicit handling.
 
 ## Implementation Cost and Maintenance
 

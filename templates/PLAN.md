@@ -17,7 +17,7 @@ Instantiate this file inside a target project (for example, `.agents/plans/plan-
 
 ---
 
-```markdown
+````markdown
 # Implementation Plan — <Project or Feature Name>
 
 - **Plan revision**: rev-1
@@ -96,4 +96,4 @@ flowchart TD
 - **Approved revision**: `pending`
 - **Approver & date**: <user + YYYY-MM-DD>
 - **Evidence**: <verbatim or summarized approval confirmation>
-```
+````

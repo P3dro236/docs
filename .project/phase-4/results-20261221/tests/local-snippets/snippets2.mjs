@@ -59,12 +59,14 @@ await test("sse: an event published during the replay arrives once; close releas
   const log = [{ id: "1" }, { id: "2" }], subs = new Set();
   const publish = (id) => { log.push({ id }); subs.forEach((f) => f(id, "e", {})); };
   const bus = { subscribe: (_t, f) => { subs.add(f); return () => subs.delete(f); },
-    replaySince: async (_t, last, send) => { const snap = log.filter((e) => e.id > last); publish("3"); await sleep(5); snap.forEach((e) => send(e.id, "e", {})); } };
+    replaySince: async (_t, last, send) => { const snap = log.filter((e) => e.id > last); publish("3"); await sleep(5); snap.forEach((e) => send(e.id, "e", {})); return last !== "0"; } };
   const req = Object.assign(new EventEmitter(), { headers: { "last-event-id": "1" } });
   const res = { out: "", writeHead() {}, write(s) { this.out += s; }, end() { this.writableEnded = true; } };
   await handleInvoiceStream(req, res, bus, "t"); publish("4");
   assert.deepEqual([...res.out.matchAll(/^id: (.)/gm)].map((m) => m[1]), ["2", "3", "4"]);
-  req.emit("close"); assert.equal(subs.size, 0); assert.ok(res.writableEnded);
+  req.emit("close"); assert.equal(subs.size, 0); assert.ok(res.writableEnded); assert.ok(!res.out.includes("resync"));
+  const late = Object.assign(new EventEmitter(), { headers: { "last-event-id": "0" } }), r2 = { ...res, out: "", writableEnded: false };
+  await handleInvoiceStream(late, r2, bus, "t"); late.emit("close"); assert.ok(r2.out.includes("event: resync"));
 });
 
 const { cachedFetch } = await load("cache", block("data/caching-in-memory-and-key-value.md", "typescript", "cachedFetch"));

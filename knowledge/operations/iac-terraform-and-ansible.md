@@ -94,6 +94,16 @@ terraform {
       - "'permitrootlogin no' in sshd_effective.stdout_lines"
 ```
 
+**After a partial apply.** An `apply` is not a transaction. Resources created before the failure exist and are in the state; a resource whose creation failed midway is marked tainted; the rest were never started. In a test with OpenTofu 1.11 and three dependent resources where the second failed, the state held the first and a tainted second, and the next plan proposed one replacement and one creation, without touching the first.
+
+1. Stop other runs. Do not delete the lock unless you have confirmed that its owner is dead.
+2. Copy the state (`tofu state pull > before.tfstate`; it contains secrets). If the run ended with `errored.tfstate`, the remote state is stale: recover that file first with `tofu state push`.
+3. Run `tofu plan -refresh-only` to see what differs from reality, and look in the provider console for objects missing from the state. An object created just before a crash may need `import`.
+4. Fix the cause and run a normal `plan`. **Read every replacement.** Tainted means "destroy and create": for a database that is in fact healthy, use `untaint`.
+5. Apply the reviewed plan file.
+
+Do not repair the difference by hand in the console, which adds drift. Ansible is different: it keeps no state, so after a failure fix the cause and run the playbook again. That is safe only if its tasks are idempotent.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Medium upfront authoring (1–2 days for a clean base module/playbook); pays back immediately the first time you rebuild a VPS/region or spin up an exact `staging` mirror in 5 minutes instead of 2 days of console clicking.

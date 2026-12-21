@@ -110,6 +110,8 @@ jobs:
         run: echo "Promote ${IMAGE_DIGEST:?missing digest} with a health-check gate" # replace with the deploy command
 ```
 
+**When the promotion fails.** The deploy command must return a non-zero code unless the **new** digest is serving: compare the running digest with `IMAGE_DIGEST`, then check readiness. The job then stays red and the environment records a failed deployment. Restore the previous digest inside the same command ([Rollback and Deployment Safety](./rollback-and-deployment-safety.md)), not in a later step that a cancelled or lost runner never reaches. A restored service is still a failed release: do not make the job green because the rollback worked. To redeploy an older version, run the workflow with its recorded digest; do not rebuild the old commit, because the result can differ.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Low (1–2 hours to establish a clean CI workflow); watch GitHub Actions runner minutes on private repos (macOS runners cost ~10x Linux runners—reserve macOS strictly for iOS/macOS builds!).

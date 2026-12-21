@@ -70,6 +70,25 @@ RETURNING fencing_token;
 -- No row returned: a newer leader has written. Stop acting as leader.
 ```
 
+**The durability boundary.** An effect is durable only after the transaction that contains it has committed (WAL flushed, or a quorum has acknowledged). Deduplication works across restarts only if its record commits **in that same transaction**, and the message is acknowledged only afterwards:
+
+```sql
+BEGIN;
+INSERT INTO processed_messages (consumer, message_id) VALUES ('billing', $1) ON CONFLICT DO NOTHING RETURNING message_id;
+-- no row: already applied. COMMIT, acknowledge, stop.
+UPDATE accounts SET plan = $2, version = $3 WHERE id = $4 AND version < $3; -- ignores older state that arrives late
+COMMIT;
+-- acknowledge the message only now
+```
+
+| Crash point | After restart | Result |
+|---|---|---|
+| Before `COMMIT` | Redelivered; no record exists | Applied once |
+| After `COMMIT`, before the acknowledgement | Redelivered; the record exists | Skipped |
+| Version 5 arrives, restart, version 4 arrives late | New message ID, older version | The update changes no row |
+
+A set of seen IDs in memory, or one written before or after the effect, fails in the first or second row. If the effect is outside the database (an email, a card charge), no transaction covers it: pass the message ID as the provider's idempotency key. Keep `processed_messages` longer than the broker can redeliver. The version check assumes that each message carries the full state; increments need every message in order.
+
 ## Implementation Cost and Maintenance
 
 - **Setup & maintenance**: Very High (consensus quorum operations, cross-AZ latency overhead, distributed tracing, chaos/partition testing, and steep on-call debugging difficulty).

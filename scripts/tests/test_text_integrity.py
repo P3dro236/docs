@@ -30,6 +30,9 @@ class DamagedText(unittest.TestCase):
     def test_right_turned_into_line_break(self):
         self.assertEqual(rules("$$\\left( x \night)$$"), {"text.math_escape"})
 
+    def test_code_span_split_by_blank_line(self):
+        self.assertEqual([(3, "text.code_span"), (5, "text.code_span")], [f[:2] for f in scan_text_integrity("ok\n\nsend `: ping\n\n` often\n")])
+
     def test_line_number(self):
         self.assertEqual(scan_text_integrity("ok\n\nx \x07")[0][0], 3)
 
@@ -44,6 +47,7 @@ class LegitimateText(unittest.TestCase):
             "costs $5\nor\t$6",
             "$$\n\\frac{a}{b} \\approx \\text{c}\n$$",
             "$$\\left( x \\right) \\leftarrow \\rightarrow$$",
+            "a span `over\nlines` and ``with ` inside``",
             "acentuação, 漢字, emoji 🎛️",
         ):
             with self.subTest(text=text):
