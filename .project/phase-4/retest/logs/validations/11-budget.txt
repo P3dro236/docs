@@ -1,0 +1,150 @@
+{
+  "assumptions": {
+    "chars_per_token": 4.0,
+    "is_estimate": true,
+    "note": "Heuristic estimate only (~4 chars/token and ~1.33 tokens/word). Actual token counts vary by model tokenizer.",
+    "words_to_tokens_multiplier": 1.33
+  },
+  "files": [
+    {
+      "bytes": 4351,
+      "chars": 4349,
+      "estimated_tokens_by_chars": 1088,
+      "estimated_tokens_by_words": 658,
+      "lines": 78,
+      "path": "AGENTS.md",
+      "words": 494
+    },
+    {
+      "bytes": 3255,
+      "chars": 3255,
+      "estimated_tokens_by_chars": 814,
+      "estimated_tokens_by_words": 483,
+      "lines": 51,
+      "path": "core/README.md",
+      "words": 363
+    },
+    {
+      "bytes": 4164,
+      "chars": 4164,
+      "estimated_tokens_by_chars": 1041,
+      "estimated_tokens_by_words": 777,
+      "lines": 50,
+      "path": "core/approvals.md",
+      "words": 584
+    },
+    {
+      "bytes": 4110,
+      "chars": 4110,
+      "estimated_tokens_by_chars": 1028,
+      "estimated_tokens_by_words": 732,
+      "lines": 75,
+      "path": "core/constitution.md",
+      "words": 550
+    },
+    {
+      "bytes": 4201,
+      "chars": 4185,
+      "estimated_tokens_by_chars": 1047,
+      "estimated_tokens_by_words": 717,
+      "lines": 77,
+      "path": "core/context-engineering.md",
+      "words": 539
+    },
+    {
+      "bytes": 4463,
+      "chars": 4463,
+      "estimated_tokens_by_chars": 1116,
+      "estimated_tokens_by_words": 761,
+      "lines": 59,
+      "path": "core/design-policy.md",
+      "words": 572
+    },
+    {
+      "bytes": 3542,
+      "chars": 3542,
+      "estimated_tokens_by_chars": 886,
+      "estimated_tokens_by_words": 658,
+      "lines": 56,
+      "path": "core/git-policy.md",
+      "words": 494
+    },
+    {
+      "bytes": 7045,
+      "chars": 7035,
+      "estimated_tokens_by_chars": 1759,
+      "estimated_tokens_by_words": 1276,
+      "lines": 75,
+      "path": "core/grill-me-policy.md",
+      "words": 959
+    },
+    {
+      "bytes": 3007,
+      "chars": 3007,
+      "estimated_tokens_by_chars": 752,
+      "estimated_tokens_by_words": 517,
+      "lines": 41,
+      "path": "core/language.md",
+      "words": 388
+    },
+    {
+      "bytes": 4739,
+      "chars": 4739,
+      "estimated_tokens_by_chars": 1185,
+      "estimated_tokens_by_words": 795,
+      "lines": 79,
+      "path": "core/memory-policy.md",
+      "words": 597
+    },
+    {
+      "bytes": 4888,
+      "chars": 4888,
+      "estimated_tokens_by_chars": 1222,
+      "estimated_tokens_by_words": 832,
+      "lines": 71,
+      "path": "core/orchestration-policy.md",
+      "words": 625
+    },
+    {
+      "bytes": 4148,
+      "chars": 4148,
+      "estimated_tokens_by_chars": 1037,
+      "estimated_tokens_by_words": 671,
+      "lines": 50,
+      "path": "core/quality-policy.md",
+      "words": 504
+    },
+    {
+      "bytes": 3954,
+      "chars": 3954,
+      "estimated_tokens_by_chars": 989,
+      "estimated_tokens_by_words": 662,
+      "lines": 66,
+      "path": "core/routing.md",
+      "words": 497
+    },
+    {
+      "bytes": 4737,
+      "chars": 4737,
+      "estimated_tokens_by_chars": 1185,
+      "estimated_tokens_by_words": 802,
+      "lines": 73,
+      "path": "core/security-policy.md",
+      "words": 603
+    }
+  ],
+  "max_tokens": null,
+  "root": "WORKTREE",
+  "selection_mode": "startup_default (AGENTS.md + core/*.md)",
+  "status": "ok",
+  "totals": {
+    "bytes": 60604,
+    "chars": 60576,
+    "estimated_tokens_by_chars": 15149,
+    "estimated_tokens_by_words": 10341,
+    "files": 14,
+    "lines": 901,
+    "words": 7769
+  },
+  "within_budget": true
+}

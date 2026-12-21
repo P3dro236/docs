@@ -1,0 +1,181 @@
+{
+  "deleted_files": 0,
+  "exact_duplicate_groups": [],
+  "files_scanned": 352,
+  "overlapping_topics": [
+    {
+      "file_a": "adapters/claude-code/README.md",
+      "file_b": "adapters/opencode/README.md",
+      "jaccard": 0.6185,
+      "shared_tokens": [
+        "adapter",
+        "against",
+        "agents",
+        "alias",
+        "always",
+        "available",
+        "back",
+        "backup",
+        "baseline",
+        "binary",
+        "bind",
+        "block"
+      ]
+    },
+    {
+      "file_a": "adapters/gemini-cli/README.md",
+      "file_b": "adapters/opencode/README.md",
+      "jaccard": 0.578,
+      "shared_tokens": [
+        "adapter",
+        "against",
+        "alias",
+        "always",
+        "available",
+        "back",
+        "backup",
+        "baseline",
+        "block",
+        "bootstrap",
+        "capabilities",
+        "cli"
+      ]
+    },
+    {
+      "file_a": "adapters/copilot/README.md",
+      "file_b": "adapters/gemini-cli/README.md",
+      "jaccard": 0.5163,
+      "shared_tokens": [
+        "adapter",
+        "against",
+        "alias",
+        "automatically",
+        "available",
+        "back",
+        "backup",
+        "baseline",
+        "block",
+        "bootstrap",
+        "capabilities",
+        "claim"
+      ]
+    },
+    {
+      "file_a": "adapters/claude-code/README.md",
+      "file_b": "adapters/gemini-cli/README.md",
+      "jaccard": 0.5054,
+      "shared_tokens": [
+        "adapter",
+        "against",
+        "alias",
+        "always",
+        "automatically",
+        "available",
+        "back",
+        "backup",
+        "baseline",
+        "block",
+        "capabilities",
+        "cli"
+      ]
+    },
+    {
+      "file_a": "adapters/codex/README.md",
+      "file_b": "adapters/opencode/README.md",
+      "jaccard": 0.5025,
+      "shared_tokens": [
+        "adapter",
+        "against",
+        "agent",
+        "agents",
+        "alias",
+        "always",
+        "available",
+        "back",
+        "backup",
+        "baseline",
+        "binary",
+        "block"
+      ]
+    },
+    {
+      "file_a": "adapters/codex/README.md",
+      "file_b": "adapters/gemini-cli/README.md",
+      "jaccard": 0.4877,
+      "shared_tokens": [
+        "adapter",
+        "against",
+        "alias",
+        "always",
+        "available",
+        "back",
+        "backup",
+        "baseline",
+        "block",
+        "bootstrap",
+        "capabilities",
+        "claim"
+      ]
+    },
+    {
+      "file_a": "adapters/cursor/README.md",
+      "file_b": "adapters/gemini-cli/README.md",
+      "jaccard": 0.4585,
+      "shared_tokens": [
+        "adapter",
+        "against",
+        "alias",
+        "always",
+        "available",
+        "back",
+        "backup",
+        "baseline",
+        "block",
+        "capabilities",
+        "command",
+        "commands"
+      ]
+    },
+    {
+      "file_a": "adapters/copilot/README.md",
+      "file_b": "adapters/opencode/README.md",
+      "jaccard": 0.4536,
+      "shared_tokens": [
+        "adapter",
+        "against",
+        "agent",
+        "alias",
+        "available",
+        "back",
+        "backup",
+        "baseline",
+        "block",
+        "bootstrap",
+        "capabilities",
+        "command"
+      ]
+    },
+    {
+      "file_a": "adapters/cursor/README.md",
+      "file_b": "adapters/opencode/README.md",
+      "jaccard": 0.4519,
+      "shared_tokens": [
+        "adapter",
+        "against",
+        "agent",
+        "agents",
+        "alias",
+        "always",
+        "available",
+        "back",
+        "backup",
+        "baseline",
+        "bind",
+        "block"
+      ]
+    }
+  ],
+  "root": "WORKTREE",
+  "status": "ok",
+  "threshold": 0.45
+}

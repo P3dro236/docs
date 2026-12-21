@@ -1,0 +1,9 @@
+{
+  "error_count": 0,
+  "files_checked": 353,
+  "findings": [],
+  "ids_checked": 352,
+  "root": "WORKTREE",
+  "status": "ok",
+  "warning_count": 0
+}

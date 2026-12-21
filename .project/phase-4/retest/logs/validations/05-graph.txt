@@ -1,0 +1,18 @@
+Shortened from 1024025 bytes, sha256 55da2c97bc9f97668198a78497e57db09d66eb5c7cdc6953928fee93c0be34c1
+{
+ "edge_count": 4667,
+ "edges": "<4667 items omitted>",
+ "entrypoints": [
+  "area.core",
+  "root.agents",
+  "root.readme"
+ ],
+ "mermaid": "<294722 items omitted>",
+ "node_count": 352,
+ "nodes": "<352 items omitted>",
+ "related_cycles_allowed": true,
+ "root": "WORKTREE",
+ "status": "ok",
+ "unreachable": [],
+ "unreachable_count": 0
+}

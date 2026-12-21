@@ -1,0 +1,19 @@
+revision 7e9a73f84fbf3b15aba9e9223d486760c7b90592
+exit 0 | 01-unit-tests | python3 -m unittest discover -s scripts/tests
+exit 0 | 02-index | python3 scripts/index.py --root . --strict --json
+exit 0 | 03-validate | python3 scripts/validate.py --root . --json
+exit 0 | 04-duplicates | python3 scripts/duplicates.py --root . --json
+exit 0 | 05-graph | python3 scripts/graph.py --root . --json
+exit 0 | 06-doctor | python3 scripts/doctor.py --root . --json
+exit 0 | 07-index-again | python3 scripts/index.py --root . --strict --json
+second index pass changed no bytes
+worktree unchanged, so the committed registry is current
+exit 1 | 08-audit-coverage | python3 scripts/audit.py --root . --coverage .project/phase-4/docs-20261221/04-staging/UPDATED-COVERAGE.csv --json
+exit 1 | 09-audit-strict | python3 scripts/audit.py --root . --strict-release --json
+exit 1 | 10-audit-strict-coverage | python3 scripts/audit.py --root . --strict-release --coverage .project/phase-4/docs-20261221/04-staging/UPDATED-COVERAGE.csv --json
+exit 0 | 11-budget | python3 scripts/budget.py --root . --json
+exit 0 | 12-whitespace | git diff --check f0eb11b 7e9a73f84fbf3b15aba9e9223d486760c7b90592 -- . :!.project
+exit 1 | 13-skills-at-review-time | sha256sum -c --quiet .project/phase-4/skills.sha256
+08-audit-coverage: 171 findings {'audit.coverage_unassessed': 171}
+09-audit-strict: 11 findings {'audit.partial_status': 11}
+10-audit-strict-coverage: 564 findings {'audit.partial_status': 11, 'audit.coverage_unassessed': 171, 'audit.coverage_partial': 382}

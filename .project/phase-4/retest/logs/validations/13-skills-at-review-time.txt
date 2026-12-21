@@ -1,0 +1,14 @@
+skills/architect/SKILL.md: FAILED
+skills/backup-check/SKILL.md: FAILED
+skills/contract-design/SKILL.md: FAILED
+skills/cost-estimate/SKILL.md: FAILED
+skills/data-model/SKILL.md: FAILED
+skills/design-system/SKILL.md: FAILED
+skills/design/SKILL.md: FAILED
+skills/migration-plan/SKILL.md: FAILED
+skills/prompt-engineering/SKILL.md: FAILED
+skills/provider-selection/SKILL.md: FAILED
+skills/security/SKILL.md: FAILED
+skills/test/SKILL.md: FAILED
+skills/ux-audit/SKILL.md: FAILED
+sha256sum: WARNING: 13 computed checksums did NOT match
