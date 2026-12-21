@@ -5,18 +5,18 @@
   "benchmark_commit": "1f92e60a10dbeb647df9e090862c02d3fdf9c9cd",
   "library_commit": "64553f904dc38c00c2c98e0bcc6802e2bd6fe625",
   "model_revision": "claude-opus-5-6",
-  "harness_version": "2.1.354 (Claude Code)",
+  "harness_version": "2.1.333 (Claude Code)",
   "reasoning": "high",
   "seed_support": "not offered by the CLI",
   "system_and_tools": "One fixed system prompt and four sandbox tools (bash, read_file, write_file, edit_file). Text in harness/run.py and harness/server.py",
   "context_limit": "model default, unchanged",
   "cache_policy": "provider default, reported per category",
-  "environment": "Participant tools in python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534. Coordinator host linux, Python 3.13.18",
+  "environment": "Participant tools in python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534. Coordinator host win32, Python 3.15.2",
   "sandbox_controls": "One container per run: no network, read-only system, unprivileged user, no capabilities, library mounted read-only, no host mounts except the workspace",
   "telemetry_source": "Claude Code stream-json result event and the tool server log",
   "seconds_limit": 900,
   "tool_limit": 40,
-  "grading_hash": "97fc67a29034ec40caa1a8ef970e98c66b788b4ee98cefd8a178a7aecb054070",
+  "grading_hash": "be2da8e8aaefa3ab67754d9d5de2c1e40df9e5c2cbab4fdccaf2088e6274a996",
   "start_utc": null,
   "changes_from_protocol": [
     "Single participant turn. No coordinator replies during S02, S08 or S09",
@@ -31,6 +31,6 @@
     "runs_as_root": false,
     "workspace_writable": true
   },
-  "locked_utc": "2026-12-21T21:52:11Z",
+  "locked_utc": "2026-12-21T22:09:56Z",
   "status": "blocked: no participant run has been made"
 }
