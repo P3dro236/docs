@@ -20,6 +20,8 @@ export DSN='host=localhost port=5517 user=postgres password=x dbname=postgres'
 | `restore_drill_real.sh` | `bash restore_drill_real.sh REPO_ROOT`. Creates and removes its own two containers | `a154-real.txt` |
 | `split_before.py` | `python3 split_before.py REPO_ROOT` | `a004-before.txt` |
 | `mutate_examples.py` | `python3 mutate_examples.py REPO_ROOT`. No database | `mutants.txt` |
+| `build_overlay.py` | `python3 build_overlay.py REPO_ROOT`. Writes `../coverage-overlay.csv` | |
+| `run_validations.sh` | `bash run_validations.sh REPO_ROOT REVISION EMPTY_DIRECTORY`. Runs the command list of the assignment in a clean worktree | `../logs/validations/` |
 
 The first four need `psycopg`. Each creates and drops its own database, so do not point `DSN` at a shared server.
 `a008-earlier-suite.txt` is the output of `../../results-20261221/tests/test_rag_access.py`, which now refuses a database that is not empty.

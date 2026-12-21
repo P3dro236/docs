@@ -1,5 +1,5 @@
 id,priority,batch,target,category,original_owner,claude_assessment,operations,owner,status,commit,evidence
-GAP-038,P1,A,A008,residual_high_alert,external_research,partial,propose_edit + add_fragment,Claude,verified,88140f7,results-20261221/logs/rag-access.txt; results-20261221/logs/rag-ann.txt
+GAP-038,P1,A,A008,residual_high_alert,external_research,partial,propose_edit + add_fragment,Claude,verified,88140f7 25baeaa,results-20261221/logs/rag-access.txt; results-20261221/logs/rag-ann.txt; retest/logs/a008-after.txt; retest/logs/a008-ann.txt; retest/logs/a008-lexical.txt
 GAP-001,P1,LOCAL,EXTEND-11,local_triple_diff,human_decision,local_context,,Pedro,needs decision,,Compare the local copies of the 11 extended articles with this branch; only Pedro has the local files
 GAP-002,P1,LOCAL,BATCH,licensing,human_decision,local_context,,Pedro,needs decision,,Pedro must choose the license terms for the published library
 GAP-003,P1,LOCAL,BATCH,provenance,human_decision,local_context,,Pedro,needs decision,,"Pedro must confirm the ownership of the SRC-IDs, whose originals are not in the repository"

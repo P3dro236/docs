@@ -1,6 +1,6 @@
 # Phase 4 review · 2026-12-21
 
-**Current state: [results of the Claude execution](RESULTS-20261221.md).** Partial completion; the independent review and seven decisions are open. Status per item: [tickets](tickets.csv), [operations](operations.csv), [findings](findings.csv). The text below describes the state before that work.
+**Current state: [retest results](RETEST-RESULTS.md)**, after an independent audit [requested three corrections](CLAUDE-RETEST.md). They are fixed and wait for another independent review. The [earlier execution report](RESULTS-20261221.md) lists the decisions that are still open. Status per item: [tickets](tickets.csv), [operations](operations.csv), [findings](findings.csv). The text below describes the state before that work.
 
 Start with [the Claude handoff](CLAUDE-HANDOFF.md). The [Neon delivery](incoming/neon/) has now been recovered and verified. Earlier reports describe the previous state.
 

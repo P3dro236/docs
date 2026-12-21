@@ -23,11 +23,13 @@ This project adheres to [Semantic Versioning](maintenance/versioning.md).
 
 - 151 knowledge articles and extensions to the first 11, indexed in [knowledge/README.md](knowledge/README.md) with a quickstart and a glossary.
 - [Review triggers](maintenance/review-triggers.csv) for 135 volatile topics.
+- Regression tests that run the published retrieval, restore and split examples.
 - Checks for damaged text, duplicate covered topics, article size and source lists; content digests in the catalog; `audit.py --strict-release`.
 
 ### Fixed
 
 - Worked examples in more than 60 articles, among them tenant isolation in hybrid retrieval, Next.js cache invalidation and Electron sandboxed preload.
+- Three worked examples after an independent audit: hybrid retrieval checks current grants before each candidate limit, the restore drill accepts only a verified server and a database that it created, and the dataset split check finds shared groups and repeated inputs.
 - Skills link the articles they need. They no longer say that existing articles are deferred.
 
 ## [0.1.0] - 2026-12-21

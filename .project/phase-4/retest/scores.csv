@@ -1,0 +1,10 @@
+article_key,path,revision,RUSPC,score,basis
+A008,knowledge/ai/rag-and-embeddings.md,f0eb11b as published,3/3/4/4/3,82.50,Self-assessed before the audit
+A008,knowledge/ai/rag-and-embeddings.md,f0eb11b corrected,2/2/4/2/3,61.25,"The example lost authorized results; the text called the filter current. Rigor, utility and policy cannot be above 2"
+A008,knowledge/ai/rag-and-embeddings.md,retest,3/3/4/4/3,82.50,"Levels as before, now with evidence: stale, new, user and group grants tested on PostgreSQL; ranking compared on the same queries. Rigor stays at 3 because source claims are unchecked"
+A154,knowledge/security/backups-dr-and-incident-response.md,f0eb11b as published,3/3/4/2/3,75.00,Self-assessed before the audit
+A154,knowledge/security/backups-dr-and-incident-response.md,f0eb11b corrected,2/2/4/2/3,61.25,The example could drop objects in any database and called freshness the measured data loss
+A154,knowledge/security/backups-dr-and-incident-response.md,retest,3/3/4/2/3,75.00,"Restore path tested with stubs and two real servers. Policy stays at 2: the destructive path is gone, but the earlier review did not record why it gave 2. The reviewer may raise it"
+A004,knowledge/ai/fine-tuning.md,f0eb11b as published,3/3/4/3/2,75.00,Self-assessed before the audit
+A004,knowledge/ai/fine-tuning.md,f0eb11b corrected,2/2/4/3/2,61.25,The check reported zero leakage for shared customers and repeated questions
+A004,knowledge/ai/fine-tuning.md,retest,3/3/4/3/2,75.00,"Split check tested with and without -O; limits stated. Clarity stays at 2: the article grew and was not shortened"

@@ -11818,7 +11818,7 @@
       "aliases": [
         "changelog"
       ],
-      "content_sha256": "ff20d889f75ced78ed921bec438e3e8e0d5ee5d24a39ac2b76088418240847ef",
+      "content_sha256": "0e1b5bc1be72407875f72d42ddbe13264ce96afb24fd64583f38b43c8b274f49",
       "covers": [],
       "depends_on": [],
       "id": "root.changelog",
