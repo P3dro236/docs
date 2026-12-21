@@ -40,7 +40,7 @@ Layer four deterministic survival controls in every service:
 Retries turn brief blips into invisible successes—or turn brownouts into total outages if engineered naively:
 - **Eligibility rule**: Retry ONLY transient network/transport failures, `408`, `429` (honoring server `Retry-After`!), `502`, `503`, and `504` on **idempotent** operations (or `POST` carrying a verified `Idempotency-Key`).
 - **Capped Exponential Backoff with Full Jitter** (AWS Builders' Library):
-  $$\text{sleep\_ms} = \text{random}ig(0,\; \min(\text{cap\_ms},\; \text{base\_ms} \times 2^{\text{attempt}})ig)$$
+  $$\text{sleep\_ms} = \text{random}\big(0,\; \min(\text{cap\_ms},\; \text{base\_ms} \times 2^{\text{attempt}})\big)$$
   Full jitter spreads retrying clients evenly across the window, eliminating synchronized thundering-herd spikes.
 - **Anti-amplification & Retry Budgets**:
   - **Retry at ONE layer only** (typically the outermost edge caller or explicit client—never let layer A retry 3x -> calling layer B retrying 3x -> calling layer C retrying 3x = **$27\times$ retry storm**!).

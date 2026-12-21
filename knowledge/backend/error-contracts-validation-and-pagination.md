@@ -59,7 +59,6 @@ Validate and parse **every** untrusted ingress surface (path params, query param
 
 ```json
 {
-  "_unexecuted_example_error": "RFC 9457 application/problem+json validation failure",
   "type": "https://api.example.com/problems/validation-error",
   "title": "Validation Failed",
   "status": 422,

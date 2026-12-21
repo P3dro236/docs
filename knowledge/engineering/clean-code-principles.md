@@ -199,7 +199,6 @@ Avoid recurring implementation anti-patterns that degrade reliability or securit
 
 ```json
 {
-  "_unexecuted_example": "ESLint + SonarJS complexity and nesting guardrails",
   "rules": {
     "complexity": ["warn", 10],
     "sonarjs/cognitive-complexity": ["error", 15],

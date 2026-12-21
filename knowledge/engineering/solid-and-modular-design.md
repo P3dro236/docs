@@ -176,7 +176,7 @@ export async function isInvoiceOverdue(
 - **Static package metrics (Robert C. Martin)**:
   - **Afferent Coupling ($C_a$)**: Incoming external dependents on a module.
   - **Efferent Coupling ($C_e$)**: Outgoing dependencies from a module.
-  - **Instability ($I = C_e / (C_a + C_e)$)**: Stable core modules ($I 	o 0$) must not depend on volatile outer adapters ($I 	o 1$).
+  - **Instability ($I = C_e / (C_a + C_e)$)**: Stable core modules ($I \to 0$) must not depend on volatile outer adapters ($I \to 1$).
   - **LCOM4**: Connected components in a class's method-field graph; `LCOM4 > 1` signals unrelated responsibilities bundled together.
 
 ### Practical Implementation (Unexecuted Explicit Composition Root vs. Reflection DI)

@@ -52,7 +52,6 @@ Extends browser workflows (developer tools, password managers, accessibility hel
 
 ```json
 {
-  "_unexecuted_example": "Least-privilege Manifest V3 manifest (activeTab + storage, zero broad host_permissions)",
   "manifest_version": 3,
   "name": "Dev JSON Inspector",
   "version": "1.0.0",

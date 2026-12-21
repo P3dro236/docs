@@ -49,8 +49,7 @@ Enforce defense-in-depth limits across four layers (OWASP `LLM10:2025` Unbounded
 
 ### Token Economics, Unit Forecasting, and Output Budgeting
 Model unit cost explicitly before shipping:
-$$\text{Cost}_{\text{task}} = \sum_{\text{step}} \left( T_{\text{in,uncached}} \cdot P_{\text{in}} + T_{\text{in,write}} \cdot P_{\text{write}} + T_{\text{in,read}} \cdot P_{\text{read}} + T_{\text{out}} \cdot P_{\text{out}} 
-ight) \times R_{\text{retry}}$$
+$$\text{Cost}_{\text{task}} = \sum_{\text{step}} \left( T_{\text{in,uncached}} \cdot P_{\text{in}} + T_{\text{in,write}} \cdot P_{\text{write}} + T_{\text{in,read}} \cdot P_{\text{read}} + T_{\text{out}} \cdot P_{\text{out}} \right) \times R_{\text{retry}}$$
 Because **output tokens typically cost 3x–10x more than input tokens** (and reasoning/thinking tokens often bill at output rates!), the biggest cost levers in practice are: (1) bounding `max_output_tokens` and eliminating verbose prose/chain-of-thought bloat when concise JSON suffices, (2) capping agent loop steps, (3) maximizing prefix cache hit rate (`cache_read / total_input`), (4) routing routine tasks to fast/economy tiers, and (5) offloading offline jobs to Batch APIs.
 
 **Worked Example (unexecuted unit-cost & cache break-even check in TypeScript):**

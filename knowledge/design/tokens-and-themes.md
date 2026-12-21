@@ -52,7 +52,6 @@ Per `core/design-policy.md`, every production UI must support **System default +
 
 ```json
 {
-  "_unexecuted_example": "DTCG 2025.10 design tokens (.tokens.json)",
   "color": {
     "$type": "color",
     "neutral": {

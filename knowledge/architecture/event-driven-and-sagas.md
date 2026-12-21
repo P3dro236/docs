@@ -58,7 +58,6 @@ A **Saga** (Garcia-Molina & Salem, 1987; modernized by Chris Richardson) execute
 
 ```json
 {
-  "_unexecuted_example": "CloudEvents v1.0.2 JSON event envelope with W3C traceparent",
   "specversion": "1.0",
   "id": "evt_01JFX9Q7M4K2",
   "source": "/services/billing",

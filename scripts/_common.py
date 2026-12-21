@@ -253,6 +253,44 @@ def read_utf8_text(path: Path) -> tuple[str | None, str | None]:
         return None, f"Unable to read file: {exc}"
 
 
+# C0 and C1 controls except TAB, LF and CR, plus DEL and the Unicode replacement character.
+_CONTROL_CHAR_RE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\ufffd]")
+_MATH_SPAN_RE = re.compile(r"\$\$.*?\$\$|(?<![\\$])\$(?![ \n])[^$\n]+?(?<!\s)\$(?![\d$])", re.DOTALL)
+
+
+def scan_text_integrity(raw: str) -> list[tuple[int, str, str]]:
+    """Find control characters and LaTeX commands damaged by string-escape decoding.
+
+    ``\\frac`` decoded as an escape becomes a form feed plus ``rac``, ``\\text`` a tab
+    plus ``ext`` and ``\\right`` a line break plus ``ight``. Tabs and line breaks are
+    legitimate elsewhere, so those two are only reported inside math.
+    Pass text read without newline translation so that a lone CR stays visible.
+    """
+    findings: list[tuple[int, str, str]] = []
+    text = raw.replace("\r\n", "\n")
+    for line_no, line in enumerate(text.split("\n"), start=1):
+        for match in _CONTROL_CHAR_RE.finditer(line):
+            findings.append((line_no, "text.control_char", f"Control character U+{ord(match.group()):04X} in text."))
+        if "\r" in line:
+            findings.append((line_no, "text.control_char", "Carriage return outside a CRLF line ending."))
+
+    # Blank out code while keeping offsets, so shell variables and tabs in code are ignored.
+    masked = re.sub(
+        r"^[ \t]*(`{3,}|~{3,}).*?^[ \t]*\1[`~]*[ \t]*$|`+[^`\n]*`+",
+        lambda m: re.sub(r"[^\n]", " ", m.group()),
+        text,
+        flags=re.DOTALL | re.MULTILINE,
+    )
+    for match in _MATH_SPAN_RE.finditer(masked):
+        body = match.group()
+        line_no = masked.count("\n", 0, match.start()) + 1
+        if re.search(r"[^\s]\s*\t|\t(?:ext|imes|heta|au|frac|ilde|riangle)", body):
+            findings.append((line_no, "text.math_escape", "Tab inside a math expression; a LaTeX command probably lost its backslash."))
+        if len(re.findall(r"\\left(?![a-z])", body)) != len(re.findall(r"\\right(?![a-z])", body)):
+            findings.append((line_no, "text.math_escape", "Unbalanced \\left and \\right in a math expression."))
+    return findings
+
+
 def sha256_text(text: str) -> str:
     """Return hex SHA-256 digest for UTF-8 encoded text."""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()

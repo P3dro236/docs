@@ -30,7 +30,7 @@ Builds glitch-free, low-latency audio apps, guitar/synth processors, DAW plugins
 
 ### OS Audio Backends, Sample Rates, Buffer Latency, and Plugin Formats
 - **Latency math (fundamental constraint)**: At sample rate $f_s = 48\text{ kHz}$ and buffer size $B = 128$ samples, one audio callback deadline is strictly:
-  $$T_{\text{deadline}} = rac{128}{48000} pprox 2.67\text{ ms}$$
+  $$T_{\text{deadline}} = \frac{128}{48000} \approx 2.67\text{ ms}$$
   Round-trip latency (ADC + input buffer + DSP + output buffer + DAC) must stay under **~10–12 ms** for live guitar/instrument monitoring to feel immediate! Always support dynamic sample rates (`44.1 / 48 / 88.2 / 96 kHz`) and dynamic buffer sizes (never hardcode `44100` or `512`!).
 - **Native OS Audio Backends**:
   - **macOS / iOS**: Core Audio (native ultra-low latency, aggregate devices).

@@ -47,7 +47,6 @@ A great SDK feels native to the target language—not like a raw Java-accented d
 
 ```json
 {
-  "_unexecuted_example": "Minimal side-effect-free ESM TypeScript library package.json",
   "name": "@org/billing-sdk",
   "version": "1.2.0",
   "type": "module",

@@ -53,7 +53,6 @@ A test calling `calculateDiscount(100, "VIP")` with `expect(res).toBeDefined()` 
 
 ```json
 {
-  "_unexecuted_example": "stryker.config.json — Targeted incremental mutation testing on critical domain/security core",
   "testRunner": "vitest",
   "mutate": [
     "src/modules/billing/domain/**/*.ts",

@@ -10,6 +10,7 @@ Checks:
 - Acyclic depends_on graph (cycles in related are explicitly allowed)
 - Sensitive content (API keys, private keys, .env secrets, local user paths)
 - English-language prose heuristic
+- Control characters and LaTeX commands damaged by escape decoding
 """
 
 from __future__ import annotations
@@ -42,6 +43,7 @@ from _common import (
     require_dir,
     resolve_within,
     scan_sensitive_content,
+    scan_text_integrity,
     strip_link_fragment,
 )
 
@@ -198,6 +200,7 @@ def run_validate(
     id_to_file: dict[str, str] = {}
     depends_graph: dict[str, list[str]] = {}
     depends_lines: dict[str, int | None] = {}
+    covers_owner: dict[str, str] = {}
     checked_count = 0
 
     for md_path in md_files:
@@ -282,6 +285,8 @@ def run_validate(
                     id_to_file[cid] = rel_posix
                     deps = as_string_list(fm.data.get("depends_on")) + as_string_list(fm.data.get("requires"))
                     depends_graph[cid] = sorted(set(deps))
+                    for topic in as_string_list(fm.data.get("covers")):
+                        covers_owner.setdefault(topic, cid)
                     depends_lines[cid] = fm.field_lines.get("depends_on") or fm.field_lines.get("requires")
 
             # 2. Directory contract check
@@ -373,6 +378,19 @@ def run_validate(
                 )
             )
 
+        # Raw bytes: read_text() would translate a lone CR into LF and hide it.
+        for line_no, rule, desc in scan_text_integrity(md_path.read_bytes().decode("utf-8")):
+            findings.append(
+                ValidationFinding(
+                    severity="error",
+                    rule=rule,
+                    file=rel_posix,
+                    line=line_no,
+                    field=None,
+                    message=desc,
+                )
+            )
+
         # 5. English prose heuristic check
         if check_english:
             is_en, ratio, hit_count = check_english_heuristic(fm.body)
@@ -389,6 +407,11 @@ def run_validate(
                 )
 
     # 6. Dependency integrity & cycle checks (depends_on ONLY; related cycles are allowed)
+    # Resolve covered topics to the article that owns them, so cycles through them are still found.
+    depends_graph = {
+        src: sorted({dep if dep in seen_ids else covers_owner.get(dep, dep) for dep in deps})
+        for src, deps in depends_graph.items()
+    }
     for src_id in sorted(depends_graph.keys()):
         for dep_id in depends_graph[src_id]:
             if dep_id not in seen_ids:

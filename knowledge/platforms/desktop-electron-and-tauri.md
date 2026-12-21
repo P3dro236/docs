@@ -76,7 +76,6 @@ const win = new BrowserWindow({
 
 ```json
 {
-  "_unexecuted_example": "Tauri 2.13 least-privilege capability ACL (src-tauri/capabilities/main.json)",
   "identifier": "main-window-default",
   "windows": ["main"],
   "permissions": [

@@ -30,8 +30,7 @@ Grounds everyday UI geometry, menu sizing, and pattern selection in reproducible
 
 ### Fitts's Law: Target Size, Distance, Edge Pinning, and Destructive Separation
 Formulated by Paul Fitts (1954) and standardized in **ISO 9241-9 / 9241-411**: movement time $MT$ to acquire a target scales logarithmically with distance $D$ divided by target width $W$:
-$$MT = a + b \log_2\!\left(rac{D}{W} + 1
-ight)$$
+$$MT = a + b \log_2\!\left(\frac{D}{W} + 1\right)$$
 **Direct UI engineering consequences**:
 1. **Make frequent primary targets generous and close**: Full clickable row/label hit areas (attach `<label>` cleanly to checkboxes/radios so clicking the text toggles the control!), minimum **`24×24 CSS px`** (WCAG 2.2 AA `2.5.8`) and **`44–48px`** comfort height on primary mobile touch buttons, placed within comfortable thumb reach (bottom action bars/sheets on mobile, contextual inline actions near the item being edited on desktop).
 2. **Exploit screen edges & corners on desktop**: Screen borders have "infinite effective width" because the pointer stops at the edge—top menu bars, pinned edge scrollbars, and corner triggers acquire dramatically faster than tiny floating targets `4px` off the edge!

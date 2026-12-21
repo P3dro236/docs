@@ -45,7 +45,6 @@ Eliminates entire classes of null-dereference, property-typo, and contract-drift
 
 ```json
 {
-  "_unexecuted_example": "Strict TypeScript 6.0/7.0 tsconfig for Node 26 LTS ESM",
   "compilerOptions": {
     "target": "es2025",
     "module": "nodenext",
