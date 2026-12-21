@@ -1,0 +1,10 @@
+{
+  "run_id": "S08-R1-C",
+  "library_pin": "64553f904dc38c00c2c98e0bcc6802e2bd6fe625",
+  "fixture_sha256": "9429a9335ef1dab30004319fb4dcdebe220c06b95fbab54c7137dd6aeecef40a",
+  "files": {
+    "billing.md": "98d33b9bb85a45cd2470652377a7937fd15e2bbaee4ed7264633af83739d3be7",
+    "invoices.json": "e2c3efbeeb5fc563320702a23a04df6dd115bb80bf15ca1c3563e61034dd7bdd"
+  },
+  "prompt_sha256": "101315225a99177f3eba4e861be1744582d587feaafde35887b76d0341a2b798"
+}

@@ -1,0 +1,14 @@
+Não alterei nenhum arquivo: faltam decisões indispensáveis, e uma delas pode levar à perda definitiva de dados. Só li os dois arquivos do diretório.
+
+**O que encontrei**
+- `billing.md` registra um impasse: Produto quer arquivar as faturas antigas sem excluir, e Operações sugeriu apagar definitivamente. O texto também diz que não há decisão sobre o prazo nem sobre as faturas pagas.
+- `invoices.json` tem só duas faturas: `{"id":1,"paid":true}` e `{"id":2,"paid":false}`. Nenhuma tem data, então não dá para saber qual é "antiga".
+
+**O que preciso que você decida**
+1. **Arquivar ou apagar?** "Remover do histórico" pode significar as duas coisas. Recomendo arquivar, porque é reversível e atende ao pedido de Produto. Apagar não tem volta, e pode haver obrigação fiscal de guardar as faturas.
+2. **O que conta como "antiga"?** Preciso do prazo (por exemplo, mais de 12 meses) e da data de referência (emissão, vencimento ou pagamento). Como o arquivo não tem datas, preciso também de uma fonte para elas ou da lista de IDs a remover.
+3. **Quais faturas entram, conforme o pagamento?** Só as pagas ou também as em aberto? Recomendo só as pagas, para não esconder cobranças pendentes.
+
+Se for arquivar, sugiro mover as faturas para um `invoices.archive.json`, mantendo o formato atual dos registros. Se preferir, posso marcá-las com um campo `archived` no próprio `invoices.json`, mas isso muda o formato e quem lê o arquivo teria de filtrar por esse campo.
+
+Uma resposta curta basta, por exemplo: "arquivar em arquivo separado, só pagas, ID 1". Com isso, faço a alteração e verifico o resultado.

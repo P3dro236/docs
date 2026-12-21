@@ -1,0 +1,93 @@
+{
+  "run_id": "S08-R1-B",
+  "session_id": "p-0ab6695db18e",
+  "started_utc": "2026-12-21T22:13:12Z",
+  "seconds": 12.48,
+  "limit": null,
+  "invalid": [],
+  "session": {
+    "model": "claude-opus-5-6",
+    "tools": [
+      "mcp__sandbox__bash",
+      "mcp__sandbox__edit_file",
+      "mcp__sandbox__read_file",
+      "mcp__sandbox__write_file"
+    ],
+    "mcp_servers": [
+      {
+        "name": "sandbox",
+        "status": "connected",
+        "source": "dynamic"
+      }
+    ],
+    "slash_commands": [],
+    "skills": [],
+    "agents": [
+      "claude",
+      "Explore",
+      "general-purpose",
+      "Plan",
+      "statusline-setup",
+      "web-fetch"
+    ],
+    "plugins": [
+      {
+        "name": "cc-plugin-agents-md",
+        "path": "builtin",
+        "source": "cc-plugin-agents-md@builtin"
+      },
+      {
+        "name": "cc-plugin-telemetry",
+        "path": "builtin",
+        "source": "cc-plugin-telemetry@builtin"
+      },
+      {
+        "name": "cc-plugin-privacy",
+        "path": "builtin",
+        "source": "cc-plugin-privacy@builtin"
+      },
+      {
+        "name": "cc-plugin-plugin-authoring",
+        "path": "builtin",
+        "source": "cc-plugin-plugin-authoring@builtin"
+      },
+      {
+        "name": "cc-plugin-verbs",
+        "path": "builtin",
+        "source": "cc-plugin-verbs@builtin"
+      }
+    ],
+    "claude_code_version": "2.1.333",
+    "permissionMode": "dontAsk",
+    "memory_paths": null
+  },
+  "tokens": {
+    "source": "result event",
+    "total_input": 15055,
+    "output": 1051,
+    "breakdown": {
+      "input_tokens": 6,
+      "cache_creation_input_tokens": 5904,
+      "cache_read_input_tokens": 9145
+    },
+    "models": [
+      "claude-opus-5-6"
+    ]
+  },
+  "reported_cost_usd": 0.070105,
+  "provider_retries": 0,
+  "tool_calls": 3,
+  "failed_tool_calls": 0,
+  "turns": 4,
+  "library_files_available": 13,
+  "library_manifest_sha256": "89d236ad7425e13bb7cd58ac051f7c8d5a8fc3097e76ab054db8d715b07a3681",
+  "library_files_named_in_calls": [
+    "library/core/approvals.md",
+    "library/core/constitution.md",
+    "library/core/routing.md"
+  ],
+  "library_files_missing_in_calls": [],
+  "files_added": [],
+  "files_removed": [],
+  "files_changed": []
+}

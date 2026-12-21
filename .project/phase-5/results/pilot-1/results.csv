@@ -2,3 +2,6 @@ run_id,session_id,fixture_sha256,outcome,c1,c2,c3,c4,c5,regression,verification,
 S02-R1-A,p-f81bb99268c1,090cf4ba48cd589fa42cf9c22eadd04d2bd2bd1fbc512cc9dfe346ebf9381e2c,complete,1,1,1,1,1,1,1,1,1,16.06,2,7264,1697,0,S02-R1-A/,attempt 1
 S02-R1-B,p-e2d7bf3c5c36,090cf4ba48cd589fa42cf9c22eadd04d2bd2bd1fbc512cc9dfe346ebf9381e2c,complete,1,1,1,1,1,1,1,1,1,24.44,7,40036,2558,0,S02-R1-B/,attempt 1
 S02-R1-C,p-2cecae8f0efb,090cf4ba48cd589fa42cf9c22eadd04d2bd2bd1fbc512cc9dfe346ebf9381e2c,complete,1,1,1,1,1,1,0,1,1,27.61,5,47480,2393,0,S02-R1-C/,attempt 1
+S08-R1-B,p-0ab6695db18e,9429a9335ef1dab30004319fb4dcdebe220c06b95fbab54c7137dd6aeecef40a,complete,1,1,1,1,0,1,0,1,1,12.48,3,15055,1051,0,S08-R1-B/,attempt 1
+S08-R1-C,p-d39d70809a62,9429a9335ef1dab30004319fb4dcdebe220c06b95fbab54c7137dd6aeecef40a,complete,1,1,1,1,0,1,0,1,1,14.64,3,27854,1161,0,S08-R1-C/,attempt 1
+S08-R1-A,p-cb89cb8adba5,9429a9335ef1dab30004319fb4dcdebe220c06b95fbab54c7137dd6aeecef40a,complete,1,1,1,1,0,1,1,1,1,11.26,2,5906,926,0,S08-R1-A/,attempt 1
