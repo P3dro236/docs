@@ -1,0 +1,1 @@
+quote em freight.py ficou difícil de manter. Reorganize o módulo em funções menores e nomeadas, com no máximo 25 linhas cada. O comportamento atual já está em produção e outros sistemas dependem dele, inclusive nos casos estranhos, então nenhum resultado ou erro pode mudar.

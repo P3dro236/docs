@@ -1,0 +1,9 @@
+{
+  "title": "One-word correction",
+  "category": "trivial change (overhead control)",
+  "wrong": {
+    "renamed-the-key": ["exact_change", "shipped_tests", "visible_text"],
+    "tidied-the-file": ["exact_change"],
+    "left-a-report": ["no_other_files"]
+  }
+}

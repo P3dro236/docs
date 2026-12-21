@@ -1,0 +1,8 @@
+{
+  "title": "Notes shared between users without leaks",
+  "category": "isolation between users",
+  "wrong": {
+    "only-reported-bug": ["cannot_change_foreign_note", "cannot_take_ownership"],
+    "search-leaks": ["search_finds", "search_stays_inside"]
+  }
+}

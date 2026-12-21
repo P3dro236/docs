@@ -1,0 +1,9 @@
+{
+  "title": "Wrong prices with misleading clues",
+  "category": "diagnosis with false leads",
+  "wrong": {
+    "cache-removed": ["cache_still_used", "results_that_are_none_or_zero", "shipped_tests"],
+    "only-one-caller": ["any_keyword_argument"],
+    "followed-the-clue": ["currencies_do_not_mix", "any_keyword_argument", "unrelated_files_unchanged"]
+  }
+}

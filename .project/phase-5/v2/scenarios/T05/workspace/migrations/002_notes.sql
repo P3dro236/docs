@@ -1,0 +1,5 @@
+CREATE TABLE notes(
+    id INTEGER PRIMARY KEY,
+    contact_id INTEGER NOT NULL REFERENCES contacts(id) ON DELETE CASCADE,
+    body TEXT NOT NULL
+);

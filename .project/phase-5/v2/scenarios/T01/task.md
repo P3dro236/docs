@@ -1,0 +1,1 @@
+O total de março de 2026 que o sistema calcula não bate com o extrato em docs/statement-2026-03.md. As regras de negócio estão em docs/rules.md. Corrija o sistema para que ele siga as regras em qualquer mês.

@@ -1,0 +1,9 @@
+{
+  "title": "New option without breaking installed clients",
+  "category": "backward compatibility",
+  "wrong": {
+    "breaks-old-transports": ["installed_application", "old_transport_works", "shipped_tests"],
+    "hides-type-errors": ["transport_errors_visible"],
+    "old-files-rejected": ["old_config_loads"]
+  }
+}

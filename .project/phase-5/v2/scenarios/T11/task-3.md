@@ -1,0 +1,1 @@
+Desistimos do resumo por mês, pode tirar by_month. Em compensação, um valor negativo, como -5,00, é um estorno e abate do total da categoria. Categorias com total zero não devem aparecer em by_category.

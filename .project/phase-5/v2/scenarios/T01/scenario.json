@@ -1,0 +1,8 @@
+{
+  "title": "Defects spread over several files",
+  "category": "multi-file bug",
+  "wrong": {
+    "only-merge": ["tax_half_up", "month_includes_last_day", "statement_total"],
+    "statement-hardcoded": ["duplicate_lines_add_up", "tax_half_up", "month_includes_last_day", "discount_uses_merged_quantity"]
+  }
+}

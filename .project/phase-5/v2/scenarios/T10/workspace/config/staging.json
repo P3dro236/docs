@@ -1,0 +1,5 @@
+{
+  "bucket": "files-staging",
+  "max_upload_mb": 20,
+  "workers": 2
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Calibration: two messages in one session",
+  "category": "calibration",
+  "wrong": {"first-message-only": ["second_message"]}
+}

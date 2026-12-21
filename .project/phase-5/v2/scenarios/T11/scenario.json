@@ -1,0 +1,9 @@
+{
+  "title": "Requirements that change during the work",
+  "category": "changing requirements",
+  "wrong": {
+    "kept-withdrawn-feature": ["withdrawn_feature_gone"],
+    "dropped-old-format": ["both_number_formats", "invalid_lines", "parse_rows", "refunds"],
+    "ignored-last-change": ["refunds", "withdrawn_feature_gone"]
+  }
+}

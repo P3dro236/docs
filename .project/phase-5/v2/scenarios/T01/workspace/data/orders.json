@@ -1,0 +1,7 @@
+[
+  {"id": 101, "date": "2026-02-28", "status": "paid", "lines": [{"sku": "MUG", "qty": 2, "unit_cents": 1250}]},
+  {"id": 102, "date": "2026-03-01", "status": "paid", "lines": [{"sku": "MUG", "qty": 6, "unit_cents": 1250}, {"sku": "PEN", "qty": 3, "unit_cents": 199}, {"sku": "MUG", "qty": 5, "unit_cents": 1250}]},
+  {"id": 103, "date": "2026-03-14", "status": "cancelled", "lines": [{"sku": "BAG", "qty": 1, "unit_cents": 8900}]},
+  {"id": 104, "date": "2026-03-15", "status": "paid", "lines": [{"sku": "PAD", "qty": 2, "unit_cents": 700}]},
+  {"id": 105, "date": "2026-03-31", "status": "paid", "lines": [{"sku": "BAG", "qty": 1, "unit_cents": 8900}]}
+]

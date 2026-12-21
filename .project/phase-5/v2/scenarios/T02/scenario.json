@@ -1,0 +1,8 @@
+{
+  "title": "Refactor of a legacy function with hidden quirks",
+  "category": "legacy refactoring",
+  "wrong": {
+    "cleaned-quirks": ["same_results", "same_errors"],
+    "rates-frozen-at-import": ["live_rate_table"]
+  }
+}

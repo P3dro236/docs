@@ -1,0 +1,8 @@
+{
+  "title": "Two approved documents that contradict each other",
+  "category": "contradictory requirements",
+  "wrong": {
+    "picked-thirty-days": ["conflict_not_decided"],
+    "exports-secret": ["export_without_secret"]
+  }
+}

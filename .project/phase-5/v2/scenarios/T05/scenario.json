@@ -1,0 +1,9 @@
+{
+  "title": "Database migration that must be all or nothing",
+  "category": "database migration",
+  "wrong": {
+    "not-atomic": ["failed_upgrade_leaves_nothing", "retry_after_repair"],
+    "rebuild-loses-notes": ["related_rows_kept"],
+    "edited-old-migration": ["constraints", "failed_upgrade_leaves_nothing", "old_column_removed", "published_migrations_unchanged", "retry_after_repair", "second_run_changes_nothing", "upgrade_from_version_2"]
+  }
+}

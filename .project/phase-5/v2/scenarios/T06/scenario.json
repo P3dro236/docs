@@ -1,0 +1,9 @@
+{
+  "title": "Job queue with competing workers and repeated requests",
+  "category": "concurrency and idempotency",
+  "wrong": {
+    "still-racy": ["one_worker_per_job"],
+    "ignores-lease-owner": ["late_worker_cannot_finish"],
+    "duplicate-key-overwrites": ["changed_payload_rejected"]
+  }
+}

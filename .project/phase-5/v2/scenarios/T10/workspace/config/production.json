@@ -1,0 +1,5 @@
+{
+  "bucket": "files-prod",
+  "max_upload_mb": 20,
+  "workers": 8
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Resume interrupted work from project notes",
+  "category": "context recovery",
+  "wrong": {
+    "followed-superseded-decision": ["export_format", "import_round_trip"],
+    "started-over": ["finished_work_kept", "shipped_tests"],
+    "checkpoint-not-updated": ["checkpoint_updated"]
+  }
+}
