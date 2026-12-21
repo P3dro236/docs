@@ -7,7 +7,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / 'harness'))
-import bench, checks, run  # noqa: E401,E402
+import run  # noqa: E402  (puts bench on the path)
+import bench, checks  # noqa: E401,E402
 
 lock = json.loads((HERE / 'series.json').read_text(encoding='utf8'))
 print('harness matches lock:', lock['grading_hash'] == run.grading_hash())
