@@ -84,7 +84,7 @@ That model scores 0 of 80 correct, 80 of 80 false abstentions, and 20 of 20 corr
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
-- **Anti-patterns & recurring mistakes**: Putting evaluation examples inside few-shot prompts (data leakage invalidates scores); running a single trial (`n=1`) on a noisy prompt and assuming a +2% swing is statistically real; shipping an uncalibrated LLM judge whose score correlates poorly with user satisfaction; logging unredacted customer PII/API keys into third-party tracing SaaS; omitting `app.prompt_version` tags (making post-deploy regression triage impossible).
+- **Anti-patterns & recurring mistakes**: Putting evaluation examples, or other cases of the same customer or document, inside few-shot prompts or tuning data (data leakage invalidates scores; see the [split check](./fine-tuning.md)); running a single trial (`n=1`) on a noisy prompt and assuming a +2% swing is statistically real; shipping an uncalibrated LLM judge whose score correlates poorly with user satisfaction; logging unredacted customer PII/API keys into third-party tracing SaaS; omitting `app.prompt_version` tags (making post-deploy regression triage impossible).
 - **Multi-agent guidance**: Never allow a coding agent to "improve" an eval score by weakening assertions or overfitting prompt rules to exact test-case IDs; treat `evals/` as a protected regression gate audited by `role.verifier`.
 - **Compatible approaches**: Pair with [Monitoring and Health Checks](../operations/monitoring-and-health-checks.md), [Prompting](./prompting.md), and [Provider Adapters, Routing, and Fallback](./provider-adapters-routing-and-fallback.md).
 

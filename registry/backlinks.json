@@ -7008,6 +7008,11 @@
         "source_path": "knowledge/ai/local-models-and-hardware-acceleration.md"
       },
       {
+        "relation": "link",
+        "source_id": "knowledge.ai.model-evaluation",
+        "source_path": "knowledge/ai/model-evaluation-and-tracing.md"
+      },
+      {
         "relation": "related",
         "source_id": "knowledge.ai.rag",
         "source_path": "knowledge/ai/rag-and-embeddings.md"
@@ -7199,6 +7204,11 @@
         "relation": "link",
         "source_id": "area.knowledge",
         "source_path": "knowledge/README.md"
+      },
+      {
+        "relation": "link",
+        "source_id": "knowledge.ai.caching",
+        "source_path": "knowledge/ai/caching-quotas-and-token-cost.md"
       },
       {
         "relation": "link",

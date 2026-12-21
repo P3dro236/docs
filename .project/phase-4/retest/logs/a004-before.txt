@@ -1,0 +1,6 @@
+identical record | python3  | ValueError: Data leakage detected: 1 overlapping records!
+identical record | python3 -O | ValueError: Data leakage detected: 1 overlapping records!
+same customer and question, other answer | python3  | {'train_unique': 1, 'test_unique': 1, 'leakage': 0}
+same customer and question, other answer | python3 -O | {'train_unique': 1, 'test_unique': 1, 'leakage': 0}
+same customer, other question | python3  | {'train_unique': 1, 'test_unique': 1, 'leakage': 0}
+same customer, other question | python3 -O | {'train_unique': 1, 'test_unique': 1, 'leakage': 0}

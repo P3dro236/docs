@@ -1,0 +1,26 @@
+published text: all tests pass
+caught | retrieval: lexical grant check | test_hybrid_query
+caught | retrieval: semantic grant check | test_hybrid_query
+caught | retrieval: final grant check | test_hybrid_query
+caught | vector storage: grant check | test_vector_query
+caught | drill: inherited settings are dropped | test_destination_from_the_caller_is_ignored, test_empty_configuration
+caught | drill: missing configuration | test_empty_configuration
+caught | drill: server identity | test_failed_identity_checks, test_wrong_host
+caught | drill: failed server query | test_failed_identity_checks
+caught | drill: failed target query | test_failed_identity_checks
+caught | drill: created database | test_wrong_database
+caught | drill: name conflict | test_existing_database_is_neither_used_nor_dropped
+caught | drill: cleanup | test_bad_restore_result_fails_and_cleans_up, test_verified_target_is_restored_once_and_removed
+caught | drill: destructive restore option | test_verified_target_is_restored_once_and_removed
+caught | drill: business invariants | test_bad_restore_result_fails_and_cleans_up
+caught | drill: unusable loss reference | test_bad_restore_result_fails_and_cleans_up
+caught | drill: data loss target | test_bad_restore_result_fails_and_cleans_up
+caught | drill: smoke test | test_failed_smoke_test_fails, test_missed_recovery_time_fails
+caught | drill: recovery time target | test_missed_recovery_time_fails
+caught | split: shared groups | test_same_group_with_different_inputs
+caught | split: repeated inputs | test_same_input_with_different_answers
+caught | split: missing group | test_missing_group_is_refused_in_either_file
+caught | split: assert instead of raise | test_identical_records, test_reported_case_same_customer_and_question, test_same_group_with_different_inputs, test_same_input_with_different_answers
+caught | split: empty file | test_unusable_data_is_refused
+caught | split: incomplete messages | test_unusable_data_is_refused
+caught | split: case and spacing | test_same_input_with_different_answers

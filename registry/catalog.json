@@ -3084,7 +3084,7 @@
         "semantic-cache",
         "token-cost"
       ],
-      "content_sha256": "dac741a088e73ce939efd00482007a9e7290be201c19abefa3a2eaa96dad0c46",
+      "content_sha256": "6ef36176f5d76aff52a0fa29e56ab03a973769198b69f331900ef4d8cd0ab51c",
       "covers": [
         "knowledge.ai.caching",
         "knowledge.ai.quotas",
@@ -3100,6 +3100,7 @@
       "links": [
         "knowledge.ai.context",
         "knowledge.ai.model-evaluation",
+        "knowledge.ai.rag",
         "knowledge.operations.cloud"
       ],
       "path": "knowledge/ai/caching-quotas-and-token-cost.md",
@@ -3220,7 +3221,7 @@
         "qlora",
         "sft"
       ],
-      "content_sha256": "7b5ef43a3a6dabf6dd1cc736412d08fdf1ccfcf735779607fbb31fa6670f32bf",
+      "content_sha256": "4e364da153a7cce2ed0174f540d7a9c5fabe2bcbcf42c4f62c1817eb1bc34631",
       "covers": [
         "knowledge.ai.fine-tuning"
       ],
@@ -3316,7 +3317,7 @@
         "model-evaluation",
         "otel-genai"
       ],
-      "content_sha256": "c6a2bdbfd2887390097ec3f11b24ee78c6b7d9c30afe8dedddefa7b8893e6c37",
+      "content_sha256": "569ea8c305b7f140242b9f2726c0d67f4817003865535b6f1389451e5a86d156",
       "covers": [
         "knowledge.ai.model-evaluation",
         "knowledge.ai.tracing"
@@ -3330,6 +3331,7 @@
       "kind": "knowledge",
       "links": [
         "knowledge.ai.fallback",
+        "knowledge.ai.fine-tuning",
         "knowledge.ai.prompting",
         "knowledge.operations.monitoring"
       ],

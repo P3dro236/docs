@@ -193,5 +193,80 @@ esac
         self.assertIn("smoke test", error)
 
 
+class DatasetSplit(unittest.TestCase):
+    """The split check finds shared groups and inputs, with and without python -O."""
+
+    @staticmethod
+    def record(group, question, answer="ok", **extra):
+        messages = [{"role": "system", "content": extra.pop("system", "Be brief.")},
+                    {"role": "user", "content": question}, {"role": "assistant", "content": answer}]
+        return {"group_id": group, "messages": messages, **extra}
+
+    def split(self, train, test):
+        """Run the published function in both modes. Return the result, or the error message."""
+        code = block("ai/fine-tuning.md", "python", "def check_sft_split") + (
+            "\nimport sys\ntry:\n    print(json.dumps(check_sft_split('train.jsonl', 'test.jsonl')))\n"
+            "except ValueError as error:\n    sys.exit(f'ValueError: {error}')\n")
+        outcomes = []
+        with tempfile.TemporaryDirectory() as work:
+            for name, rows in (("train", train), ("test", test)):
+                lines = "".join(json.dumps(row) + "\n" for row in rows)
+                Path(work, f"{name}.jsonl").write_text(lines, encoding="utf-8")
+            Path(work, "check.py").write_text(code, encoding="utf-8")
+            for flags in ([], ["-O"]):
+                run = subprocess.run([sys.executable, *flags, "check.py"], cwd=work, capture_output=True,
+                                     text=True, timeout=30, check=False)
+                self.assertNotIn("Traceback", run.stderr)
+                outcomes.append(json.loads(run.stdout) if run.returncode == 0 else run.stderr.strip())
+        self.assertEqual(outcomes[0], outcomes[1], "python -O changes the result")
+        return outcomes[0]
+
+    def overlap(self, groups, inputs, records):
+        return f"ValueError: splits overlap: {groups} shared groups, {inputs} repeated inputs, {records} identical records"
+
+    def test_disjoint_data_passes(self):
+        result = self.split([self.record("a", "one"), self.record("a", "two")], [self.record("b", "three")])
+        self.assertEqual(result, {"train_rows": 2, "test_rows": 1, "train_groups": 1, "test_groups": 1})
+
+    def test_identical_records(self):
+        row = self.record("a", "one")
+        self.assertEqual(self.split([row], [row]), self.overlap(1, 1, 1))
+
+    def test_same_group_with_different_inputs(self):
+        self.assertEqual(self.split([self.record("a", "one")], [self.record(" a ", "two")]), self.overlap(1, 0, 0))
+        self.assertEqual(self.split([self.record(7, "one")], [self.record("7", "two")]), self.overlap(1, 0, 0))
+
+    def test_same_input_with_different_answers(self):
+        train = [self.record("a", "Where is my order?", "In Porto.")]
+        for test in (self.record("b", "Where is my order?", "I do not know."),
+                     self.record("b", " where is  MY order?", "Lost.", system="Be formal.")):
+            self.assertEqual(self.split(train, [test]), self.overlap(0, 1, 0))
+
+    def test_reported_case_same_customer_and_question(self):
+        self.assertEqual(self.split([self.record("a", "one", "x")], [self.record("a", "one", "y")]), self.overlap(1, 1, 0))
+
+    def test_missing_group_is_refused_in_either_file(self):
+        good = self.record("a", "one")
+        for group in (None, "", "  ", True, ["b"]):
+            bad = self.record(group, "two")
+            for train, test, name in (([good], [bad], "test"), ([bad], [good], "train")):
+                with self.subTest(group=group, file=name):
+                    self.assertEqual(self.split(train, test), f"ValueError: {name}.jsonl:1: 'group_id' is missing or empty")
+        del bad["group_id"]
+        self.assertIn("missing or empty", self.split([good], [bad]))
+
+    def test_unusable_data_is_refused(self):
+        good = self.record("a", "one")
+        for rows in ([], [self.record("b", "")], [{"group_id": "b"}], [{"group_id": "b", "messages": []}],
+                     [{"group_id": "b", "messages": [{"role": "user", "content": "q"}]}]):
+            with self.subTest(rows=rows):
+                self.assertTrue(str(self.split([good], rows)).startswith("ValueError: "))
+
+    def test_tool_call_without_text_is_accepted(self):
+        call = {"group_id": "b", "messages": [{"role": "user", "content": "two"},
+                                              {"role": "assistant", "content": None, "tool_calls": [{"id": "1"}]}]}
+        self.assertEqual(self.split([self.record("a", "one")], [call])["test_rows"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

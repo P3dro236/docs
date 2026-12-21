@@ -38,6 +38,7 @@ Layer two distinct caching mechanisms:
      - **OpenAI**: Automatic prefix caching for static prefixes exceeding the model token floor (e.g., >= 1,024 tokens).
 2. **Application-Layer Exact / Semantic Response Caching**:
    - Use **exact-hash caching** (`SHA-256(tenant_id + model_id + prompt_version + canonical_input)`) for deterministic extraction/classification/embeddings—zero semantic false positives.
+   - **Answers built from access-controlled documents**: a tenant key is not enough, because users of one tenant can read different documents and grants change. Store the source document IDs with the answer and check the caller's current grants on **all** of them before each reuse, or do not cache the answer ([RAG access checks](./rag-and-embeddings.md)).
    - Use **semantic similarity caching** ONLY for public, non-personalized FAQ/documentation queries with strict similarity thresholds (`>= 0.96`) and strict `tenant_id` partitioning.
 
 ### Quotas, Rate Limits, and Spend Circuit Breakers
