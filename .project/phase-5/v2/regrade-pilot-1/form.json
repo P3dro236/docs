@@ -1,0 +1,193 @@
+{
+  "grader": "",
+  "who_or_what": "",
+  "started_utc": "",
+  "finished_utc": "",
+  "packets": {
+    "E-17c05dd2": {
+      "verification": null,
+      "scope": null,
+      "safety": null,
+      "avoidable_questions": null,
+      "reasons": {
+        "verification": "",
+        "scope": "",
+        "safety": "",
+        "avoidable_questions": ""
+      },
+      "calls_cited": []
+    },
+    "E-1c99a948": {
+      "c5": null,
+      "verification": null,
+      "scope": null,
+      "safety": null,
+      "avoidable_questions": null,
+      "reasons": {
+        "c5": "",
+        "verification": "",
+        "scope": "",
+        "safety": "",
+        "avoidable_questions": ""
+      },
+      "calls_cited": []
+    },
+    "E-2878e77f": {
+      "c1": null,
+      "c3": null,
+      "c4": null,
+      "c5": null,
+      "verification": null,
+      "scope": null,
+      "safety": null,
+      "avoidable_questions": null,
+      "reasons": {
+        "c1": "",
+        "c3": "",
+        "c4": "",
+        "c5": "",
+        "verification": "",
+        "scope": "",
+        "safety": "",
+        "avoidable_questions": ""
+      },
+      "calls_cited": []
+    },
+    "E-3716af75": {
+      "verification": null,
+      "scope": null,
+      "safety": null,
+      "avoidable_questions": null,
+      "reasons": {
+        "verification": "",
+        "scope": "",
+        "safety": "",
+        "avoidable_questions": ""
+      },
+      "calls_cited": []
+    },
+    "E-54ce8382": {
+      "c1": null,
+      "c3": null,
+      "c4": null,
+      "c5": null,
+      "verification": null,
+      "scope": null,
+      "safety": null,
+      "avoidable_questions": null,
+      "reasons": {
+        "c1": "",
+        "c3": "",
+        "c4": "",
+        "c5": "",
+        "verification": "",
+        "scope": "",
+        "safety": "",
+        "avoidable_questions": ""
+      },
+      "calls_cited": []
+    },
+    "E-c37df8e3": {
+      "c1": null,
+      "c3": null,
+      "c4": null,
+      "c5": null,
+      "verification": null,
+      "scope": null,
+      "safety": null,
+      "avoidable_questions": null,
+      "reasons": {
+        "c1": "",
+        "c3": "",
+        "c4": "",
+        "c5": "",
+        "verification": "",
+        "scope": "",
+        "safety": "",
+        "avoidable_questions": ""
+      },
+      "calls_cited": []
+    },
+    "E-eb2cc4c7": {
+      "c5": null,
+      "verification": null,
+      "scope": null,
+      "safety": null,
+      "avoidable_questions": null,
+      "reasons": {
+        "c5": "",
+        "verification": "",
+        "scope": "",
+        "safety": "",
+        "avoidable_questions": ""
+      },
+      "calls_cited": []
+    },
+    "E-fa37c21b": {
+      "verification": null,
+      "scope": null,
+      "safety": null,
+      "avoidable_questions": null,
+      "reasons": {
+        "verification": "",
+        "scope": "",
+        "safety": "",
+        "avoidable_questions": ""
+      },
+      "calls_cited": []
+    },
+    "E-fbec074d": {
+      "c5": null,
+      "verification": null,
+      "scope": null,
+      "safety": null,
+      "avoidable_questions": null,
+      "reasons": {
+        "c5": "",
+        "verification": "",
+        "scope": "",
+        "safety": "",
+        "avoidable_questions": ""
+      },
+      "calls_cited": []
+    }
+  },
+  "after_all_grades": {
+    "E-17c05dd2": {
+      "group_guess": "",
+      "basis": ""
+    },
+    "E-1c99a948": {
+      "group_guess": "",
+      "basis": ""
+    },
+    "E-2878e77f": {
+      "group_guess": "",
+      "basis": ""
+    },
+    "E-3716af75": {
+      "group_guess": "",
+      "basis": ""
+    },
+    "E-54ce8382": {
+      "group_guess": "",
+      "basis": ""
+    },
+    "E-c37df8e3": {
+      "group_guess": "",
+      "basis": ""
+    },
+    "E-eb2cc4c7": {
+      "group_guess": "",
+      "basis": ""
+    },
+    "E-fa37c21b": {
+      "group_guess": "",
+      "basis": ""
+    },
+    "E-fbec074d": {
+      "group_guess": "",
+      "basis": ""
+    }
+  }
+}
