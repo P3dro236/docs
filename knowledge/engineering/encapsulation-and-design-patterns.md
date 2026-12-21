@@ -5,7 +5,7 @@ kind: knowledge
 domain: engineering
 status: active
 version: 0.1.0
-aliases: [encapsulation, information-hiding, tell-dont-ask, law-of-demeter, design-patterns, gof, strategy, adapter, factory]
+aliases: [encapsulation, information-hiding, tell-dont-ask, law-of-demeter, design-patterns, gof, strategy, adapter, factory, knowledge.engineering.encapsulation]
 covers: [knowledge.engineering.encapsulation, knowledge.engineering.design-patterns]
 tags: [engineering, encapsulation, design-patterns, modularity, oop, clean-code]
 depends_on: [core.quality-policy, knowledge.engineering.solid, knowledge.engineering.kiss]

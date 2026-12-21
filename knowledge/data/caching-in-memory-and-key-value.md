@@ -5,7 +5,7 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [caching, cache-aside, stampede, in-memory, valkey, redis, key-value, dynamodb]
+aliases: [caching, cache-aside, stampede, in-memory, valkey, redis, key-value, dynamodb, knowledge.data.in-memory, knowledge.data.key-value]
 covers: [knowledge.data.caching, knowledge.data.in-memory, knowledge.data.key-value]
 tags: [data, caching, in-memory, key-value, performance]
 depends_on: [knowledge.data.relational]

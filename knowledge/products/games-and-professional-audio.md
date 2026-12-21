@@ -5,11 +5,11 @@ kind: knowledge
 domain: products
 status: active
 version: 0.1.0
-aliases: [games-ux, game-ui, hud, game-accessibility, professional-audio, pro-audio, daw-ux, audio-plugin-ui]
+aliases: [games-ux, game-ui, hud, game-accessibility, professional-audio, pro-audio, daw-ux, audio-plugin-ui, knowledge.products.professional-audio]
 covers: [knowledge.products.games, knowledge.products.professional-audio]
 tags: [products, games, professional-audio, real-time, accessibility, ux]
 depends_on: [core.design-policy, knowledge.platforms.games, knowledge.platforms.audio]
-related: [knowledge.styles.industrial, knowledge.platforms.desktop, knowledge.design.svg]
+related: [knowledge.styles.developer-tools, knowledge.platforms.desktop, knowledge.design.svg]
 sources: ["https://gameaccessibilityguidelines.com/", "https://learn.microsoft.com/en-us/gaming/accessibility/guidelines", "https://www.rossbencina.com/code/real-time-audio-programming-101-time-waits-for-nothing"]
 updated: 2026-12-21
 ---

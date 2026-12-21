@@ -5,7 +5,7 @@ kind: knowledge
 domain: backend
 status: active
 version: 0.1.0
-aliases: [resilience, timeouts, bulkhead, circuit-breaker, load-shedding, retries, jitter, rate-limits, gcra, token-bucket]
+aliases: [resilience, timeouts, bulkhead, circuit-breaker, load-shedding, retries, jitter, rate-limits, gcra, token-bucket, knowledge.backend.retries, knowledge.backend.rate-limits]
 covers: [knowledge.backend.resilience, knowledge.backend.retries, knowledge.backend.rate-limits]
 tags: [backend, resilience, retries, rate-limits, reliability, security]
 depends_on: [core.security-policy, knowledge.backend.rest, knowledge.data.concurrency]

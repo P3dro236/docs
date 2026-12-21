@@ -5,7 +5,7 @@ kind: knowledge
 domain: platforms
 status: active
 version: 0.1.0
-aliases: [cli, command-line, clig, stdout-stderr, exit-codes, automation, cron, playwright]
+aliases: [cli, command-line, clig, stdout-stderr, exit-codes, knowledge.platforms.cli--automation, cron, knowledge.platforms.cli--playwright, knowledge.platforms.automation]
 covers: [knowledge.platforms.cli, knowledge.platforms.automation]
 tags: [platforms, cli, automation, developer-tools, operations]
 depends_on: [core.quality-policy, core.security-policy]

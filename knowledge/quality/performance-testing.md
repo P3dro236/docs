@@ -9,7 +9,7 @@ aliases: [performance-testing, load-testing, stress-testing, soak-testing, k6, c
 covers: [knowledge.quality.performance]
 tags: [quality, performance, load-testing, scalability, reliability]
 depends_on: [core.quality-policy, knowledge.operations.monitoring]
-related: [knowledge.quality.profiling, knowledge.backend.resilience, knowledge.data.indexing]
+related: [knowledge.quality.debugging, knowledge.backend.resilience, knowledge.data.indexing]
 sources: ["https://grafana.com/docs/k6/latest/", "https://www.infoq.com/presentations/latency-response-time/", "https://sre.google/sre-book/service-level-objectives/"]
 updated: 2026-12-21
 ---

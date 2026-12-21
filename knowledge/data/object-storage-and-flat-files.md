@@ -5,10 +5,10 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [object-storage, s3, r2, minio, flat-files, parquet, jsonl, ndjson, csv, presigned-urls]
+aliases: [object-storage, s3, r2, minio, flat-files, knowledge.data.object-storage--parquet, jsonl, ndjson, csv, presigned-urls, knowledge.data.flat-files]
 covers: [knowledge.data.object-storage, knowledge.data.flat-files]
 tags: [data, object-storage, flat-files, storage, blobs]
-depends_on: [core.security-policy, knowledge.security.uploads]
+depends_on: [core.security-policy, knowledge.security.cors]
 related: [knowledge.data.columnar, knowledge.data.retention, knowledge.security.backups]
 sources: ["https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html", "https://parquet.apache.org/docs/file-format/", "https://datatracker.ietf.org/doc/html/rfc4180", "https://owasp.org/www-community/attacks/CSV_Injection"]
 updated: 2026-12-21

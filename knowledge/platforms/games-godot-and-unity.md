@@ -5,11 +5,11 @@ kind: knowledge
 domain: platforms
 status: active
 version: 0.1.0
-aliases: [games, game-dev, fixed-timestep, godot, godot-4-8, gdscript, unity, unity-6]
+aliases: [games, game-dev, fixed-timestep, godot, godot-4-8, gdscript, unity, unity-6, knowledge.platforms.godot, knowledge.platforms.unity]
 covers: [knowledge.platforms.games, knowledge.platforms.godot, knowledge.platforms.unity]
 tags: [platforms, games, godot, unity, real-time]
 depends_on: [core.quality-policy, knowledge.architecture.state-machines]
-related: [knowledge.languages.csharp, knowledge.languages.cpp, knowledge.languages.lua, knowledge.platforms.audio]
+related: [knowledge.languages.csharp, knowledge.languages.c, knowledge.languages.lua, knowledge.platforms.audio]
 sources: ["https://godotengine.org/download/archive/", "https://unity.com/releases/unity-6/support", "https://discussions.unity.com/t/unity-6-6-is-now-available/1735357", "https://gafferongames.com/post/fix_your_timestep/"]
 updated: 2026-12-21
 ---

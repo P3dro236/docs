@@ -8,7 +8,7 @@ version: 0.1.0
 aliases: [browser-extensions, manifest-v3, mv3, webextensions, chrome-extensions, declarative-net-request]
 covers: [knowledge.platforms.browser-extensions]
 tags: [platforms, browser-extensions, web, security]
-depends_on: [core.security-policy, knowledge.security.output, knowledge.languages.typescript]
+depends_on: [core.security-policy, knowledge.security.cors, knowledge.languages.typescript]
 related: [knowledge.platforms.desktop, knowledge.security.sessions]
 sources: ["https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3", "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json", "https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle"]
 updated: 2026-12-21

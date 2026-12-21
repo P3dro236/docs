@@ -9,7 +9,7 @@ aliases: [fine-tuning, sft, lora, qlora, dpo, distillation, model-adaptation]
 covers: [knowledge.ai.fine-tuning]
 tags: [ai, fine-tuning, training, mlops, cost]
 depends_on: [knowledge.ai.prompting, knowledge.ai.model-evaluation]
-related: [knowledge.ai.rag, knowledge.ai.local-models, knowledge.ai.token-cost]
+related: [knowledge.ai.rag, knowledge.ai.local-models, knowledge.ai.caching]
 sources: ["https://arxiv.org/abs/2106.09685", "https://arxiv.org/abs/2305.18290", "https://csrc.nist.gov/pubs/sp/800/218/a/final", "https://platform.openai.com/docs/guides/fine-tuning"]
 updated: 2026-12-21
 ---

@@ -5,7 +5,7 @@ kind: knowledge
 domain: security
 status: active
 version: 0.1.0
-aliases: [supply-chain, slsa, sbom, cyclonedx, spdx, vex, nist-ssdf, provenance]
+aliases: [supply-chain, slsa, sbom, cyclonedx, spdx, vex, nist-ssdf, provenance, knowledge.security.sbom, knowledge.security.nist-ssdf]
 covers: [knowledge.security.supply-chain, knowledge.security.sbom, knowledge.security.nist-ssdf]
 tags: [security, supply-chain, sbom, nist-ssdf, sdlc]
 depends_on: [core.security-policy, knowledge.security.threat-modeling]

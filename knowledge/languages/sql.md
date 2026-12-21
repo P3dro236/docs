@@ -9,7 +9,7 @@ aliases: [sql, sql-2023, window-functions, cte, set-based-sql, query-language]
 covers: [knowledge.languages.sql]
 tags: [languages, sql, data, relational, databases]
 depends_on: [core.security-policy, knowledge.data.relational]
-related: [knowledge.data.postgres, knowledge.data.sqlite, knowledge.data.indexing, knowledge.data.raw-sql]
+related: [knowledge.data.postgres, knowledge.data.sqlite, knowledge.data.indexing, knowledge.data.orm]
 sources: ["https://www.iso.org/standard/76583.html", "https://www.postgresql.org/docs/current/tutorial-window.html", "https://docs.sqlfluff.com/en/stable/"]
 updated: 2026-12-21
 ---

@@ -5,7 +5,7 @@ kind: knowledge
 domain: product
 status: active
 version: 0.1.0
-aliases: [roadmap, now-next-later, launch, launch-readiness, go-live, progressive-rollout, release-checklist]
+aliases: [roadmap, now-next-later, launch, launch-readiness, go-live, progressive-rollout, knowledge.product.roadmap--release-checklist, knowledge.product.launch]
 covers: [knowledge.product.roadmap, knowledge.product.launch]
 tags: [product, roadmap, launch, release, operations]
 depends_on: [core.approvals, knowledge.product.prd, knowledge.operations.rollback]

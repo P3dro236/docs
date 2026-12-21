@@ -5,10 +5,10 @@ kind: knowledge
 domain: ai
 status: active
 version: 0.1.0
-aliases: [rag, retrieval-augmented-generation, embeddings, chunking, hybrid-search, reranking, rrf]
+aliases: [rag, retrieval-augmented-generation, embeddings, chunking, hybrid-search, reranking, rrf, knowledge.ai.embeddings]
 covers: [knowledge.ai.rag, knowledge.ai.embeddings]
 tags: [ai, rag, embeddings, retrieval, search]
-depends_on: [core.security-policy, knowledge.ai.prompting, knowledge.data.vector]
+depends_on: [core.security-policy, knowledge.ai.prompting, knowledge.data.columnar]
 related: [knowledge.ai.model-evaluation, knowledge.ai.fine-tuning, knowledge.data.postgres]
 sources: ["https://arxiv.org/abs/2005.11401", "https://www.anthropic.com/news/contextual-retrieval", "https://www.postgresql.org/about/news/pgvector-080-released-2952/", "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf"]
 updated: 2026-12-21

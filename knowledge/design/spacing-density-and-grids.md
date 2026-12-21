@@ -5,7 +5,7 @@ kind: knowledge
 domain: design
 status: active
 version: 0.1.0
-aliases: [spacing, 4pt-grid, 8pt-grid, whitespace, density, grids, css-grid, subgrid]
+aliases: [spacing, 4pt-grid, 8pt-grid, whitespace, density, grids, css-grid, subgrid, knowledge.design.density, knowledge.design.grids]
 covers: [knowledge.design.spacing, knowledge.design.density, knowledge.design.grids]
 tags: [design, spacing, density, grids, layout]
 depends_on: [core.design-policy, knowledge.design.tokens]

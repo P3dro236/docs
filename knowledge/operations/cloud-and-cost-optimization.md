@@ -5,11 +5,11 @@ kind: knowledge
 domain: operations
 status: active
 version: 0.1.0
-aliases: [cloud, cloud-strategy, finops, cost-optimization, billing-alerts, egress, right-sizing]
+aliases: [cloud, cloud-strategy, finops, cost-optimization, billing-alerts, egress, right-sizing, knowledge.operations.cost-optimization]
 covers: [knowledge.operations.cloud, knowledge.operations.cost-optimization]
 tags: [operations, cloud, cost-optimization, finops, architecture]
 depends_on: [core.approvals]
-related: [knowledge.operations.aws, knowledge.operations.vps, knowledge.operations.terraform]
+related: [knowledge.operations.aws, knowledge.operations.linux, knowledge.operations.terraform]
 sources: ["https://www.finops.org/framework/", "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html", "https://www.infracost.io/docs/"]
 updated: 2026-12-21
 ---

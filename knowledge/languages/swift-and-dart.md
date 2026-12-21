@@ -5,11 +5,11 @@ kind: knowledge
 domain: languages
 status: active
 version: 0.1.0
-aliases: [swift, swift-6, swift-6-3, swiftui, dart, dart-3-14, flutter, dart2wasm]
+aliases: [swift, swift-6, swift-6-3, swiftui, dart, dart-3-14, flutter, dart2wasm, knowledge.languages.dart]
 covers: [knowledge.languages.swift, knowledge.languages.dart]
 tags: [languages, swift, dart, mobile, desktop, cross-platform]
 depends_on: [core.quality-policy]
-related: [knowledge.languages.kotlin, knowledge.architecture.mvc, knowledge.security.masvs]
+related: [knowledge.languages.java, knowledge.architecture.mvc, knowledge.security.cis]
 sources: ["https://www.swift.org/blog/swift-6.3-released/", "https://www.swift.org/blog/announcing-swift-6/", "https://dart.dev/resources/whats-new"]
 updated: 2026-12-21
 ---

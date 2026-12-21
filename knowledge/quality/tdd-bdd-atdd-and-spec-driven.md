@@ -5,7 +5,7 @@ kind: knowledge
 domain: quality
 status: active
 version: 0.1.0
-aliases: [tdd, test-driven-development, atdd, bdd, gherkin, specification-driven, sdd, executable-specs]
+aliases: [tdd, test-driven-development, atdd, bdd, gherkin, specification-driven, sdd, executable-specs, knowledge.quality.atdd, knowledge.quality.bdd, knowledge.quality.specification-driven]
 covers: [knowledge.quality.tdd, knowledge.quality.atdd, knowledge.quality.bdd, knowledge.quality.specification-driven]
 tags: [quality, tdd, atdd, bdd, specification-driven, testing]
 depends_on: [core.quality-policy, knowledge.quality.regression]

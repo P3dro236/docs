@@ -9,7 +9,7 @@ aliases: [seo, search-essentials, crawlability, canonical, sitemap, structured-d
 covers: [knowledge.product.seo]
 tags: [product, seo, web, frontend, discoverability]
 depends_on: [core.design-policy, knowledge.frontend.html, knowledge.frontend.rendering, knowledge.frontend.performance]
-related: [knowledge.products.landing-page, knowledge.frontend.localization, knowledge.operations.preview]
+related: [knowledge.products.landing-page, knowledge.frontend.localization, knowledge.operations.staging]
 sources: ["https://developers.google.com/search/docs/essentials", "https://developers.google.com/search/updates", "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls", "https://schema.org/"]
 updated: 2026-12-21
 ---

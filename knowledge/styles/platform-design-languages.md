@@ -5,11 +5,11 @@ kind: knowledge
 domain: styles
 status: active
 version: 0.1.0
-aliases: [apple-inspired, hig, liquid-glass, material-3, m3-expressive, fluent-2, platform-styles]
+aliases: [apple-inspired, hig, liquid-glass, material-3, m3-expressive, fluent-2, platform-styles, knowledge.styles.material, knowledge.styles.fluent]
 covers: [knowledge.styles.apple-inspired, knowledge.styles.material, knowledge.styles.fluent]
 tags: [styles, apple-inspired, material, fluent, design-systems]
 depends_on: [core.design-policy, knowledge.design.tokens, knowledge.design.accessibility]
-related: [knowledge.styles.glassmorphism, knowledge.platforms.mobile, knowledge.ux.jakob]
+related: [knowledge.styles.bento, knowledge.platforms.mobile, knowledge.ux.fitts]
 sources: ["https://developer.apple.com/design/human-interface-guidelines/materials", "https://m3.material.io/", "https://fluent2.microsoft.design/"]
 updated: 2026-12-21
 ---

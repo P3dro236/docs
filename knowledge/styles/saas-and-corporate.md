@@ -5,7 +5,7 @@ kind: knowledge
 domain: styles
 status: active
 version: 0.1.0
-aliases: [saas, saas-ui, b2b-design, corporate, enterprise-ui, institutional-trust]
+aliases: [saas, saas-ui, b2b-design, corporate, enterprise-ui, institutional-trust, knowledge.styles.corporate]
 covers: [knowledge.styles.saas, knowledge.styles.corporate]
 tags: [styles, saas, corporate, b2b, enterprise, dashboards]
 depends_on: [core.design-policy, knowledge.design.tokens, knowledge.ux.information-architecture]

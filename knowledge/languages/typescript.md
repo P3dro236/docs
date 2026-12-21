@@ -9,7 +9,7 @@ aliases: [typescript, ts, tsgo, tsc, strict-typescript, discriminated-unions]
 covers: [knowledge.languages.typescript]
 tags: [languages, typescript, typing, web, backend]
 depends_on: [core.quality-policy]
-related: [knowledge.languages.javascript, knowledge.backend.validation, knowledge.architecture.state-machines]
+related: [knowledge.languages.javascript, knowledge.backend.pagination, knowledge.architecture.state-machines]
 sources: ["https://devblogs.microsoft.com/typescript/", "https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/", "https://www.typescriptlang.org/tsconfig/"]
 updated: 2026-12-21
 ---

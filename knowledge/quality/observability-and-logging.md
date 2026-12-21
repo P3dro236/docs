@@ -5,11 +5,11 @@ kind: knowledge
 domain: quality
 status: active
 version: 0.1.0
-aliases: [observability, o11y, opentelemetry, w3c-trace-context, structured-logging, logging, canonical-log-lines, pii-redaction]
+aliases: [observability, o11y, knowledge.quality.observability--opentelemetry, w3c-trace-context, structured-logging, logging, canonical-log-lines, pii-redaction, knowledge.quality.logging]
 covers: [knowledge.quality.observability, knowledge.quality.logging]
 tags: [quality, observability, logging, opentelemetry, debugging, security]
 depends_on: [core.security-policy, knowledge.operations.monitoring]
-related: [knowledge.quality.debugging, knowledge.ai.tracing, knowledge.security.privacy]
+related: [knowledge.quality.debugging, knowledge.ai.model-evaluation, knowledge.security.privacy]
 sources: ["https://www.w3.org/TR/trace-context/", "https://opentelemetry.io/docs/specs/otel/logs/", "https://opentelemetry.io/blog/2026/profiles-alpha/", "https://stripe.com/blog/canonical-log-lines"]
 updated: 2026-12-21
 ---

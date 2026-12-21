@@ -5,7 +5,7 @@ kind: knowledge
 domain: security
 status: active
 version: 0.1.0
-aliases: [auth, authn, passwords, argon2id, mfa, passkeys, webauthn, identity]
+aliases: [auth, authn, passwords, argon2id, mfa, passkeys, webauthn, identity, knowledge.security.password-storage, knowledge.security.mfa, knowledge.security.identity]
 covers: [knowledge.security.authentication, knowledge.security.password-storage, knowledge.security.mfa, knowledge.security.identity]
 tags: [security, authentication, password-storage, mfa, identity]
 depends_on: [core.security-policy, knowledge.security.owasp-top-10]

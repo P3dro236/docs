@@ -5,7 +5,7 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [relational, rdbms, normalization, 3nf, bcnf, denormalization, constraints, foreign-keys]
+aliases: [relational, rdbms, normalization, 3nf, bcnf, denormalization, constraints, foreign-keys, knowledge.data.normalization, knowledge.data.denormalization, knowledge.data.constraints]
 covers: [knowledge.data.relational, knowledge.data.normalization, knowledge.data.denormalization, knowledge.data.constraints]
 tags: [data, relational, normalization, denormalization, constraints, integrity]
 depends_on: [knowledge.data.conceptual-model]

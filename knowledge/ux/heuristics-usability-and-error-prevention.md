@@ -5,7 +5,7 @@ kind: knowledge
 domain: ux
 status: active
 version: 0.1.0
-aliases: [nielsen-heuristics, heuristic-evaluation, usability, iso-9241-11, usability-testing, error-prevention, slips-vs-mistakes, undo]
+aliases: [nielsen-heuristics, heuristic-evaluation, usability, iso-9241-11, usability-testing, error-prevention, slips-vs-mistakes, undo, knowledge.ux.usability, knowledge.ux.error-prevention]
 covers: [knowledge.ux.nielsen, knowledge.ux.usability, knowledge.ux.error-prevention]
 tags: [ux, nielsen, usability, error-prevention, testing, quality]
 depends_on: [core.design-policy, core.quality-policy]

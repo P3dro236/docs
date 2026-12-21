@@ -8,8 +8,8 @@ version: 0.1.0
 aliases: [graphql, graphql-2026, dataloader, persisted-queries, oneof-input, bff-graph]
 covers: [knowledge.backend.graphql]
 tags: [backend, graphql, api-design, security, performance]
-depends_on: [core.security-policy, knowledge.security.authorization, knowledge.data.n-plus-one]
-related: [knowledge.backend.rest, knowledge.backend.error-contracts, knowledge.backend.rate-limits]
+depends_on: [core.security-policy, knowledge.security.authorization, knowledge.data.orm]
+related: [knowledge.backend.rest, knowledge.backend.pagination, knowledge.backend.resilience]
 sources: ["https://spec.graphql.org/", "https://graphql.org/blog/2026-11-13-september-2026-graphql-spec/", "https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html", "https://github.com/graphql/dataloader"]
 updated: 2026-12-21
 ---

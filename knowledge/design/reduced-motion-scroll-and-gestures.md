@@ -5,11 +5,11 @@ kind: knowledge
 domain: design
 status: active
 version: 0.1.0
-aliases: [reduced-motion, prefers-reduced-motion, scroll, scroll-driven-animations, scroll-snap, gestures, touch-action]
+aliases: [reduced-motion, prefers-reduced-motion, scroll, scroll-driven-animations, scroll-snap, gestures, touch-action, knowledge.design.scroll, knowledge.design.gestures]
 covers: [knowledge.design.reduced-motion, knowledge.design.scroll, knowledge.design.gestures]
 tags: [design, reduced-motion, scroll, gestures, accessibility, mobile-web]
 depends_on: [core.design-policy, knowledge.design.accessibility, knowledge.design.motion]
-related: [knowledge.design.responsive, knowledge.design.transitions]
+related: [knowledge.design.responsive, knowledge.design.motion]
 sources: ["https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline", "https://www.w3.org/TR/WCAG22/#dragging-movements", "https://www.w3.org/TR/pointerevents3/"]
 updated: 2026-12-21
 ---

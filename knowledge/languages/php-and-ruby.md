@@ -5,7 +5,7 @@ kind: knowledge
 domain: languages
 status: active
 version: 0.1.0
-aliases: [php, php-8-6, php-8-5, laravel, symfony, phpstan, ruby, ruby-4-0, rails, yjit]
+aliases: [php, php-8-6, php-8-5, laravel, symfony, phpstan, ruby, ruby-4-0, rails, yjit, knowledge.languages.ruby]
 covers: [knowledge.languages.php, knowledge.languages.ruby]
 tags: [languages, php, ruby, web, backend]
 depends_on: [core.quality-policy, core.security-policy]

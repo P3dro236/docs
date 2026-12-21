@@ -5,7 +5,7 @@ kind: knowledge
 domain: backend
 status: active
 version: 0.1.0
-aliases: [modular-services, backend-topology, serverless-backends, baas, supabase, pocketbase, appwrite]
+aliases: [modular-services, backend-topology, serverless-backends, baas, supabase, pocketbase, appwrite, knowledge.backend.serverless-backends, knowledge.backend.baas]
 covers: [knowledge.backend.modular-services, knowledge.backend.serverless-backends, knowledge.backend.baas]
 tags: [backend, modular-services, serverless-backends, baas, architecture]
 depends_on: [knowledge.architecture.layered, core.security-policy]

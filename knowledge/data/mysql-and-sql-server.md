@@ -5,7 +5,7 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [mysql, innodb, sql-server, mssql, tsql]
+aliases: [mysql, innodb, sql-server, mssql, tsql, knowledge.data.sql-server]
 covers: [knowledge.data.mysql, knowledge.data.sql-server]
 tags: [data, mysql, sql-server, relational, sql]
 depends_on: [knowledge.data.relational]

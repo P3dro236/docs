@@ -5,11 +5,11 @@ kind: knowledge
 domain: ai
 status: active
 version: 0.1.0
-aliases: [evals, model-evaluation, llm-as-a-judge, llm-tracing, otel-genai, genai-observability]
+aliases: [evals, model-evaluation, llm-as-a-judge, llm-tracing, otel-genai, genai-observability, knowledge.ai.tracing]
 covers: [knowledge.ai.model-evaluation, knowledge.ai.tracing]
 tags: [ai, model-evaluation, tracing, observability, quality]
 depends_on: [core.quality-policy, knowledge.ai.prompting, knowledge.operations.monitoring]
-related: [knowledge.ai.agents, knowledge.ai.rag, knowledge.ai.routing, knowledge.security.privacy]
+related: [knowledge.ai.agents, knowledge.ai.rag, knowledge.ai.fallback, knowledge.security.privacy]
 sources: ["https://opentelemetry.io/blog/2026/genai-observability/", "https://platform.openai.com/docs/guides/evals", "https://arxiv.org/abs/2306.05685"]
 updated: 2026-12-21
 ---

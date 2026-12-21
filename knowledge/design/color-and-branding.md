@@ -5,7 +5,7 @@ kind: knowledge
 domain: design
 status: active
 version: 0.1.0
-aliases: [color, oklch, css-color-4, palette, contrast, branding, visual-identity]
+aliases: [color, oklch, css-color-4, palette, contrast, branding, visual-identity, knowledge.design.branding]
 covers: [knowledge.design.color, knowledge.design.branding]
 tags: [design, color, branding, tokens, accessibility]
 depends_on: [core.design-policy, knowledge.design.tokens]

@@ -5,7 +5,7 @@ kind: knowledge
 domain: architecture
 status: active
 version: 0.1.0
-aliases: [domain-model, aggregates, value-objects, anemic-domain-model, transaction-script]
+aliases: [domain-model, aggregates, value-objects, anemic-domain-model, transaction-script, knowledge.architecture.transaction-script]
 covers: [knowledge.architecture.domain-model, knowledge.architecture.transaction-script]
 tags: [architecture, domain-model, transaction-script, ddd, tactical-design]
 depends_on: [knowledge.architecture.ddd, knowledge.data.transactions]

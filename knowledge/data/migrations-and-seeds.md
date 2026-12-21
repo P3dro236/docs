@@ -5,7 +5,7 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [migrations, expand-contract, zero-downtime-ddl, lock-timeout, seeds, fixtures]
+aliases: [migrations, expand-contract, zero-downtime-ddl, lock-timeout, seeds, fixtures, knowledge.data.seeds]
 covers: [knowledge.data.migrations, knowledge.data.seeds]
 tags: [data, migrations, seeds, schema-evolution, recovery]
 depends_on: [knowledge.data.relational, core.approvals]

@@ -5,7 +5,7 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [chen, crows-foot, erd, uml-data, mermaid-er, dbml, schema-diagrams]
+aliases: [chen, crows-foot, erd, uml-data, mermaid-er, dbml, schema-diagrams, knowledge.data.crow-foot, knowledge.data.uml, knowledge.data.mermaid, knowledge.data.dbml]
 covers: [knowledge.data.chen, knowledge.data.crow-foot, knowledge.data.uml, knowledge.data.mermaid, knowledge.data.dbml]
 tags: [data, chen, crow-foot, uml, mermaid, dbml, diagrams]
 depends_on: [knowledge.data.conceptual-model]

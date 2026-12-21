@@ -5,7 +5,7 @@ kind: knowledge
 domain: operations
 status: active
 version: 0.1.0
-aliases: [rollback, deployment-safety, blue-green, canary, rolling-deploy, feature-flags]
+aliases: [knowledge.operations.rollback--rollback, deployment-safety, blue-green, canary, rolling-deploy, feature-flags]
 covers: [knowledge.operations.rollback]
 tags: [operations, rollback, deployment, reliability, recovery]
 depends_on: [core.approvals, knowledge.operations.ci-cd, knowledge.operations.monitoring, knowledge.data.migrations]

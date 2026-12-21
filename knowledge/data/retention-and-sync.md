@@ -5,7 +5,7 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [retention, ttl, archival, data-sync, cdc, debezium, hlc, crdt]
+aliases: [retention, ttl, archival, data-sync, cdc, debezium, knowledge.data.retention--hlc, knowledge.data.retention--crdt, knowledge.data.sync]
 covers: [knowledge.data.retention, knowledge.data.sync]
 tags: [data, retention, sync, lifecycle, compliance]
 depends_on: [knowledge.data.relational, knowledge.security.privacy]

@@ -5,11 +5,11 @@ kind: knowledge
 domain: backend
 status: active
 version: 0.1.0
-aliases: [error-contracts, rfc-9457, problem-details, validation, input-schemas, pagination, cursor-pagination, keyset-pagination]
+aliases: [error-contracts, rfc-9457, problem-details, validation, input-schemas, pagination, cursor-pagination, keyset-pagination, knowledge.backend.error-contracts, knowledge.backend.validation]
 covers: [knowledge.backend.error-contracts, knowledge.backend.validation, knowledge.backend.pagination]
 tags: [backend, error-contracts, validation, pagination, api-design]
 depends_on: [core.security-policy, knowledge.backend.rest, knowledge.data.indexing]
-related: [knowledge.security.input, knowledge.security.authorization, knowledge.data.postgres]
+related: [knowledge.security.cors, knowledge.security.authorization, knowledge.data.postgres]
 sources: ["https://datatracker.ietf.org/doc/html/rfc9457", "https://use-the-index-luke.com/no-offset", "https://api-security.owasp.org/editions/2023/en/0x11-t10/"]
 updated: 2026-12-21
 ---

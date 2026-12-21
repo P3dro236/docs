@@ -5,7 +5,7 @@ kind: knowledge
 domain: ux
 status: active
 version: 0.1.0
-aliases: [fitts-law, hicks-law, hick-hyman, jakobs-law, ux-laws, target-size, choice-overload]
+aliases: [fitts-law, hicks-law, hick-hyman, jakobs-law, ux-laws, knowledge.ux.fitts--target-size, choice-overload, knowledge.ux.hick, knowledge.ux.jakob]
 covers: [knowledge.ux.fitts, knowledge.ux.hick, knowledge.ux.jakob]
 tags: [ux, fitts, hick, jakob, ergonomics, interaction-design]
 depends_on: [core.design-policy, knowledge.design.accessibility]

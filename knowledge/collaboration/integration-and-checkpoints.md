@@ -5,7 +5,7 @@ kind: knowledge
 domain: collaboration
 status: active
 version: 0.1.0
-aliases: [integration-gate, staged-merge, checkpoints, context-recovery, handoff-state]
+aliases: [integration-gate, staged-merge, checkpoints, context-recovery, handoff-state, knowledge.collaboration.checkpoints]
 covers: [knowledge.collaboration.integration, knowledge.collaboration.checkpoints]
 tags: [collaboration, integration, checkpoints, verification]
 depends_on: [core.orchestration-policy, knowledge.collaboration.task-graph]

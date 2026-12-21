@@ -5,10 +5,10 @@ kind: knowledge
 domain: platforms
 status: active
 version: 0.1.0
-aliases: [desktop, electron, electron-45, tauri, tauri-2, code-signing, notarization, auto-update]
+aliases: [desktop, electron, electron-45, tauri, tauri-2, code-signing, notarization, auto-update, knowledge.platforms.electron, knowledge.platforms.tauri]
 covers: [knowledge.platforms.desktop, knowledge.platforms.electron, knowledge.platforms.tauri]
 tags: [platforms, desktop, electron, tauri, security, distribution]
-depends_on: [core.security-policy, knowledge.backend.ipc]
+depends_on: [core.security-policy, knowledge.backend.rpc]
 related: [knowledge.languages.rust, knowledge.languages.typescript, knowledge.data.sqlite, knowledge.security.secrets]
 sources: ["https://v2.tauri.app/release/", "https://v2.tauri.app/security/capabilities/", "https://releases.electronjs.org/schedule", "https://www.electronjs.org/docs/latest/tutorial/security"]
 updated: 2026-12-21

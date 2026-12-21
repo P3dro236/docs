@@ -5,11 +5,11 @@ kind: knowledge
 domain: design
 status: active
 version: 0.1.0
-aliases: [responsive, mobile-first, container-queries, components, design-system, headless-ui, composition]
+aliases: [responsive, mobile-first, container-queries, components, design-system, headless-ui, knowledge.design.responsive--composition, knowledge.design.components]
 covers: [knowledge.design.responsive, knowledge.design.components]
 tags: [design, responsive, components, mobile-web, accessibility]
 depends_on: [core.design-policy, knowledge.design.tokens, knowledge.design.spacing]
-related: [knowledge.design.accessibility, knowledge.design.gestures]
+related: [knowledge.design.accessibility, knowledge.design.reduced-motion]
 sources: ["https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries", "https://www.w3.org/WAI/ARIA/apg/patterns/", "https://web.dev/blog/interop-2026"]
 updated: 2026-12-21
 ---

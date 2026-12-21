@@ -9,7 +9,7 @@ aliases: [localization, l10n, i18n, internationalization, icu-messageformat, int
 covers: [knowledge.frontend.localization]
 tags: [frontend, localization, i18n, accessibility, ux]
 depends_on: [core.design-policy, knowledge.frontend.html]
-related: [knowledge.ux.microcopy, knowledge.design.spacing, knowledge.frontend.routing]
+related: [knowledge.ux.microcopy, knowledge.design.spacing, knowledge.frontend.rendering]
 sources: ["https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl", "https://unicode-org.github.io/icu/userguide/format_parse/messages/", "https://www.w3.org/International/questions/qa-html-dir", "https://developers.google.com/search/docs/specialty/international/localized-versions"]
 updated: 2026-12-21
 ---

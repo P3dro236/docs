@@ -5,7 +5,7 @@ kind: knowledge
 domain: security
 status: active
 version: 0.1.0
-aliases: [secrets, kms, keys, envelope-encryption, tls, https, hsts, secure-storage]
+aliases: [secrets, kms, keys, envelope-encryption, tls, https, hsts, secure-storage, knowledge.security.keys, knowledge.security.tls, knowledge.security.storage]
 covers: [knowledge.security.secrets, knowledge.security.keys, knowledge.security.tls, knowledge.security.storage]
 tags: [security, secrets, keys, tls, storage, cryptography]
 depends_on: [core.security-policy]

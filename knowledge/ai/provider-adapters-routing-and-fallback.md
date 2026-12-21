@@ -5,7 +5,7 @@ kind: knowledge
 domain: ai
 status: active
 version: 0.1.0
-aliases: [provider-adapters, llm-portability, model-routing, ai-fallback, degraded-mode, llm-gateway]
+aliases: [provider-adapters, llm-portability, model-routing, ai-fallback, degraded-mode, llm-gateway, knowledge.ai.provider-adapters, knowledge.ai.routing]
 covers: [knowledge.ai.provider-adapters, knowledge.ai.routing, knowledge.ai.fallback]
 tags: [ai, provider-adapters, routing, fallback, resilience]
 depends_on: [knowledge.ai.prompting, knowledge.ai.model-evaluation]

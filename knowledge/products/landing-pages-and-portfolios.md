@@ -5,11 +5,11 @@ kind: knowledge
 domain: products
 status: active
 version: 0.1.0
-aliases: [landing-page, conversion-ux, marketing-site, portfolio, case-study-ux, personal-site]
+aliases: [landing-page, conversion-ux, marketing-site, portfolio, case-study-ux, personal-site, knowledge.products.portfolio]
 covers: [knowledge.products.landing-page, knowledge.products.portfolio]
 tags: [products, landing-page, portfolio, seo, performance, conversion]
 depends_on: [core.design-policy, knowledge.frontend.performance, knowledge.design.typography]
-related: [knowledge.frontend.rendering, knowledge.design.gallery, knowledge.ux.microcopy]
+related: [knowledge.frontend.rendering, knowledge.design.webgl, knowledge.ux.microcopy]
 sources: ["https://web.dev/articles/optimize-lcp", "https://developers.google.com/search/docs/fundamentals/seo-starter-guide", "https://www.nngroup.com/articles/how-users-read-on-the-web/"]
 updated: 2026-12-21
 ---

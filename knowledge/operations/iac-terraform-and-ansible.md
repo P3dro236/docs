@@ -5,11 +5,11 @@ kind: knowledge
 domain: operations
 status: active
 version: 0.1.0
-aliases: [iac, terraform, opentofu, hcl, ansible, configuration-management, reproducible-infra]
+aliases: [iac, terraform, opentofu, hcl, ansible, configuration-management, reproducible-infra, knowledge.operations.ansible]
 covers: [knowledge.operations.terraform, knowledge.operations.ansible]
 tags: [operations, terraform, opentofu, ansible, iac, reproducible-infra]
 depends_on: [core.approvals, core.security-policy, knowledge.security.secrets]
-related: [knowledge.operations.cloud, knowledge.operations.linux, knowledge.operations.vps]
+related: [knowledge.operations.cloud, knowledge.operations.linux]
 sources: ["https://opentofu.org/docs/language/state/encryption/", "https://developer.hashicorp.com/terraform/language", "https://docs.ansible.com/projects/ansible/latest/reference_appendices/release_and_maintenance.html"]
 updated: 2026-12-21
 ---

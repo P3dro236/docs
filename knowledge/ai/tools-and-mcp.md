@@ -5,11 +5,11 @@ kind: knowledge
 domain: ai
 status: active
 version: 0.1.0
-aliases: [llm-tools, function-calling, tool-calling, mcp, model-context-protocol, tool-poisoning]
+aliases: [llm-tools, function-calling, tool-calling, knowledge.ai.tools--mcp, model-context-protocol, tool-poisoning, knowledge.ai.mcp]
 covers: [knowledge.ai.tools, knowledge.ai.mcp]
 tags: [ai, tools, mcp, protocols, security]
 depends_on: [core.security-policy, knowledge.ai.agents]
-related: [knowledge.ai.structured-output, knowledge.security.authorization, knowledge.security.oauth]
+related: [knowledge.ai.structured-output, knowledge.security.authorization, knowledge.security.sessions]
 sources: ["https://modelcontextprotocol.io/specification/2026-07-28", "https://modelcontextprotocol.io/specification/2026-07-28/changelog", "https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/"]
 updated: 2026-12-21
 ---

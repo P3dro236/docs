@@ -9,7 +9,7 @@ aliases: [indexing, b-tree, composite-index, covering-index, partial-index, gin,
 covers: [knowledge.data.indexing]
 tags: [data, indexing, performance, sql, query-tuning]
 depends_on: [knowledge.data.relational]
-related: [knowledge.data.postgres, knowledge.data.query-builder, knowledge.data.n-plus-one]
+related: [knowledge.data.postgres, knowledge.data.orm]
 sources: ["https://www.postgresql.org/docs/current/indexes.html", "https://use-the-index-luke.com/", "https://www.postgresql.org/docs/current/using-explain.html"]
 updated: 2026-12-21
 ---

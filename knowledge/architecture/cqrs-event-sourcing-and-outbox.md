@@ -5,7 +5,7 @@ kind: knowledge
 domain: architecture
 status: active
 version: 0.1.0
-aliases: [cqrs, event-sourcing, projections, upcasting, transactional-outbox, outbox-pattern, dual-write]
+aliases: [cqrs, event-sourcing, projections, upcasting, transactional-outbox, outbox-pattern, dual-write, knowledge.architecture.event-sourcing, knowledge.architecture.outbox]
 covers: [knowledge.architecture.cqrs, knowledge.architecture.event-sourcing, knowledge.architecture.outbox]
 tags: [architecture, cqrs, event-sourcing, outbox, consistency, events]
 depends_on: [knowledge.architecture.ddd, knowledge.data.transactions]

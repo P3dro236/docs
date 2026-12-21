@@ -5,7 +5,7 @@ kind: knowledge
 domain: design
 status: active
 version: 0.1.0
-aliases: [typography, type-scale, variable-fonts, tabular-nums, visual-hierarchy, scanability]
+aliases: [typography, type-scale, variable-fonts, tabular-nums, visual-hierarchy, scanability, knowledge.design.hierarchy]
 covers: [knowledge.design.typography, knowledge.design.hierarchy]
 tags: [design, typography, hierarchy, readability, performance]
 depends_on: [core.design-policy, knowledge.design.tokens]

@@ -5,7 +5,7 @@ kind: knowledge
 domain: quality
 status: active
 version: 0.1.0
-aliases: [debugging, root-cause-analysis, git-bisect, profiling, flame-graphs, pprof, jfr, ebpf-profiling]
+aliases: [debugging, root-cause-analysis, git-bisect, profiling, flame-graphs, pprof, jfr, ebpf-profiling, knowledge.quality.profiling]
 covers: [knowledge.quality.debugging, knowledge.quality.profiling]
 tags: [quality, debugging, profiling, performance, diagnostics]
 depends_on: [core.quality-policy, knowledge.quality.observability]

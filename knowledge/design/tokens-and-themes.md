@@ -5,11 +5,11 @@ kind: knowledge
 domain: design
 status: active
 version: 0.1.0
-aliases: [design-tokens, dtcg, style-dictionary, themes, dark-mode, light-dark, color-scheme]
+aliases: [design-tokens, dtcg, style-dictionary, themes, dark-mode, light-dark, color-scheme, knowledge.design.themes]
 covers: [knowledge.design.tokens, knowledge.design.themes]
 tags: [design, tokens, themes, design-system, accessibility]
 depends_on: [core.design-policy]
-related: [knowledge.design.color, knowledge.design.accessibility, knowledge.design.components]
+related: [knowledge.design.color, knowledge.design.accessibility, knowledge.design.responsive]
 sources: ["https://www.designtokens.org/tr/2025.10/format/", "https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark", "https://www.w3.org/TR/WCAG22/"]
 updated: 2026-12-21
 ---

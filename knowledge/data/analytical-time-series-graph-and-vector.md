@@ -5,7 +5,7 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [columnar, olap, duckdb, clickhouse, parquet, time-series, timescaledb, graph-db, neo4j, vector-db, pgvector, hnsw]
+aliases: [columnar, olap, duckdb, clickhouse, parquet, time-series, timescaledb, graph-db, neo4j, vector-db, pgvector, hnsw, knowledge.data.time-series, knowledge.data.graph, knowledge.data.vector]
 covers: [knowledge.data.columnar, knowledge.data.time-series, knowledge.data.graph, knowledge.data.vector]
 tags: [data, columnar, time-series, graph, vector, analytics, ai]
 depends_on: [knowledge.data.relational, knowledge.data.postgres]

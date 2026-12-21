@@ -5,11 +5,11 @@ kind: knowledge
 domain: operations
 status: active
 version: 0.1.0
-aliases: [reverse-proxy, caddy, nginx, traefik, acme, tls-termination, load-balancer]
+aliases: [reverse-proxy, caddy, nginx, traefik, acme, tls-termination, load-balancer, knowledge.operations.nginx, knowledge.operations.traefik]
 covers: [knowledge.operations.caddy, knowledge.operations.nginx, knowledge.operations.traefik]
 tags: [operations, caddy, nginx, traefik, networking, tls]
-depends_on: [core.security-policy, knowledge.security.tls]
-related: [knowledge.operations.docker, knowledge.operations.vps, knowledge.operations.kubernetes]
+depends_on: [core.security-policy, knowledge.security.secrets]
+related: [knowledge.operations.docker, knowledge.operations.linux, knowledge.operations.kubernetes]
 sources: ["https://caddyserver.com/docs/caddyfile", "https://nginx.org/en/docs/", "https://doc.traefik.io/traefik/"]
 updated: 2026-12-21
 ---

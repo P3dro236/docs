@@ -5,11 +5,11 @@ kind: knowledge
 domain: operations
 status: active
 version: 0.1.0
-aliases: [environments, development, testing, preview, staging, production, twelve-factor, env-isolation]
+aliases: [environments, development, testing, preview, staging, production, twelve-factor, env-isolation, knowledge.operations.development, knowledge.operations.testing, knowledge.operations.preview, knowledge.operations.production]
 covers: [knowledge.operations.development, knowledge.operations.testing, knowledge.operations.preview, knowledge.operations.staging, knowledge.operations.production]
 tags: [operations, development, testing, preview, staging, production, environments]
 depends_on: [core.approvals, core.security-policy, knowledge.operations.ci-cd]
-related: [knowledge.data.migrations, knowledge.operations.rollback, knowledge.operations.cost-optimization]
+related: [knowledge.data.migrations, knowledge.operations.rollback, knowledge.operations.cloud]
 sources: ["https://12factor.net/dev-prod-parity", "https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html", "https://developers.google.com/search/docs/crawling-indexing/block-indexing"]
 updated: 2026-12-21
 ---

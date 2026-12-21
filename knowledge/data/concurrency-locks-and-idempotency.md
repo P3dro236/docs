@@ -5,7 +5,7 @@ kind: knowledge
 domain: data
 status: active
 version: 0.1.0
-aliases: [concurrency, occ, pcc, optimistic-locking, pessimistic-locking, locks, deadlocks, idempotency]
+aliases: [concurrency, occ, pcc, optimistic-locking, pessimistic-locking, locks, deadlocks, idempotency, knowledge.data.locks, knowledge.data.idempotency]
 covers: [knowledge.data.concurrency, knowledge.data.locks, knowledge.data.idempotency]
 tags: [data, concurrency, locks, idempotency, reliability]
 depends_on: [knowledge.data.transactions]

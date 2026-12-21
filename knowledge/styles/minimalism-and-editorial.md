@@ -5,7 +5,7 @@ kind: knowledge
 domain: styles
 status: active
 version: 0.1.0
-aliases: [minimalism, minimalist-ui, editorial, editorial-design, typography-led, whitespace]
+aliases: [minimalism, minimalist-ui, editorial, editorial-design, typography-led, knowledge.styles.minimalism--whitespace, knowledge.styles.editorial]
 covers: [knowledge.styles.minimalism, knowledge.styles.editorial]
 tags: [styles, minimalism, editorial, typography, clarity]
 depends_on: [core.design-policy, knowledge.design.typography, knowledge.design.spacing]

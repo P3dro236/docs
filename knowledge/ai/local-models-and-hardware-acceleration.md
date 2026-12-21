@@ -5,11 +5,11 @@ kind: knowledge
 domain: ai
 status: active
 version: 0.1.0
-aliases: [local-models, local-llm, quantization, gguf, safetensors, cpu-inference, gpu-vram, vllm, npu, onnx-runtime]
+aliases: [local-models, local-llm, quantization, gguf, safetensors, cpu-inference, gpu-vram, vllm, npu, onnx-runtime, knowledge.ai.cpu, knowledge.ai.gpu, knowledge.ai.npu]
 covers: [knowledge.ai.local-models, knowledge.ai.cpu, knowledge.ai.gpu, knowledge.ai.npu]
 tags: [ai, local-models, cpu, gpu, npu, hardware, inference]
 depends_on: [core.security-policy, knowledge.ai.fallback]
-related: [knowledge.ai.model-evaluation, knowledge.ai.token-cost, knowledge.security.supply-chain]
+related: [knowledge.ai.model-evaluation, knowledge.ai.caching, knowledge.security.supply-chain]
 sources: ["https://vllm.ai/", "https://github.com/ggml-org/llama.cpp", "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/supported-execution-providers", "https://huggingface.co/docs/safetensors/index"]
 updated: 2026-12-21
 ---

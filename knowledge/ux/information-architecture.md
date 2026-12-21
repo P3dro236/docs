@@ -9,7 +9,7 @@ aliases: [information-architecture, ia, taxonomy, navigation, findability, card-
 covers: [knowledge.ux.information-architecture]
 tags: [ux, information-architecture, navigation, taxonomy, search]
 depends_on: [core.design-policy]
-related: [knowledge.ux.mental-models, knowledge.ux.cognitive-load, knowledge.ux.hick]
+related: [knowledge.ux.mental-models, knowledge.ux.cognitive-load, knowledge.ux.fitts]
 sources: ["https://www.oreilly.com/library/view/information-architecture-4th/9781491913529/", "https://www.nngroup.com/articles/tree-testing/", "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/"]
 updated: 2026-12-21
 ---

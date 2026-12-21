@@ -5,7 +5,7 @@ kind: knowledge
 domain: operations
 status: active
 version: 0.1.0
-aliases: [ci-cd, continuous-integration, continuous-delivery, github-actions, oidc-deploy, pipelines]
+aliases: [knowledge.operations.ci-cd--ci-cd, knowledge.operations.ci-cd--continuous-integration, continuous-delivery, github-actions, oidc-deploy, pipelines, knowledge.operations.github-actions]
 covers: [knowledge.operations.ci-cd, knowledge.operations.github-actions]
 tags: [operations, ci-cd, github-actions, automation, supply-chain]
 depends_on: [core.approvals, core.git-policy, knowledge.operations.git, knowledge.security.supply-chain]

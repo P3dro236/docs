@@ -5,7 +5,7 @@ kind: knowledge
 domain: collaboration
 status: active
 version: 0.1.0
-aliases: [conflict-resolution, arbitration, dispute-resolution, escalation, approval-gates]
+aliases: [conflict-resolution, arbitration, dispute-resolution, escalation, knowledge.collaboration.conflict-resolution--approval-gates, knowledge.collaboration.escalation]
 covers: [knowledge.collaboration.conflict-resolution, knowledge.collaboration.escalation]
 tags: [collaboration, conflict-resolution, escalation, governance]
 depends_on: [core.orchestration-policy, core.approvals]

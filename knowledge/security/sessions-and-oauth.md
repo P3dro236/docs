@@ -5,7 +5,7 @@ kind: knowledge
 domain: security
 status: active
 version: 0.1.0
-aliases: [sessions, cookies, jwt, bff, oauth, oauth2, oidc, pkce, rfc-9700]
+aliases: [sessions, cookies, jwt, bff, oauth, oauth2, oidc, pkce, rfc-9700, knowledge.security.oauth]
 covers: [knowledge.security.sessions, knowledge.security.oauth]
 tags: [security, sessions, oauth, oidc, tokens]
 depends_on: [core.security-policy, knowledge.security.authentication]

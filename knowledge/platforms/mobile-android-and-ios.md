@@ -5,11 +5,11 @@ kind: knowledge
 domain: platforms
 status: active
 version: 0.1.0
-aliases: [mobile, android, api-36, jetpack-compose, ios, ios-26, ios-27, swiftui, xcode]
+aliases: [mobile, android, api-36, jetpack-compose, ios, ios-26, ios-27, knowledge.platforms.mobile--swiftui, xcode, knowledge.platforms.android, knowledge.platforms.ios]
 covers: [knowledge.platforms.mobile, knowledge.platforms.android, knowledge.platforms.ios]
 tags: [platforms, mobile, android, ios, native]
-depends_on: [core.security-policy, knowledge.security.masvs, knowledge.architecture.mvc]
-related: [knowledge.platforms.flutter, knowledge.languages.kotlin, knowledge.languages.swift, knowledge.backend.offline-first]
+depends_on: [core.security-policy, knowledge.security.cis, knowledge.architecture.mvc]
+related: [knowledge.platforms.flutter, knowledge.languages.java, knowledge.languages.swift, knowledge.backend.local-first]
 sources: ["https://developer.android.com/google/play/requirements/target-sdk", "https://developer.apple.com/news/upcoming-requirements/?id=04282026a", "https://developer.apple.com/xcode/system-requirements/", "https://mas.owasp.org/news/2026/07/04/mastg-v200-release/"]
 updated: 2026-12-21
 ---

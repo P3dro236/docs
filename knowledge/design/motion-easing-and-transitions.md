@@ -5,11 +5,11 @@ kind: knowledge
 domain: design
 status: active
 version: 0.1.0
-aliases: [motion, animation, easing, cubic-bezier, springs, transitions, view-transitions]
+aliases: [motion, animation, easing, cubic-bezier, springs, transitions, view-transitions, knowledge.design.easing, knowledge.design.transitions]
 covers: [knowledge.design.motion, knowledge.design.easing, knowledge.design.transitions]
 tags: [design, motion, easing, transitions, performance, ux]
 depends_on: [core.design-policy, knowledge.design.tokens]
-related: [knowledge.design.reduced-motion, knowledge.design.accessibility, knowledge.design.components]
+related: [knowledge.design.reduced-motion, knowledge.design.accessibility, knowledge.design.responsive]
 sources: ["https://web.dev/baseline/2025", "https://web.dev/blog/interop-2026", "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear", "https://web.dev/articles/animations-guide"]
 updated: 2026-12-21
 ---

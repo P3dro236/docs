@@ -5,7 +5,7 @@ kind: knowledge
 domain: product
 status: active
 version: 0.1.0
-aliases: [user-stories, invest, vertical-slicing, acceptance-criteria, definition-of-done, dod]
+aliases: [user-stories, invest, vertical-slicing, acceptance-criteria, definition-of-done, knowledge.product.user-stories--dod, knowledge.product.acceptance]
 covers: [knowledge.product.user-stories, knowledge.product.acceptance]
 tags: [product, user-stories, acceptance, planning, quality]
 depends_on: [core.quality-policy, knowledge.product.prd]

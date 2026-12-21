@@ -5,7 +5,7 @@ kind: knowledge
 domain: operations
 status: active
 version: 0.1.0
-aliases: [monitoring, alerting, slo, prometheus, opentelemetry, health-checks, liveness, readiness]
+aliases: [monitoring, alerting, slo, prometheus, opentelemetry, health-checks, liveness, readiness, knowledge.operations.health-checks]
 covers: [knowledge.operations.monitoring, knowledge.operations.health-checks]
 tags: [operations, monitoring, health-checks, observability, reliability]
 depends_on: [core.quality-policy]
