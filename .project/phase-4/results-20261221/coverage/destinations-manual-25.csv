@@ -1,0 +1,26 @@
+id,path,heading
+knowledge.design.themes,knowledge/design/tokens-and-themes.md,"Light, Dark, System, and High-Contrast Theme Engineering"
+knowledge.languages.go,knowledge/languages/go.md,"Go 1.27 Baseline, Idioms, Concurrency Safety, and Tooling"
+knowledge.operations.ci-cd,knowledge/operations/ci-cd-and-github-actions.md,CI/CD Pipeline Design and Build-Once Promotion
+knowledge.quality.contracts,knowledge/quality/contracts-and-end-to-end.md,Contract Testing: OpenAPI/Protobuf Conformance and Consumer-Driven Pact
+knowledge.security.sessions,knowledge/security/sessions-and-oauth.md,"Session Lifecycle, Cookies, and CSRF Protection"
+knowledge.ai.local-models,knowledge/ai/local-models-and-hardware-acceleration.md,"Local Model Serving, Quantization, and Weight Safety"
+knowledge.ai.tools,knowledge/ai/tools-and-mcp.md,"Tool Interface Ergonomics, Schemas, and Safety Boundaries"
+knowledge.backend.rate-limits,knowledge/backend/resilience-retries-and-rate-limits.md,Rate Limiting Algorithms and HTTP RateLimit Semantics
+knowledge.data.n-plus-one,knowledge/data/query-access-and-n-plus-one.md,N+1 Query Detection and Elimination
+knowledge.data.seeds,knowledge/data/migrations-and-seeds.md,Deterministic Database Seeding and Fixtures
+knowledge.design.3d,knowledge/design/webgl-3d-and-gallery.md,"Task-First 3D UI, glTF Optimization, and Graceful Fallbacks"
+knowledge.design.accessibility,knowledge/design/accessibility.md,"WCAG 2.2 AA Design Requirements, Focus Visibility, Target Sizes, and Auditing"
+knowledge.design.components,knowledge/design/responsive-and-components.md,"Component Architecture: Composition, States, and Headless Primitives"
+knowledge.design.gallery,knowledge/design/webgl-3d-and-gallery.md,"Responsive Media Galleries, Aspect Stability, and Accessible Lightboxes"
+knowledge.frontend.nextjs,knowledge/frontend/nextjs.md,"Next.js 16.5 Architecture, App Router Boundaries, Server Action Security, and Adapters"
+knowledge.languages.c,knowledge/languages/c-and-cpp.md,"Modern C (ISO C23): Minimal ABI, Explicit Bounds, and Hardening"
+knowledge.languages.cpp,knowledge/languages/c-and-cpp.md,"Modern C++ (C++23 / C++26): RAII, Value Semantics, and Core Guidelines"
+knowledge.languages.csharp,knowledge/languages/csharp.md,"C# 15 / .NET 11 & .NET 10 LTS Baseline, Idioms, and Tooling"
+knowledge.languages.r,knowledge/languages/r.md,"R 4.6.2 Baseline, Vectorized Idioms, Reproducibility, and Serving Boundaries"
+knowledge.security.business-rules,knowledge/security/authorization-and-access-control.md,Domain Business-Rule Invariants and Anti-Abuse
+knowledge.security.containers,knowledge/security/container-and-network-hardening.md,Container Image and Runtime Isolation
+knowledge.platforms.games,knowledge/platforms/games-godot-and-unity.md,"Game Engine Fundamentals: Fixed Timestep, Frame Budgets, and Asset Pipelines"
+knowledge.platforms.libraries,knowledge/platforms/libraries-and-sdks.md,"Reusable Library Design: Minimal Surface, SemVer, and Dependency Hygiene"
+knowledge.products.ecommerce,knowledge/products/ecommerce-and-finance.md,"E-Commerce UX & Engineering: Discovery, Transparent Pricing, and Frictionless Checkout"
+knowledge.products.finance,knowledge/products/ecommerce-and-finance.md,"Financial Product UX & Engineering: Precision, Audit Clarity, and Security Trust"

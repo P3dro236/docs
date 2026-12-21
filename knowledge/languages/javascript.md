@@ -81,5 +81,5 @@ export async function fetchJsonBounded(url, timeoutMs = 5000) {
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
 | https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule | Node.js Project | Evolving the Node.js Release Schedule (Dec 9, 2026) | 2026-12-21 | Node.js 26 LTS schedule (EOL Apr 2029) and transition to annual calendar-year LTS starting Node 27 (Apr 2027) |
-| https://tc39.es/ecma262/ | Ecma International / TC39 | ECMAScript Language Specification (current / ES2026) | 2026-12-21 | Normative JavaScript language semantics, Temporal, Iterator helpers, and Map upsert methods |
+| https://tc39.es/ecma262/ | Ecma International / TC39 | ECMAScript Language Specification (rolling draft; ES2027 when retrieved, so check that a feature is in the published ES2026 edition) | 2026-12-21 | Normative JavaScript language semantics, Temporal, Iterator helpers, and Map upsert methods |
 | https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop | Node.js Documentation | Don't Block the Event Loop (current) | 2026-12-21 | Event-loop starvation, ReDoS prevention, and offloading CPU-intensive work |

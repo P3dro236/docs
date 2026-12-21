@@ -78,7 +78,7 @@ Per **NIST SP 800-30 Rev. 1**, prioritize risks by contextual **impact × likeli
 
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
 |---|---|---|---|---|
-| https://owasp.org/www-community/Threat_Modeling_Process | OWASP Foundation | OWASP Threat Modeling Process (current) | 2026-12-21 | DFD decomposition, trust boundaries, and STRIDE threat identification |
+| https://owasp.org/www-community/Threat_Modeling_Process | OWASP Foundation | OWASP Threat Modeling Process (marked Historical by OWASP) | 2026-12-21 | DFD decomposition, trust boundaries, and STRIDE threat identification |
 | https://shostack.org/books/threat-modeling-book | Adam Shostack | Threat Modeling: Designing for Security (Wiley, 2014) | 2026-12-21 | Four-question framework and pragmatic STRIDE methodology |
 | https://www.cisa.gov/securebydesign | CISA & International Partners | Secure by Design Principles (2023–2025) | 2026-12-21 | Secure defaults and eliminating vulnerability classes structurally |
 | https://csrc.nist.gov/pubs/sp/800/30/r1/final | NIST | NIST SP 800-30 Rev. 1: Guide for Conducting Risk Assessments | 2026-12-21 | Contextual likelihood/impact risk scoring and treatment model |

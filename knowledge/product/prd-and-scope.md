@@ -10,7 +10,7 @@ covers: [knowledge.product.prd, knowledge.product.scope]
 tags: [product, prd, scope, planning, governance]
 depends_on: [core.approvals, core.grill-me-policy]
 related: [knowledge.product.user-stories, knowledge.product.discovery, knowledge.product.adr]
-sources: ["https://www.svpg.com/inspired-how-to-create-tech-products-customers-love/", "https://basecamp.com/shapeup", "https://www.amazon.com/Working-Backwards-Insights-Stories-Secrets/dp/1250267595"]
+sources: ["https://www.svpg.com/inspired-how-to-create-tech-products-customers-love/", "https://basecamp.com/shapeup", "https://books.google.com/books/about/Working_Backwards.html?id=YF6IzQEACAAJ"]
 updated: 2026-12-21
 ---
 
@@ -84,4 +84,4 @@ Scope fails silently when "just one quick extra field" turns a 1-week ship into 
 |---|---|---|---|---|
 | https://www.svpg.com/inspired-how-to-create-tech-products-customers-love/ | Marty Cagan / SVPG | INSPIRED: How to Create Tech Products Customers Love (2nd ed., Wiley, 2017) | 2026-12-21 | Outcome-driven product specs, empowering teams on problems over rigid output checklists |
 | https://basecamp.com/shapeup | Ryan Singer / 37signals | Shape Up: Setting Appetite & Fixed-Time Variable-Scope Shaping (current) | 2026-12-21 | Bounding appetite, explicit no-gos (non-goals), and cutting scope cleanly instead of quality |
-| https://www.amazon.com/Working-Backwards-Insights-Stories-Secrets/dp/1250267595 | Colin Bryar & Bill Carr | Working Backwards (PR/FAQ Outcome Framing, 2021) | 2026-12-21 | Starting from concrete customer-visible outcomes and clarifying constraints before implementation |
+| https://books.google.com/books/about/Working_Backwards.html?id=YF6IzQEACAAJ | Colin Bryar & Bill Carr | Working Backwards (St. Martin's, 2021; bibliographic record) | 2026-12-21 | Starting from concrete customer-visible outcomes and clarifying constraints before implementation |

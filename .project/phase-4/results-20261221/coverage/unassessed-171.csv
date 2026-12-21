@@ -1,0 +1,172 @@
+id,kind,path,file_exists,in_catalog,evidence,status
+area.core,area,core/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.knowledge,area,knowledge/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.init,skill,skills/init/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.grill-me,skill,skills/grill-me/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.plan,skill,skills/plan/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.architect,skill,skills/architect/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.design,skill,skills/design/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.prototype,skill,skills/prototype/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.implement,skill,skills/implement/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.feature,skill,skills/feature/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.fix,skill,skills/fix/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.debug,skill,skills/debug/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.refactor,skill,skills/refactor/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.review,skill,skills/review/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.audit,skill,skills/audit/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.security,skill,skills/security/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.unslop,skill,skills/unslop/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.polish,skill,skills/polish/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.test,skill,skills/test/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.docs,skill,skills/docs/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.status,skill,skills/status/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.checkpoint,skill,skills/checkpoint/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.resume,skill,skills/resume/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.handoff,skill,skills/handoff/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.learn,skill,skills/learn/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.release,skill,skills/release/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.update,skill,skills/update/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.doctor,skill,skills/doctor/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.help,skill,skills/help/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.improve,skill,skills/improve/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.scope-filter,skill,skills/scope-filter/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.context-recovery,skill,skills/context-recovery/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.plan-critique,skill,skills/plan-critique/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.contract-design,skill,skills/contract-design/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.reuse-review,skill,skills/reuse-review/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.impact-analysis,skill,skills/impact-analysis/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.migration-plan,skill,skills/migration-plan/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.backup-check,skill,skills/backup-check/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.design-system,skill,skills/design-system/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.ux-audit,skill,skills/ux-audit/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.task-split,skill,skills/task-split/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.file-ownership,skill,skills/file-ownership/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.integration,skill,skills/integration/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.finding-triage,skill,skills/finding-triage/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.remediation,skill,skills/remediation/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.independent-recheck,skill,skills/independent-recheck/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.rollback-plan,skill,skills/rollback-plan/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.gap-analysis,skill,skills/gap-analysis/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.source-review,skill,skills/source-review/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.import-validation,skill,skills/import-validation/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.install-discovery,skill,skills/install-discovery/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.question-filter,skill,skills/question-filter/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.cost-estimate,skill,skills/cost-estimate/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.data-model,skill,skills/data-model/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.provider-selection,skill,skills/provider-selection/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.unslop-code,skill,skills/unslop-code/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.model-routing,skill,skills/model-routing/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+skill.dispute-resolution,skill,skills/dispute-resolution/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.skills,area,skills/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.installation,workflow,workflows/installation.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.new-project,workflow,workflows/new-project.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.existing-project,workflow,workflows/existing-project.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.new-feature,workflow,workflows/new-feature.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.bug-fix,workflow,workflows/bug-fix.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.refactoring,workflow,workflows/refactoring.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.migration,workflow,workflows/migration.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.visual-design,workflow,workflows/visual-design.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.parallel-delivery,workflow,workflows/parallel-delivery.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.audit-cycle,workflow,workflows/audit-cycle.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.first-release,workflow,workflows/first-release.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.continuation,workflow,workflows/continuation.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.maintenance,workflow,workflows/maintenance.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+workflow.research-import,workflow,workflows/research-import.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.workflows,area,workflows/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.tech-lead,role,agents/tech-lead.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.product-manager,role,agents/product-manager.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.architect,role,agents/architect.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.critic,role,agents/critic.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.arbiter,role,agents/arbiter.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.ux-designer,role,agents/ux-designer.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.frontend,role,agents/frontend.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.backend,role,agents/backend.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.data,role,agents/data.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.platform,role,agents/platform.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.ai-engineer,role,agents/ai-engineer.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.operations,role,agents/operations.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.qa,role,agents/qa.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.security-architect,role,agents/security-architect.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.security-auditor,role,agents/security-auditor.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.remediation,role,agents/remediation.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.verifier,role,agents/verifier.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.visual-reviewer,role,agents/visual-reviewer.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.code-reviewer,role,agents/code-reviewer.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+role.maintainer,role,agents/maintainer.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.agents,area,agents/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.init,command,commands/init.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.grill-me,command,commands/grill-me.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.plan,command,commands/plan.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.architect,command,commands/architect.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.design,command,commands/design.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.prototype,command,commands/prototype.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.implement,command,commands/implement.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.feature,command,commands/feature.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.fix,command,commands/fix.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.debug,command,commands/debug.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.refactor,command,commands/refactor.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.review,command,commands/review.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.audit,command,commands/audit.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.security,command,commands/security.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.unslop,command,commands/unslop.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.polish,command,commands/polish.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.test,command,commands/test.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.docs,command,commands/docs.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.status,command,commands/status.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.checkpoint,command,commands/checkpoint.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.resume,command,commands/resume.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.handoff,command,commands/handoff.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.learn,command,commands/learn.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.release,command,commands/release.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.update,command,commands/update.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.doctor,command,commands/doctor.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.help,command,commands/help.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+command.improve,command,commands/improve.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.commands,area,commands/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.templates,area,templates/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.registry,area,registry/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+adapter.antigravity,adapter,adapters/antigravity/README.md,yes,yes,Installed twice with identical result; discovery by the host was not tested,open: content not assessed
+adapter.codex,adapter,adapters/codex/README.md,yes,yes,Installed twice with identical result; discovery by the host was not tested,open: content not assessed
+adapter.claude-code,adapter,adapters/claude-code/README.md,yes,yes,Installed twice with identical result; discovery by the host was not tested,open: content not assessed
+adapter.gemini-cli,adapter,adapters/gemini-cli/README.md,yes,yes,Installed twice with identical result; discovery by the host was not tested,open: content not assessed
+adapter.cursor,adapter,adapters/cursor/README.md,yes,yes,Installed twice with identical result; discovery by the host was not tested,open: content not assessed
+adapter.copilot,adapter,adapters/copilot/README.md,yes,yes,Installed twice with identical result; discovery by the host was not tested,open: content not assessed
+adapter.opencode,adapter,adapters/opencode/README.md,yes,yes,Installed twice with identical result; discovery by the host was not tested,open: content not assessed
+adapter.generic,adapter,adapters/generic/README.md,yes,yes,Installed twice with identical result; discovery by the host was not tested,open: content not assessed
+area.adapters,area,adapters/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.integrations,area,integrations/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.scripts,area,scripts/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.vendor,area,vendor/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.prompts,area,prompts/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+area.maintenance,area,maintenance/README.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.start-here,template,templates/START-HERE.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.interview,template,templates/INTERVIEW.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.adr,template,templates/ADR.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.override,template,templates/OVERRIDE.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.task,template,templates/TASK.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.checkpoint,template,templates/CHECKPOINT.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.finding,template,templates/FINDING.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.plan,template,templates/PLAN.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.skill,template,templates/SKILL.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.knowledge,template,templates/KNOWLEDGE.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.project-constitution,template,templates/PROJECT-CONSTITUTION.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.source,template,templates/SOURCE.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.workflow,template,templates/WORKFLOW.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+template.role,template,templates/ROLE.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+helper.install,helper,scripts/install.py,yes,n/a,Command run on this revision; see the clean worktree log. Contract document is not in the repository,open: content not assessed
+helper.index,helper,scripts/index.py,yes,n/a,Command run on this revision; see the clean worktree log. Contract document is not in the repository,open: content not assessed
+helper.validate,helper,scripts/validate.py,yes,n/a,Command run on this revision; see the clean worktree log. Contract document is not in the repository,open: content not assessed
+helper.duplicates,helper,scripts/duplicates.py,yes,n/a,Command run on this revision; see the clean worktree log. Contract document is not in the repository,open: content not assessed
+helper.graph,helper,scripts/graph.py,yes,n/a,Command run on this revision; see the clean worktree log. Contract document is not in the repository,open: content not assessed
+helper.audit,helper,scripts/audit.py,yes,n/a,Command run on this revision; see the clean worktree log. Contract document is not in the repository,open: content not assessed
+helper.budget,helper,scripts/budget.py,yes,n/a,Command run on this revision; see the clean worktree log. Contract document is not in the repository,open: content not assessed
+helper.update,helper,scripts/update.py,yes,n/a,Command run on this revision; see the clean worktree log. Contract document is not in the repository,open: content not assessed
+helper.doctor,helper,scripts/doctor.py,yes,n/a,Command run on this revision; see the clean worktree log. Contract document is not in the repository,open: content not assessed
+control.core-routing,control,registry/core-routing.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+control.language,control,registry/language.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+control.approvals,control,registry/approvals.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+control.versioning,control,registry/versioning.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+control.changelog,control,registry/changelog.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+control.provenance,control,registry/provenance.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+control.unslop-wrapper,control,registry/unslop-wrapper.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed
+control.installer-prompt,control,registry/installer-prompt.md,yes,yes,"Structure only: frontmatter, links and IDs validate",open: content not assessed

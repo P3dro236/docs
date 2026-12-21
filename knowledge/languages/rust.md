@@ -103,4 +103,4 @@ impl Money {
 | https://blog.rust-lang.org/releases/ | The Rust Project | Rust Release Announcements (Rust 1.100.1, Nov 27, 2026) | 2026-12-21 | Current Rust 1.100.x stable release train and Edition 2024 |
 | https://doc.rust-lang.org/edition-guide/rust-2024/ | The Rust Project | The Rust Edition Guide — Rust 2024 | 2026-12-21 | Edition 2024 language defaults, lifetimes, and ergonomics |
 | https://rust-lang.github.io/api-guidelines/ | The Rust Library Team | Rust API Guidelines (current) | 2026-12-21 | Idiomatic trait design, error handling, naming, and safety contracts |
-| https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps | CISA / NSA / FBI | The Case for Memory Safe Roadmaps (2023–2025) | 2026-12-21 | Eliminating ~70% of memory-safety security vulnerabilities structurally via memory-safe languages |
+| https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps | CISA / NSA / FBI | The Case for Memory Safe Roadmaps (no date shown on the page) | 2026-12-21 | Eliminating ~70% of memory-safety security vulnerabilities structurally via memory-safe languages |

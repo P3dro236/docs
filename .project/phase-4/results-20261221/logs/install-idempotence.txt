@@ -1,0 +1,8 @@
+PASS antigravity: dry run writes nothing, second run is identical, existing text kept
+PASS claude-code: dry run writes nothing, second run is identical, existing text kept
+PASS codex: dry run writes nothing, second run is identical, existing text kept
+PASS copilot: dry run writes nothing, second run is identical, existing text kept
+PASS cursor: dry run writes nothing, second run is identical, existing text kept
+PASS gemini-cli: dry run writes nothing, second run is identical, existing text kept
+PASS generic: dry run writes nothing, second run is identical, existing text kept
+PASS opencode: dry run writes nothing, second run is identical, existing text kept

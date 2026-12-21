@@ -6749,7 +6749,7 @@
         "nodejs",
         "temporal"
       ],
-      "content_sha256": "faba66857f3c3382e35465c63e87f15f7d4312f42e2594cc1baf98e5b5795cf5",
+      "content_sha256": "8a53524098444b163d87d2d446833968cac77dea790ac21b834d81e899b4e9ce",
       "covers": [
         "knowledge.languages.javascript"
       ],
@@ -6979,7 +6979,7 @@
         "rust-2024",
         "tokio"
       ],
-      "content_sha256": "6674a49bea7720250ade7b978aa83793ef98d49dfc592052056221f9ad866ad7",
+      "content_sha256": "78599c1c4d472eaf666635f7ea839695853fcbfd139965be62c6f15df4890af4",
       "covers": [
         "knowledge.languages.rust"
       ],
@@ -8329,7 +8329,7 @@
         "scope",
         "scope-creep"
       ],
-      "content_sha256": "9fac7cadfd58c9a1e4e110f1668467509eec99ae560375d67eb96087fb1d5c27",
+      "content_sha256": "8a5d114883ce68d2f9ca37ecc57f45d1f70afa3d0040b14167c7ee4092b3d4ea",
       "covers": [
         "knowledge.product.prd",
         "knowledge.product.scope"
@@ -9858,7 +9858,7 @@
         "threat-modeling",
         "trust-boundaries"
       ],
-      "content_sha256": "99015a7835e4ab568869fce281496bc1710806c3cd2bf2eb532e8ee8b51c4084",
+      "content_sha256": "cf4ffcfafcc00fbffd0af148ef5fd10c504f87417d00dced58a64265a3a391b7",
       "covers": [
         "knowledge.security.defaults",
         "knowledge.security.risk",

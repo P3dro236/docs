@@ -1,0 +1,32 @@
+ticket,url,method,claim,note
+GAP-041,http://xunitpatterns.com/Test%20Double.html,read in the earlier audit,supported,
+GAP-042,https://developer.android.com/google/play/requirements/target-sdk,read in the earlier audit,supported,
+GAP-043,https://dl.acm.org/doi/10.1145/197320.197383,read in full on columbia.edu,supported,https://www.cs.columbia.edu/~wing/publications/LiskovWing94.pdf
+GAP-044,https://dl.acm.org/doi/10.1145/223784.223785,abstract read on arXiv,supported,arXiv cs/0701157; defines snapshot isolation
+GAP-045,https://dl.acm.org/doi/10.1145/2491411.2491444,abstract read on microsoft.com,row corrected,The source does not state a preferred review size; row reworded
+GAP-046,https://dl.acm.org/doi/10.1145/320434.320440,bibliographic record only,inconclusive,Title and journal confirmed; no reachable copy shows the text
+GAP-047,https://dl.acm.org/doi/10.1145/361598.361623,read in full on lafayette.edu,supported,https://cs.lafayette.edu/~gexia/cs301/resources/parnas.html
+GAP-048,https://dl.acm.org/doi/10.1145/362384.362685,read,row corrected,Defines first normal form only; row reworded
+GAP-049,https://isocpp.org/std/status,status page and November 2026 trip report read,article corrected,First C++26 DIS ballot did not pass; the article said that standardization was completing
+GAP-050,https://journals.sagepub.com/doi/10.1080/17470215208416600,copy read on scispace.com,supported,Reaction time grows with log(n+1)
+GAP-051,https://journals.sagepub.com/doi/10.1111/j.1467-9280.2006.01693.x,abstract read on PubMed,supported,PMID 16507066; DOI matches
+GAP-052,https://martinfowler.com/bliki/CollectionPipeline.html,replacement read in the earlier audit,supported,
+GAP-053,https://openjdk.org/projects/jdk/27/,Oracle press release read,supported,GA 15 September 2026; press release added as a source
+GAP-054,https://psycnet.apa.org/record/1955-02059-001,copy read on stanford.edu,supported,Index of difficulty log2(2A/W)
+GAP-055,https://pubs.opengroup.org/onlinepubs/9799919799/,read in the earlier audit,supported,
+GAP-056,https://redis.io/docs/latest/operate/oss_and_stack/reference/eviction/,replacement read in the earlier audit,supported,
+GAP-057,https://sqlc.dev/docs/,replacement read in the earlier audit,supported,
+GAP-058,https://standards.freedesktop.org/basedir-spec/latest/,redirect target read in the earlier audit,supported,Link now points to the redirect target
+GAP-059,https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html,read in the earlier audit,supported,
+GAP-060,https://testing.googleblog.com/2020/08/code-coverage-best-practices.html,read in the earlier audit,row corrected,Post favors per-commit goals; row reworded
+GAP-061,https://vitsoe.com/gb/about/good-design,read in the earlier audit,supported,
+GAP-062,https://www.amazon.com/Working-Backwards-Insights-Stories-Secrets/dp/1250267595,bibliographic record only,inconclusive,Retail link replaced by a bibliographic record; the text of the book was not read
+GAP-063,https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps,read in the earlier audit,row corrected,Page shows no date; the date range was removed
+GAP-064,https://www.cisa.gov/securebydesign,read in the earlier audit,supported,
+GAP-065,https://www.domainlanguage.com/ddd/,read in the earlier audit,supported,
+GAP-066,https://www.nngroup.com/articles/command-palettes/,replacement read in the earlier audit,article corrected,Replacement does not mention command palettes; the claim was narrowed
+GAP-067,https://www.nngroup.com/articles/enterprise-ux/,replacement read in the earlier audit,supported,
+GAP-068,https://www.nngroup.com/articles/neubrutalism/,replacement read in the earlier audit,supported,
+GAP-069,https://www.prodpad.com/resources/guides/now-next-later-roadmap/,replacement read in the earlier audit,supported,
+GAP-070,https://www.rossbencina.com/code/real-time-audio-programming-101-time-waits-for-nothing,read in the earlier audit,supported,https kept; the page itself recommends lock-free queues
+GAP-071,https://www.svpg.com/product-roadmaps-the-real-problem/,replacement read in the earlier audit,row corrected,Unsupported emphasis removed
