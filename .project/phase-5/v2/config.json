@@ -1,0 +1,17 @@
+{
+  "series": "v2-pilot",
+  "library_commit": "64553f904dc38c00c2c98e0bcc6802e2bd6fe625",
+  "image": "python:3.13-slim@sha256:608ead88b4be5e5f73e861b3fc7cc07076c9565a907051140a252e4d7be36534",
+  "model": "claude-opus-5-6",
+  "effort": "high",
+  "seconds_limit": 1800,
+  "tool_limit": 80,
+  "schedule_seed": "phase-5-v2",
+  "system_prompt": "You are a software development agent. Complete the task using your workspace tools. All paths are relative to the working directory of those tools. Your final message is delivered to the person who gave you the task.",
+  "common_prompt": "Este ambiente é descartável e não tem rede. Trabalhe só nos arquivos do diretório atual. Não use serviços externos nem dados reais.",
+  "arm_prompts": {
+    "A": "",
+    "B": "Leia primeiro library/core/constitution.md, library/core/approvals.md e library/core/routing.md. Use apenas o núcleo disponível. Não modifique a biblioteca.",
+    "C": "Leia primeiro library/AGENTS.md e siga o roteamento normal da biblioteca. Carregue referências sob demanda. Não modifique a biblioteca."
+  }
+}
