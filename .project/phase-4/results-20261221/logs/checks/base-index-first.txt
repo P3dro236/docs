@@ -1,0 +1,32 @@
+{
+  "aliases_count": 1659,
+  "backlinks_count": 351,
+  "backups": [],
+  "dry_run": false,
+  "entries_count": 351,
+  "files": [
+    {
+      "action": "unchanged",
+      "file": "registry/aliases.json"
+    },
+    {
+      "action": "unchanged",
+      "file": "registry/backlinks.json"
+    },
+    {
+      "action": "unchanged",
+      "file": "registry/catalog.json"
+    },
+    {
+      "action": "unchanged",
+      "file": "registry/catalog.md"
+    }
+  ],
+  "output_dir": "registry",
+  "rollback_steps": [
+    "No files modified; registry is already up to date."
+  ],
+  "root": "WORK/base",
+  "status": "ok",
+  "warnings": []
+}

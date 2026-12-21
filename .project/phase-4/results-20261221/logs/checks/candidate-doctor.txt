@@ -1,0 +1,83 @@
+{
+  "checks": [
+    {
+      "detail": "Python 3.13.18 (Linux)",
+      "name": "python",
+      "status": "ok"
+    },
+    {
+      "detail": "git version 2.43.0",
+      "name": "git",
+      "status": "ok"
+    },
+    {
+      "detail": "All 8 host adapter docs present.",
+      "name": "adapters",
+      "status": "ok"
+    },
+    {
+      "detail": "All 4 registry artifacts present and valid JSON.",
+      "name": "registry",
+      "status": "ok"
+    },
+    {
+      "detail": "No --target workspace provided; skipped managed-block binding check.",
+      "name": "bindings",
+      "status": "unavailable"
+    },
+    {
+      "detail": "Checked 353 files, 0 error(s), 0 warning(s).",
+      "name": "validation",
+      "status": "ok"
+    },
+    {
+      "detail": "Optional host CLI (agy) not available on PATH.",
+      "name": "host_cli.antigravity",
+      "status": "unavailable"
+    },
+    {
+      "detail": "CLI binary 'claude' detected on PATH (read-only check).",
+      "name": "host_cli.claude-code",
+      "status": "ok"
+    },
+    {
+      "detail": "Optional host CLI (codex) not available on PATH.",
+      "name": "host_cli.codex",
+      "status": "unavailable"
+    },
+    {
+      "detail": "CLI binary 'gh' detected on PATH (read-only check).",
+      "name": "host_cli.copilot",
+      "status": "ok"
+    },
+    {
+      "detail": "Optional host CLI (cursor) not available on PATH.",
+      "name": "host_cli.cursor",
+      "status": "unavailable"
+    },
+    {
+      "detail": "Optional host CLI (gemini) not available on PATH.",
+      "name": "host_cli.gemini-cli",
+      "status": "unavailable"
+    },
+    {
+      "detail": "Pure Markdown adapter; no host binary required.",
+      "name": "host_cli.generic",
+      "status": "ok"
+    },
+    {
+      "detail": "Optional host CLI (opencode) not available on PATH.",
+      "name": "host_cli.opencode",
+      "status": "unavailable"
+    }
+  ],
+  "library_version": "0.1.0",
+  "root": "WORK/candidate",
+  "status": "ok",
+  "summary": {
+    "failed": 0,
+    "ok": 8,
+    "unavailable": 6
+  },
+  "target_root": null
+}

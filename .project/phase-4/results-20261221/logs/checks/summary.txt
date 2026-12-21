@@ -1,0 +1,31 @@
+base cb00191550a583c003092e2d929232110e7159c1
+candidate a4a9e0f49d626cf68023ed31190007d732d95498
+incoming checksums      exit 0
+base       skills-sha256          exit 0
+base       patch-pilot-9          exit 0
+base       patch-subset-11        exit 0
+base       index-first            exit 0
+base       validate               exit 0
+base       duplicates             exit 0
+base       graph                  exit 0
+base       doctor                 exit 0
+base       audit                  exit 1
+base       index-second           exit 0
+base registry: second pass identical yes, committed copy current yes
+candidate  skills-sha256          exit 1
+candidate  patch-pilot-9          exit 1
+candidate  patch-subset-11        exit 1
+candidate  index-first            exit 0
+candidate  validate               exit 0
+candidate  duplicates             exit 0
+candidate  graph                  exit 0
+candidate  doctor                 exit 0
+candidate  audit                  exit 1
+candidate  index-second           exit 0
+candidate registry: second pass identical yes, committed copy current yes
+candidate  unit-tests             exit 0
+candidate  audit-strict           exit 1
+candidate  whitespace             exit 0
+replay 1: applied, tree 7b37a5008f8dba6aeab3968d5c68f70c21c52409
+replay 2: already applied, nothing to do, tree 7b37a5008f8dba6aeab3968d5c68f70c21c52409
+replayed tree equals the candidate outside .project

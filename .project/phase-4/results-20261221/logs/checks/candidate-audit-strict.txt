@@ -1,0 +1,86 @@
+{
+  "coverage_stats": null,
+  "files_scanned": 352,
+  "finding_count": 11,
+  "findings": [
+    {
+      "category": "release",
+      "evidence": "status: partial",
+      "location": "knowledge/ai/prompting.md:6",
+      "message": "File still has status 'partial'; a release needs it completed or accepted.",
+      "rule": "audit.partial_status"
+    },
+    {
+      "category": "release",
+      "evidence": "status: partial",
+      "location": "knowledge/architecture/pragmatic-architecture-and-boundaries.md:6",
+      "message": "File still has status 'partial'; a release needs it completed or accepted.",
+      "rule": "audit.partial_status"
+    },
+    {
+      "category": "release",
+      "evidence": "status: partial",
+      "location": "knowledge/collaboration/multi-agent-handoff-and-isolation.md:6",
+      "message": "File still has status 'partial'; a release needs it completed or accepted.",
+      "rule": "audit.partial_status"
+    },
+    {
+      "category": "release",
+      "evidence": "status: partial",
+      "location": "knowledge/engineering/clean-code-principles.md:6",
+      "message": "File still has status 'partial'; a release needs it completed or accepted.",
+      "rule": "audit.partial_status"
+    },
+    {
+      "category": "release",
+      "evidence": "status: partial",
+      "location": "knowledge/engineering/refactoring.md:6",
+      "message": "File still has status 'partial'; a release needs it completed or accepted.",
+      "rule": "audit.partial_status"
+    },
+    {
+      "category": "release",
+      "evidence": "status: partial",
+      "location": "knowledge/engineering/solid-and-modular-design.md:6",
+      "message": "File still has status 'partial'; a release needs it completed or accepted.",
+      "rule": "audit.partial_status"
+    },
+    {
+      "category": "release",
+      "evidence": "status: partial",
+      "location": "knowledge/operations/git-workflow-and-worktrees.md:6",
+      "message": "File still has status 'partial'; a release needs it completed or accepted.",
+      "rule": "audit.partial_status"
+    },
+    {
+      "category": "release",
+      "evidence": "status: partial",
+      "location": "knowledge/quality/code-review.md:6",
+      "message": "File still has status 'partial'; a release needs it completed or accepted.",
+      "rule": "audit.partial_status"
+    },
+    {
+      "category": "release",
+      "evidence": "status: partial",
+      "location": "knowledge/quality/regression-and-characterization-testing.md:6",
+      "message": "File still has status 'partial'; a release needs it completed or accepted.",
+      "rule": "audit.partial_status"
+    },
+    {
+      "category": "release",
+      "evidence": "status: partial",
+      "location": "knowledge/quality/technical-debt-diagnosis.md:6",
+      "message": "File still has status 'partial'; a release needs it completed or accepted.",
+      "rule": "audit.partial_status"
+    },
+    {
+      "category": "release",
+      "evidence": "status: partial",
+      "location": "knowledge/security/appsec-audit-vectors.md:6",
+      "message": "File still has status 'partial'; a release needs it completed or accepted.",
+      "rule": "audit.partial_status"
+    }
+  ],
+  "root": "WORK/candidate",
+  "status": "failed"
+}

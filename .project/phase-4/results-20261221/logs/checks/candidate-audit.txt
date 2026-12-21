@@ -1,0 +1,1211 @@
+{
+  "coverage_stats": {
+    "covered_files_found": 553,
+    "missing_files": 0,
+    "total_rows": 553,
+    "unassessed": 171
+  },
+  "files_scanned": 352,
+  "finding_count": 171,
+  "findings": [
+    {
+      "category": "coverage",
+      "evidence": "id=area.core, status='unassessed', target='core/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 2",
+      "message": "Coverage row 'area.core' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.knowledge, status='unassessed', target='knowledge/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 385",
+      "message": "Coverage row 'area.knowledge' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.init, status='unassessed', target='skills/init/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 386",
+      "message": "Coverage row 'skill.init' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.grill-me, status='unassessed', target='skills/grill-me/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 387",
+      "message": "Coverage row 'skill.grill-me' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.plan, status='unassessed', target='skills/plan/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 388",
+      "message": "Coverage row 'skill.plan' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.architect, status='unassessed', target='skills/architect/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 389",
+      "message": "Coverage row 'skill.architect' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.design, status='unassessed', target='skills/design/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 390",
+      "message": "Coverage row 'skill.design' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.prototype, status='unassessed', target='skills/prototype/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 391",
+      "message": "Coverage row 'skill.prototype' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.implement, status='unassessed', target='skills/implement/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 392",
+      "message": "Coverage row 'skill.implement' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.feature, status='unassessed', target='skills/feature/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 393",
+      "message": "Coverage row 'skill.feature' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.fix, status='unassessed', target='skills/fix/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 394",
+      "message": "Coverage row 'skill.fix' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.debug, status='unassessed', target='skills/debug/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 395",
+      "message": "Coverage row 'skill.debug' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.refactor, status='unassessed', target='skills/refactor/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 396",
+      "message": "Coverage row 'skill.refactor' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.review, status='unassessed', target='skills/review/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 397",
+      "message": "Coverage row 'skill.review' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.audit, status='unassessed', target='skills/audit/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 398",
+      "message": "Coverage row 'skill.audit' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.security, status='unassessed', target='skills/security/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 399",
+      "message": "Coverage row 'skill.security' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.unslop, status='unassessed', target='skills/unslop/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 400",
+      "message": "Coverage row 'skill.unslop' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.polish, status='unassessed', target='skills/polish/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 401",
+      "message": "Coverage row 'skill.polish' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.test, status='unassessed', target='skills/test/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 402",
+      "message": "Coverage row 'skill.test' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.docs, status='unassessed', target='skills/docs/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 403",
+      "message": "Coverage row 'skill.docs' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.status, status='unassessed', target='skills/status/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 404",
+      "message": "Coverage row 'skill.status' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.checkpoint, status='unassessed', target='skills/checkpoint/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 405",
+      "message": "Coverage row 'skill.checkpoint' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.resume, status='unassessed', target='skills/resume/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 406",
+      "message": "Coverage row 'skill.resume' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.handoff, status='unassessed', target='skills/handoff/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 407",
+      "message": "Coverage row 'skill.handoff' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.learn, status='unassessed', target='skills/learn/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 408",
+      "message": "Coverage row 'skill.learn' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.release, status='unassessed', target='skills/release/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 409",
+      "message": "Coverage row 'skill.release' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.update, status='unassessed', target='skills/update/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 410",
+      "message": "Coverage row 'skill.update' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.doctor, status='unassessed', target='skills/doctor/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 411",
+      "message": "Coverage row 'skill.doctor' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.help, status='unassessed', target='skills/help/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 412",
+      "message": "Coverage row 'skill.help' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.improve, status='unassessed', target='skills/improve/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 413",
+      "message": "Coverage row 'skill.improve' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.scope-filter, status='unassessed', target='skills/scope-filter/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 414",
+      "message": "Coverage row 'skill.scope-filter' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.context-recovery, status='unassessed', target='skills/context-recovery/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 415",
+      "message": "Coverage row 'skill.context-recovery' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.plan-critique, status='unassessed', target='skills/plan-critique/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 416",
+      "message": "Coverage row 'skill.plan-critique' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.contract-design, status='unassessed', target='skills/contract-design/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 417",
+      "message": "Coverage row 'skill.contract-design' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.reuse-review, status='unassessed', target='skills/reuse-review/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 418",
+      "message": "Coverage row 'skill.reuse-review' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.impact-analysis, status='unassessed', target='skills/impact-analysis/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 419",
+      "message": "Coverage row 'skill.impact-analysis' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.migration-plan, status='unassessed', target='skills/migration-plan/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 420",
+      "message": "Coverage row 'skill.migration-plan' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.backup-check, status='unassessed', target='skills/backup-check/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 421",
+      "message": "Coverage row 'skill.backup-check' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.design-system, status='unassessed', target='skills/design-system/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 422",
+      "message": "Coverage row 'skill.design-system' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.ux-audit, status='unassessed', target='skills/ux-audit/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 423",
+      "message": "Coverage row 'skill.ux-audit' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.task-split, status='unassessed', target='skills/task-split/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 424",
+      "message": "Coverage row 'skill.task-split' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.file-ownership, status='unassessed', target='skills/file-ownership/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 425",
+      "message": "Coverage row 'skill.file-ownership' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.integration, status='unassessed', target='skills/integration/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 426",
+      "message": "Coverage row 'skill.integration' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.finding-triage, status='unassessed', target='skills/finding-triage/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 427",
+      "message": "Coverage row 'skill.finding-triage' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.remediation, status='unassessed', target='skills/remediation/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 428",
+      "message": "Coverage row 'skill.remediation' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.independent-recheck, status='unassessed', target='skills/independent-recheck/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 429",
+      "message": "Coverage row 'skill.independent-recheck' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.rollback-plan, status='unassessed', target='skills/rollback-plan/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 430",
+      "message": "Coverage row 'skill.rollback-plan' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.gap-analysis, status='unassessed', target='skills/gap-analysis/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 431",
+      "message": "Coverage row 'skill.gap-analysis' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.source-review, status='unassessed', target='skills/source-review/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 432",
+      "message": "Coverage row 'skill.source-review' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.import-validation, status='unassessed', target='skills/import-validation/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 433",
+      "message": "Coverage row 'skill.import-validation' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.install-discovery, status='unassessed', target='skills/install-discovery/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 434",
+      "message": "Coverage row 'skill.install-discovery' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.question-filter, status='unassessed', target='skills/question-filter/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 435",
+      "message": "Coverage row 'skill.question-filter' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.cost-estimate, status='unassessed', target='skills/cost-estimate/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 436",
+      "message": "Coverage row 'skill.cost-estimate' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.data-model, status='unassessed', target='skills/data-model/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 437",
+      "message": "Coverage row 'skill.data-model' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.provider-selection, status='unassessed', target='skills/provider-selection/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 438",
+      "message": "Coverage row 'skill.provider-selection' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.unslop-code, status='unassessed', target='skills/unslop-code/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 439",
+      "message": "Coverage row 'skill.unslop-code' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.model-routing, status='unassessed', target='skills/model-routing/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 440",
+      "message": "Coverage row 'skill.model-routing' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=skill.dispute-resolution, status='unassessed', target='skills/dispute-resolution/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 441",
+      "message": "Coverage row 'skill.dispute-resolution' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.skills, status='unassessed', target='skills/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 442",
+      "message": "Coverage row 'area.skills' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.installation, status='unassessed', target='workflows/installation.md'",
+      "location": "UPDATED-COVERAGE.csv:row 443",
+      "message": "Coverage row 'workflow.installation' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.new-project, status='unassessed', target='workflows/new-project.md'",
+      "location": "UPDATED-COVERAGE.csv:row 444",
+      "message": "Coverage row 'workflow.new-project' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.existing-project, status='unassessed', target='workflows/existing-project.md'",
+      "location": "UPDATED-COVERAGE.csv:row 445",
+      "message": "Coverage row 'workflow.existing-project' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.new-feature, status='unassessed', target='workflows/new-feature.md'",
+      "location": "UPDATED-COVERAGE.csv:row 446",
+      "message": "Coverage row 'workflow.new-feature' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.bug-fix, status='unassessed', target='workflows/bug-fix.md'",
+      "location": "UPDATED-COVERAGE.csv:row 447",
+      "message": "Coverage row 'workflow.bug-fix' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.refactoring, status='unassessed', target='workflows/refactoring.md'",
+      "location": "UPDATED-COVERAGE.csv:row 448",
+      "message": "Coverage row 'workflow.refactoring' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.migration, status='unassessed', target='workflows/migration.md'",
+      "location": "UPDATED-COVERAGE.csv:row 449",
+      "message": "Coverage row 'workflow.migration' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.visual-design, status='unassessed', target='workflows/visual-design.md'",
+      "location": "UPDATED-COVERAGE.csv:row 450",
+      "message": "Coverage row 'workflow.visual-design' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.parallel-delivery, status='unassessed', target='workflows/parallel-delivery.md'",
+      "location": "UPDATED-COVERAGE.csv:row 451",
+      "message": "Coverage row 'workflow.parallel-delivery' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.audit-cycle, status='unassessed', target='workflows/audit-cycle.md'",
+      "location": "UPDATED-COVERAGE.csv:row 452",
+      "message": "Coverage row 'workflow.audit-cycle' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.first-release, status='unassessed', target='workflows/first-release.md'",
+      "location": "UPDATED-COVERAGE.csv:row 453",
+      "message": "Coverage row 'workflow.first-release' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.continuation, status='unassessed', target='workflows/continuation.md'",
+      "location": "UPDATED-COVERAGE.csv:row 454",
+      "message": "Coverage row 'workflow.continuation' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.maintenance, status='unassessed', target='workflows/maintenance.md'",
+      "location": "UPDATED-COVERAGE.csv:row 455",
+      "message": "Coverage row 'workflow.maintenance' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=workflow.research-import, status='unassessed', target='workflows/research-import.md'",
+      "location": "UPDATED-COVERAGE.csv:row 456",
+      "message": "Coverage row 'workflow.research-import' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.workflows, status='unassessed', target='workflows/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 457",
+      "message": "Coverage row 'area.workflows' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.tech-lead, status='unassessed', target='agents/tech-lead.md'",
+      "location": "UPDATED-COVERAGE.csv:row 458",
+      "message": "Coverage row 'role.tech-lead' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.product-manager, status='unassessed', target='agents/product-manager.md'",
+      "location": "UPDATED-COVERAGE.csv:row 459",
+      "message": "Coverage row 'role.product-manager' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.architect, status='unassessed', target='agents/architect.md'",
+      "location": "UPDATED-COVERAGE.csv:row 460",
+      "message": "Coverage row 'role.architect' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.critic, status='unassessed', target='agents/critic.md'",
+      "location": "UPDATED-COVERAGE.csv:row 461",
+      "message": "Coverage row 'role.critic' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.arbiter, status='unassessed', target='agents/arbiter.md'",
+      "location": "UPDATED-COVERAGE.csv:row 462",
+      "message": "Coverage row 'role.arbiter' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.ux-designer, status='unassessed', target='agents/ux-designer.md'",
+      "location": "UPDATED-COVERAGE.csv:row 463",
+      "message": "Coverage row 'role.ux-designer' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.frontend, status='unassessed', target='agents/frontend.md'",
+      "location": "UPDATED-COVERAGE.csv:row 464",
+      "message": "Coverage row 'role.frontend' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.backend, status='unassessed', target='agents/backend.md'",
+      "location": "UPDATED-COVERAGE.csv:row 465",
+      "message": "Coverage row 'role.backend' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.data, status='unassessed', target='agents/data.md'",
+      "location": "UPDATED-COVERAGE.csv:row 466",
+      "message": "Coverage row 'role.data' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.platform, status='unassessed', target='agents/platform.md'",
+      "location": "UPDATED-COVERAGE.csv:row 467",
+      "message": "Coverage row 'role.platform' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.ai-engineer, status='unassessed', target='agents/ai-engineer.md'",
+      "location": "UPDATED-COVERAGE.csv:row 468",
+      "message": "Coverage row 'role.ai-engineer' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.operations, status='unassessed', target='agents/operations.md'",
+      "location": "UPDATED-COVERAGE.csv:row 469",
+      "message": "Coverage row 'role.operations' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.qa, status='unassessed', target='agents/qa.md'",
+      "location": "UPDATED-COVERAGE.csv:row 470",
+      "message": "Coverage row 'role.qa' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.security-architect, status='unassessed', target='agents/security-architect.md'",
+      "location": "UPDATED-COVERAGE.csv:row 471",
+      "message": "Coverage row 'role.security-architect' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.security-auditor, status='unassessed', target='agents/security-auditor.md'",
+      "location": "UPDATED-COVERAGE.csv:row 472",
+      "message": "Coverage row 'role.security-auditor' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.remediation, status='unassessed', target='agents/remediation.md'",
+      "location": "UPDATED-COVERAGE.csv:row 473",
+      "message": "Coverage row 'role.remediation' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.verifier, status='unassessed', target='agents/verifier.md'",
+      "location": "UPDATED-COVERAGE.csv:row 474",
+      "message": "Coverage row 'role.verifier' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.visual-reviewer, status='unassessed', target='agents/visual-reviewer.md'",
+      "location": "UPDATED-COVERAGE.csv:row 475",
+      "message": "Coverage row 'role.visual-reviewer' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.code-reviewer, status='unassessed', target='agents/code-reviewer.md'",
+      "location": "UPDATED-COVERAGE.csv:row 476",
+      "message": "Coverage row 'role.code-reviewer' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=role.maintainer, status='unassessed', target='agents/maintainer.md'",
+      "location": "UPDATED-COVERAGE.csv:row 477",
+      "message": "Coverage row 'role.maintainer' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.agents, status='unassessed', target='agents/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 478",
+      "message": "Coverage row 'area.agents' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.init, status='unassessed', target='commands/init.md'",
+      "location": "UPDATED-COVERAGE.csv:row 479",
+      "message": "Coverage row 'command.init' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.grill-me, status='unassessed', target='commands/grill-me.md'",
+      "location": "UPDATED-COVERAGE.csv:row 480",
+      "message": "Coverage row 'command.grill-me' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.plan, status='unassessed', target='commands/plan.md'",
+      "location": "UPDATED-COVERAGE.csv:row 481",
+      "message": "Coverage row 'command.plan' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.architect, status='unassessed', target='commands/architect.md'",
+      "location": "UPDATED-COVERAGE.csv:row 482",
+      "message": "Coverage row 'command.architect' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.design, status='unassessed', target='commands/design.md'",
+      "location": "UPDATED-COVERAGE.csv:row 483",
+      "message": "Coverage row 'command.design' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.prototype, status='unassessed', target='commands/prototype.md'",
+      "location": "UPDATED-COVERAGE.csv:row 484",
+      "message": "Coverage row 'command.prototype' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.implement, status='unassessed', target='commands/implement.md'",
+      "location": "UPDATED-COVERAGE.csv:row 485",
+      "message": "Coverage row 'command.implement' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.feature, status='unassessed', target='commands/feature.md'",
+      "location": "UPDATED-COVERAGE.csv:row 486",
+      "message": "Coverage row 'command.feature' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.fix, status='unassessed', target='commands/fix.md'",
+      "location": "UPDATED-COVERAGE.csv:row 487",
+      "message": "Coverage row 'command.fix' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.debug, status='unassessed', target='commands/debug.md'",
+      "location": "UPDATED-COVERAGE.csv:row 488",
+      "message": "Coverage row 'command.debug' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.refactor, status='unassessed', target='commands/refactor.md'",
+      "location": "UPDATED-COVERAGE.csv:row 489",
+      "message": "Coverage row 'command.refactor' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.review, status='unassessed', target='commands/review.md'",
+      "location": "UPDATED-COVERAGE.csv:row 490",
+      "message": "Coverage row 'command.review' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.audit, status='unassessed', target='commands/audit.md'",
+      "location": "UPDATED-COVERAGE.csv:row 491",
+      "message": "Coverage row 'command.audit' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.security, status='unassessed', target='commands/security.md'",
+      "location": "UPDATED-COVERAGE.csv:row 492",
+      "message": "Coverage row 'command.security' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.unslop, status='unassessed', target='commands/unslop.md'",
+      "location": "UPDATED-COVERAGE.csv:row 493",
+      "message": "Coverage row 'command.unslop' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.polish, status='unassessed', target='commands/polish.md'",
+      "location": "UPDATED-COVERAGE.csv:row 494",
+      "message": "Coverage row 'command.polish' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.test, status='unassessed', target='commands/test.md'",
+      "location": "UPDATED-COVERAGE.csv:row 495",
+      "message": "Coverage row 'command.test' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.docs, status='unassessed', target='commands/docs.md'",
+      "location": "UPDATED-COVERAGE.csv:row 496",
+      "message": "Coverage row 'command.docs' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.status, status='unassessed', target='commands/status.md'",
+      "location": "UPDATED-COVERAGE.csv:row 497",
+      "message": "Coverage row 'command.status' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.checkpoint, status='unassessed', target='commands/checkpoint.md'",
+      "location": "UPDATED-COVERAGE.csv:row 498",
+      "message": "Coverage row 'command.checkpoint' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.resume, status='unassessed', target='commands/resume.md'",
+      "location": "UPDATED-COVERAGE.csv:row 499",
+      "message": "Coverage row 'command.resume' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.handoff, status='unassessed', target='commands/handoff.md'",
+      "location": "UPDATED-COVERAGE.csv:row 500",
+      "message": "Coverage row 'command.handoff' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.learn, status='unassessed', target='commands/learn.md'",
+      "location": "UPDATED-COVERAGE.csv:row 501",
+      "message": "Coverage row 'command.learn' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.release, status='unassessed', target='commands/release.md'",
+      "location": "UPDATED-COVERAGE.csv:row 502",
+      "message": "Coverage row 'command.release' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.update, status='unassessed', target='commands/update.md'",
+      "location": "UPDATED-COVERAGE.csv:row 503",
+      "message": "Coverage row 'command.update' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.doctor, status='unassessed', target='commands/doctor.md'",
+      "location": "UPDATED-COVERAGE.csv:row 504",
+      "message": "Coverage row 'command.doctor' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.help, status='unassessed', target='commands/help.md'",
+      "location": "UPDATED-COVERAGE.csv:row 505",
+      "message": "Coverage row 'command.help' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=command.improve, status='unassessed', target='commands/improve.md'",
+      "location": "UPDATED-COVERAGE.csv:row 506",
+      "message": "Coverage row 'command.improve' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.commands, status='unassessed', target='commands/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 507",
+      "message": "Coverage row 'area.commands' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.templates, status='unassessed', target='templates/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 508",
+      "message": "Coverage row 'area.templates' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.registry, status='unassessed', target='registry/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 509",
+      "message": "Coverage row 'area.registry' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=adapter.antigravity, status='unassessed', target='adapters/antigravity/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 510",
+      "message": "Coverage row 'adapter.antigravity' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=adapter.codex, status='unassessed', target='adapters/codex/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 511",
+      "message": "Coverage row 'adapter.codex' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=adapter.claude-code, status='unassessed', target='adapters/claude-code/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 512",
+      "message": "Coverage row 'adapter.claude-code' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=adapter.gemini-cli, status='unassessed', target='adapters/gemini-cli/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 513",
+      "message": "Coverage row 'adapter.gemini-cli' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=adapter.cursor, status='unassessed', target='adapters/cursor/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 514",
+      "message": "Coverage row 'adapter.cursor' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=adapter.copilot, status='unassessed', target='adapters/copilot/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 515",
+      "message": "Coverage row 'adapter.copilot' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=adapter.opencode, status='unassessed', target='adapters/opencode/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 516",
+      "message": "Coverage row 'adapter.opencode' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=adapter.generic, status='unassessed', target='adapters/generic/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 517",
+      "message": "Coverage row 'adapter.generic' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.adapters, status='unassessed', target='adapters/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 518",
+      "message": "Coverage row 'area.adapters' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.integrations, status='unassessed', target='integrations/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 519",
+      "message": "Coverage row 'area.integrations' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.scripts, status='unassessed', target='scripts/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 520",
+      "message": "Coverage row 'area.scripts' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.vendor, status='unassessed', target='vendor/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 521",
+      "message": "Coverage row 'area.vendor' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.prompts, status='unassessed', target='prompts/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 522",
+      "message": "Coverage row 'area.prompts' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=area.maintenance, status='unassessed', target='maintenance/README.md'",
+      "location": "UPDATED-COVERAGE.csv:row 523",
+      "message": "Coverage row 'area.maintenance' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.start-here, status='unassessed', target='templates/START-HERE.md'",
+      "location": "UPDATED-COVERAGE.csv:row 524",
+      "message": "Coverage row 'template.start-here' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.interview, status='unassessed', target='templates/INTERVIEW.md'",
+      "location": "UPDATED-COVERAGE.csv:row 525",
+      "message": "Coverage row 'template.interview' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.adr, status='unassessed', target='templates/ADR.md'",
+      "location": "UPDATED-COVERAGE.csv:row 526",
+      "message": "Coverage row 'template.adr' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.override, status='unassessed', target='templates/OVERRIDE.md'",
+      "location": "UPDATED-COVERAGE.csv:row 527",
+      "message": "Coverage row 'template.override' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.task, status='unassessed', target='templates/TASK.md'",
+      "location": "UPDATED-COVERAGE.csv:row 528",
+      "message": "Coverage row 'template.task' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.checkpoint, status='unassessed', target='templates/CHECKPOINT.md'",
+      "location": "UPDATED-COVERAGE.csv:row 529",
+      "message": "Coverage row 'template.checkpoint' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.finding, status='unassessed', target='templates/FINDING.md'",
+      "location": "UPDATED-COVERAGE.csv:row 530",
+      "message": "Coverage row 'template.finding' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.plan, status='unassessed', target='templates/PLAN.md'",
+      "location": "UPDATED-COVERAGE.csv:row 531",
+      "message": "Coverage row 'template.plan' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.skill, status='unassessed', target='templates/SKILL.md'",
+      "location": "UPDATED-COVERAGE.csv:row 532",
+      "message": "Coverage row 'template.skill' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.knowledge, status='unassessed', target='templates/KNOWLEDGE.md'",
+      "location": "UPDATED-COVERAGE.csv:row 533",
+      "message": "Coverage row 'template.knowledge' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.project-constitution, status='unassessed', target='templates/PROJECT-CONSTITUTION.md'",
+      "location": "UPDATED-COVERAGE.csv:row 534",
+      "message": "Coverage row 'template.project-constitution' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.source, status='unassessed', target='templates/SOURCE.md'",
+      "location": "UPDATED-COVERAGE.csv:row 535",
+      "message": "Coverage row 'template.source' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.workflow, status='unassessed', target='templates/WORKFLOW.md'",
+      "location": "UPDATED-COVERAGE.csv:row 536",
+      "message": "Coverage row 'template.workflow' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=template.role, status='unassessed', target='templates/ROLE.md'",
+      "location": "UPDATED-COVERAGE.csv:row 537",
+      "message": "Coverage row 'template.role' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=helper.install, status='unassessed', target='scripts/install.py'",
+      "location": "UPDATED-COVERAGE.csv:row 538",
+      "message": "Coverage row 'helper.install' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=helper.index, status='unassessed', target='scripts/index.py'",
+      "location": "UPDATED-COVERAGE.csv:row 539",
+      "message": "Coverage row 'helper.index' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=helper.validate, status='unassessed', target='scripts/validate.py'",
+      "location": "UPDATED-COVERAGE.csv:row 540",
+      "message": "Coverage row 'helper.validate' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=helper.duplicates, status='unassessed', target='scripts/duplicates.py'",
+      "location": "UPDATED-COVERAGE.csv:row 541",
+      "message": "Coverage row 'helper.duplicates' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=helper.graph, status='unassessed', target='scripts/graph.py'",
+      "location": "UPDATED-COVERAGE.csv:row 542",
+      "message": "Coverage row 'helper.graph' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=helper.audit, status='unassessed', target='scripts/audit.py'",
+      "location": "UPDATED-COVERAGE.csv:row 543",
+      "message": "Coverage row 'helper.audit' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=helper.budget, status='unassessed', target='scripts/budget.py'",
+      "location": "UPDATED-COVERAGE.csv:row 544",
+      "message": "Coverage row 'helper.budget' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=helper.update, status='unassessed', target='scripts/update.py'",
+      "location": "UPDATED-COVERAGE.csv:row 545",
+      "message": "Coverage row 'helper.update' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=helper.doctor, status='unassessed', target='scripts/doctor.py'",
+      "location": "UPDATED-COVERAGE.csv:row 546",
+      "message": "Coverage row 'helper.doctor' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=control.core-routing, status='unassessed', target='registry/core-routing.md'",
+      "location": "UPDATED-COVERAGE.csv:row 547",
+      "message": "Coverage row 'control.core-routing' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=control.language, status='unassessed', target='registry/language.md'",
+      "location": "UPDATED-COVERAGE.csv:row 548",
+      "message": "Coverage row 'control.language' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=control.approvals, status='unassessed', target='registry/approvals.md'",
+      "location": "UPDATED-COVERAGE.csv:row 549",
+      "message": "Coverage row 'control.approvals' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=control.versioning, status='unassessed', target='registry/versioning.md'",
+      "location": "UPDATED-COVERAGE.csv:row 550",
+      "message": "Coverage row 'control.versioning' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=control.changelog, status='unassessed', target='registry/changelog.md'",
+      "location": "UPDATED-COVERAGE.csv:row 551",
+      "message": "Coverage row 'control.changelog' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=control.provenance, status='unassessed', target='registry/provenance.md'",
+      "location": "UPDATED-COVERAGE.csv:row 552",
+      "message": "Coverage row 'control.provenance' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=control.unslop-wrapper, status='unassessed', target='registry/unslop-wrapper.md'",
+      "location": "UPDATED-COVERAGE.csv:row 553",
+      "message": "Coverage row 'control.unslop-wrapper' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    },
+    {
+      "category": "coverage",
+      "evidence": "id=control.installer-prompt, status='unassessed', target='registry/installer-prompt.md'",
+      "location": "UPDATED-COVERAGE.csv:row 554",
+      "message": "Coverage row 'control.installer-prompt' is still unassessed.",
+      "rule": "audit.coverage_unassessed"
+    }
+  ],
+  "root": "WORK/candidate",
+  "status": "failed"
+}

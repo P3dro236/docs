@@ -1,0 +1,20 @@
+error: patch failed: knowledge/architecture/pragmatic-architecture-and-boundaries.md:168
+error: knowledge/architecture/pragmatic-architecture-and-boundaries.md: patch does not apply
+error: patch failed: knowledge/data/caching-in-memory-and-key-value.md:10
+error: knowledge/data/caching-in-memory-and-key-value.md: patch does not apply
+error: patch failed: knowledge/data/query-access-and-n-plus-one.md:10
+error: knowledge/data/query-access-and-n-plus-one.md: patch does not apply
+error: patch failed: knowledge/engineering/programming-paradigms.md:10
+error: knowledge/engineering/programming-paradigms.md: patch does not apply
+error: patch failed: knowledge/frontend/nextjs.md:47
+error: knowledge/frontend/nextjs.md: patch does not apply
+error: patch failed: knowledge/platforms/desktop-electron-and-tauri.md:57
+error: knowledge/platforms/desktop-electron-and-tauri.md: patch does not apply
+error: patch failed: knowledge/product/roadmap-and-launch.md:10
+error: knowledge/product/roadmap-and-launch.md: patch does not apply
+error: patch failed: knowledge/quality/regression-and-characterization-testing.md:192
+error: knowledge/quality/regression-and-characterization-testing.md: patch does not apply
+error: patch failed: knowledge/styles/brutalism-and-neo-brutalism.md:10
+error: knowledge/styles/brutalism-and-neo-brutalism.md: patch does not apply
+error: patch failed: knowledge/styles/saas-and-corporate.md:10
+error: knowledge/styles/saas-and-corporate.md: patch does not apply
