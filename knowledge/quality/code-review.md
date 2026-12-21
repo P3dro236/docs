@@ -1,0 +1,156 @@
+---
+id: knowledge.quality.code-review
+title: Independent Four-Pillar Code Review
+kind: knowledge
+domain: quality
+status: partial
+version: 0.1.0
+covers:
+  - knowledge.quality.code-review
+aliases:
+  - code-review
+  - four-pillar-review
+  - independent-code-review
+tags: [knowledge, quality, code-review, verification, architecture, security, clean-code]
+depends_on: [core.constitution, core.quality-policy, core.approvals]
+related:
+  - area.knowledge
+  - knowledge.engineering.kiss
+  - knowledge.engineering.solid
+  - knowledge.engineering.refactoring
+  - knowledge.security.owasp-top-10
+  - knowledge.quality.regression
+  - template.finding
+sources: [SRC-012, SRC-025, SRC-032, SRC-033, SRC-034]
+provenance: "Normalized from user-owned local code-review standards SRC-012, SRC-025, SRC-032, SRC-033, and SRC-034; harmonized with core.quality-policy triad, first-publication severity gate, 3-attempt escalation, and separate visual verdicts."
+updated: 2026-12-21
+---
+
+# Independent Four-Pillar Code Review
+
+Independent code review verifies that non-trivial changes satisfy architectural boundaries, clean-code clarity, defensive security, and real test quality before integration. Its golden rule is: **never approve code merely because automated tests pass**—tests can be incomplete, circular, overly mocked, or blind to architectural and security defects.
+
+## Problem, Applicability, and Counterexamples
+
+- **Problem solved**: Catches logic bugs, layer violations, silent regressions, missing boundary validation, and weak test assertions that the original author overlooks due to confirmation bias.
+- **When it applies (mandatory)**:
+  - New features, endpoints, modules, services, or UI components.
+  - Structural refactorings, architectural changes, or public contract/API modifications.
+  - Non-trivial bug fixes, state management changes, concurrency logic, or persistence changes.
+  - Any modification involving external input parsing, authentication, authorization, cryptography, secrets, or database queries.
+- **Counterexamples (when full review ceremony is unnecessary)**:
+  - Purely trivial typo fixes in comments/docs or whitespace-only formatting with zero logic or contract impact.
+  - Note: User-visible UI layout, styling, or interaction changes still require an explicit **visual/UX verdict** separate from functional review ([core/quality-policy.md](../../core/quality-policy.md), [core/design-policy.md](../../core/design-policy.md)).
+
+## Mechanism and Worked Example
+
+### Independence Invariant and Review Triad
+
+- The reviewer must be a **different agent or engineer** from the author and operate strictly **read-only** (never silently editing code under review).
+- A single session must never claim independent sign-off; if only one worker is available, label the check honestly as **self-review** and queue independent verification separately ([core/orchestration-policy.md](../../core/orchestration-policy.md#single-worker-honest-fallback)).
+- Follow the [core/quality-policy.md](../../core/quality-policy.md) triad: **reviewer** (identifies findings) -> **correction owner** (implements fixes and regression tests) -> **independent verifier** (revalidates fixes and checks adjacent regressions).
+
+### Four-Pillar Evaluation Checklist
+
+Inspect the full diff, complete modified files, and relevant callers/consumers across all four pillars:
+
+1. **Architecture**:
+   - Clear separation of responsibilities (SRP) per module, class, and function.
+   - Controlled coupling without reaching into private internals of sibling modules.
+   - High cohesion (elements grouped together belong to one domain concept).
+   - Healthy dependency direction (zero circular dependencies; any new dependency justified).
+   - Preserved application layers (presentation/routes do not query databases directly; domain rules remain isolated from I/O).
+2. **Clean Code**:
+   - Intent-revealing naming following repository conventions without opaque abbreviations.
+   - Clear control flow using guard clauses, shallow nesting, and zero unexplained magic values.
+   - Meaningful duplication extracted without premature or wrong abstractions.
+   - Controlled cyclomatic/cognitive complexity; long repetitive conditionals simplified or made data-driven.
+   - Appropriately sized functions/classes operating at one level of abstraction.
+   - Zero speculative wrappers, factories, or layers violating KISS/YAGNI.
+   - Any pre-existing dead code or unused imports flagged for explicit user approval rather than silently deleted ([core/approvals.md](../../core/approvals.md)).
+3. **Security**:
+   - All external inputs (HTTP, CLI, files, parameters, environment variables) validated for type, format, and bounds.
+   - Zero hardcoded credentials, secrets, tokens, or leakage in logs, errors, or versioned files.
+   - Explicit error handling without swallowed exceptions or exposed stack traces.
+   - Parameterized SQL/database queries (zero string-concatenated SQL).
+   - Escaped or sanitized HTML/DOM output (XSS prevention).
+   - Explicit authentication and authorization checks on endpoints and resources (preventing IDOR and privilege escalation).
+4. **Quality**:
+   - Automated tests assert real observable behavior (not empty mocks or tautological assertions).
+   - Error scenarios, boundary values, null/empty inputs, and critical paths are covered.
+   - Public contracts, existing behaviors, and compatibility with the rest of the repository (typing, linting, formatting, conventions) are preserved without regressions.
+   - During refactorings, verify item-by-item functional parity against the functional inventory and confirm no tests were skipped or weakened.
+
+### Reviewer Conduct and Finding Format
+
+Every real finding must specify:
+- **Severity**: `Critical` | `High` | `Medium` | `Low`
+- **Pillar**: `Architecture` | `Clean Code` | `Security` | `Quality`
+- **Exact location**: `<file>:<line-or-symbol>`
+- **Why it is a problem**: Concrete defect, risk, or architectural/security violation
+- **Concrete remediation**: Specific, actionable fix
+
+**Real Defect vs. Personal Preference**: Strictly separate real defects (bugs, security flaws, contract breaks, maintainability risks) from personal stylistic preferences. Place non-blocking stylistic suggestions in a dedicated section—never inflate severity over subjective taste.
+
+### Verdict, Blocking Rules, and Escalation
+
+| Context | Blocking Threshold | Escalation Rule |
+|---|---|---|
+| **Routine implementation / refactoring review** | Any `Critical` or `High` finding produces `REJECTED` and blocks completion until fixed and independently re-verified. `Medium` and `Low` findings are fixed in scope when safe or explicitly reported. | After **3 consecutive stagnant attempts** on one root cause, stop looping, preserve evidence, and escalate ([core/orchestration-policy.md](../../core/orchestration-policy.md#stagnation-and-escalation)). |
+| **First-publication / release readiness audit** | Per [core/security-policy.md](../../core/security-policy.md), **all confirmed findings (`Critical` through `Low`) block release by default** unless explicitly excepted by the user. | Never downgrade severity to bypass a gate; record formal risk exceptions in [templates/FINDING.md](../../templates/FINDING.md). |
+
+**Worked Example (Structured Code Review Report Excerpt):**
+
+```markdown
+**Verdict**: REJECTED (1 High finding, 1 Medium finding)
+**Visual Verdict**: Inapplicable (backend-only diff)
+
+## Scope Reviewed
+- **Goal**: Add invoice cancellation endpoint
+- **Files**: `src/invoices/routes.ts`, `src/invoices/service.ts`, `tests/invoices.test.ts`
+- **Observed Checks**: `npm test` (14 passed), `npm run typecheck` (0 errors) — note: tests mock the repository and omit cross-tenant authorization coverage.
+
+## Findings (Real Defects)
+### [HIGH] — [Security] — Missing tenant ownership check on cancellation
+- **Location**: `src/invoices/routes.ts:68` (`POST /invoices/:id/cancel`)
+- **Why**: Endpoint checks authentication (`requireAuth`) but passes `req.params.id` directly to `cancelInvoice`, allowing any authenticated user to cancel another tenant's invoice (IDOR).
+- **Fix**: Pass `req.user.tenantId` into `cancelInvoice(id, tenantId)` and enforce tenant ownership in the SQL `WHERE` clause; add an integration test asserting `403`/`404` on cross-tenant cancellation.
+
+## Non-Blocking Personal Preferences
+- Consider renaming `resData` to `cancellationSummary` in `src/invoices/service.ts:24` for readability (non-blocking).
+```
+
+## Implementation Cost and Maintenance
+
+- **Initial setup cost**: Low—requires a prepared diff summary, observed test/lint output, and an independent read-only review pass.
+- **Ongoing maintenance**: Scales proportionally with change risk; keeping diffs atomic and scoped to a single purpose minimizes review turnaround time and reviewer fatigue. *(Empirical review-size limits and turnaround benchmarks are deferred to Phase 2.)*
+
+## Risks, Anti-Patterns, and Compatible Approaches
+
+- **Common failure modes**:
+  - Rubber-stamping diffs solely because CI tests are green.
+  - Reviewing huge, mixed-purpose diffs that blend refactoring, formatting churn, and new behavior.
+  - Conflating subjective style preferences with blocking `High` findings, causing friction and review fatigue.
+  - Allowing the author to self-certify independent review.
+- **Compatible complementary approaches**:
+  - Clean code and SOLID baselines ([../engineering/clean-code-principles.md](../engineering/clean-code-principles.md), [../engineering/solid-and-modular-design.md](../engineering/solid-and-modular-design.md)).
+  - Regression and characterization testing ([regression-and-characterization-testing.md](regression-and-characterization-testing.md)).
+  - AppSec inspection vectors ([../security/appsec-audit-vectors.md](../security/appsec-audit-vectors.md)).
+
+## Simpler Alternatives and Migration Path
+
+- **Simpler default**: For single-worker sessions on low-risk local tasks, run the 4-pillar checklist as an explicit **self-review** and disclose that independent review has not yet occurred.
+- **Migration path**: Introduce cross-agent or cross-tool read-only code review for every non-trivial change, and enforce the full reviewer -> remediation -> independent verifier triad before external releases or major refactorings.
+
+## Versioned Primary References
+
+| Reference | Version / Edition | Date Checked | Notes |
+|---|---|---|---|
+| Owned local standards `SRC-012`, `SRC-025`, `SRC-032`, `SRC-033`, `SRC-034` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Independent read-only workflow, 4-pillar checklist, reviewer conduct rules, and report structure |
+| [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Reviewer/remediation/verifier triad, 3-attempt escalation, separate functional vs. visual verdicts |
+| [templates/FINDING.md](../../templates/FINDING.md) | `0.1.0` | 2026-12-21 | Canonical audit finding and risk-exception record format |
+
+## Phase 2 Research Gaps
+
+- Primary industry guides (Google Engineering Practices Code Review Developer Guide, empirical studies on optimal reviewable diff size and defect-detection rates) require primary-source verification in Phase 2.
+- Automated pre-review gate integrations (linting, SAST, dependency scanning, coverage diff tooling) remain to be expanded in Phase 2.

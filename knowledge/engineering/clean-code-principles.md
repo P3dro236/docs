@@ -1,0 +1,172 @@
+---
+id: knowledge.engineering.kiss
+title: "Pragmatic Clean Code: KISS, DRY, YAGNI, Complexity, and Anti-Patterns"
+kind: knowledge
+domain: engineering
+status: partial
+version: 0.1.0
+covers:
+  - knowledge.engineering.kiss
+  - knowledge.engineering.dry
+  - knowledge.engineering.yagni
+  - knowledge.engineering.complexity
+  - knowledge.engineering.anti-patterns
+aliases:
+  - clean-code
+  - kiss
+  - dry
+  - yagni
+  - complexity
+  - anti-patterns
+  - knowledge.engineering.dry
+  - knowledge.engineering.yagni
+  - knowledge.engineering.complexity
+  - knowledge.engineering.anti-patterns
+tags: [knowledge, engineering, clean-code, kiss, dry, yagni, complexity, anti-patterns, data-driven]
+depends_on: [core.constitution, core.quality-policy]
+related:
+  - area.knowledge
+  - knowledge.engineering.solid
+  - knowledge.engineering.refactoring
+  - knowledge.quality.code-review
+  - knowledge.quality.debt
+sources: [SRC-001, SRC-006]
+provenance: "Normalized from user-owned local engineering standards SRC-001 and SRC-006; dead-code removal harmonized with core.constitution and core.approvals."
+updated: 2026-12-21
+---
+
+# Pragmatic Clean Code: KISS, DRY, YAGNI, Complexity, and Anti-Patterns
+
+This canonical reference consolidates pragmatic software craft guidelines for day-to-day implementation and refactoring. Its governing principle is **judgment over dogma**: never apply clean-code rules mechanically when doing so reduces clarity, readability, or alignment with an established repository architecture.
+
+## Problem, Applicability, and Counterexamples
+
+- **Problem solved**: Prevents accidental complexity, premature abstraction, brittle duplicated business rules, deep conditional nesting, and silent error handling across application codebases.
+- **When it applies**: Any production codebase, library, CLI, API, or frontend surface where code will be read, modified, or maintained across more than one session or contributor.
+- **Counterexamples (when NOT to apply rigidly)**:
+  - Do not extract a shared helper when two routines merely look structurally similar by coincidence but represent different business rules that evolve independently.
+  - Do not enforce mechanical line-count or function-length limits by splitting a linear, cohesive algorithm into fragmented micro-helpers that obscure control flow.
+  - Do not remove pre-existing dead code, unused imports, or unused dependencies autonomously during an unrelated task; report them and request explicit user approval first ([core/approvals.md](../../core/approvals.md)).
+
+## Mechanism and Worked Example
+
+### KISS (Keep It Simple and Direct)
+
+Prefer the simplest, most direct implementation that satisfies verified requirements. Every indirection layer must earn its maintenance cost.
+
+- **Intent-revealing naming**: Choose clear, semantic, pronounceable identifiers for files, modules, classes, functions, types, and variables. Avoid opaque abbreviations (`usr`, `cfg`, `tmp`, `mgr`, `proc`), while keeping universally understood domain or protocol abbreviations (`id`, `url`, `http`, `dto`).
+- **Action and predicate conventions**: Name functions and methods after their observable action or effect (for example, `calculateOrderTotal`, `parseAuthHeader`), and prefix boolean predicates with `is`, `has`, `can`, or `should`.
+- **Eliminate magic values**: Replace unexplained numeric or string literals with named constants or declarative configuration maps.
+- **Single-purpose functions**: Keep each function focused on one clear purpose at a single level of abstraction. Prefer **guard clauses** (early returns) to validate preconditions and flatten nested `if/else` trees. When a function exceeds 3–4 parameters, consider grouping related inputs into a semantic options object or struct.
+- **No hidden side effects**: Query functions must not silently mutate external state.
+
+### DRY (Don't Repeat Yourself — With Judgment)
+
+Extract repeated logic into a cohesive function or helper when multiple call sites enforce the **same business rule** and share the same reason to change. Tolerate minor local duplication when unifying two branches would couple unrelated domains or require awkward boolean flags.
+
+### YAGNI (You Aren't Gonna Need It)
+
+Do not build speculative wrappers, generic factories, plugin layers, or extension hooks for hypothetical future requirements. Solve the confirmed current requirement cleanly so that future extension remains straightforward without paying upfront indirection cost.
+
+### Complexity and Data-Driven Control Flow
+
+Control cyclomatic and cognitive complexity by making state transitions and rule mappings explicit:
+
+- **Guard clauses first**: Reject invalid inputs and trivial cases at the top of a function before executing the main path.
+- **Data-driven design**: Replace repetitive `if/else` or `switch` chains with declarative dispatch tables, configuration maps, or schemas whenever rules vary by data rather than distinct algorithmic structure.
+- **Complexity as an inspection signal**: Treat long functions, deep nesting, or large files as signals to inspect architectural boundaries rather than rigid numerical bans ([core/quality-policy.md](../../core/quality-policy.md)).
+
+**Worked Example (Replacing Nested Conditionals with Guard Clauses and Data-Driven Dispatch):**
+
+```typescript
+// Before: nested conditionals + magic numbers + silent fallback
+function computeShippingFee(order: { total: number; tier: string; isCancelled: boolean }): number {
+  if (!order.isCancelled) {
+    if (order.total > 0) {
+      if (order.tier === "express") {
+        return 25;
+      } else if (order.tier === "priority") {
+        return 15;
+      } else if (order.tier === "standard") {
+        return 8;
+      } else {
+        return 0; // silent fallback hides invalid input
+      }
+    }
+  }
+  return 0;
+}
+
+// After: guard clauses + declarative dispatch table + explicit boundary error
+const SHIPPING_FEE_BY_TIER = {
+  standard: 8,
+  priority: 15,
+  express: 25,
+} as const;
+
+type ShippingTier = keyof typeof SHIPPING_FEE_BY_TIER;
+
+function computeShippingFeeSafe(order: {
+  total: number;
+  tier: ShippingTier;
+  isCancelled: boolean;
+}): number {
+  if (order.isCancelled || order.total <= 0) {
+    return 0;
+  }
+  const fee = SHIPPING_FEE_BY_TIER[order.tier];
+  if (fee === undefined) {
+    throw new RangeError(`Unsupported shipping tier: ${String(order.tier)}`);
+  }
+  return fee;
+}
+```
+
+### Anti-Patterns and Boundary Safety
+
+Avoid recurring implementation anti-patterns that degrade reliability or security:
+
+- **Swallowed exceptions**: Never leave empty `catch` blocks. Handle errors explicitly, enrich them with safe operational context, or rethrow.
+- **Unvalidated external boundaries**: Validate all external inputs (HTTP payloads, CLI arguments, files, environment variables, form data) at the entry boundary before passing them into domain logic.
+- **Unsafe typing and injection surfaces**: Avoid `any` in TypeScript and unsafe casts in statically typed languages; use parameterized queries instead of concatenated SQL; sanitize or escape HTML rendering.
+- **Sensitive leakage**: Never expose secrets, tokens, or internal stack traces in logs or user-facing error responses.
+- **Redundant comments**: Never write comments that restate *what* the code obviously does (such as incrementing a counter). Comment only *why*: business constraints, external API quirks, documented workarounds, or non-obvious trade-offs.
+- **Formatting drift**: Follow the repository's configured formatter and linter (such as ESLint, Biome, Prettier, Checkstyle, Spotless, or `dotnet-format`) rather than imposing personal style.
+
+## Implementation Cost and Maintenance
+
+- **Initial setup cost**: Low for disciplined naming, guard clauses, and data-driven tables; requires checking existing repository linters, formatters, and conventions before editing.
+- **Ongoing maintenance**: Reduces long-term change cost by keeping business rules single-sourced and boundary validation explicit. Reviewing complexity indicators periodically prevents gradual drift into monolith functions. *(Quantitative team-level maintenance cost models are deferred to Phase 2.)*
+
+## Risks, Anti-Patterns, and Compatible Approaches
+
+- **Common failure modes**:
+  - Over-DRYing unrelated code paths into flag-heavy abstractions ("wrong abstraction" coupling).
+  - Removing pre-existing dead code or unused dependencies without checking dynamic references or obtaining explicit user approval ([core/approvals.md](../../core/approvals.md)).
+  - Cleaning up unrelated code outside the active task scope, introducing unreviewed regression risk.
+- **Compatible complementary approaches**:
+  - Pragmatic SOLID and modular boundaries ([solid-and-modular-design.md](solid-and-modular-design.md)).
+  - Characterization-backed incremental refactoring ([refactoring.md](refactoring.md)).
+  - Four-pillar independent code review ([../quality/code-review.md](../quality/code-review.md)).
+
+## Simpler Alternatives and Migration Path
+
+- **Simpler default**: Keep logic inline in a clear, well-named function with guard clauses until at least two or more real call sites share the same business rule and reason to change.
+- **Migration path**:
+  1. Introduce guard clauses and named constants locally without altering public signatures.
+  2. Replace repetitive conditional chains with declarative lookup maps.
+  3. Extract shared pure functions only after confirming shared domain semantics and test coverage.
+  4. Report pre-existing unused files, exports, or packages separately for explicit user cleanup approval.
+
+## Versioned Primary References
+
+| Reference | Version / Edition | Date Checked | Notes |
+|---|---|---|---|
+| Owned local standard `SRC-001` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Pragmatic clean code rules: naming, guard clauses, DRY/KISS/YAGNI, data-driven control flow, boundary safety |
+| Owned local standard `SRC-006` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Global engineering rules consolidated across harnesses |
+| [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Complexity indicators as review signals; explicit approval required for dead-code removal |
+
+## Phase 2 Research Gaps
+
+- External primary literature and empirical studies on cyclomatic vs. cognitive complexity thresholds (for example, Sonar cognitive complexity specification, McCabe cyclomatic complexity, and AHA/WET/Rule-of-Three comparisons) are not yet verified against primary sources.
+- Language-specific static analysis rule mappings and operational cost benchmarks remain to be expanded in Phase 2.

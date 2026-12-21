@@ -1,0 +1,117 @@
+---
+id: knowledge.quality.debt
+title: Technical Debt and Architectural Health Diagnosis
+kind: knowledge
+domain: quality
+status: partial
+version: 0.1.0
+covers:
+  - knowledge.quality.debt
+aliases:
+  - technical-debt
+  - debt-diagnosis
+  - architectural-diagnosis
+tags: [knowledge, quality, technical-debt, diagnosis, coupling, cohesion, testability]
+depends_on: [core.constitution, core.quality-policy]
+related:
+  - area.knowledge
+  - knowledge.engineering.kiss
+  - knowledge.engineering.solid
+  - knowledge.engineering.refactoring
+  - knowledge.architecture.layered
+  - knowledge.quality.code-review
+sources: [SRC-021, SRC-038]
+provenance: "Normalized from user-owned local architectural diagnosis guide SRC-021 and Phase 2 gate criteria SRC-038; harmonized with core.quality-policy scope and dead-code rules."
+updated: 2026-12-21
+---
+
+# Technical Debt and Architectural Health Diagnosis
+
+Technical debt diagnosis identifies structural weaknesses that materially increase defect risk, slow down change, or obstruct verification—while filtering out cosmetic preferences and premature pattern prescriptions.
+
+## Problem, Applicability, and Counterexamples
+
+- **Problem solved**: Distinguishes actionable structural debt (cycles, leaked boundaries, untestable I/O coupling, duplicated business rules, security gaps) from subjective style noise before committing engineering effort to refactoring.
+- **When it applies**:
+  - Pre-refactoring diagnosis (Phase 2 of [../engineering/refactoring.md](../engineering/refactoring.md)).
+  - Codebase onboarding, health audits, or modernization scoping.
+  - Logging unrelated debt noticed during routine feature or bug-fix reviews without expanding current task scope ([core/quality-policy.md](../../core/quality-policy.md)).
+- **Counterexamples (when NOT to classify code as actionable debt)**:
+  - Code that is simple, well-tested, and proportional to a small application's scale—even if it does not follow Clean Architecture or DDD.
+  - Stylistic preferences that do not improve clarity, testability, maintainability, or security.
+  - Modifying unrelated debt opportunistically inside an unrelated bug-fix or feature commit.
+
+## Mechanism and Worked Example
+
+### Five Diagnostic Dimensions
+
+Evaluate structural health relative to the repository's real **scale, stack, and purpose**, linking every finding to concrete files and symbols:
+
+1. **Coupling and Architectural Boundaries**:
+   - Domain rules trapped inside HTTP `req`/`res` handlers (Express), framework controllers (Spring/.NET), or React JSX components.
+   - Circular dependencies between sibling modules or across architectural layers.
+   - Direct database or ORM queries scattered throughout presentation or route files.
+2. **Cohesion and Single Responsibility (SRP)**:
+   - Oversized "god" files, classes, or components accumulating unrelated responsibilities.
+   - Long functions mixing input validation, domain calculations, response formatting, and I/O side effects.
+3. **Complexity and Real Duplication**:
+   - Repetitive `if/else` or `switch` chains that would be clearer and safer as declarative data-driven dispatch maps.
+   - True duplication of critical business rules across multiple files (creating silent drift when only one copy is updated).
+4. **Testability**:
+   - Hard-coded coupling to system clocks (`Date.now()`), network calls, local filesystems, or mutable global singletons that prevents fast isolated unit tests.
+   - Fragile typing (`any`, unsafe casts) and obsolete dependencies blocking safe upgrades.
+5. **Security and Reliability**:
+   - Missing input validation at external boundaries.
+   - Concatenated or interpolated SQL strings.
+   - Unescaped HTML rendering (for example, unsanitized `dangerouslySetInnerHTML`).
+   - Swallowed exceptions in empty `catch` blocks or leaked stack traces and secrets.
+
+### The Pragmatism Filter
+
+Before promoting any diagnostic finding into a refactoring plan, test it against two mandatory questions:
+
+1. *Does the proposed fix genuinely improve clarity, testability, reliability, or security?*
+2. *Does it respect the repository's existing conventions without introducing unnecessary indirection?*
+
+If either answer is **no**, discard the finding from the refactoring plan rather than creating churn.
+
+**Worked Example (Applying the Pragmatism Filter During Diagnosis):**
+
+| Observed Pattern | Diagnostic Dimension | Passes Pragmatism Filter? | Decision |
+|---|---|---|---|
+| `src/orders/controller.ts:110` mixes tax calculation, SQL query string concatenation, and HTTP response formatting | Coupling + Security + Testability | **Yes** (SQLi risk + untestable tax logic) | Log as high-priority debt: parameterize SQL, extract pure tax function |
+| `src/users/repository.ts` uses Spring `JpaRepository` directly without a custom `IUserPort` wrapper | Layering | **No** (adds empty pass-through indirection with zero testability or clarity gain) | Discard; keep direct framework abstraction |
+
+## Implementation Cost and Maintenance
+
+- **Initial setup cost**: Low—diagnosis is strictly read-only and produces a prioritized, symbol-linked list of concrete risks before any code changes occur.
+- **Ongoing maintenance**: Recording unrelated debt discovered during routine reviews keeps feature diffs focused while building an evidence-backed backlog for deliberate refactoring cycles. *(Quantitative debt-interest and remediation-ROI models are deferred to Phase 2.)*
+
+## Risks, Anti-Patterns, and Compatible Approaches
+
+- **Common failure modes**:
+  - **Scope creep**: Fixing unrelated debt opportunistically during a targeted bug fix, obscuring diffs and creating regressions.
+  - **Pattern dogma**: Diagnosing healthy simple monoliths as "debt" solely because they lack hexagonal ports or tactical DDD layers.
+  - **Unverified dead-code deletion**: Removing apparently unused code during cleanup without checking dynamic references and obtaining explicit user approval ([core/approvals.md](../../core/approvals.md)).
+- **Compatible complementary approaches**:
+  - Architectural proportionality ([../architecture/pragmatic-architecture-and-boundaries.md](../architecture/pragmatic-architecture-and-boundaries.md)).
+  - Safe incremental refactoring ([../engineering/refactoring.md](../engineering/refactoring.md)).
+  - Characterization testing before touching high-risk debt ([regression-and-characterization-testing.md](regression-and-characterization-testing.md)).
+
+## Simpler Alternatives and Migration Path
+
+- **Simpler default**: During everyday PR or diff reviews, log out-of-scope structural debt concisely in project state/backlog notes with exact file/symbol references rather than halting feature work.
+- **Migration path**: When accumulated debt causes repeated bugs, blocks testing, or impedes a planned upgrade, run a dedicated read-only diagnostic pass across the five dimensions and feed surviving findings (after the pragmatism filter) into an approved incremental refactoring plan.
+
+## Versioned Primary References
+
+| Reference | Version / Edition | Date Checked | Notes |
+|---|---|---|---|
+| Owned diagnostic guide `SRC-021` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Five structural diagnostic dimensions and the pragmatism filter |
+| Owned phase gate guide `SRC-038` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Phase 2 architectural diagnosis criteria separating real debt from personal preference |
+| [core/quality-policy.md](../../core/quality-policy.md) | `0.1.0` | 2026-12-21 | Scope boundary for logging unrelated debt and approval gate for dead-code removal |
+
+## Phase 2 Research Gaps
+
+- Primary technical-debt frameworks (Ward Cunningham's original metaphor, Martin Fowler's Technical Debt Quadrant, SQALE / SonarQube remediation estimation models, and change-hotspot vs. complexity churn analysis such as Adam Tornhill's behavioral code analysis) require primary-source verification in Phase 2.
+- Quantitative prioritization matrices balancing change frequency, incident rate, and remediation cost remain to be added in Phase 2.

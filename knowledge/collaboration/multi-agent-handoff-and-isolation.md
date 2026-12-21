@@ -1,0 +1,127 @@
+---
+id: knowledge.collaboration.handoff
+title: "Multi-Agent Role Delegation, Workspace Isolation, and Cross-Tool Handoff"
+kind: knowledge
+domain: collaboration
+status: partial
+version: 0.1.0
+covers:
+  - knowledge.collaboration.delegation
+  - knowledge.collaboration.isolation
+  - knowledge.collaboration.handoff
+aliases:
+  - agent-handoff
+  - agent-delegation
+  - workspace-isolation
+  - knowledge.collaboration.delegation
+  - knowledge.collaboration.isolation
+tags: [knowledge, collaboration, multi-agent, delegation, isolation, handoff, cross-tool]
+depends_on: [core.constitution, core.memory-policy, core.orchestration-policy, core.git-policy]
+related:
+  - area.knowledge
+  - knowledge.engineering.refactoring
+  - knowledge.quality.code-review
+  - knowledge.operations.git
+  - integration.obsidian
+  - template.checkpoint
+sources: [SRC-005, SRC-008, SRC-037]
+provenance: "Normalized from user-owned local multi-agent workflow SRC-005, cross-tool handoff protocol SRC-008, and role orchestration guide SRC-037; harmonized with core.memory-policy (.agents/ canonical portable state, optional Obsidian integration) and core.orchestration-policy."
+updated: 2026-12-21
+---
+
+# Multi-Agent Role Delegation, Workspace Isolation, and Cross-Tool Handoff
+
+Effective multi-agent and multi-harness collaboration separates authoring from independent verification, isolates concurrent file writers, and transfers concise, verifiable state across sessions or tools without relying on private chat history.
+
+## Problem, Applicability, and Counterexamples
+
+- **Problem solved**: Prevents file collisions between concurrent agents, eliminates self-review blind spots, avoids lost context when switching sessions or AI harnesses, and prevents undocumented convention drift across tools.
+- **When it applies**:
+  - Multi-agent workflows (subagents, swarms, or multi-stage pipelines) handling complex features, audits, or large refactorings.
+  - Projects worked on across multiple AI harnesses (for example, switching between Antigravity, Codex, Claude Code, OpenCode, or IDE assistants).
+- **Counterexamples (when NOT to spawn multi-agent overhead)**:
+  - Simple single-file edits or quick technical questions where delegation overhead exceeds execution time.
+  - Launching competing agents to implement duplicate solutions to the same task—use a reviewer or critic to evaluate an artifact rather than authoring rival implementations ([core/orchestration-policy.md](../../core/orchestration-policy.md)).
+
+## Mechanism and Worked Example
+
+### Multi-Agent Role Delegation
+
+Separate responsibilities explicitly by permission level and independence:
+
+| Role | Execution Mode | Primary Responsibilities | Authority Boundary |
+|---|---|---|---|
+| **Architect** | Read-only | Functional inventory, structural diagnosis, test-coverage gap analysis, incremental planning, ADRs | Does not edit production code |
+| **Developer / Implementer** | Read + write + execute | Characterization tests, incremental implementation batches, local validation, remediation fixes | Implements approved scope; cannot self-certify independent audit gates |
+| **Independent Auditor / Reviewer** | Read-only (distinct from author) | Four-pillar code review, functional parity verification against inventory, regression and test-quality verification | Never edits files under review; issues blocking verdict on unresolved critical/high (or first-publication) defects |
+
+- **Read-only tool handoff**: When an Architect or Auditor runs without shell or write tools, the Coordinator or Developer executes repository discovery (`git status`, `git diff`) and verification commands, passing exact file paths, diffs, and literal observed outputs into the read-only worker packet.
+- **Cross-model / cross-tool review**: A high-leverage pattern is implementing a branch in one harness or model and running the read-only independent audit in a second harness or model using the exact same diff and checklist.
+- **Single-worker honest fallback**: When only one session is available, execute the same artifact contracts sequentially, label verification explicitly as **self-review**, and queue independent sign-off for a separate session or tool ([core/orchestration-policy.md](../../core/orchestration-policy.md#single-worker-honest-fallback)).
+
+### Workspace and Scope Isolation
+
+When multiple agents or harnesses operate on the same repository concurrently:
+
+1. **No shared concurrent write tree**: Never let two writers modify the same files in the same working directory simultaneously.
+2. **Isolate by Git worktree or branch**: Assign each concurrent writer its own Git worktree and dedicated purpose branch (`feature/`, `refactor/`, `fix/`), or strictly partition write ownership to disjoint directories/files ([../operations/git-workflow-and-worktrees.md](../operations/git-workflow-and-worktrees.md), [core/orchestration-policy.md](../../core/orchestration-policy.md)).
+3. **Single owner for shared surfaces**: Treat shared manifests, lockfiles, schemas, and registries as explicitly owned by one integration owner; synchronize contract revisions before dependent workers resume.
+4. **Aligned root instructions**: Keep repository-level `./AGENTS.md` as the portable bootstrap shared across harnesses so tools do not drift onto conflicting rules.
+
+### Cross-Session and Cross-Tool Handoff
+
+Because separate sessions and AI harnesses do not share private conversation memory, persist handoff state in portable project records rather than relying on chat scrollback:
+
+1. **Canonical portable project memory (`.agents/`)**: Per [core/memory-policy.md](../../core/memory-policy.md), store portable continuity records under the project's `.agents/` directory (`START-HERE.md`, `state.md`, `decisions/overrides.md`, active task cards, and checkpoints using [templates/CHECKPOINT.md](../../templates/CHECKPOINT.md))—never leaking secrets or host-specific personal paths.
+2. **Optional Obsidian navigation**: Teams that optionally mirror project notes into a personal Obsidian vault keep it strictly outside the shared `docs` clone and secondary to `.agents/` ([integrations/obsidian.md](../../integrations/obsidian.md)).
+3. **Standard handoff sequence**:
+   - Save work cleanly (local WIP commit on a dedicated branch or explicitly listed dirty/untracked files).
+   - Update the portable checkpoint (`.agents/state.md` / checkpoint packet) with current branch, verified commit hash, observed test/validation commands and outcomes, open blockers, pending approvals, active ownership map, and the exact next safe step.
+   - Instruct the receiving session or harness with the repository root, active branch, pointer to `.agents/START-HERE.md` (and any active refactoring or review artifacts), exact remaining scope, and last executed checks.
+4. **Reconcile before editing**: The receiving agent must always verify live `git status`, active branch, and `HEAD` revision against the checkpoint before modifying any file ([core/memory-policy.md](../../core/memory-policy.md#checkpoints-and-safe-resumption)).
+
+**Worked Example (Portable Cross-Tool Handoff Packet):**
+
+```markdown
+## Handoff Packet — Billing Module Refactoring
+- **Branch / Revision**: `refactor/billing-boundary` @ `a1b2c3d` (clean working tree)
+- **State Pointer**: `.agents/START-HERE.md`, `.agents/state.md`
+- **Completed**: Phases 1–6 finished (functional inventory, characterization tests, incremental extraction of `billing/pricing.ts`).
+- **Observed Validation**: `npm test` (42/42 passed), `npm run lint` (0 errors), `npm run typecheck` (0 errors).
+- **Next Role & Exact Scope**: Independent read-only Auditor — inspect `git diff staging...HEAD` against `.agents/refactoring/functional-inventory.md` and emit a 4-pillar verdict.
+- **Explicit Exclusions**: Do not edit files, do not merge to `staging`, and do not push.
+```
+
+## Implementation Cost and Maintenance
+
+- **Initial setup cost**: Low—maintaining concise `.agents/` checkpoints and assigning explicit file ownership takes only a few lines per handoff.
+- **Ongoing maintenance**: Eliminates expensive context re-discovery tokens, merge conflicts, and silent regressions across long-lived or multi-tool projects. *(Quantitative multi-agent token overhead and DAG throughput benchmarks are deferred to Phase 2.)*
+
+## Risks, Anti-Patterns, and Compatible Approaches
+
+- **Common failure modes**:
+  - Two harnesses editing overlapping files in one directory, producing corrupted or tangled diffs.
+  - Relying on unverified memory from a stale checkpoint without checking live `git status` and `HEAD`.
+  - Hardcoding personal machine paths or private vault paths inside shared project handoff files.
+  - Allowing a single session to claim independent verification when no distinct reviewer ran.
+- **Compatible complementary approaches**:
+  - Git worktree isolation and atomic commits ([../operations/git-workflow-and-worktrees.md](../operations/git-workflow-and-worktrees.md)).
+  - Independent 4-pillar code review ([../quality/code-review.md](../quality/code-review.md)).
+  - Structured self-contained task prompts ([../ai/prompting.md](../ai/prompting.md)).
+
+## Simpler Alternatives and Migration Path
+
+- **Simpler default**: For a single developer in one tool, maintain only minimal `.agents/START-HERE.md` and `.agents/state.md` checkpoints at coherent milestones and disclose sequential self-review honestly.
+- **Migration path**: Add isolated worktrees and dedicated read-only reviewer/auditor sessions as task complexity, refactoring risk, or concurrent multi-harness work grows.
+
+## Versioned Primary References
+
+| Reference | Version / Edition | Date Checked | Notes |
+|---|---|---|---|
+| Owned local standards `SRC-005`, `SRC-008`, `SRC-037` (normalized) | Phase 1 curation (`0.1.0`) | 2026-12-21 | Architect/Developer/Auditor separation, cross-tool concurrency isolation, and handoff workflow |
+| [core/orchestration-policy.md](../../core/orchestration-policy.md) | `0.1.0` | 2026-12-21 | DAG ownership, no duplicate contests, 3-attempt escalation, and single-worker honest fallback |
+| [core/memory-policy.md](../../core/memory-policy.md) | `0.1.0` | 2026-12-21 | Three-store separation, portable `.agents/` checkpoints, and Git reconciliation before editing |
+
+## Phase 2 Research Gaps
+
+- Deep standalone references for `task-graph` scheduling, `ownership`, `integration`, `model-selection`, `parallelism`, `checkpoints`, `conflict-resolution`, and `escalation` remain queued for Phase 2 research and empirical multi-agent coordination analysis.
