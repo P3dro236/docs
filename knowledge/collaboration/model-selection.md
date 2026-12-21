@@ -79,6 +79,8 @@ role_defaults:
   - [ ] Reviewers/auditors run in a fresh context on equal or higher capability tier.
   - [ ] Tier downgrades are validated against local task evals before rollout.
 
+> **Verification note (Stage 3C):** Distinguish **model-tier routing** (switching between smaller/larger models for capability or cost) from **operational escalation** (halting and requesting human approval or intervention on policy/risk boundaries).
+
 ## Versioned Primary References
 
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |

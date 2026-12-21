@@ -48,6 +48,8 @@ Follow **NIST SP 800-61 Rev. 3** (Final, April 3, 2025—a NIST CSF 2.0 Communit
 ```bash
 # Unexecuted example — monthly automated restore drill into disposable DB
 set -euo pipefail
+: "${ISOLATED_DRILL_DB_URL:?ISOLATED_DRILL_DB_URL must be set to a verified isolated restore target}"
+# WARNING: --clean emits DROP commands. Verify target DB identity/host before executing.
 pg_restore --clean --if-exists --no-owner --dbname="$ISOLATED_DRILL_DB_URL" latest.dump
 psql "$ISOLATED_DRILL_DB_URL" -v ON_ERROR_STOP=1 -c "
   SELECT 'users' AS table_name, count(*) FROM users

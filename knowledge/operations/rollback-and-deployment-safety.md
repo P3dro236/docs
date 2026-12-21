@@ -52,9 +52,7 @@ PREV_DIGEST="$(cat /srv/app/CURRENT_DIGEST)"
 NEW_DIGEST="$1"
 
 export API_IMAGE="ghcr.io/org/api@${NEW_DIGEST}"
-docker compose -f compose.yaml -f compose.prod.yaml up -d --wait --wait-timeout 60 api
-
-if ! curl -fsS --max-time 5 http://127.0.0.1:3000/readyz >/dev/null; then
+if ! docker compose -f compose.yaml -f compose.prod.yaml up -d --wait --wait-timeout 60 api || ! curl -fsS --max-time 5 http://127.0.0.1:3000/readyz >/dev/null; then
   echo "Health gate failed — rolling back to ${PREV_DIGEST}"
   export API_IMAGE="ghcr.io/org/api@${PREV_DIGEST}"
   docker compose -f compose.yaml -f compose.prod.yaml up -d --wait api
@@ -84,6 +82,8 @@ echo "${NEW_DIGEST}" > /srv/app/CURRENT_DIGEST
   - [ ] Every release's DB migration is verified backward-compatible with release $N-1$.
   - [ ] Objective health-gate and rollback triggers are defined before deploy starts.
   - [ ] Rollback procedure has been rehearsed in `staging`.
+
+> **Verification note (Stage 3C):** Under `set -e`, a failing `docker compose up` exits with code `1` **before** a subsequent `if ! health_check; then rollback; fi` line executes. Guard both rollout and health check inside the same `if` (or register an `ERR`/`EXIT` trap) so partial startup failures trigger rollback.
 
 ## Versioned Primary References
 

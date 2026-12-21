@@ -61,7 +61,7 @@ CREATE TABLE moderation_reports (
   target_type TEXT NOT NULL CHECK (target_type IN ('post', 'comment', 'profile', 'message')),
   target_id UUID NOT NULL,
   reason_code TEXT NOT NULL,
-  content_snapshot JSONB NOT NULL, -- Immutable evidence preserved even if author deletes original
+  content_snapshot JSONB NOT NULL, -- Requires append-only DB grants/triggers, access controls, and explicit retention policy; JSONB NOT NULL alone is NOT immutable
   status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'actioned', 'dismissed')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

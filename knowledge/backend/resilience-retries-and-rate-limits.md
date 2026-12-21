@@ -40,10 +40,10 @@ Layer four deterministic survival controls in every service:
 Retries turn brief blips into invisible successes—or turn brownouts into total outages if engineered naively:
 - **Eligibility rule**: Retry ONLY transient network/transport failures, `408`, `429` (honoring server `Retry-After`!), `502`, `503`, and `504` on **idempotent** operations (or `POST` carrying a verified `Idempotency-Key`).
 - **Capped Exponential Backoff with Full Jitter** (AWS Builders' Library):
-  $$	ext{sleep\_ms} = 	ext{random}ig(0,\; \min(	ext{cap\_ms},\; 	ext{base\_ms} 	imes 2^{	ext{attempt}})ig)$$
+  $$\text{sleep\_ms} = \text{random}ig(0,\; \min(\text{cap\_ms},\; \text{base\_ms} \times 2^{\text{attempt}})ig)$$
   Full jitter spreads retrying clients evenly across the window, eliminating synchronized thundering-herd spikes.
 - **Anti-amplification & Retry Budgets**:
-  - **Retry at ONE layer only** (typically the outermost edge caller or explicit client—never let layer A retry 3x -> calling layer B retrying 3x -> calling layer C retrying 3x = **$27	imes$ retry storm**!).
+  - **Retry at ONE layer only** (typically the outermost edge caller or explicit client—never let layer A retry 3x -> calling layer B retrying 3x -> calling layer C retrying 3x = **$27\times$ retry storm**!).
   - Enforce a client-side **Retry Budget** (Google SRE: cap retries at <= **10%** of total request volume) so if a downstream is genuinely down, retries automatically throttle themselves instead of doubling traffic onto a dying server!
 
 ### Rate Limiting Algorithms and HTTP RateLimit Semantics
@@ -66,7 +66,11 @@ Protect both **availability** (CPU/DB/LLM spend) and **security** (credential st
 ```typescript
 // Unexecuted example — capped Full Jitter backoff honoring Retry-After
 export function computeBackoffMs(attempt: number, retryAfterSec?: number, baseMs = 100, capMs = 5000): number {
-  if (retryAfterSec && retryAfterSec > 0) return Math.min(capMs, retryAfterSec * 1000);
+  if (retryAfterSec && retryAfterSec > 0) {
+    const requestedMs = retryAfterSec * 1000;
+    if (requestedMs > capMs) return -1; // Signal caller to fail fast instead of retrying before server Retry-After
+    return requestedMs;
+  }
   const ceiling = Math.min(capMs, baseMs * 2 ** attempt);
   return Math.floor(Math.random() * ceiling);
 }
@@ -96,7 +100,7 @@ return {1, 0} -- Allowed
 
 ## Risks, Anti-Patterns, and Compatible Approaches
 
-- **Anti-patterns & recurring mistakes**: Using default infinite timeouts in HTTP/DB clients; retrying without jitter (synchronized retry storms); stacking retries at gateway + service + SDK layers ($3^3 = 27	imes$ load amplification); retrying non-idempotent `POST` requests without `Idempotency-Key`; non-atomic `GET -> INCR -> EXPIRE` Redis rate limiters (race condition leaks bursts and orphans keys without TTL if crash occurs between `INCR` and `EXPIRE`—always use an atomic Lua script!); trusting unvalidated client `X-Forwarded-For` headers for IP rate limiting; ignoring concurrency limits on slow heavy endpoints.
+- **Anti-patterns & recurring mistakes**: Using default infinite timeouts in HTTP/DB clients; retrying without jitter (synchronized retry storms); stacking retries at gateway + service + SDK layers ($3^3 = 27\times$ load amplification); retrying non-idempotent `POST` requests without `Idempotency-Key`; non-atomic `GET -> INCR -> EXPIRE` Redis rate limiters (race condition leaks bursts and orphans keys without TTL if crash occurs between `INCR` and `EXPIRE`—always use an atomic Lua script!); trusting unvalidated client `X-Forwarded-For` headers for IP rate limiting; ignoring concurrency limits on slow heavy endpoints.
 - **Multi-agent guidance**: Require a single shared resilient HTTP client factory (`src/infra/http-client.ts`) enforcing explicit connect/read timeouts, full jitter, and retry-eligibility rules—forbid agents from sprinkling bare `fetch(url)` calls without `AbortSignal.timeout(...)`!
 - **Compatible approaches**: Pair with [Concurrency Control and Idempotency](../data/concurrency-locks-and-idempotency.md), [Caching, Quotas, and Token Cost](../ai/caching-quotas-and-token-cost.md), and [Monitoring and Health Checks](../operations/monitoring-and-health-checks.md).
 

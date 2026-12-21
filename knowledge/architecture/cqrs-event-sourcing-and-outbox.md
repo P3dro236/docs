@@ -56,11 +56,14 @@ Writing to PostgreSQL and then calling `kafka.publish()` / `sqs.send()` is a **b
 ```sql
 -- Unexecuted example — atomic domain update + outbox insert (zero dual-write window)
 BEGIN;
-UPDATE orders SET status = 'paid', version = version + 1
-WHERE id = $1 AND status = 'open' AND version = $2;
-
+WITH updated AS (
+  UPDATE orders SET status = 'paid', version = version + 1
+  WHERE id = $1 AND status = 'open' AND version = $2
+  RETURNING id
+)
 INSERT INTO outbox_events (id, aggregate_id, event_type, payload)
-VALUES ($3, $1, 'billing.order.paid.v1', $4::jsonb);
+SELECT $3, id, 'billing.order.paid.v1', $4::jsonb
+FROM updated;
 COMMIT;
 
 -- Relay worker (safe across multiple concurrent worker replicas):
@@ -90,6 +93,8 @@ COMMIT;
   - [ ] Outbox table has a partial index on unpublished rows and an automated retention purge.
   - [ ] Every async event consumer is idempotent (`processed_events` unique constraint).
   - [ ] If Event Sourcing is used, event versioning/upcasting and PII crypto-shredding/vaulting are designed from day one.
+
+> **Verification note (Stage 3C):** In PostgreSQL/SQLite, an optimistic-concurrency `UPDATE ... WHERE version = $expected` affecting **0 rows does not raise an error**. Gate the outbox `INSERT` on `RETURNING` (via CTE) or verify `rowcount == 1` before inserting.
 
 ## Versioned Primary References
 

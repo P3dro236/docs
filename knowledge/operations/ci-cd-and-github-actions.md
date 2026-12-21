@@ -73,7 +73,8 @@ jobs:
   deploy-production:
     needs: verify
     if: github.ref == 'refs/heads/main'
-    environment: production # Enforces mandatory human approval gate
+    runs-on: ubuntu-latest
+    environment: production # Required reviewers MUST be configured in GitHub Environment settings (YAML alone does not create reviewers); IMAGE_DIGEST must be passed from the build job outputs
     permissions:
       contents: read
       id-token: write       # OIDC short-lived cloud auth (no static secrets)

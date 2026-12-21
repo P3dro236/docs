@@ -47,15 +47,18 @@ Prepares web and app frontends cleanly for multiple languages, scripts, currenci
 
 ```typescript
 // Unexecuted example — Explicit locale & currency formatting (SSR-hydration safe, zero bundle weight)
-export function formatCurrency(amountCents: number, currency: string, locale: string): string {
+export function formatCurrency(amountMinorUnits: number, currency: string, locale: string, minorUnitDigits = 2): string {
+  // Use currency-specific exponent (e.g., 0 for JPY/KRW, 2 for BRL/USD, 3 for KWD/BHD)
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
-    minimumFractionDigits: 2,
-  }).format(amountCents / 100);
+    minimumFractionDigits: minorUnitDigits,
+    maximumFractionDigits: minorUnitDigits,
+  }).format(amountMinorUnits / 10 ** minorUnitDigits);
 }
 // formatCurrency(4990, "BRL", "pt-BR") -> "R$ 49,90"
 // formatCurrency(4990, "USD", "en-US") -> "$49.90"
+// formatCurrency(100, "JPY", "ja-JP", 0) -> "￥100"
 ```
 
 ```css

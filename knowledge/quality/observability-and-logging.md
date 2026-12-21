@@ -103,6 +103,8 @@ export const logger = pino({
   - [ ] Every request/job emits a wide canonical summary log correlated with W3C `trace_id`/`span_id` across HTTP and async queues.
   - [ ] Metrics enforce bounded label cardinality; traces use Collector tail sampling (100% errors/slow, sampled healthy traffic).
 
+> **Verification note (Stage 3C):** Pino `redact.paths` only masks the explicitly configured paths. It does **not** automatically detect secrets embedded inside free-form strings, root-level keys omitted from the list, or arbitrarily nested objects; add allowlisted serializers and automated negative tests covering those shapes.
+
 ## Versioned Primary References
 
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |

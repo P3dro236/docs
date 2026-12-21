@@ -30,7 +30,8 @@ Grounds everyday UI geometry, menu sizing, and pattern selection in reproducible
 
 ### Fitts's Law: Target Size, Distance, Edge Pinning, and Destructive Separation
 Formulated by Paul Fitts (1954) and standardized in **ISO 9241-9 / 9241-411**: movement time $MT$ to acquire a target scales logarithmically with distance $D$ divided by target width $W$:
-$$MT = a + b \log_2\!\left(rac{D}{W} + 1ight)$$
+$$MT = a + b \log_2\!\left(rac{D}{W} + 1
+ight)$$
 **Direct UI engineering consequences**:
 1. **Make frequent primary targets generous and close**: Full clickable row/label hit areas (attach `<label>` cleanly to checkboxes/radios so clicking the text toggles the control!), minimum **`24×24 CSS px`** (WCAG 2.2 AA `2.5.8`) and **`44–48px`** comfort height on primary mobile touch buttons, placed within comfortable thumb reach (bottom action bars/sheets on mobile, contextual inline actions near the item being edited on desktop).
 2. **Exploit screen edges & corners on desktop**: Screen borders have "infinite effective width" because the pointer stops at the edge—top menu bars, pinned edge scrollbars, and corner triggers acquire dramatically faster than tiny floating targets `4px` off the edge!
@@ -96,6 +97,8 @@ Formulated by Jakob Nielsen (2000): *"Users spend most of their time on other si
   - [ ] Destructive actions are spatially and visually separated from primary affirmative buttons.
   - [ ] Large option sets (`> 7–10`) are categorized, default-highlighted, or searchable.
   - [ ] Navigation, icons, and keyboard shortcuts honor platform conventions unless justified by measurable task gain.
+
+> **Verification note (Stage 3C — WCAG 2.2 SC 2.5.8):** The WCAG 2.2 Level AA minimum target size is **24×24 CSS px** (with spacing/inline/essential exceptions). Larger targets (such as `44×44` or `48×48` px) are recommended ergonomics / AAA-adjacent guidelines, not universal Level AA minimums.
 
 ## Versioned Primary References
 

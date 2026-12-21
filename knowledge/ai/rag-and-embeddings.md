@@ -91,6 +91,8 @@ LIMIT 8;
   - [ ] Retrieval combines lexical (BM25/`tsvector`) and semantic vectors via RRF with structure-aware chunks.
   - [ ] Source updates and GDPR/LGPD deletions propagate cleanly to the chunk index; retrieval `Recall@k` is tracked in evals.
 
+> **Verification note (Stage 3C):** PostgreSQL `ts_rank_cd` computes **cover-density ranking**, not true BM25 (it lacks corpus-wide IDF weighting, term-frequency saturation, and average-document-length normalization). Always attach an explicit `ORDER BY` before `LIMIT` inside CTEs/windows and scope joins by tenant/document composite keys.
+
 ## Versioned Primary References
 
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |

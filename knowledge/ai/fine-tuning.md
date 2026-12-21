@@ -40,13 +40,13 @@ Adapts model weights to achieve consistent specialized behavior, strict compact 
 #### Engineering Discipline for Fine-Tuning Pipelines
 - **Data quality dominates data quantity**: 500 meticulously audited, diverse, deduplicated examples beat 50,000 noisy scraped rows. Enforce strict **train / validation / held-out test splits** grouped by entity/user so zero near-duplicates leak into evaluation!
 - **Privacy & provenance (NIST SP 800-218A)**: Strip PII/secrets from training sets before fine-tuning (weights cannot be easily unlearned upon a user's GDPR/LGPD deletion request!), record dataset hash + license provenance, and verify upstream provider Terms of Service before distilling outputs from commercial APIs into competing weights.
-- **Parameter-Efficient Fine-Tuning (LoRA / QLoRA)**: Freeze base weights and train low-rank adapter matrices ($r = 8	ext{–}64$, updating attention + MLP projections), reducing GPU VRAM by 3x–10x while letting one base model serve multiple lightweight adapters—watch for **catastrophic forgetting** by mixing a small percentage of general instruction-following data and tracking regression on non-target tasks.
+- **Parameter-Efficient Fine-Tuning (LoRA / QLoRA)**: Freeze base weights and train low-rank adapter matrices ($r = 8\text{–}64$, updating attention + MLP projections), reducing GPU VRAM by 3x–10x while letting one base model serve multiple lightweight adapters—watch for **catastrophic forgetting** by mixing a small percentage of general instruction-following data and tracking regression on non-target tasks.
 - **Model lifecycle debt**: Fine-tuned weights are pinned to one base model snapshot. Whenever the base model deprecates (typically every 12–24 months), your curated dataset and automated eval harness—not the frozen checkpoint—are your durable asset!
 
 **Worked Example (unexecuted JSONL chat-SFT training record + split hygiene validation in Python):**
 
 ```python
-# Unexecuted example — validate fine-tuning JSONL dataset for leakage, schema, and PII hygiene
+# Unexecuted example — validate fine-tuning JSONL dataset for schema and split leakage (run PII scrubbing separately)
 import hashlib, json
 
 def validate_sft_split(train_path: str, test_path: str) -> dict:
@@ -55,14 +55,20 @@ def validate_sft_split(train_path: str, test_path: str) -> dict:
         with open(p, encoding="utf-8") as f:
             for line in f:
                 rec = json.loads(line)
-                assert "messages" in rec and len(rec["messages"]) >= 2
-                prompt_text = rec["messages"][-2]["content"].strip().lower()
-                hashes.add(hashlib.sha256(prompt_text.encode()).hexdigest())
+                if "messages" not in rec or len(rec["messages"]) < 2:
+                    raise ValueError("Invalid SFT record: 'messages' must contain at least 2 entries")
+                canonical = json.dumps(
+                    [{"role": m.get("role", ""), "content": m.get("content", "").strip().lower()} for m in rec["messages"]],
+                    sort_keys=True,
+                    ensure_ascii=False,
+                )
+                hashes.add(hashlib.sha256(canonical.encode("utf-8")).hexdigest())
         return hashes
 
     train_h, test_h = load_hashes(train_path), load_hashes(test_path)
     overlap = train_h & test_h
-    assert len(overlap) == 0, f"Data leakage detected: {len(overlap)} overlapping prompts!"
+    if overlap:
+        raise ValueError(f"Data leakage detected: {len(overlap)} overlapping records!")
     return {"train_unique": len(train_h), "test_unique": len(test_h), "leakage": 0}
 ```
 
@@ -87,6 +93,8 @@ def validate_sft_split(train_path: str, test_path: str) -> dict:
   - [ ] Training data is PII-scrubbed, provenance-logged, deduplicated, and verified zero-leakage against the held-out test split.
   - [ ] Fine-tuned model beats baseline on target metrics without safety or general-capability regressions.
   - [ ] Dataset + eval pipeline is preserved in Git for painless re-training when base models rotate.
+
+> **Verification note (Stage 3C):** Do not rely on Python `assert` for data-leakage gates; `python3 -O` strips assertions at runtime. Always use explicit conditional `raise ValueError(...)` checks and hash canonicalized full records rather than a single message index.
 
 ## Versioned Primary References
 

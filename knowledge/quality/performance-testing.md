@@ -105,6 +105,8 @@ export default function () {
   - [ ] Automated `thresholds` enforce p95/p99 latency and error-rate SLOs (never mean latency alone).
   - [ ] Server RED/USE metrics and DB `pg_stat_statements` are observed concurrently to pinpoint the first saturated resource.
 
+> **Verification note (Stage 3C):** In k6, `check()` assertions alone do **not** cause a non-zero exit code; attach corresponding `thresholds` (e.g., `checks: ['rate>0.99']`) to enforce CI failure gates.
+
 ## Versioned Primary References
 
 | URL | Author / Organization | Version / Edition | Retrieved | Claim Supported |
